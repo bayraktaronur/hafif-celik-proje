@@ -60,7 +60,8 @@
   const add=(polys,transform,kind,r,id)=>{for(const poly of polys)items.push({kind,drainage:true,runKey:r.key,zone:r.zoneId,partId:id,color:cfg.color,poly:poly.map(p=>{const a=transform(p);return{x:r.p.x+r.u.x*a[0]+r.inward.x*a[1],y:r.p.y+r.u.y*a[0]+r.inward.y*a[1],z:a[2]};})});};
   for(const r of data.runs){if(!r.active)continue;const zshift=r.p.z+1-251.0739746,ys=-15.9;
    const join=end=>{const p=r[end],other=data.runs.find(a=>a!==r&&a.active&&Math.abs(a.p.z-p.z)<.01&&[a.p,a.q].some(q=>Math.hypot(q.x-p.x,q.y-p.y)<.01));if(!other)return 0;const d=other.inward.x*r.u.x+other.inward.y*r.u.y;return Math.abs(d)>.1?(1-other.inward.x*r.inward.x-other.inward.y*r.inward.y)/d:0;},startJoin=join('p'),endJoin=join('q');
-   const stretch=x=>x<1?x:x>199.758?r.len-(200.758-x):1+(x-1)*(r.len-2)/198.758;
+   const extension=root.MountedGable?.extension(r,zones,C)||{start:0,end:0},displayLen=r.len+extension.start+extension.end;
+   const stretch=x=>(x<1?x:x>199.758?displayLen-(200.758-x):1+(x-1)*(displayLen-2)/198.758)-extension.start;
    add(M.gutter,p=>{const t=p[0]/200.758,Y=p[1]+ys;return[stretch(p[0])+((1-t)*startJoin+t*endJoin)*Y,Y,p[2]+zshift];},'rainGutter',r,'gutter:'+r.key);
    const hangers=Math.max(2,Math.ceil(r.len/90)+1);for(let i=0;i<hangers;i++)add(M.hanger,p=>[p[0]-167.264+i*(r.len-2)/(hangers-1)+1,p[1]+ys,p[2]+zshift],'gutterHanger',r,'hanger:'+r.key+':'+i);
    for(const pipe of r.pipes){const id='pipe:'+r.key+':'+pipe.offset,xs=pipe.offset-163.72885,extra=pipe.extra;

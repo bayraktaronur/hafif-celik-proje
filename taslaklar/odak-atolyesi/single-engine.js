@@ -7185,6 +7185,7 @@ window.Wall3D={build,panelColor};
      });
     }
     items.push(...gableOmegaSurfaces(items));
+    if(window.MountedGable){const skins=MountedGable.build(items,G.roofs,C);return [...items.filter(i=>!i.roofBoundary),...skins];}
     return items;
   }
   // Measured head-truss omega, cm: clear width 6/10/15, web 3,
@@ -7218,7 +7219,7 @@ window.Wall3D={build,panelColor};
           const clipped=[],delta=v=>sign*((v.x-a.x)*ux+(v.y-a.y)*uy-bound);
           skin.forEach((v,i)=>{const w=skin[(i+1)%skin.length],d=delta(v),e=delta(w);if(d>=-1e-7)clipped.push(v);if((d>=0)!==(e>=0)){const t=d/(d-e);clipped.push({x:v.x+(w.x-v.x)*t,y:v.y+(w.y-v.y)*t,z:v.z+(w.z-v.z)*t});}});skin=clipped;
         }
-        if(skin.length>=3){
+        if(!window.MountedGable&&skin.length>=3){
           const front=skin.map(v=>point((v.x-a.x)*ux+(v.y-a.y)*uy,k/2+1.31,Math.abs(v.z-level)<.001?level-1.5:v.z));
           const back=front.map(v=>({...v,x:v.x-nx*.8,y:v.y-ny*.8}));
           const meta={kind:'cladding',omegaCover:true,zone:zone.id,segmentId:wall.id,color:Wall3D.panelColor,shade:f.shade,visibleBandMm:15};
