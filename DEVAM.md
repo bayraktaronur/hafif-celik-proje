@@ -1,4 +1,9 @@
 
+## WALL-PANEL-STEP · 7 Aralık 2026 · 217
+
+[Tam/yarım panel hareketi](analizler/2026-12-07-panel-adimi217.md) tamamlandı. 62,75/125,5 cm katlarıyla sürükleme; özel ölçü girişi korunur. Üretim kuralları aynı. Fare, çıkıntılı köşe, özel panel, geri al/yinele ve yeniden açma testleri geçti. Ekrandaki kaydedilmemiş kullanıcı planı doğrulanmadı. Önceki açık işler korunur. Kaynak/teknik kayıt yerel; önceki main gönderimi otomatik inceleme tarafından reddedildiği için yeni açık izin olmadan tekrar gönderilmedi.
+
+
 ## GUTTER-GABLE · 26 Kasım 2026 · 216
 
 [Dere ve alın düzeltmesi](analizler/2026-11-26-dere-alin216.md): montaj deresi yüksek baş makas kapamasına devam eder; parçalı dış kapamanın basamağı tek düzlemle giderildi. Gerçek omega korunur. 61 satır, proje/çatı ve iki kaplama seçeneğinin hesapları aynı; kayıt ve geometri kontrolleri geçti. Müşteri216 yerel, kaynak ve teknik kayıt Git ile. Özgün saçak kaynak ve önceki imalat işleri açık.

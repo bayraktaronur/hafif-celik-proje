@@ -4309,6 +4309,7 @@ function wallDragMove(cm,px,py){
   if(Math.abs(raw)*sc()<6){off=0;W.alignNode=null;W.moduler=0;W.makasEk=null;}
   if(off>W.hi)off=W.hi;if(off<W.lo)off=W.lo;
   if(W.hi<W.lo)off=0;
+  if(window.WallMoveStep)off=WallMoveStep.constrain(W,raw,off);
   W.off=off;
   var p=JSON.parse(W.snap);G.nodes=p.n;G.segs=p.s;G.elemanlar=p.e;
   applyWallOffset(off);

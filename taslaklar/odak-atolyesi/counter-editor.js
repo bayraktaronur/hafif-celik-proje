@@ -46,6 +46,15 @@
   $('counterEdit').onsubmit=e=>{e.preventDefault();try{commit(c,make(c,{side:$('ceSide').value,R2:+$('ceR2').value,L:+$('ceL').value,R:$('ceR')?+$('ceR').value:0,D:+$('ceD').value}));}catch(err){$('ceError').textContent=err.message;}};
   $('ceDelete').onclick=()=>Studio.edit(()=>{G.counters=G.counters.filter(x=>x.id!==c.id);G.secili=null;G.seciliTip=null;});
  };
- const stepBox=document.createElement('label');stepBox.textContent='Duvar taşıma adımı';const step=document.createElement('select');step.id='wallMoveStep';step.innerHTML='<option value="0">Serbest</option><option value="0.1">1 mm</option><option value="1">1 cm</option><option value="5">5 cm</option><option value="10">10 cm</option>';let stored=1;try{stored=Number(localStorage.getItem('prefabrikten.odak.wallMoveStep')??1);}catch{}step.value=[0,.1,1,5,10].includes(stored)?stored:1;step.onchange=()=>{try{localStorage.setItem('prefabrikten.odak.wallMoveStep',step.value);}catch{}};step.style.cssText='display:block;width:100%;padding:8px;margin:8px 0';stepBox.append(step);$('singleWallMove').prepend(stepBox);
- window.CounterEditor={params,make,handles,start};window.WallMoveStep={round:n=>+step.value?Math.round(n/+step.value)*+step.value:n};
+ const stepBox=document.createElement('label');stepBox.textContent='Duvar taşıma adımı';const step=document.createElement('select');step.id='wallMoveStep';step.innerHTML='<option value="62.75">Yarım panel · 62,75 cm</option><option value="125.5">Tam panel · 125,5 cm</option><option value="0">Serbest</option><option value="0.1">1 mm</option><option value="1">1 cm</option><option value="5">5 cm</option><option value="10">10 cm</option>';const defaultStep=isPref()?62.75:1;let stored=defaultStep;try{stored=Number(localStorage.getItem('prefabrikten.odak.wallMoveStep.v2.'+draftSystem)??defaultStep);}catch{}step.value=[0,.1,1,5,10,62.75,125.5].includes(stored)?stored:defaultStep;step.onchange=()=>{try{localStorage.setItem('prefabrikten.odak.wallMoveStep.v2.'+draftSystem,step.value);}catch{}};step.style.cssText='display:block;width:100%;padding:8px;margin:8px 0';stepBox.append(step);$('singleWallMove').prepend(stepBox);
+ window.CounterEditor={params,make,handles,start};window.WallMoveStep={round:n=>+step.value?Math.round(n/+step.value)*+step.value:n,
+  constrain(W,raw,off){
+   const unit=+step.value;if(!isPref()||![62.75,125.5].includes(unit)||W.groupIds.some(id=>getSeg(id)?.tip==='veranda'))return off;
+   // The delta is measured from the original wall, preserving its corner allowances.
+   // Existing H/centre magnets must not replace an explicit full/half panel step.
+   const lo=Math.ceil((W.lo-.000001)/unit),hi=Math.floor((W.hi+.000001)/unit);
+   const count=lo<=hi?Math.max(lo,Math.min(hi,Math.round(raw/unit))):0,value=count*unit;
+   W.alignNode=null;W.moduler=0;W.makasEk=value?{off:value,kind:'H',tam:unit===125.5,label:Math.abs(count)+' × '+fmtCm(unit)+' cm panel'}:null;
+   return value;
+  }};
 })();
