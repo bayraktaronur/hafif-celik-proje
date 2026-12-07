@@ -1,4 +1,9 @@
 
+## WALL-EXT-H3 · 7 Aralık 2026 · 219
+
+[Üçlü H kararı ve düzeltmesi](analizler/2026-12-07-uclu-h219.md): 218 köşe+U yorumu geçersiz; kullanıcı birleşimde tek H3 istedi. Üstteki H korunur. Çizim/3B/metraj ortak kaydı düzeltildi; panel boyları değişmedi. Silip tekrar çizme, geri al/yinele ve kayıt testleri geçti. Sürümlü giriş prefabrik-219.html; müşteri kopyası yerel. Önceki açık işler korunur. Main gönderimi önceki otomatik onay reddi nedeniyle bekliyor.
+
+
 ## WALL-ADD-CORNER · 7 Aralık 2026 · 218
 
 [Kapı önü köşeye panel ekleme](analizler/2026-12-07-koseye-panel-ekleme218.md) tamamlandı. Maltepe kayıt kopyasında tam/yarım/iki panel ekleme; eski boy/konum/açıklıklar korunur. Köşe yüz payı ve bağımsız dış kol referansı düzeltildi. Önizleme, kayıt, geri al/yinele ve 217/köşe regresyonları geçti. Müşteri çıktısı yerel; açık sekme değiştirilmedi. Önceki açık işler korunur. Kaynak aktarımı önceki otomatik main gönderim reddi nedeniyle bekliyor.

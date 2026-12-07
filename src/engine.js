@@ -394,6 +394,16 @@ function pfAnaliz(){
     var o=ni[nid];
     var post=cornerPost(o,nid);
     if(post){
+      // A new exterior continuation forms one three-way H, not post + U.
+      // Keep the neighbouring panel seams and their manufacturing lengths.
+      var extension=post.interior.length===1&&post.interior[0].cornerExtension?post.interior[0]:null;
+      if(extension&&o.ends.length===3){
+        var branch=post.exterior.find(function(r){return Math.abs(r.ux*extension.ux+r.uy*extension.uy)<.01;});
+        if(branch){var mainK=kUc(extension,nid),branchK=kUc(branch,nid);
+          bag.push({nid:nid,tip:'H3',run:extension,pos:extension.nodes[0].nid===nid?0:extension.L,k:mainK+'/'+branchK,olcu:'ana '+mainK+' / kol '+branchK+' cm'});
+          return;
+        }
+      }
       var pk1=kUc(post.exterior[0],nid),pk2=kUc(post.exterior[1],nid);
       bag.push({nid:nid,tip:'kose',k:kEt(pk1,pk2),olcu:pk1===pk2?pk1+' cm':pk1+' / '+pk2+' cm'});
       post.interior.forEach(function(r){var sign=r.nodes[0].nid===nid?1:-1;bag.push({nid:nid,tip:'U',k:String(kUc(r,nid)),olcu:'Köşe direğine iç duvar bağlantısı',cornerPost:true,postUx:sign*r.ux,postUy:sign*r.uy});});
