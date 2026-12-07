@@ -1,4 +1,9 @@
 
+## PANEL-END-220 · 7 Aralık 2026
+
+[U ucu düzeltmesi ve açık kapanış sorunu](analizler/2026-12-07-panel-uc220.md): square çizgi ucu 10 cm duvarda 5 cm görsel taşma yapıyordu; serbest uç düğümde bitirildi. Boy/adet ve H3 korunuyor; testler geçti. WALL-CLOSURE-220 açık: yeni alt duvarın sağ kapanışında 72,75 cm hatası ve üst bağlantılar için son JSON bekleniyor; çözülmüş sayılmadı. Sürüm 220 yerel, main push önceki otomatik onay reddi nedeniyle yapılmadı. Diğer açık işler korunur.
+
+
 ## WALL-EXT-H3 · 7 Aralık 2026 · 219
 
 [Üçlü H kararı ve düzeltmesi](analizler/2026-12-07-uclu-h219.md): 218 köşe+U yorumu geçersiz; kullanıcı birleşimde tek H3 istedi. Üstteki H korunur. Çizim/3B/metraj ortak kaydı düzeltildi; panel boyları değişmedi. Silip tekrar çizme, geri al/yinele ve kayıt testleri geçti. Sürümlü giriş prefabrik-219.html; müşteri kopyası yerel. Önceki açık işler korunur. Main gönderimi önceki otomatik onay reddi nedeniyle bekliyor.

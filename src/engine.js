@@ -2411,6 +2411,12 @@ var WC_SEL='#58a6ff';
 var WC_IN='#607888';
 
 function drawSegs(){
+  // Free ends stop at the measured node; only connected joints need cap coverage.
+  var wallDegree=Object.create(null);
+  G.segs.forEach(function(s){if(s.tip!=='veranda'){
+    wallDegree[s.n1]=(wallDegree[s.n1]||0)+1;
+    wallDegree[s.n2]=(wallDegree[s.n2]||0)+1;
+  }});
   G.segs.forEach(function(seg){
     var n1=getNode(seg.n1),n2=getNode(seg.n2);
     if(!n1||!n2)return;
@@ -2424,7 +2430,10 @@ function drawSegs(){
     ctx.save();
     ctx.strokeStyle=isSel?'#58a6ff':TH.wall;
     ctx.lineWidth=lw;
-    ctx.lineCap='square';
+    ctx.lineCap='butt';
+    var ux=(p2.x-p1.x)/len,uy=(p2.y-p1.y)/len;
+    var cap1=seg.tip!=='veranda'&&wallDegree[seg.n1]>1?lw/2:0;
+    var cap2=seg.tip!=='veranda'&&wallDegree[seg.n2]>1?lw/2:0;
     if(seg.tip==='veranda'){
       // Veranda sınırı: aynı kalınlıkta kesik çizgi (duvar değil)
       var dl=Math.max(6,lw*1.2);
@@ -2433,7 +2442,7 @@ function drawSegs(){
     }
     ctx.lineJoin='miter';
     ctx.miterLimit=10;
-    ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(p1.x-ux*cap1,p1.y-uy*cap1);ctx.lineTo(p2.x+ux*cap2,p2.y+uy*cap2);ctx.stroke();
     ctx.restore();
     // Ölçü kotu
     // Seçili tutamaçlar
