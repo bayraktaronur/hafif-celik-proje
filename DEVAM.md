@@ -1,4 +1,9 @@
 
+## WALL-CLOSURE-220 · 7 Aralık 2026 · 221
+
+[Kapanış kök nedeni ve testler](analizler/2026-12-07-kapanis221.md): iki uzatma arasını veya iki yarım arasını kapatırken görülen 67,75 hatası yeniden üretildi ve giderildi. Oda kapanınca birleşim/yerel panel referansı değişiyordu; mevcut yön/kök bilgisi korunuyor. Eski bina panelleri korunur; yeni yan panellerin 120,5 net köşe kesimi mevcut kuraldır. Sekiz UI senaryosu, 217–220 ve köşe/3B regresyonları geçti. Önceki 72,75 ekranına ait son JSON henüz gelmedi; canlı son çizim doğrulanmadı. 221 sürümlü giriş yerel; push önceki otomatik ret nedeniyle bekliyor. Diğer açık işler korunur.
+
+
 ## PANEL-END-220 · 7 Aralık 2026
 
 [U ucu düzeltmesi ve açık kapanış sorunu](analizler/2026-12-07-panel-uc220.md): square çizgi ucu 10 cm duvarda 5 cm görsel taşma yapıyordu; serbest uç düğümde bitirildi. Boy/adet ve H3 korunuyor; testler geçti. WALL-CLOSURE-220 açık: yeni alt duvarın sağ kapanışında 72,75 cm hatası ve üst bağlantılar için son JSON bekleniyor; çözülmüş sayılmadı. Sürüm 220 yerel, main push önceki otomatik onay reddi nedeniyle yapılmadı. Diğer açık işler korunur.

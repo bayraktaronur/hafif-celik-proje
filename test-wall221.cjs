@@ -1,0 +1,20 @@
+const fs=require('fs'),assert=require('assert/strict'),path=require('path'),{pathToFileURL}=require('url');const {chromium}=require(path.resolve(path.dirname(process.execPath),'../node_modules/playwright'));
+const repo=__dirname;
+(async()=>{const b=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});try{const p=await b.newPage({viewport:{width:1700,height:1100}}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());await p.goto(pathToFileURL(repo+'/taslaklar/odak-atolyesi/prefabrik.html').href);
+const split=process.argv.includes('--split'); const source=JSON.parse(fs.readFileSync(process.argv[2]));
+const point=async(x,y)=>p.evaluate(({x,y})=>{const v=toCv(x,y),r=cv.getBoundingClientRect();return{x:v.x+r.left,y:v.y+r.top};},{x,y});
+const capture=()=>({panels:pfAnaliz().runs.flatMap(r=>r.slots.map(p=>[r.ax+r.ux*p.a,r.ay+r.uy*p.a,r.ux,r.uy,p.w,p.k])).sort(),bag:panelMetraj().bag,issues:Modular.inspect(),joint:['e3029','e1348'].map(id=>pfAnaliz().bag.filter(b=>b.nid===id).map(b=>b.tip))});
+for(const order of [[564.75,815.75],[815.75,564.75]])for(const rev of [false,true]){
+ await p.evaluate(d=>{Studio.loadProject(d);Studio.fit();G.zoom*=.7;G.defaultK=10;draw();},source);const old=await p.evaluate(capture);
+ for(const x of order){await p.click('#t-duvar');const a=await point(x,1767),z=await point(x,1897.5);await p.mouse.click(a.x,a.y);await p.mouse.move(z.x,z.y);await p.keyboard.type('1');await p.keyboard.press('Enter');await p.keyboard.press('Escape');}
+ if(split){for(const x of [564.75,815.75]){await p.click('#t-duvar');const a=await point(x,1897.5),z=await point(x===564.75?627.5:753,1897.5);await p.mouse.click(a.x,a.y);await p.mouse.move(z.x,z.y);await p.keyboard.type('.5');await p.keyboard.press('Enter');await p.keyboard.press('Escape');}} const before=await p.evaluate(()=>Studio.state());assert.equal(before.s.length,source.s.length+(split?4:2));
+ async function close(){await p.click('#t-duvar');const a=await point(rev?(split?753:815.75):(split?627.5:564.75),1897.5),z=await point(rev?(split?627.5:564.75):(split?753:815.75),1897.5);await p.mouse.click(a.x,a.y);await p.mouse.move(z.x,z.y);const preview=await p.evaluate(()=>pfCizimOnizleme(getNode(G.drawStart),G.snapPt));await p.mouse.click(z.x,z.y);await p.keyboard.press('Escape');return preview;}
+ const preview=await close(),after=await p.evaluate(()=>Studio.state()),result=await p.evaluate(capture);assert.equal(after.s.length,before.s.length+1,await p.locator('#toast').textContent());assert.deepEqual(result.issues,[]);assert.deepEqual(result.joint,[['H3'],['H3']]);
+ assert.ok(old.panels.every(x=>result.panels.some(y=>JSON.stringify(y)===JSON.stringify(x))),'existing building panels unchanged');
+ const added=result.panels.filter(x=>!old.panels.some(y=>JSON.stringify(y)===JSON.stringify(x)));assert.deepEqual(added.map(x=>x[4]).sort((a,b)=>a-b),[62.75,62.75,120.5,120.5,125.5]);assert.deepEqual(preview.slots.map(s=>s.w).sort((a,b)=>a-b),split?[125.5]:[62.75,62.75,125.5]);
+ await p.evaluate(()=>geriAl());assert.deepEqual(await p.evaluate(()=>Studio.state()),before);await p.evaluate(()=>ileriAl());assert.deepEqual(await p.evaluate(()=>Studio.state()),after);
+ await p.evaluate(({source,split})=>{const last=G.segs.find(s=>!source.s.some(o=>o.id===s.id)&&getNode(s.n1).y===1897.5&&getNode(s.n2).y===1897.5&&(!split||Math.min(getNode(s.n1).x,getNode(s.n2).x)===627.5&&Math.max(getNode(s.n1).x,getNode(s.n2).x)===753));setTool('sec');G.secili=last;G.seciliTip='seg';G.selSegs=[last.id];},{source,split});await p.keyboard.press('Delete');await close();assert.deepEqual(await p.evaluate(capture),result);
+ await p.evaluate(()=>Studio.flush());await p.reload();assert.deepEqual(await p.evaluate(capture),result);
+ console.log('PASS order '+order.join('/')+' closure reverse='+rev+': UI closure, preview, unchanged building, valid cuts, H3, delete/redraw, undo/redo, reload');
+}
+assert.deepEqual(errors,[]);}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

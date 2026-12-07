@@ -103,7 +103,14 @@ var PF_TOL=1.0;
 // Preserve the existing building corner when a wall is added outside its footprint.
 function pfCornerBoundary(nid){
   var connected=G.segs.filter(function(s){return s.tip!=='veranda'&&(s.n1===nid||s.n2===nid);});
-  var outside=connected.filter(function(s){return s.dis;});
+  // Retain the established branch when closing a room reclassifies its walls.
+  var origin=getNode(nid),arms=origin&&origin.pfCornerArms;
+  if(arms&&connected.length===3){
+    var established=connected.filter(function(s){var n=getNode(s.n1===nid?s.n2:s.n1),dx=n.x-origin.x,dy=n.y-origin.y,L=Math.hypot(dx,dy);return L>0&&arms.some(function(a){return Math.abs(dx/L-a[0])<.001&&Math.abs(dy/L-a[1])<.001;});});
+    if(established.length===2)return established;
+  }
+  var branches=connected.filter(function(s){return s.pfCornerRoot===nid;});
+  var outside=branches.length===1?connected.filter(function(s){return s!==branches[0];}):connected.filter(function(s){return s.dis;});
   if(outside.length>2)outside=outside.filter(function(s){return (G.rooms||[]).some(function(r){var ids=r.nodeIds||[];return ids.some(function(id,i){var next=ids[(i+1)%ids.length];return id===s.n1&&next===s.n2||id===s.n2&&next===s.n1;});});});
   if(outside.length!==2)return null;
   var n=getNode(nid),a=getNode(outside[0].n1===nid?outside[0].n2:outside[0].n1),b=getNode(outside[1].n1===nid?outside[1].n2:outside[1].n1);
@@ -333,7 +340,7 @@ function pfAnaliz(){
           var other=post.exterior[0]===r?post.exterior[1]:post.exterior[0];
           if(_koseAna(r,other,e[0])!==r)r[e[1]]=kUc(other,e[0])/2;
           r[e[2]]=-kUc(other,e[0])/2;
-        }else{r[e[1]]=Math.max.apply(null,post.exterior.map(function(q){return kUc(q,e[0]);}))/2;r[e[2]]=r[e[1]];if(r.items.every(function(it){return it.seg.dis;}))r.cornerExtension=true;}
+        }else{r[e[1]]=Math.max.apply(null,post.exterior.map(function(q){return kUc(q,e[0]);}))/2;r[e[2]]=r[e[1]];if(r.items.every(function(it){return it.seg.dis;})||r.items.some(function(it){return it.seg.pfCornerRoot===e[0];}))r.cornerExtension=true;}
         return;
       }
       if(o.thru.length){r[e[1]]=kAt(o.thru[0].run,o.thru[0].pos)/2;r[e[2]]=r[e[1]];return;} // T/X: ana duvarın yüzü
@@ -598,7 +605,25 @@ function pfKoseCevir(){var n=G.secili;if(!n||G.seciliTip!=='node')return;pushH()
 //     dik duvar köşede de karşı duvarın yüzünde biter → köşe düğümünü yarım kalınlık kadar ileri al.
 //  2) Var olan bir düğüme kapanırken yeni duvar eksene çok yakın ama eğikse (≤5°), başlangıç düğümünü
 //     önceki duvar doğrultusunda kaydırarak duvarı tam yatay/dikey yap (L kapanışlarında 5 cm'lik yamukluk).
+function pfRememberCornerExtensions(){
+  if(!isPref())return;
+  G.nodes.forEach(function(n){
+    var connected=G.segs.filter(function(s){return s.tip!=='veranda'&&(s.n1===n.id||s.n2===n.id);});
+    if(connected.length!==3)return;
+    var pair=pfCornerBoundary(n.id);if(!pair)return;
+    n.pfCornerArms=pair.map(function(s){var p=getNode(s.n1===n.id?s.n2:s.n1),L=Math.hypot(p.x-n.x,p.y-n.y);return[(p.x-n.x)/L,(p.y-n.y)/L];});
+  });
+  pfAnaliz().runs.forEach(function(r){
+    if(!r.cornerExtension)return;
+    [r.nodes[0].nid,r.nodes[r.nodes.length-1].nid].forEach(function(nid){
+      var pair=pfCornerBoundary(nid);if(!pair)return;
+      r.items.forEach(function(it){if((it.seg.n1===nid||it.seg.n2===nid)&&pair.indexOf(it.seg)<0)it.seg.pfCornerRoot=nid;});
+    });
+  });
+}
 function cizimKoseDuzelt(sn,en,varOlanaKapaniyor){
+  // Preview and commit must retain the same panel reference through room closure.
+  pfRememberCornerExtensions();
   var production=window.Modular&&Modular.strict();
   var prev=G.segs.filter(function(s){return s.n1===sn.id||s.n2===sn.id;});
   if(prev.length!==1)return;
