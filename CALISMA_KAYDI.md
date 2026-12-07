@@ -1,4 +1,9 @@
 
+## WALL-CHAIN-222 · 7 Aralık 2026 · 222
+
+[Zincir kapanışı](analizler/2026-12-07-zincir-kapanis222.md): 221 kapsamındaki eksik sol/ön/sağ sırası 72,75 hatasıyla yeniden üretildi. Yeni kapanış kolunun kökü eklemeden önce iki uçtan belirleniyor; önizleme/commit ortak. Dört zincir UI senaryosu, sil/yeniden çiz, kayıt ve önceki regresyonlar kontrol edildi. Eski bina panelleri korunur; zincir dönüşün mevcut köşe payıyla yeni yanlar net 125,5 olur. Canlı son kayıt ayrıca doğrulanmadı. 222 yerel, önceki otomatik gönderim reddi sürüyor. Diğer açık işler korunur.
+
+
 ## WALL-CLOSURE-220 · 7 Aralık 2026 · 221
 
 [Kapanış kök nedeni ve testler](analizler/2026-12-07-kapanis221.md): iki uzatma arasını veya iki yarım arasını kapatırken görülen 67,75 hatası yeniden üretildi ve giderildi. Oda kapanınca birleşim/yerel panel referansı değişiyordu; mevcut yön/kök bilgisi korunuyor. Eski bina panelleri korunur; yeni yan panellerin 120,5 net köşe kesimi mevcut kuraldır. Sekiz UI senaryosu, 217–220 ve köşe/3B regresyonları geçti. Önceki 72,75 ekranına ait son JSON henüz gelmedi; canlı son çizim doğrulanmadı. 221 sürümlü giriş yerel; push önceki otomatik ret nedeniyle bekliyor. Diğer açık işler korunur.

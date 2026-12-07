@@ -900,6 +900,16 @@ function pfCornerExtension(sn,axis,sign){
   if(G.segs.some(function(s){if(s.n1!==sn.id&&s.n2!==sn.id)return false;var n=getNode(s.n1===sn.id?s.n2:s.n1);return Math.abs(n[cross]-sn[cross])<.01&&(n[axis]-sn[axis])*sign>0;}))return null;
   return Math.max.apply(null,pair.map(function(s){return s.k;}))/2;
 }
+// Resolve a new continuation at either endpoint before room classification changes.
+function pfSetNewCornerRoot(seg){
+  if(!isPref()||seg.tip==='veranda')return;
+  var a=getNode(seg.n1),b=getNode(seg.n2);if(!a||!b)return;
+  var dx=b.x-a.x,dy=b.y-a.y;
+  if(Math.abs(dx)>.01&&Math.abs(dy)>.01)return;
+  var axis=Math.abs(dx)>Math.abs(dy)?'x':'y',sign=b[axis]>a[axis]?1:-1;
+  if(pfCornerExtension(a,axis,sign)!==null)seg.pfCornerRoot=a.id;
+  else if(pfCornerExtension(b,axis,-sign)!==null)seg.pfCornerRoot=b.id;
+}
 function pfRuns(){
   var segs=G.segs.filter(function(s){return s.tip!=='veranda'&&getNode(s.n1)&&getNode(s.n2)&&_segLen(s)>=1;});
   var at={};
@@ -1422,6 +1432,7 @@ function cizimKoseDuzelt(sn,en,varOlanaKapaniyor){
     var component=_bilesenler(),existing=pfAnaliz().runs;
     var oldIssues=new Set(Modular.inspect().map(function(i){return i.key;}));
     var probe={id:'__closing_grid_probe',n1:sn.id,n2:en.id,k:G.defaultK};
+    pfSetNewCornerRoot(probe);
     G.segs.push(probe);
     var shiftsExistingGrid;
     try{shiftsExistingGrid=Modular.inspect().some(function(i){return i.code==='module-width'&&i.id!==probe.id&&!oldIssues.has(i.key);});}
@@ -2485,7 +2496,7 @@ function pfCizimOnizleme(sn,ep){
     var closing=!!b;
     if(!b){b={id:'__preview_end',x:ep.x,y:ep.y};G.nodes.push(b);}
     cizimKoseDuzelt(a,b,closing);
-    var seg={id:'__preview_wall',n1:a.id,n2:b.id,k:G.defaultK};G.segs.push(seg);
+    var seg={id:'__preview_wall',n1:a.id,n2:b.id,k:G.defaultK};pfSetNewCornerRoot(seg);G.segs.push(seg);
     // Resolve T connections in the temporary graph so preview and commit use
     // the same building grid and real junction face deductions.
     normalizeGraph();
@@ -2693,6 +2704,7 @@ function addSeg(n1id,n2id,k,tip,explicitThickness){
   // used by the user's preview and corner allowance during this draw action.
   if(isPref()&&explicitThickness)ns.kSabit=true;
   if(tip==='veranda')ns.tip='veranda';
+  pfSetNewCornerRoot(ns);
   G.segs.push(ns);
   normalizeGraph(); // T / X birleşimlerini böl → paylaşımlı duvarlar graph'a bağlanır
   detectRooms();
