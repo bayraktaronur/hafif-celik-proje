@@ -876,6 +876,23 @@ function fmtCm(v){ // 376.5 / 62.75 / 250
 //                 köşe (L) → Köşe direği · çapraz (X) → işaretlenir · boşta biten duvar ucu → Serbest uç
 //   Paneller:     Tam 125,5 · Yarım 62,75 · Özel (≤125,5, ölçüsü serbest) · Kapılı / Pencereli
 var PF_TOL=1.0;
+// Preserve the existing building corner when a wall is added outside its footprint.
+function pfCornerBoundary(nid){
+  var connected=G.segs.filter(function(s){return s.tip!=='veranda'&&(s.n1===nid||s.n2===nid);});
+  var outside=connected.filter(function(s){return s.dis;});
+  if(outside.length>2)outside=outside.filter(function(s){return (G.rooms||[]).some(function(r){var ids=r.nodeIds||[];return ids.some(function(id,i){var next=ids[(i+1)%ids.length];return id===s.n1&&next===s.n2||id===s.n2&&next===s.n1;});});});
+  if(outside.length!==2)return null;
+  var n=getNode(nid),a=getNode(outside[0].n1===nid?outside[0].n2:outside[0].n1),b=getNode(outside[1].n1===nid?outside[1].n2:outside[1].n1);
+  return Math.abs((a.x-n.x)*(b.x-n.x)+(a.y-n.y)*(b.y-n.y))<.01?outside:null;
+}
+function pfCornerExtension(sn,axis,sign){
+  var pair=pfCornerBoundary(sn.id);if(!pair)return null;
+  var cross=axis==='x'?'y':'x';
+  if(!pair.some(function(s){var n=getNode(s.n1===sn.id?s.n2:s.n1);return Math.abs(n[cross]-sn[cross])<.01&&(n[axis]-sn[axis])*sign<0;}))return null;
+  // Only an empty continuation beyond the building corner; never an existing wall.
+  if(G.segs.some(function(s){if(s.n1!==sn.id&&s.n2!==sn.id)return false;var n=getNode(s.n1===sn.id?s.n2:s.n1);return Math.abs(n[cross]-sn[cross])<.01&&(n[axis]-sn[axis])*sign>0;}))return null;
+  return Math.max.apply(null,pair.map(function(s){return s.k;}))/2;
+}
 function pfRuns(){
   var segs=G.segs.filter(function(s){return s.tip!=='veranda'&&getNode(s.n1)&&getNode(s.n2)&&_segLen(s)>=1;});
   var at={};
@@ -884,8 +901,8 @@ function pfRuns(){
   function duzDevam(s,nid){ // nid'den s'nin tam karşısına devam eden segment
     // An exterior corner post terminates the exterior run. A collinear
     // interior wall connects to the post with U; it is not its continuation.
-    var connected=at[nid]||[],outside=connected.filter(function(q){return q.dis;});
-    if(outside.length===2&&connected.some(function(q){return !q.dis;})){
+    var connected=at[nid]||[],outside=pfCornerBoundary(nid)||connected.filter(function(q){return q.dis;});
+    if(outside.length===2&&connected.some(function(q){return outside.indexOf(q)<0;})){
       var u=yon(outside[0],nid),v=yon(outside[1],nid);
       if(Math.abs(u.x*v.x+u.y*v.y)<0.99)return null;
     }
@@ -1076,7 +1093,8 @@ function pfAnaliz(){
   // 2) uç payları: birleşen duvar, karşı duvarın YÜZÜNDEN başlar (yarım kalınlık kadar kısalır)
   function cornerPost(o,nid){
     if(o.thru.length)return null;
-    var exterior=o.ends.filter(function(r){var it=r.items[0].from===nid?r.items[0]:r.items[r.items.length-1];return it.seg.dis;});
+    var boundary=pfCornerBoundary(nid);
+    var exterior=o.ends.filter(function(r){var it=r.items[0].from===nid?r.items[0]:r.items[r.items.length-1];return boundary?boundary.indexOf(it.seg)>=0:it.seg.dis;});
     if(exterior.length!==2||o.ends.length<3)return null;
     if(Math.abs(exterior[0].ux*exterior[1].ux+exterior[0].uy*exterior[1].uy)>.99)return null;
     return {exterior:exterior,interior:o.ends.filter(function(r){return exterior.indexOf(r)<0;})};
@@ -1091,7 +1109,7 @@ function pfAnaliz(){
           var other=post.exterior[0]===r?post.exterior[1]:post.exterior[0];
           if(_koseAna(r,other,e[0])!==r)r[e[1]]=kUc(other,e[0])/2;
           r[e[2]]=-kUc(other,e[0])/2;
-        }else{r[e[1]]=Math.max.apply(null,post.exterior.map(function(q){return kUc(q,e[0]);}))/2;r[e[2]]=r[e[1]];}
+        }else{r[e[1]]=Math.max.apply(null,post.exterior.map(function(q){return kUc(q,e[0]);}))/2;r[e[2]]=r[e[1]];if(r.items.every(function(it){return it.seg.dis;}))r.cornerExtension=true;}
         return;
       }
       if(o.thru.length){r[e[1]]=kAt(o.thru[0].run,o.thru[0].pos)/2;r[e[2]]=r[e[1]];return;} // T/X: ana duvarın yüzü
@@ -1128,7 +1146,7 @@ function pfAnaliz(){
   if(window.Modular&&Modular.strict()){
     var panelRefs={},fixedPanelRefs={};
     runs.forEach(function(r){
-      if(r.makasParalel)return;
+      if(r.makasParalel||r.cornerExtension)return;
       var axis=Math.abs(r.ux)>.999?'x':'y',key=comp[r.nodes[0].nid]+axis;
       var start=(axis==='x'?r.ax:r.ay)+(r.s0||0);
       panelRefs[key]=Math.min(panelRefs[key]===undefined?Infinity:panelRefs[key],start);
@@ -1141,7 +1159,7 @@ function pfAnaliz(){
     });
     runs.forEach(function(r){if(!r.makasParalel){var axis=Math.abs(r.ux)>.999?'x':'y';var key=comp[r.nodes[0].nid]+axis;r.panelOrg=fixedPanelRefs[key]===undefined?panelRefs[key]:fixedPanelRefs[key];}});
   }
-  runs.forEach(function(r){r.slots=pfDizilim(r);r.mx=r.ax+r.ux*r.L/2;r.my=r.ay+r.uy*r.L/2;});
+  runs.forEach(function(r){if(r.cornerExtension){r.panelOrg=(Math.abs(r.ux)>.999?r.ax:r.ay)+(r.s0||0);}r.slots=pfDizilim(r);r.mx=r.ax+r.ux*r.L/2;r.my=r.ay+r.uy*r.L/2;});
   runs.sort(function(p,q){return (q.dis-p.dis)||(Math.round(p.my)-Math.round(q.my))||(p.mx-q.mx);});
   var say={T:0,Y:0,K:0,P:0,'Ö':0};
   runs.forEach(function(r){r.slots.forEach(function(p){var k=panelKod(p);say[k]++;p.no=k+say[k];});});
@@ -2422,7 +2440,7 @@ function drawNumBuf(){
 // Önizlemede hayali paneller (prefabrik): derz çentikleri + "3 tam + 1 yarım" etiketi
 function pfCizimOnizleme(sn,ep){
   if(!isPref()||G.tool!=='duvar'||!window.Modular||!Modular.strict()||Math.hypot(ep.x-sn.x,ep.y-sn.y)<1)return null;
-  var saved={nodes:G.nodes,segs:G.segs,elemanlar:G.elemanlar,secili:G.secili,_compLo:G._compLo,_makasLo:G._makasLo},savedId=ID;
+  var saved={rooms:G.rooms,nodes:G.nodes,segs:G.segs,elemanlar:G.elemanlar,secili:G.secili,_compLo:G._compLo,_makasLo:G._makasLo},savedId=ID;
   try{
     G.nodes=G.nodes.map(function(n){return Object.assign({},n);});
     G.segs=JSON.parse(JSON.stringify(G.segs));
@@ -2436,6 +2454,7 @@ function pfCizimOnizleme(sn,ep){
     // Resolve T connections in the temporary graph so preview and commit use
     // the same building grid and real junction face deductions.
     normalizeGraph();
+    detectRooms();
     var run=pfAnaliz().runs.find(function(r){return r.items.some(function(it){return it.seg.id===seg.id;});});
     if(!run)return null;
     var it=run.items.find(function(it){return it.seg.id===seg.id;});
@@ -5314,6 +5333,8 @@ updateStatus();
     if(!isPref()||G.inputUnit==='cm'||G.tool==='veranda')return{L:v,acik:fmtCm(v)+' cm aks'};
     if(window.Modular&&Modular.strict()){
       const axis=dir.y===0?'x':'y',sign=dir[axis]>=0?1:-1;
+      const extension=pfCornerExtension(sn,axis,sign);
+      if(extension!==null)return{L:extension+v*PF.PANEL,acik:fmtCm(v)+' panel + '+fmtCm(extension)+' cm köşe bağlantı payı'};
       const ref=Modular.reference(sn,axis),parallel=(axis==='x')===catiYatay();
       const base=ref===null?sn[axis]+(parallel?0:sign*(pfBasPay(sn,axis==='x')||G.defaultK/2)):ref;
       const end=Modular.cornerAxis(sn,axis,base+(Math.round((sn[axis]-base)/PF.YARIM)+sign*v*2)*PF.YARIM);
@@ -6157,7 +6178,9 @@ updateStatus();
       if(!host)return null;component=comp[host.n1];
     }
     const runs=A.runs.filter(r=>comp[r.nodes[0].nid]===component&&(axis==='x'?Math.abs(r.ux):Math.abs(r.uy))>.999);
-    runs.sort((a,b)=>(Number(b.dis)-Number(a.dis))||((axis==='x'?a.ay:a.ax)-(axis==='x'?b.ay:b.ax)));
+    const extension=runs.find(r=>r.cornerExtension&&r.nodes.some(n=>n.nid===sn.id));if(extension)return extension.panelOrg;
+    runs.sort((a,b)=>Number(a.cornerExtension||false)-Number(b.cornerExtension||false));
+    runs.sort((a,b)=>(Number(a.cornerExtension||false)-Number(b.cornerExtension||false))||(Number(b.dis)-Number(a.dis))||((axis==='x'?a.ay:a.ax)-(axis==='x'?b.ay:b.ax)));
     const r=runs[0];return r?(Number.isFinite(r.panelOrg)?r.panelOrg:(axis==='x'?r.ax:r.ay)+(r.slots[0]?.a||0)):null;
   }
   function cornerAxis(sn,axis,value){
@@ -6182,11 +6205,12 @@ updateStatus();
     });
     groups.forEach(group=>{
       // One common physical panel reference for parallel walls of each building.
-      group.sort((a,b)=>(Number(b.r.dis)-Number(a.r.dis))||((a.axis==='x'?a.r.ay:a.r.ax)-(b.axis==='x'?b.r.ay:b.r.ax)));
+      group.sort((a,b)=>(Number(a.r.cornerExtension||false)-Number(b.r.cornerExtension||false))||(Number(b.r.dis)-Number(a.r.dis))||((a.axis==='x'?a.r.ay:a.r.ax)-(b.axis==='x'?b.r.ay:b.r.ax)));
       const ref=group[0],base=Number.isFinite(ref.r.panelOrg)?ref.r.panelOrg:(ref.axis==='x'?ref.r.ax:ref.r.ay)+(ref.r.slots[0]?.a||0);
       group.forEach(({r,axis})=>{
         const org=axis==='x'?r.ax:r.ay;
-        const aligned=value=>Math.abs((value-base)/PF.YARIM-Math.round((value-base)/PF.YARIM))*PF.YARIM<TOL;
+        const localBase=r.cornerExtension?r.panelOrg:base;
+        const aligned=value=>Math.abs((value-localBase)/PF.YARIM-Math.round((value-localBase)/PF.YARIM))*PF.YARIM<TOL;
         const add=(code,key,message)=>list.push({code,id:r.owner.id,type:'seg',key:code+'|'+key,message});
         r.slots.forEach((p,i)=>{
           const atEnd=i===0||i===r.slots.length-1;
@@ -6236,7 +6260,7 @@ updateStatus();
     try{
       const p=snap(x,y),sn=G.drawing&&getNode(G.drawStart);
       if(sn&&G.moduleAxisSnap!==false&&!G._snapInfo&&['panel','grid','axis','lock'].includes(G.snapType)){
-        const axis=Math.abs(p.x-sn.x)>=Math.abs(p.y-sn.y)?'x':'y',base=reference(sn,axis),step=G.panelDrawMode==='full'?PF.PANEL:PF.YARIM;
+        const axis=Math.abs(p.x-sn.x)>=Math.abs(p.y-sn.y)?'x':'y',sign=p[axis]>=sn[axis]?1:-1,extension=pfCornerExtension(sn,axis,sign),base=extension!==null?sn[axis]+sign*extension:reference(sn,axis),step=G.panelDrawMode==='full'?PF.PANEL:PF.YARIM;
         // Both directions share physical axes. Corners shorten the end panel;
         // their allowance is not added again to the next axis.
         if(base!==null){p[axis]=cornerAxis(sn,axis,base+Math.round((p[axis]-base)/step)*step);p[axis==='x'?'y':'x']=sn[axis==='x'?'y':'x'];G.snapPt=p;G.snapNodeId=null;G.snapType='panel';G._snapLbl='Ortak '+axis.toUpperCase()+' aksı';}

@@ -1,4 +1,9 @@
 
+## WALL-ADD-CORNER · 7 Aralık 2026 · 218
+
+[Kapı önü köşeye panel ekleme](analizler/2026-12-07-koseye-panel-ekleme218.md) tamamlandı. Maltepe kayıt kopyasında tam/yarım/iki panel ekleme; eski boy/konum/açıklıklar korunur. Köşe yüz payı ve bağımsız dış kol referansı düzeltildi. Önizleme, kayıt, geri al/yinele ve 217/köşe regresyonları geçti. Müşteri çıktısı yerel; açık sekme değiştirilmedi. Önceki açık işler korunur. Kaynak aktarımı önceki otomatik main gönderim reddi nedeniyle bekliyor.
+
+
 ## WALL-PANEL-STEP · 7 Aralık 2026 · 217
 
 [Tam/yarım panel hareketi](analizler/2026-12-07-panel-adimi217.md) tamamlandı. 62,75/125,5 cm katlarıyla sürükleme; özel ölçü girişi korunur. Üretim kuralları aynı. Fare, çıkıntılı köşe, özel panel, geri al/yinele ve yeniden açma testleri geçti. Ekrandaki kaydedilmemiş kullanıcı planı doğrulanmadı. Önceki açık işler korunur. Kaynak/teknik kayıt yerel; önceki main gönderimi otomatik inceleme tarafından reddedildiği için yeni açık izin olmadan tekrar gönderilmedi.

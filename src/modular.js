@@ -21,7 +21,9 @@
       if(!host)return null;component=comp[host.n1];
     }
     const runs=A.runs.filter(r=>comp[r.nodes[0].nid]===component&&(axis==='x'?Math.abs(r.ux):Math.abs(r.uy))>.999);
-    runs.sort((a,b)=>(Number(b.dis)-Number(a.dis))||((axis==='x'?a.ay:a.ax)-(axis==='x'?b.ay:b.ax)));
+    const extension=runs.find(r=>r.cornerExtension&&r.nodes.some(n=>n.nid===sn.id));if(extension)return extension.panelOrg;
+    runs.sort((a,b)=>Number(a.cornerExtension||false)-Number(b.cornerExtension||false));
+    runs.sort((a,b)=>(Number(a.cornerExtension||false)-Number(b.cornerExtension||false))||(Number(b.dis)-Number(a.dis))||((axis==='x'?a.ay:a.ax)-(axis==='x'?b.ay:b.ax)));
     const r=runs[0];return r?(Number.isFinite(r.panelOrg)?r.panelOrg:(axis==='x'?r.ax:r.ay)+(r.slots[0]?.a||0)):null;
   }
   function cornerAxis(sn,axis,value){
@@ -46,11 +48,12 @@
     });
     groups.forEach(group=>{
       // One common physical panel reference for parallel walls of each building.
-      group.sort((a,b)=>(Number(b.r.dis)-Number(a.r.dis))||((a.axis==='x'?a.r.ay:a.r.ax)-(b.axis==='x'?b.r.ay:b.r.ax)));
+      group.sort((a,b)=>(Number(a.r.cornerExtension||false)-Number(b.r.cornerExtension||false))||(Number(b.r.dis)-Number(a.r.dis))||((a.axis==='x'?a.r.ay:a.r.ax)-(b.axis==='x'?b.r.ay:b.r.ax)));
       const ref=group[0],base=Number.isFinite(ref.r.panelOrg)?ref.r.panelOrg:(ref.axis==='x'?ref.r.ax:ref.r.ay)+(ref.r.slots[0]?.a||0);
       group.forEach(({r,axis})=>{
         const org=axis==='x'?r.ax:r.ay;
-        const aligned=value=>Math.abs((value-base)/PF.YARIM-Math.round((value-base)/PF.YARIM))*PF.YARIM<TOL;
+        const localBase=r.cornerExtension?r.panelOrg:base;
+        const aligned=value=>Math.abs((value-localBase)/PF.YARIM-Math.round((value-localBase)/PF.YARIM))*PF.YARIM<TOL;
         const add=(code,key,message)=>list.push({code,id:r.owner.id,type:'seg',key:code+'|'+key,message});
         r.slots.forEach((p,i)=>{
           const atEnd=i===0||i===r.slots.length-1;
@@ -100,7 +103,7 @@
     try{
       const p=snap(x,y),sn=G.drawing&&getNode(G.drawStart);
       if(sn&&G.moduleAxisSnap!==false&&!G._snapInfo&&['panel','grid','axis','lock'].includes(G.snapType)){
-        const axis=Math.abs(p.x-sn.x)>=Math.abs(p.y-sn.y)?'x':'y',base=reference(sn,axis),step=G.panelDrawMode==='full'?PF.PANEL:PF.YARIM;
+        const axis=Math.abs(p.x-sn.x)>=Math.abs(p.y-sn.y)?'x':'y',sign=p[axis]>=sn[axis]?1:-1,extension=pfCornerExtension(sn,axis,sign),base=extension!==null?sn[axis]+sign*extension:reference(sn,axis),step=G.panelDrawMode==='full'?PF.PANEL:PF.YARIM;
         // Both directions share physical axes. Corners shorten the end panel;
         // their allowance is not added again to the next axis.
         if(base!==null){p[axis]=cornerAxis(sn,axis,base+Math.round((p[axis]-base)/step)*step);p[axis==='x'?'y':'x']=sn[axis==='x'?'y':'x'];G.snapPt=p;G.snapNodeId=null;G.snapType='panel';G._snapLbl='Ortak '+axis.toUpperCase()+' aksı';}

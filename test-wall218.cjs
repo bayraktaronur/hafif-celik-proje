@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),fs=require('fs'),path=require('path'),{pathToFileURL}=require('url');const {chromium}=require(path.resolve(path.dirname(process.execPath),'../node_modules/playwright'));
+const repo=__dirname;
+(async()=>{const b=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});try{const p=await b.newPage({viewport:{width:1700,height:1100}}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());await p.goto(pathToFileURL(repo+'/taslaklar/odak-atolyesi/prefabrik.html').href);const source={"v":"5","sistem":"prefabrik","catiYon":"yatay","projectName":"Köşeye panel ekleme testi","ky":250,"dy":320,"fire":10,"n":[{"id":"a","x":-188.25,"y":1255},{"id":"b","x":564.75,"y":1255},{"id":"e3029","x":564.75,"y":1767},{"id":"c","x":-188.25,"y":1767}],"s":[{"id":"w0","n1":"a","n2":"b","k":10},{"id":"w1","n1":"b","n2":"e3029","k":10},{"id":"w2","n1":"e3029","n2":"c","k":10},{"id":"w3","n1":"c","n2":"a","k":10}],"e":[],"r":[],"settings":{"panelDrawMode":"mixed","snapWall":true,"snapGrid":true,"gridCm":62.75,"inputUnit":"panel"}};
+const load=async()=>p.evaluate(d=>{Studio.loadProject(d);Studio.fit();G.zoom*=.75;draw();},source);
+const point=async(x,y)=>p.evaluate(({x,y})=>{const a=toCv(x,y),r=cv.getBoundingClientRect();return{x:a.x+r.left,y:a.y+r.top};},{x,y});
+const panels=async()=>p.evaluate(()=>pfAnaliz().runs.flatMap(r=>r.slots.map(s=>({x:r.ax+r.ux*s.a,y:r.ay+r.uy*s.a,ux:r.ux,uy:r.uy,w:s.w,k:s.k}))).sort((a,b)=>a.x-b.x||a.y-b.y||a.w-b.w));
+for(const count of [1,.5,2]){await load();const before=await p.evaluate(()=>Studio.state()),oldPanels=await panels();await p.click('#t-duvar');const a=await point(564.75,1767),z=await point(564.75,1767+5+count*125.5);await p.mouse.click(a.x,a.y);await p.mouse.move(z.x,z.y);
+ const preview=await p.evaluate(()=>({sn:G.drawStart,p:G.snapPt,preview:pfCizimOnizleme(getNode(G.drawStart),G.snapPt)}));assert.equal(preview.sn,'e3029');assert.equal(preview.preview.slots.reduce((s,p)=>s+p.w,0),count*125.5);
+ await p.keyboard.type(String(count));await p.keyboard.press('Enter');await p.keyboard.press('Escape');const after=await p.evaluate(()=>Studio.state());assert.equal(after.s.length,before.s.length+1,await p.locator('#toast').textContent());
+ assert.deepEqual(after.n.filter(n=>before.n.some(q=>q.id===n.id)),before.n);assert.deepEqual(after.e,before.e);assert.deepEqual(await p.evaluate(()=>Modular.inspect()),[]);
+ const now=await panels(),added=now.filter(n=>!oldPanels.some(o=>JSON.stringify(n)===JSON.stringify(o)));assert.equal(added.reduce((s,x)=>s+x.w,0),count*125.5);assert.ok(oldPanels.every(o=>now.some(n=>JSON.stringify(o)===JSON.stringify(n))),'old panel dimensions unchanged');
+ await p.evaluate(()=>geriAl());assert.deepEqual(await p.evaluate(()=>Studio.state()),before);await p.evaluate(()=>ileriAl());assert.deepEqual(await p.evaluate(()=>Studio.state()),after);
+ if(count===1){
+ const next=await p.evaluate(()=>{const n=G.nodes.find(n=>Math.abs(n.y-1897.5)<.01&&n.x===564.75);setTool('duvar');G.drawing=true;G.drawStart=n.id;G.drawPreviewPt={x:n.x,y:n.y+125.5};return numUzunluk(n,{x:0,y:1},1);});assert.equal(next.L,125.5);await p.keyboard.press('Escape');}
+ console.log('PASS '+count+' panel: actual click/type, old panels/coordinates/openings unchanged, validation and undo/redo');
+}
+await p.evaluate(()=>Studio.flush());const saved=await p.evaluate(()=>Studio.state());await p.reload();assert.deepEqual(await p.evaluate(()=>Studio.state()),saved);assert.deepEqual(errors,[]);console.log('PASS save/reload, no runtime errors');
+}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
