@@ -1,4 +1,9 @@
 
+## WINDOW-SEAM-224 · 8 Aralık 2026 · 224
+
+[Parçalı duvara pencere ekleme](analizler/2026-12-08-pencere-parcali-duvar224.md): düz, aynı özellikte derece-iki çizim dikişleri açıklık ekleme sırasında tek bölüm olarak ele alınır. Panel/H geometrisi ve mevcut açıklıklar korunur.120/166 cm pano, çakışma/gerçek birleşim reddi, geri al/kayıt ve223 regresyonları geçti. Canlı sekme değil kayıt kopyası test edildi. PANEL-REORDER-TYPES açık: mevcut panelleri türlerine göre sırala/ölçülendir; dolu özel panel en fazla125,5; duble/kapılı/pencereli katalog kuralları ayrı; aks istisnası imalat istisnası değildir. Diğer açık işler korunur.224 yalnız yerel, önceki otomatik GitHub reddi nedeniyle aktarım bekliyor.
+
+
 ## WALL-AXIS-223 · 8 Aralık 2026 · 223
 
 [Yatay ekleme, ortak aks ve özel ölçü](analizler/2026-12-08-yatay-aks223.md): Belgeler/Maltepe Ofis.json kullanıcıca teyit edildi. Eski elle dizilimin ön eklemede taşınması ve ters yön köşe payı düzeltildi. Kullanıcı kararıyla gösterilen makasa paralel yeni ekler varsayılan ortak aks; açık Özel ölçü seçimi aks dışına izin verir. Mevcut kayıt açılırken taşınmaz. Sağ komutta seçim görünür. Normal/özel, ön ekleme, eski üretim ve kapanış testleri geçti. Aksa uygun örnek kayıt outputs/Maltepe-Ofis-aks223.json yerel; orijinal korunur. 223 yerel, önceki otomatik GitHub gönderim reddi nedeniyle aktarım bekliyor. Diğer açık işler korunur.

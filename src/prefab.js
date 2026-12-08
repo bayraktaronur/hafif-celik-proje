@@ -438,6 +438,53 @@
     });
     if(!ok){_mSeg=getSeg(segId);$('mbg').classList.add('open');}else Studio.toast('Kapılı/pencereli panel uca alındı; '+count+' hattın H konumları eşleştirildi.');
   };
+  // Drawing seams are not physical opening limits. Consolidate only straight,
+  // same-specification degree-two seams; keep every panel boundary explicitly.
+  function openingSection(seg){
+    const R=pfRunOf(seg);if(!R)return null;
+    const r=R.run,items=r.items.slice().sort((a,b)=>a.off-b.off);
+    let lo=items.findIndex(it=>it.seg.id===seg.id),hi=lo;
+    const joins=(a,b)=>{
+      const ids=[a.seg.n1,a.seg.n2].filter(id=>id===b.seg.n1||id===b.seg.n2);
+      return ids.length===1&&G.segs.filter(s=>s.n1===ids[0]||s.n2===ids[0]).length===2&&
+        a.seg.k===b.seg.k&&a.seg.dis===b.seg.dis&&a.seg.tip===b.seg.tip&&
+        Math.abs(a.off+a.L-b.off)<EPS;
+    };
+    while(lo>0&&joins(items[lo-1],items[lo]))lo--;
+    while(hi+1<items.length&&joins(items[hi],items[hi+1]))hi++;
+    return{r,items:items.slice(lo,hi+1)};
+  }
+  function consolidateOpeningSection(section,seg){
+    const {r,items}=section,first=items[0],last=items.at(-1),ids=new Set(items.map(it=>it.seg.id));
+    const oldOpenings=openings(r).filter(o=>ids.has(o.e.segId));
+    const oldNodes=new Set(items.flatMap(it=>[it.seg.n1,it.seg.n2]));
+    const widths=r.slots.map(p=>p.w),cfg=copy(r.cfg||r.owner.pnlCfg||{});
+    const start=first.off,end=last.off+last.L;
+    const n1=first.rev?first.seg.n2:first.seg.n1,n2=last.rev?last.seg.n1:last.seg.n2;
+    seg.n1=n1;seg.n2=n2;
+    G.segs=G.segs.filter(s=>s.id===seg.id||!ids.has(s.id));
+    G.nodes=G.nodes.filter(n=>!oldNodes.has(n.id)||G.segs.some(s=>s.n1===n.id||s.n2===n.id));
+    for(const o of oldOpenings){o.e.segId=seg.id;o.e.t=(o.a-start)/(end-start);}
+    r.items.forEach(it=>{delete it.seg.pnlCfg;delete it.seg.pnlTers;});
+    const fresh=pfRunOf(seg).run;
+    delete cfg.anchor;fresh.owner.pnlCfg={...cfg,dizi:widths,explicit:true};
+    return seg;
+  }
+  const addOpeningToPanel=window.modalOk;
+  window.modalOk=function(){
+    if(!isPref()||!_mSeg){addOpeningToPanel();return;}
+    const section=openingSection(_mSeg);
+    if(!section||section.items.length<2){addOpeningToPanel();return;}
+    const segId=_mSeg.id;
+    const ok=Studio.edit(()=>{
+      _mSeg=consolidateOpeningSection(section,_mSeg);
+      const count=G.elemanlar.length,savePush=window.pushH;
+      try{window.pushH=()=>{};addOpeningToPanel();}finally{window.pushH=savePush;}
+      if(G.elemanlar.length!==count+1)throw Error('Pencere/kapı yerleştirilemedi; duvar ve panel düzeni korundu.');
+      const error=Studio.openingError(G.elemanlar.at(-1));if(error)throw Error(error);
+    },{preserveLayout:true}); // Inner panel operation validates its own layout; seam removal preserves it.
+    if(!ok){_mSeg=getSeg(segId);$('mbg').classList.add('open');}
+  };
   function host(cm){
     let best=null;
     pfAnaliz().runs.forEach(r=>{
