@@ -50,6 +50,13 @@
  function placePopover(menu,anchor){const r=anchor.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(innerWidth-menu.offsetWidth-8,r.right-menu.offsetWidth))+'px';menu.style.top=Math.min(r.bottom+8,innerHeight-menu.offsetHeight-8)+'px';}
  context.id='commandWallContext';context.querySelector('.ribbon-caption').textContent='DUVAR ÇİZ';context.querySelector('.flex-spacer').remove();$('propertiesPane').prepend(context);
  const commandHint=document.createElement('div');commandHint.id='commandHint';commandHint.innerHTML='<span>AKTİF KOMUT</span><strong></strong><p></p><button type="button">Seçime dön <kbd>Esc</kbd></button>';context.before(commandHint);commandHint.lastElementChild.onclick=()=>select.click();
+ const axisMode=document.createElement('div');axisMode.id='wallAxisModeBox';
+ axisMode.innerHTML='<label for="wallAxisMode">Çizim kuralı</label><select id="wallAxisMode" class="si full" style="min-height:44px"><option value="shared">Ortak aksa uy · standart</option><option value="exception">Aks dışına izin ver · özel ölçü</option></select><p id="wallAxisModeHelp" class="panel-help" role="status"></p>';
+ commandHint.append(axisMode);
+ $('wallAxisMode').onchange=function(){
+  const special=this.value==='exception';G.panelDrawMode=special?'exception':'mixed';G.moduleAxisSnap=!special;G.inputUnit=special?'cm':'panel';
+  G.numBuf='';draw();Studio.analyze();sync();
+ };
  const toolInfo={duvar:['Duvar çiz','Başlangıç ve bitiş noktalarını seç. Uzunluğu sayı + Enter ile girebilirsin.'],veranda:['Veranda çiz','Sınırı çiz; uzunluğu santimetre olarak gir.'],kapi:['Kapı ekle','Duvarın üzerinde kapının yerini seç.'],pencere:['Pencere ekle','Duvarın üzerinde pencerenin yerini seç.'],text:['Metin / şekil yerleştir','Çizimde konumunu belirle.'],dimension:['Ölçülendir','İki noktayı seç, ardından ölçü çizgisini yerleştir.'],fixture:['Donatı yerleştir','R: döndür · M: aynala.'],counter:['Mutfak yerleşimi','Tezgâhın geleceği duvarın oda tarafına tıkla.'],'wall-split':['Duvar böl','Duvara tıkla, başlangıç ucundan mesafeyi gir.'],'area-select':['Alan seç','Seçilecek elemanların çevresinde çerçeve çiz.'],'plan-paste':['Yapıştır','Kopyalanan elemanların yeni konumunu seç.']};
 
  // Keep project defaults on the left, selected-element properties on the right.
@@ -107,6 +114,9 @@
  let lastTool='',lastSelection='';
  function sync(){
   const tool=G.tool,selection=(G.seciliTip||'')+':'+(G.secili?.id||'');
+  axisMode.hidden=tool!=='duvar'||!isPref();
+  $('wallAxisMode').value=G.panelDrawMode==='exception'?'exception':'shared';
+  $('wallAxisModeHelp').textContent=G.panelDrawMode==='exception'?'Özel ölçü açık. Sayı + Enter: santimetre. Aks dışı yerleşimler kontrolde uyarı olarak kalır.':'Yeni H ekleri ortak makas akslarına uyar. Sayı + Enter: panel adedi. Mevcut çizim kendiliğinden taşınmaz.';
   const info=toolInfo[tool];commandHint.hidden=!info;context.hidden=tool!=='duvar';
   if(info){commandHint.querySelector('strong').textContent=info[0];commandHint.querySelector('p').textContent=info[1];$('selectionEmpty').hidden=true;}
   if(tool!==lastTool){

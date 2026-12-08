@@ -276,9 +276,9 @@
     if(!isPref()||G.inputUnit==='cm'||G.tool==='veranda')return{L:v,acik:fmtCm(v)+' cm aks'};
     if(window.Modular&&Modular.strict()){
       const axis=dir.y===0?'x':'y',sign=dir[axis]>=0?1:-1;
-      const extension=pfCornerExtension(sn,axis,sign);
+      const parallel=(axis==='x')===catiYatay(),extension=parallel?null:pfCornerExtension(sn,axis,sign);
       if(extension!==null)return{L:extension+v*PF.PANEL,acik:fmtCm(v)+' panel + '+fmtCm(extension)+' cm köşe bağlantı payı'};
-      const ref=Modular.reference(sn,axis),parallel=(axis==='x')===catiYatay();
+      const ref=Modular.reference(sn,axis,parallel);
       const base=ref===null?sn[axis]+(parallel?0:sign*(pfBasPay(sn,axis==='x')||G.defaultK/2)):ref;
       const end=Modular.cornerAxis(sn,axis,base+(Math.round((sn[axis]-base)/PF.YARIM)+sign*v*2)*PF.YARIM);
       return{L:Math.abs(end-sn[axis]),acik:fmtCm(v)+' modül · ortak aks; uç panel birleşim yüzünde kesilir'};

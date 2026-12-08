@@ -14,14 +14,14 @@
       return v>=Math.min(start,end)-.05&&v<=Math.max(start,end)+.05;
     });
   }
-  function reference(sn,axis){
+  function reference(sn,axis,sharedAxis){
     const A=pfAnaliz(),comp=_bilesenler();let component=comp[sn.id];
     if(!G.segs.some(s=>s.n1===sn.id||s.n2===sn.id)){
       const host=G.segs.find(s=>{const a=getNode(s.n1),b=getNode(s.n2),dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(!L||s.tip==='veranda')return false;const t=((sn.x-a.x)*dx+(sn.y-a.y)*dy)/L;return t>=-TOL&&t<=L+TOL&&Math.abs((sn.x-a.x)*dy-(sn.y-a.y)*dx)/L<TOL;});
       if(!host)return null;component=comp[host.n1];
     }
     const runs=A.runs.filter(r=>comp[r.nodes[0].nid]===component&&(axis==='x'?Math.abs(r.ux):Math.abs(r.uy))>.999);
-    const extension=runs.find(r=>r.cornerExtension&&r.nodes.some(n=>n.nid===sn.id));if(extension)return extension.panelOrg;
+    const extension=runs.find(r=>r.cornerExtension&&r.nodes.some(n=>n.nid===sn.id));if(extension&&!sharedAxis)return extension.panelOrg;
     runs.sort((a,b)=>Number(a.cornerExtension||false)-Number(b.cornerExtension||false));
     runs.sort((a,b)=>(Number(a.cornerExtension||false)-Number(b.cornerExtension||false))||(Number(b.dis)-Number(a.dis))||((axis==='x'?a.ay:a.ax)-(axis==='x'?b.ay:b.ax)));
     const r=runs[0];return r?(Number.isFinite(r.panelOrg)?r.panelOrg:(axis==='x'?r.ax:r.ay)+(r.slots[0]?.a||0)):null;
@@ -52,7 +52,8 @@
       const ref=group[0],base=Number.isFinite(ref.r.panelOrg)?ref.r.panelOrg:(ref.axis==='x'?ref.r.ax:ref.r.ay)+(ref.r.slots[0]?.a||0);
       group.forEach(({r,axis})=>{
         const org=axis==='x'?r.ax:r.ay;
-        const localBase=r.cornerExtension?r.panelOrg:base;
+        const sharedAxis=r.makasParalel&&r.items.some(it=>it.seg.panelAxisMode==='shared');
+        const localBase=r.cornerExtension&&!sharedAxis?r.panelOrg:base;
         const aligned=value=>Math.abs((value-localBase)/PF.YARIM-Math.round((value-localBase)/PF.YARIM))*PF.YARIM<TOL;
         const add=(code,key,message)=>list.push({code,id:r.owner.id,type:'seg',key:code+'|'+key,message});
         r.slots.forEach((p,i)=>{
@@ -74,7 +75,7 @@
           const freeEnd=atEnd&&[r.nodes[0].nid,r.nodes.at(-1).nid].some(id=>G.segs.filter(s=>s.n1===id||s.n2===id).length===1);
           const valid=deductions.some(d=>[PF.PANEL,PF.YARIM].some(w=>Math.abs(p.w+d-w)<TOL))||(freeEnd&&Math.abs(p.w-G.defaultK/2)<TOL);
           if(!valid)add('module-width',r.owner.id+':'+p.a.toFixed(2)+':'+p.w.toFixed(2),fmtCm(p.w)+' cm panel, tam/yarım modül ve mevcut birleşim paylarıyla açıklanamıyor. Panel ölçüsünü düzeltin veya Özel durum modunu seçin.');
-          if(i>0&&!aligned(org+p.a))add('module-axis',axis+':'+(org+p.a).toFixed(2),axis.toUpperCase()+' yönünde '+fmtCm(org+p.a)+' cm H noktası ortak 62,75 cm aksına uymuyor (referans '+fmtCm(base)+' cm).');
+          if(i>0&&!aligned(org+p.a))add('module-axis',axis+':'+(org+p.a).toFixed(2),axis.toUpperCase()+' yönünde '+fmtCm(org+p.a)+' cm H noktası 62,75 cm panel aksına uymuyor (bu duvarın referansı '+fmtCm(localBase)+' cm).');
         });
         r.birlesim.forEach(pos=>{if(!aligned(org+pos))add('module-junction',axis+':'+(org+pos).toFixed(2),fmtCm(org+pos)+' cm birleşim ortak tam/yarım panel aksından kaçıyor. U bağlantısı serbest bir yerleşim izni değildir.');});
       });
@@ -103,7 +104,7 @@
     try{
       const p=snap(x,y),sn=G.drawing&&getNode(G.drawStart);
       if(sn&&G.moduleAxisSnap!==false&&!G._snapInfo&&['panel','grid','axis','lock'].includes(G.snapType)){
-        const axis=Math.abs(p.x-sn.x)>=Math.abs(p.y-sn.y)?'x':'y',sign=p[axis]>=sn[axis]?1:-1,extension=pfCornerExtension(sn,axis,sign),base=extension!==null?sn[axis]+sign*extension:reference(sn,axis),step=G.panelDrawMode==='full'?PF.PANEL:PF.YARIM;
+        const axis=Math.abs(p.x-sn.x)>=Math.abs(p.y-sn.y)?'x':'y',sign=p[axis]>=sn[axis]?1:-1,parallel=(axis==='x')===catiYatay(),extension=parallel?null:pfCornerExtension(sn,axis,sign),base=extension!==null?sn[axis]+sign*extension:reference(sn,axis,parallel),step=G.panelDrawMode==='full'?PF.PANEL:PF.YARIM;
         // Both directions share physical axes. Corners shorten the end panel;
         // their allowance is not added again to the next axis.
         if(base!==null){p[axis]=cornerAxis(sn,axis,base+Math.round((p[axis]-base)/step)*step);p[axis==='x'?'y':'x']=sn[axis==='x'?'y':'x'];G.snapPt=p;G.snapNodeId=null;G.snapType='panel';G._snapLbl='Ortak '+axis.toUpperCase()+' aksı';}

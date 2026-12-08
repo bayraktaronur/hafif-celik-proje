@@ -1,4 +1,9 @@
 
+## WALL-AXIS-223 · 8 Aralık 2026 · 223
+
+[Yatay ekleme, ortak aks ve özel ölçü](analizler/2026-12-08-yatay-aks223.md): Belgeler/Maltepe Ofis.json kullanıcıca teyit edildi. Eski elle dizilimin ön eklemede taşınması ve ters yön köşe payı düzeltildi. Kullanıcı kararıyla gösterilen makasa paralel yeni ekler varsayılan ortak aks; açık Özel ölçü seçimi aks dışına izin verir. Mevcut kayıt açılırken taşınmaz. Sağ komutta seçim görünür. Normal/özel, ön ekleme, eski üretim ve kapanış testleri geçti. Aksa uygun örnek kayıt outputs/Maltepe-Ofis-aks223.json yerel; orijinal korunur. 223 yerel, önceki otomatik GitHub gönderim reddi nedeniyle aktarım bekliyor. Diğer açık işler korunur.
+
+
 ## WALL-CHAIN-222 · 7 Aralık 2026 · 222
 
 [Zincir kapanışı](analizler/2026-12-07-zincir-kapanis222.md): 221 kapsamındaki eksik sol/ön/sağ sırası 72,75 hatasıyla yeniden üretildi. Yeni kapanış kolunun kökü eklemeden önce iki uçtan belirleniyor; önizleme/commit ortak. Dört zincir UI senaryosu, sil/yeniden çiz, kayıt ve önceki regresyonlar kontrol edildi. Eski bina panelleri korunur; zincir dönüşün mevcut köşe payıyla yeni yanlar net 125,5 olur. Canlı son kayıt ayrıca doğrulanmadı. 222 yerel, önceki otomatik gönderim reddi sürüyor. Diğer açık işler korunur.

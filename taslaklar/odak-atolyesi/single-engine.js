@@ -907,6 +907,7 @@ function pfSetNewCornerRoot(seg){
   var dx=b.x-a.x,dy=b.y-a.y;
   if(Math.abs(dx)>.01&&Math.abs(dy)>.01)return;
   var axis=Math.abs(dx)>Math.abs(dy)?'x':'y',sign=b[axis]>a[axis]?1:-1;
+  if(window.Modular&&Modular.strict()&&((axis==='x')===catiYatay()))seg.panelAxisMode='shared';
   if(pfCornerExtension(a,axis,sign)!==null)seg.pfCornerRoot=a.id;
   else if(pfCornerExtension(b,axis,-sign)!==null)seg.pfCornerRoot=b.id;
 }
@@ -999,7 +1000,15 @@ function pfDizilim(run){
   run.cfgHata=false;
   if(cfg&&cfg.dizi&&cfg.dizi.length){
     var top=cfg.dizi.reduce(function(a,b){return a+b;},0),x=A0;
-    if(top<=U+0.6){
+    // An explicit layout belongs to its established physical start. Prepending
+    // a wall must not move the existing panel widths to the new free end.
+    var anchor=cfg.anchor&&getNode(cfg.anchor.nid);
+    if(anchor)x=Math.max(A0,(anchor.x-run.ax)*run.ux+(anchor.y-run.ay)*run.uy+cfg.anchor.offset);
+    var layoutStart=x;
+    if(top<=A1-layoutStart+0.6){
+      var prefix=[],px=layoutStart;
+      while(px-A0>0.6){var pa=Math.max(A0,px-PF.PANEL);prefix.push({a:pa,b:px,oto:true});px=pa;}
+      sl=prefix.reverse();
       cfg.dizi.forEach(function(w){sl.push({a:x,b:x+w});x+=w;});
       // Extending a configured wall creates further manufactured panels, never
       // one arbitrary-length remainder spanning several full panel modules.
@@ -1176,7 +1185,18 @@ function pfAnaliz(){
     });
     runs.forEach(function(r){if(!r.makasParalel){var axis=Math.abs(r.ux)>.999?'x':'y';var key=comp[r.nodes[0].nid]+axis;r.panelOrg=fixedPanelRefs[key]===undefined?panelRefs[key]:fixedPanelRefs[key];}});
   }
-  runs.forEach(function(r){if(r.cornerExtension){r.panelOrg=(Math.abs(r.ux)>.999?r.ax:r.ay)+(r.s0||0);}r.slots=pfDizilim(r);r.mx=r.ax+r.ux*r.L/2;r.my=r.ay+r.uy*r.L/2;});
+  runs.forEach(function(r){if(r.cornerExtension){
+    var axis=Math.abs(r.ux)>.999?'x':'y',org=axis==='x'?r.ax:r.ay;
+    r.panelOrg=org+(r.s0||0);
+    if(r.cfg&&r.cfg.dizi&&r.cfg.dizi.length){
+      var an=r.cfg.anchor&&getNode(r.cfg.anchor.nid),start=an?an[axis]+r.cfg.anchor.offset:org+(r.s0||0);
+      var atStart=r.items.some(function(it){return it.seg.pfCornerRoot===r.nodes[0].nid;});
+      // The free edge of an established cut layout is its continuation axis.
+      // A cut first panel must not add its corner deduction to every new panel.
+      r.panelOrg=start+(atStart?r.cfg.dizi.reduce(function(a,w){return a+w;},0):0);
+    }
+  }if(r.makasParalel&&r.items.some(function(it){return it.seg.panelAxisMode==='shared';}))r.panelOrg=r.makasOrg;
+  r.slots=pfDizilim(r);r.mx=r.ax+r.ux*r.L/2;r.my=r.ay+r.uy*r.L/2;});
   runs.sort(function(p,q){return (q.dis-p.dis)||(Math.round(p.my)-Math.round(q.my))||(p.mx-q.mx);});
   var say={T:0,Y:0,K:0,P:0,'Ö':0};
   runs.forEach(function(r){r.slots.forEach(function(p){var k=panelKod(p);say[k]++;p.no=k+say[k];});});
@@ -1404,6 +1424,9 @@ function pfRememberCornerExtensions(){
     n.pfCornerArms=pair.map(function(s){var p=getNode(s.n1===n.id?s.n2:s.n1),L=Math.hypot(p.x-n.x,p.y-n.y);return[(p.x-n.x)/L,(p.y-n.y)/L];});
   });
   pfAnaliz().runs.forEach(function(r){
+    if(r.cfg&&r.cfg.dizi&&r.cfg.dizi.length&&!r.cfg.anchor){
+      r.cfg.anchor={nid:r.nodes[0].nid,offset:r.s0||0};
+    }
     if(!r.cornerExtension)return;
     [r.nodes[0].nid,r.nodes[r.nodes.length-1].nid].forEach(function(nid){
       var pair=pfCornerBoundary(nid);if(!pair)return;
@@ -5389,9 +5412,9 @@ updateStatus();
     if(!isPref()||G.inputUnit==='cm'||G.tool==='veranda')return{L:v,acik:fmtCm(v)+' cm aks'};
     if(window.Modular&&Modular.strict()){
       const axis=dir.y===0?'x':'y',sign=dir[axis]>=0?1:-1;
-      const extension=pfCornerExtension(sn,axis,sign);
+      const parallel=(axis==='x')===catiYatay(),extension=parallel?null:pfCornerExtension(sn,axis,sign);
       if(extension!==null)return{L:extension+v*PF.PANEL,acik:fmtCm(v)+' panel + '+fmtCm(extension)+' cm köşe bağlantı payı'};
-      const ref=Modular.reference(sn,axis),parallel=(axis==='x')===catiYatay();
+      const ref=Modular.reference(sn,axis,parallel);
       const base=ref===null?sn[axis]+(parallel?0:sign*(pfBasPay(sn,axis==='x')||G.defaultK/2)):ref;
       const end=Modular.cornerAxis(sn,axis,base+(Math.round((sn[axis]-base)/PF.YARIM)+sign*v*2)*PF.YARIM);
       return{L:Math.abs(end-sn[axis]),acik:fmtCm(v)+' modül · ortak aks; uç panel birleşim yüzünde kesilir'};
@@ -6227,14 +6250,14 @@ updateStatus();
       return v>=Math.min(start,end)-.05&&v<=Math.max(start,end)+.05;
     });
   }
-  function reference(sn,axis){
+  function reference(sn,axis,sharedAxis){
     const A=pfAnaliz(),comp=_bilesenler();let component=comp[sn.id];
     if(!G.segs.some(s=>s.n1===sn.id||s.n2===sn.id)){
       const host=G.segs.find(s=>{const a=getNode(s.n1),b=getNode(s.n2),dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(!L||s.tip==='veranda')return false;const t=((sn.x-a.x)*dx+(sn.y-a.y)*dy)/L;return t>=-TOL&&t<=L+TOL&&Math.abs((sn.x-a.x)*dy-(sn.y-a.y)*dx)/L<TOL;});
       if(!host)return null;component=comp[host.n1];
     }
     const runs=A.runs.filter(r=>comp[r.nodes[0].nid]===component&&(axis==='x'?Math.abs(r.ux):Math.abs(r.uy))>.999);
-    const extension=runs.find(r=>r.cornerExtension&&r.nodes.some(n=>n.nid===sn.id));if(extension)return extension.panelOrg;
+    const extension=runs.find(r=>r.cornerExtension&&r.nodes.some(n=>n.nid===sn.id));if(extension&&!sharedAxis)return extension.panelOrg;
     runs.sort((a,b)=>Number(a.cornerExtension||false)-Number(b.cornerExtension||false));
     runs.sort((a,b)=>(Number(a.cornerExtension||false)-Number(b.cornerExtension||false))||(Number(b.dis)-Number(a.dis))||((axis==='x'?a.ay:a.ax)-(axis==='x'?b.ay:b.ax)));
     const r=runs[0];return r?(Number.isFinite(r.panelOrg)?r.panelOrg:(axis==='x'?r.ax:r.ay)+(r.slots[0]?.a||0)):null;
@@ -6265,7 +6288,8 @@ updateStatus();
       const ref=group[0],base=Number.isFinite(ref.r.panelOrg)?ref.r.panelOrg:(ref.axis==='x'?ref.r.ax:ref.r.ay)+(ref.r.slots[0]?.a||0);
       group.forEach(({r,axis})=>{
         const org=axis==='x'?r.ax:r.ay;
-        const localBase=r.cornerExtension?r.panelOrg:base;
+        const sharedAxis=r.makasParalel&&r.items.some(it=>it.seg.panelAxisMode==='shared');
+        const localBase=r.cornerExtension&&!sharedAxis?r.panelOrg:base;
         const aligned=value=>Math.abs((value-localBase)/PF.YARIM-Math.round((value-localBase)/PF.YARIM))*PF.YARIM<TOL;
         const add=(code,key,message)=>list.push({code,id:r.owner.id,type:'seg',key:code+'|'+key,message});
         r.slots.forEach((p,i)=>{
@@ -6287,7 +6311,7 @@ updateStatus();
           const freeEnd=atEnd&&[r.nodes[0].nid,r.nodes.at(-1).nid].some(id=>G.segs.filter(s=>s.n1===id||s.n2===id).length===1);
           const valid=deductions.some(d=>[PF.PANEL,PF.YARIM].some(w=>Math.abs(p.w+d-w)<TOL))||(freeEnd&&Math.abs(p.w-G.defaultK/2)<TOL);
           if(!valid)add('module-width',r.owner.id+':'+p.a.toFixed(2)+':'+p.w.toFixed(2),fmtCm(p.w)+' cm panel, tam/yarım modül ve mevcut birleşim paylarıyla açıklanamıyor. Panel ölçüsünü düzeltin veya Özel durum modunu seçin.');
-          if(i>0&&!aligned(org+p.a))add('module-axis',axis+':'+(org+p.a).toFixed(2),axis.toUpperCase()+' yönünde '+fmtCm(org+p.a)+' cm H noktası ortak 62,75 cm aksına uymuyor (referans '+fmtCm(base)+' cm).');
+          if(i>0&&!aligned(org+p.a))add('module-axis',axis+':'+(org+p.a).toFixed(2),axis.toUpperCase()+' yönünde '+fmtCm(org+p.a)+' cm H noktası 62,75 cm panel aksına uymuyor (bu duvarın referansı '+fmtCm(localBase)+' cm).');
         });
         r.birlesim.forEach(pos=>{if(!aligned(org+pos))add('module-junction',axis+':'+(org+pos).toFixed(2),fmtCm(org+pos)+' cm birleşim ortak tam/yarım panel aksından kaçıyor. U bağlantısı serbest bir yerleşim izni değildir.');});
       });
@@ -6316,7 +6340,7 @@ updateStatus();
     try{
       const p=snap(x,y),sn=G.drawing&&getNode(G.drawStart);
       if(sn&&G.moduleAxisSnap!==false&&!G._snapInfo&&['panel','grid','axis','lock'].includes(G.snapType)){
-        const axis=Math.abs(p.x-sn.x)>=Math.abs(p.y-sn.y)?'x':'y',sign=p[axis]>=sn[axis]?1:-1,extension=pfCornerExtension(sn,axis,sign),base=extension!==null?sn[axis]+sign*extension:reference(sn,axis),step=G.panelDrawMode==='full'?PF.PANEL:PF.YARIM;
+        const axis=Math.abs(p.x-sn.x)>=Math.abs(p.y-sn.y)?'x':'y',sign=p[axis]>=sn[axis]?1:-1,parallel=(axis==='x')===catiYatay(),extension=parallel?null:pfCornerExtension(sn,axis,sign),base=extension!==null?sn[axis]+sign*extension:reference(sn,axis,parallel),step=G.panelDrawMode==='full'?PF.PANEL:PF.YARIM;
         // Both directions share physical axes. Corners shorten the end panel;
         // their allowance is not added again to the next axis.
         if(base!==null){p[axis]=cornerAxis(sn,axis,base+Math.round((p[axis]-base)/step)*step);p[axis==='x'?'y':'x']=sn[axis==='x'?'y':'x'];G.snapPt=p;G.snapNodeId=null;G.snapType='panel';G._snapLbl='Ortak '+axis.toUpperCase()+' aksı';}
