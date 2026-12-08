@@ -2916,6 +2916,11 @@ var _dimRow=null,_dimUc=0; // _dimLine'ın kaydettiği hit bilgisi
 //   1. sıra: dış yüz → köşe payı (5 / 10) → her panel (125,5 / 62,75 / özel) → köşe payı → dış yüz
 //   2. sıra: dış yüzden dış yüze toplam (ör. 8 panel + 2×10 = 1024)
 // Nasıl çizildiğinden (tek tek ya da tek seferde) bağımsız, hep aynı sonuç.
+function pfDimensionRange(r,A){
+  A=A||pfAnaliz();
+  function end(nid,f){return A.bag.some(b=>b.nid===nid&&['H','H3','X'].includes(b.tip))?0:f;}
+  return [end(r.nodes[0].nid,r.f0),r.L-end(r.nodes[r.nodes.length-1].nid,r.f1)];
+}
 function drawDimsPanel(){
   var s=sc(),A=pfAnaliz();
   G._dimHits=[];
@@ -2930,7 +2935,7 @@ function drawDimsPanel(){
     var off1=Math.max(wallPx+10,dimBase(o,side,els.filter(function(e){return e.segId===o.id;}),wallPx)+(o.dimOff||0)*s);
     var dimSel=G.seciliTip==='dim'&&G.secili&&G.secili.id===o.id;
     var baseCol=isSegSel(o.id)?'#58a6ff':DIM.txt;
-    var C0=r.f0,C1=L-r.f1,aks=G.olcuModu==='aks',pts;
+    var limits=pfDimensionRange(r,A),C0=limits[0],C1=limits[1],aks=G.olcuModu==='aks',pts;
     if(aks){
       // SADE: panel ölçüleri yok; dış yüzden → bölme duvarı akslarına → dış yüze (odadan odaya)
       pts=[C0];(r.birlesim||[]).forEach(function(p){if(p>C0+0.3&&p<C1-0.3)pts.push(p);});pts.push(C1);

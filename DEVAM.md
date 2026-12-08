@@ -1,4 +1,9 @@
 
+## DIM-SNAP-225 · 8 Aralık 2026 · 225
+
+[Ölçü referansı ve esnek yakalama](analizler/2026-12-08-olcu-yakalama225.md): otomatik H3/X uçları birleşim merkezinden ölçülür; elle köşe dış sınırı/panel ucu/H merkezi, Tab aday seçimi ve Alt serbest eklendi. İmalat geometrisi değişmedi; fare ve kayıt testleri geçti. Eski elle ölçüler yerinde kalır. Panel sıralama/tür kuralları ve diğer açık işler korunur.225 yalnız yerel; önceki otomatik GitHub reddi nedeniyle aktarım bekliyor.
+
+
 ## WINDOW-SEAM-224 · 8 Aralık 2026 · 224
 
 [Parçalı duvara pencere ekleme](analizler/2026-12-08-pencere-parcali-duvar224.md): düz, aynı özellikte derece-iki çizim dikişleri açıklık ekleme sırasında tek bölüm olarak ele alınır. Panel/H geometrisi ve mevcut açıklıklar korunur.120/166 cm pano, çakışma/gerçek birleşim reddi, geri al/kayıt ve223 regresyonları geçti. Canlı sekme değil kayıt kopyası test edildi. PANEL-REORDER-TYPES açık: mevcut panelleri türlerine göre sırala/ölçülendir; dolu özel panel en fazla125,5; duble/kapılı/pencereli katalog kuralları ayrı; aks istisnası imalat istisnası değildir. Diğer açık işler korunur.224 yalnız yerel, önceki otomatik GitHub reddi nedeniyle aktarım bekliyor.
