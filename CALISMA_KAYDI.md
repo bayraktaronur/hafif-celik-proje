@@ -1,4 +1,9 @@
 
+## JUNCTION-226 · 8 Aralık 2026 · 226
+
+[Bölünmüş T birleşimi](analizler/2026-12-08-u-kose-uclu-h226.md): eski köşe kaydının ürettiği köşe+U ve iki yönlü5 cm kesim düzeltildi. Aynı kalınlıkta iki karşı kol + dik kol tek H3 olur; ana panel uçları merkezde, kol ana yüzünde biter. Maltepe e3687/e3721 dikey62,75, yatay uç57,75; dış boylar sabit. Diğer aynı tip bağlantılara da uygulanır.226 testi ve218/224/225 geçti. Panel sıralama ve tam panel ortasına U seçimi açık; diğer açık işler korunur.226 yalnız yerel, önceki otomatik GitHub reddi nedeniyle aktarım bekliyor.
+
+
 ## DIM-SNAP-225 · 8 Aralık 2026 · 225
 
 [Ölçü referansı ve esnek yakalama](analizler/2026-12-08-olcu-yakalama225.md): otomatik H3/X uçları birleşim merkezinden ölçülür; elle köşe dış sınırı/panel ucu/H merkezi, Tab aday seçimi ve Alt serbest eklendi. İmalat geometrisi değişmedi; fare ve kayıt testleri geçti. Eski elle ölçüler yerinde kalır. Panel sıralama/tür kuralları ve diğer açık işler korunur.225 yalnız yerel; önceki otomatik GitHub reddi nedeniyle aktarım bekliyor.

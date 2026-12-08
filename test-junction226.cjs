@@ -1,0 +1,9 @@
+const fs=require('fs'),assert=require('assert/strict'),path=require('path'),{pathToFileURL}=require('url');const {chromium}=require(path.resolve(path.dirname(process.execPath),'../node_modules/playwright'));
+const repo=__dirname;
+(async()=>{const b=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});try{const p=await b.newPage({viewport:{width:1700,height:1100}}),errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(pathToFileURL(repo+'/taslaklar/odak-atolyesi/prefabrik-226.html').href);const source=JSON.parse(fs.readFileSync(process.argv[2]));
+for(const reverse of [false,true]){await p.evaluate(({d,reverse})=>{Studio.loadProject(d);if(reverse)for(const s of G.segs){[s.n1,s.n2]=[s.n2,s.n1];for(const e of G.elemanlar.filter(e=>e.segId===s.id))e.t=1-e.t-e.en/_segLen(s);}detectRooms();draw();},{d:source,reverse});
+const check=await p.evaluate(()=>{const A=pfAnaliz();return ['e3687','e3721'].map(id=>({id,bag:A.bag.filter(b=>b.nid===id).map(b=>b.tip),runs:A.runs.filter(r=>r.nodes.some(n=>n.nid===id)).map(r=>({ux:r.ux,uy:r.uy,s0:r.s0,s1:r.s1,first:r.nodes[0].nid,last:r.nodes.at(-1).nid,L:r.L,slots:r.slots.map(p=>({a:p.a,b:p.b,w:p.w}))}))}));});
+for(const c of check){assert.deepEqual(c.bag,['H3']);for(const r of c.runs){const start=r.first===c.id,allowance=start?r.s0:r.s1;assert.equal(allowance,r.ux>.9?5:0);if(r.uy>.9){const q=start?r.slots[0]:r.slots.at(-1);assert.equal(start?q.a:q.b,start?0:r.L);assert.equal(q.w,62.75);}}}
+const snapshot=await p.evaluate(()=>Studio.state());await p.evaluate(()=>Studio.flush());await p.reload();assert.deepEqual(await p.evaluate(()=>Studio.state()),snapshot);console.log('PASS single H3, vertical half panels meet center, horizontal face allowance, reload; reversed='+reverse);
+}
+assert.deepEqual(errs,[]);}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -36,7 +36,7 @@
     "src/furniture-catalog.js": "278b210a8d1d04afc99d83decab60c514a9668161af13e0ce70d228586f7184b",
     "src/loading-core.js": "600b48a9246f94a0f754dd2ac5c5b39696ae99170ed5cfa8f4cb9e663f2fbbed",
     "src/project.js": "4105bc7d02bafc561b893a848dfc98be78ec4d6c0811ae822dacafc048e4217c",
-    "src/engine.js": "bef9a7cb31519c500130834cb8994b84d99689858e4bb9a28c6bd2261dc227ef",
+    "src/engine.js": "fe6afe477447170451dbd8069a303d166a19165380624188ddaa2282f82b7ab7",
     "src/studio.js": "085cb636eea95127ad730a73664bcbeceac3636df38cb30ee2224381f5e860be",
     "src/prefab.js": "6c4afba4e33ce51a9fca13fecf29a90c23f673d5a7c33a6335f6a66401494c6b",
     "src/modular.js": "9869e4d49ac3ae1bedaf67059362a7cdbdcbf4a9f529332a787931944fda840e",

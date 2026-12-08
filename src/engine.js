@@ -349,11 +349,27 @@ function pfAnaliz(){
     if(Math.abs(exterior[0].ux*exterior[1].ux+exterior[0].uy*exterior[1].uy)>.99)return null;
     return {exterior:exterior,interior:o.ends.filter(function(r){return exterior.indexOf(r)<0;})};
   }
+  function splitT(o,nid,post){
+    if(!post||o.ends.length!==3)return null;
+    // Already supported outside-corner extensions retain their established layout.
+    var interior=post.interior[0];
+    if(interior&&(interior.items.every(function(it){return it.seg.dis;})||interior.items.some(function(it){return it.seg.pfCornerRoot===nid;})))return null;
+    function arm(r){var sign=r.nodes[0].nid===nid?1:-1;return {x:r.ux*sign,y:r.uy*sign};}
+    for(var i=0;i<3;i++)for(var j=i+1;j<3;j++){
+      var a=arm(o.ends[i]),b=arm(o.ends[j]);
+      if(a.x*b.x+a.y*b.y<-.999&&kUc(o.ends[i],nid)===kUc(o.ends[j],nid)){
+        var branch=o.ends.find(function(r){return r!==o.ends[i]&&r!==o.ends[j];}),c=arm(branch);
+        if(Math.abs(a.x*c.x+a.y*c.y)<.001)return {main:[o.ends[i],o.ends[j]],branch:branch,k:kUc(o.ends[i],nid)};
+      }
+    }
+    return null;
+  }
   runs.forEach(function(r){
     r.s0=0;r.s1=0;r.f0=0;r.f1=0; // f: ölçü zincirinin uç yüzü (aks ucundan içeri +, dışarı −)
     [[r.nodes[0].nid,'s0','f0'],[r.nodes[r.nodes.length-1].nid,'s1','f1']].forEach(function(e){
       var o=ni[e[0]];if(!o)return;
-      var post=cornerPost(o,e[0]);
+      var post=cornerPost(o,e[0]),tee=splitT(o,e[0],post);
+      if(tee){r[e[1]]=r===tee.branch?tee.k/2:0;r[e[2]]=0;return;}
       if(post){
         if(post.exterior.indexOf(r)>=0){
           var other=post.exterior[0]===r?post.exterior[1]:post.exterior[0];
@@ -430,6 +446,8 @@ function pfAnaliz(){
   Object.keys(ni).forEach(function(nid){
     var o=ni[nid];
     var post=cornerPost(o,nid);
+    var tee=splitT(o,nid,post);
+    if(tee){var main=tee.main[0];bag.push({nid:nid,tip:'H3',run:main,pos:main.nodes[0].nid===nid?0:main.L,k:tee.k+'/'+kUc(tee.branch,nid),olcu:'ana '+tee.k+' / kol '+kUc(tee.branch,nid)+' cm'});return;}
     if(post){
       // A new exterior continuation forms one three-way H, not post + U.
       // Keep the neighbouring panel seams and their manufacturing lengths.
