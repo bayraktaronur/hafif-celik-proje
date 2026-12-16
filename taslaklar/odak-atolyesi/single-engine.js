@@ -722,7 +722,7 @@ PlanLibraryCore.install(FurnitureCatalog);
       if(!Array.isArray(settings.trussOverrides)||settings.trussOverrides.length>2000)fail('Geçersiz makas konumları.');
       d.settings.trussOverrides=settings.trussOverrides.map(e=>{if(!e||!d.n.some(n=>n.id===e.nodeId)||!['x','y'].includes(e.axis)||!finite(e.from,-1e7,1e7)||!finite(e.to,-1e7,1e7))fail('Geçersiz elle makas konumu.');if(e.zoneId!==undefined&&(typeof e.zoneId!=='string'||!/^[-a-zA-Z0-9_]{1,80}$/.test(e.zoneId)))fail('Geçersiz makas çatı bölümü.');return {nodeId:e.nodeId,axis:e.axis,from:e.from,to:e.to,...(e.zoneId?{zoneId:e.zoneId}:{})};});
     }
-    for(const k of ['snapGrid','snapWall','pnlEtiket','makasGoster','ortho','panelSync','moveAlign','moveModule','moduleAxisSnap'])if(typeof settings[k]==='boolean')d.settings[k]=settings[k];
+    for(const k of ['snapGrid','snapWall','pnlEtiket','makasGoster','ortho','panelSync','moveAlign','moveModule','moduleAxisSnap','snapPresetSaved'])if(typeof settings[k]==='boolean')d.settings[k]=settings[k];
     if(settings.snapTargets&&typeof settings.snapTargets==='object'){d.settings.snapTargets={};for(const k of ['h','mid','end','node','nearest'])if(typeof settings.snapTargets[k]==='boolean')d.settings.snapTargets[k]=settings.snapTargets[k];}
     for(const k of ['gridCm','defaultK','elStep','freeSnapStep'])if(finite(settings[k],0.1,1000))d.settings[k]=settings[k];
     if(['wall','panel'].includes(settings.selectionMode))d.settings.selectionMode=settings.selectionMode;
@@ -797,7 +797,7 @@ var ctx=cv.getContext('2d');
 var cwrap=document.getElementById('cwrap');
 
 var G={
-  tool:'sec',gridCm:10,snapGrid:true,snapWall:true,sistem:'celik',duvarYakala:'h',pnlEtiket:true,catiYon:'yatay',makasGoster:true,olcuModu:'panel',
+  tool:'sec',gridCm:10,snapGrid:true,snapWall:true,sistem:'celik',duvarYakala:document.documentElement.dataset.system==='prefabrik'?'kilit':'h',pnlEtiket:true,catiYon:'yatay',makasGoster:true,olcuModu:'panel',
   scale:1.5,zoom:1,pan:{x:100,y:80},
   defaultK:14, // varsayılan duvar kalınlığı cm
   nodes:[],segs:[],rooms:[],elemanlar:[],
@@ -5168,10 +5168,10 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.229',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.230',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
-      settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
+      settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
   }
   function snapshot(){return JSON.stringify(state());}
   function captureDocument(){return {project:state(),history:G.hist.slice(),future:future.slice(),fileSnapshot,zoom:G.zoom,pan:clone(G.pan)};}
@@ -5236,7 +5236,9 @@ updateStatus();
       G.opt=Object.assign({},PlanProject.DEFAULT_OPTIONS,clone(d.opt||{}));PF.IC=+G.opt.ic;PF.DIS=+G.opt.dis;
       G.catiYon=d.catiYon||'yatay';projectName=d.projectName||'Yeni proje';$('projectName').value=projectName;
       $('katYuk').value=d.ky;$('disYuk').value=d.dy;ALCI.FIRE=d.fire??10;$('fireYuzde').value=ALCI.FIRE;
-      original.setSistem(d.sistem,true);Object.assign(G,{viewFilters:null,defaultK:isPref()?PF.DIS:14,snapGrid:true,snapWall:true,elStep:5,duvarYakala:'h',panelDrawMode:'mixed',moduleAxisSnap:true,trussOverrides:[],snapTargets:{},moveAlign:false,moveModule:false,pnlEtiket:true,makasGoster:true,olcuModu:'panel',ortho:false,inputUnit:'panel',selectionMode:'wall',panelSync:true,freeSnapStep:5},d.settings||{});
+      original.setSistem(d.sistem,true);Object.assign(G,{viewFilters:null,defaultK:isPref()?PF.DIS:14,snapGrid:true,snapWall:true,elStep:5,duvarYakala:isPref()?'kilit':'h',panelDrawMode:'mixed',moduleAxisSnap:true,trussOverrides:[],snapTargets:{},moveAlign:false,moveModule:false,pnlEtiket:true,makasGoster:true,olcuModu:'panel',ortho:false,inputUnit:'panel',selectionMode:'wall',panelSync:true,freeSnapStep:5},d.settings||{});
+      // Older plans stored H-only even when no preset was chosen.
+      if(isPref() && G.duvarYakala==='h' && !d.settings?.snapPresetSaved) G.duvarYakala='kilit';
       $('gridSel').value=String(G.gridCm);$('elStepSel').value=String(G.elStep);$('yakalaSel').value=G.duvarYakala;
       const ids=[...G.nodes,...G.segs,...G.elemanlar,...G.rooms].map(o=>Number(/^e(\d+)$/.exec(o.id)?.[1]||0));
       ID=Math.max(ID,...ids,0)+1;
@@ -6366,7 +6368,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.229';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.230';syncUI();draw();
 })();
 
 
