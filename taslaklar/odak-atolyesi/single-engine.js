@@ -3791,7 +3791,7 @@ function _dimLine(ax,ay,ux,uy,sx,sy,d0,d1,offPx,wallPx,txt,col,strong){
   var fits=tw+8<=len;
   var lift=TH.clientSheet?fs*.5+2:fits?fs*0.5+3:fs*1.5+4; // sığmazsa bir sıra dışarı
   var mx=(q0.x+q1.x)/2+sx*lift,my=(q0.y+q1.y)/2+sy*lift;
-  if(TH.clientSheet&&strong&&Math.abs(uy)>.999&&offPx>40&&len>80)my+=Math.min(19,(len-tw)/2-3);
+  if(TH.clientSheet&&strong&&Math.abs(uy)>.999&&offPx>25&&len>80)my+=Math.min(21,Math.max(0,(len-tw)/2-3));
   if(!fits&&_dimUc){ // uçtaki küçük parça (köşe payı 5/10): yazıyı ölçü çizgisinin dışına, uca doğru al
     lift=fs*0.5+3;var sh=(len/2+tw/2+6)*_dimUc;
     mx=(q0.x+q1.x)/2+sx*lift+ux*sh;my=(q0.y+q1.y)/2+sy*lift+uy*sh;
@@ -3851,10 +3851,129 @@ function pfDimensionRange(r,A){
   function end(nid,f){return A.bag.some(b=>b.nid===nid&&['H','H3','X'].includes(b.tip))?0:f;}
   return [end(r.nodes[0].nid,r.f0),r.L-end(r.nodes[r.nodes.length-1].nid,r.f1)];
 }
+// Project a continuous exterior elevation onto one set of witness lines. Join
+// only through real return walls. Parallel faces on separate buildings stay apart.
+function sheetElevations(A){
+  const covered=new Set(),rows=[],ends=new Map(),edges=[];
+  const eq=(a,b)=>Math.abs(a-b)<.01;
+  for(const r of A.runs){
+    if(!r.dis||Math.max(Math.abs(r.ux),Math.abs(r.uy))<.999999)continue;
+    const v=Math.abs(r.uy)>.99,dir=(r.items[0].rev?-1:1)*dimAutoSide(r.owner,[]);
+    const sign=Math.sign((v?-r.uy:r.ux)*dir),depth=(v?r.ax:r.ay)*sign+r.owner.k/2;
+    const ids=[r.nodes[0].nid,r.nodes[r.nodes.length-1].nid];
+    if((v?r.uy:r.ux)<0)ids.reverse();
+    const ticks=sheetAxisChain(r,A).map(t=>v?r.ay+t*r.uy:r.ax+t*r.ux).sort((a,b)=>a-b);
+    const edge={r,v,sign,depth,ids,ticks};
+    for(const id of ids){if(!ends.has(id))ends.set(id,[]);ends.get(id).push(edge);}
+    edges.push(edge);
+  }
+  function other(e,id){const list=ends.get(id);return list?.length===2?list.find(a=>a!==e):null;}
+  function next(e){
+    const id=e.ids[1],turn=other(e,id);
+    if(!turn||turn.v===e.v)return;
+    const far=turn.ids.find(i=>i!==id),b=other(turn,far);
+    if(b&&b.ids[0]===far&&b.v===e.v&&b.sign===e.sign)return b;
+  }
+  const follow=new Map(),incoming=new Set();
+  for(const a of edges){const b=next(a);if(b){follow.set(a,b);incoming.add(b);}}
+  function add(group){
+    const {v,sign}=group[0],front=Math.max(...group.map(e=>e.depth));
+    if(group.some(e=>dimGizli(e.r.owner,'toplam')||dimGizli(e.r.owner,'zincir')||e.r.owner.dimOff||e.r.owner.dimSide))return;
+    const refs=[],witness=[];
+    group.forEach((e,i)=>{
+      if(!i){refs.push(e.ticks[0]);witness.push(e.depth);}
+      const b=group[i+1];
+      const outer=b&&b.depth>e.depth?b:e;
+      refs.push(outer===e?e.ticks.at(-1):b.ticks[0]);
+      witness.push(outer.depth);
+    });
+    if(refs.some((x,i)=>i&&x<=refs[i-1]))return;
+    const detail=[],foot=[];
+    group.forEach((e,i)=>{
+      detail.push(refs[i]);foot.push(witness[i]);
+      for(const t of e.ticks.slice(1,-1))if(t>refs[i]+.01&&t<refs[i+1]-.01){detail.push(t);foot.push(e.depth);}
+    });
+    detail.push(refs.at(-1));foot.push(witness.at(-1));
+    rows.push({v,sign,front,refs,witness,detail,foot});
+    group.forEach(e=>covered.add(e.r));
+  }
+  for(const start of edges){
+    if(incoming.has(start))continue;
+    const g=[];
+    for(let e=start;e&&!g.includes(e);e=follow.get(e))g.push(e);
+    if(g.length<2)continue;
+    // A projecting bay between two aligned wings has its own dimension chain.
+    let bay=null;
+    for(let i=0;i<g.length-2;i++)for(let j=i+3;j<g.length;j++){
+      if(!eq(g[i].depth,g[j].depth))continue;
+      const middle=g.slice(i+1,j);
+      if(middle.every(e=>e.depth>g[i].depth+.01)&&(!bay||middle.length<bay.length))bay=middle;
+    }
+    if(bay)add(bay);
+    else {
+      // End a wing at a deep setback, avoiding witness lines across other bays.
+      const part=[];
+      for(const edge of g){
+        const prior=part.at(-1);
+        if(prior&&Math.abs(edge.depth-prior.depth)>Math.max(edge.r.L,prior.r.L)){
+          if(part.length>1)add(part);
+          part.length=0;
+        }
+        part.push(edge);
+      }
+      if(part.length>1&&part.length===g.length)add(part);
+    }
+  }
+  return {rows,covered};
+}
+function drawSheetElevation(row){
+  const {v,sign,front,refs,witness,detail,foot}=row;
+  const project=(a,d)=>v?toCv(d*sign,a):toCv(a,d*sign);
+  const dir=v?-Math.PI/2:0;
+  const coord=(p,k)=>({x:p.x+(v?sign*k:0),y:p.y+(v?0:sign*k)});
+  const point=(a,k)=>coord(project(a,front),k);
+  const levels=detail.length>refs.length?[detail,refs,[refs[0],refs.at(-1)]]:[refs,[refs[0],refs.at(-1)]];
+  const gap=23,first=16;
+  ctx.save();ctx.setLineDash([]);ctx.textAlign='center';ctx.textBaseline='middle';
+  for(let i=0;i<detail.length;i++){
+    const d=detail[i],last=levels.findLastIndex(l=>l.includes(d));
+    const a=coord(project(d,foot[i]),3),b=point(d,first+last*gap+3);
+    ctx.lineWidth=.7;ctx.strokeStyle=DIM.ext;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+  }
+  levels.forEach((chain,j)=>{
+    const k=first+j*gap;
+    // Do not repeat single spans on the subdivision row.
+    const split=j===0&&levels.length===3;
+    const show=chain.map((d,i)=>i>0&&(!split||!refs.includes(d)||!refs.includes(chain[i-1])));
+    ctx.lineWidth=.85;ctx.strokeStyle=DIM.line;ctx.beginPath();
+    for(let i=1;i<chain.length;i++)if(show[i]){
+      const a=point(chain[i-1],k),b=point(chain[i],k);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+    }
+    ctx.stroke();
+
+    chain.forEach((d,i)=>{
+      if(!show[i]&&!show[i+1])return;
+      const p=point(d,k);ctx.lineWidth=1.2;ctx.strokeStyle=DIM.tick;
+      ctx.beginPath();ctx.moveTo(p.x-2.6,p.y+2.6);ctx.lineTo(p.x+2.6,p.y-2.6);ctx.stroke();
+      if(!show[i])return;
+      const total=j===levels.length-1,span=d-chain[i-1],text=fmtCm(span).replace('.',',');
+      const f=Math.min(total?11:10,Math.max(7,(span*sc()-4)/(.56*text.length)));
+      const at=point(d-span/2,k-sign*(f/2+2));
+      ctx.save();ctx.translate(at.x,at.y);ctx.rotate(dir);ctx.font=(total?'700 ':'500 ')+f+'px '+FF;
+      ctx.fillStyle=total?DIM.txtTot:DIM.txt;ctx.fillText(text,0,0);ctx.restore();
+    });
+  });
+  ctx.restore();
+}
+
+
 function drawDimsPanel(){
   var s=sc(),A=pfAnaliz();
   G._dimHits=[];
+  const elevations=TH.axisSheet&&planVisible("outerDims")?sheetElevations(A):null;
+  elevations?.rows.forEach(drawSheetElevation);
   A.runs.forEach(function(r){
+    if(elevations?.covered.has(r))return;
     var o=r.owner,a={x:r.ax,y:r.ay},L=r.L;if(L*s<18)return;
     if(!planVisible(r.dis?'outerDims':'innerDims'))return;
     var els=[];r.items.forEach(function(it){G.elemanlar.forEach(function(e){if(e.segId===it.seg.id)els.push(e);});});
@@ -3906,9 +4025,15 @@ function drawDimsPanel(){
     }
     if(!dimGizli(o,'toplam')){
       var offT=off1+(zincirVar?22:0)+(archChain?22:0);
-      if(TH.clientSheet&&!archChain&&Math.abs(r.uy)>.999&&r.nodes.some(n=>
-        A.runs.some(q=>q.dis&&Math.abs(q.ux)>.999&&q.nodes.some(t=>t.nid===n.nid)&&
-        ((q.ax+q.ux*q.L/2)-a.x)*sx>0&&q.nodes.length>3)))offT+=40;
+      if(TH.clientSheet&&!archChain&&Math.abs(r.uy)>.999){
+        // Align the return with an actual tick instead of bisecting a neighbouring label.
+        const cross=A.runs.find(q=>q.dis&&Math.abs(q.ux)>.999&&q.nodes.length>3&&
+          q.nodes.some(t=>r.nodes.some(n=>n.nid===t.nid))&&((q.ax+q.ux*q.L/2)-a.x)*sx>0);
+        if(cross){
+          const stops=sheetAxisChain(cross,A).map(d=>(cross.ax+d*cross.ux-a.x)*sx*s).filter(d=>d>offT+6).sort((x,y)=>x-y);
+          if(stops.length)offT=stops[0];
+        }
+      }
       _dimRow={row:'toplam',meta:meta,off:offT};
       _dimLine(a.x,a.y,r.ux,r.uy,sx,sy,C0,C1,offT,wallPx,fmtCm(C1-C0),dimSel&&G.seciliDimRow==='toplam'?'#58a6ff':baseCol,true);
     }
@@ -5321,7 +5446,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.239',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.240',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6522,7 +6647,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.239';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.240';syncUI();draw();
 })();
 
 

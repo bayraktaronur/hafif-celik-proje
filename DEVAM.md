@@ -1,3 +1,6 @@
+## 5.9.240 · 16 Aralık 2026 · Prefabrik
+Müşteri ve mimari çıktı profillerinde bağlantılı kademeli cepheler için ortak ölçü zincirleri ve toplamlar. Berat A3 kontrolü iki yanda 512 + 251 = 763, girişte beş parça 1390,5, üst cephe 4904,5 cm. 24 Duş etiketi ve yavru çatı testi geçti. Özel taşınmış ve gizlenmiş ölçüler korunur.
+
 ## 5.9.239 · 16 Aralık 2026 · Prefabrik
 Müşteri ve prefabrik mimari paftasında H aksları arası, köşede gerçek direk dış ucundan ölçü. Duşta yalnız isim, kod ve açıklama tablosu yok. Berat A3 PDF kontrolünde 24 duş, 31 alan, müşteri profilinde sıfır doğrama etiketi ve mimaride 95 ölçü. İmalat ve ekran katmanları korunur.
 
