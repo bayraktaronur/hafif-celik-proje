@@ -1,3 +1,6 @@
+## 5.9.250 · 17 Aralık 2026 · Prefabrik omega
+DEV-OMEGA60 tamamlandı. [Yerleşim, kapsam ve açık imalat kontrolleri](analizler/2026-12-17-omega60.md). Çavuşoğulları 54/54 hat ve 7/7 boy eşleşti. Metraj, Excel ve diğer prefabrik örnekleri sınandı. Sonraki adım ikinci DWG ile bölme ve yuvarlamayı doğrulamak. Özel dosyalar yerelde.
+
 ## 5.9.249 · 16 Aralık 2026 · Prefabrik donatılar
 Asma klozet ve ayaklı lavabo eklendi. Eski dört tipin konumları prefabrik projelerde dönüştürülür. Ana uygulama, PDF ve 44 satır kontrol edildi. Sırada 60 mm özel boy omega yerleşimi var. [Teknik not](analizler/2026-12-16-omega-yerlesimi.md)
 
