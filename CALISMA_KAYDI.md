@@ -1,3 +1,6 @@
+## 5.9.243 · 16 Aralık 2026 · Ölçü çizgileri
+Plan ve paftada otomatik ölçü yardımcı çizgileri ilk sıradan duvara doğru en fazla 12 piksel uzar. Girintide yatay ve düşey hizalama, fare bırakma ve A3 kontrol edildi.
+
 ## 5.9.242 · 16 Aralık 2026 · Prefabrik
 Bölme hizası açık ve panel ölçüleri kapalıyken ekranda da girinti dış yüzü kullanılır. Paralel ölçüler sürüklenirken kılavuzla hizalanır. Yatay ve dikey kilit, fare bırakma, son duş 120,5 cm ve A3 kontrol edildi.
 

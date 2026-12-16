@@ -3761,6 +3761,11 @@ var DIM_DARK={line:'rgba(126,231,135,0.42)',ext:'rgba(126,231,135,0.22)',tick:'r
 var DIM_PAPER={line:'rgba(96,110,128,0.55)',ext:'rgba(96,110,128,0.28)',tick:'rgba(70,82,98,0.9)',txt:'#56616f',txtTot:'#2b3544',
   door:'#c9853f',win:'#4f8fbf',sel:'#c9853f',halo:'#fbfaf7'};
 var DIM=DIM_DARK;
+// Limit the part of a witness line facing the wall. All rows of a
+// dimension group share the same start so the chain stays connected.
+function dimensionWitnessStart(face,firstRow){
+  return Math.max(face+3,firstRow-12);
+}
 function _dimLine(ax,ay,ux,uy,sx,sy,d0,d1,offPx,wallPx,txt,col,strong){
   var p0=toCv(ax+ux*d0,ay+uy*d0),p1=toCv(ax+ux*d1,ay+uy*d1);
   var q0={x:p0.x+sx*offPx,y:p0.y+sy*offPx},q1={x:p1.x+sx*offPx,y:p1.y+sy*offPx};
@@ -3771,11 +3776,11 @@ function _dimLine(ax,ay,ux,uy,sx,sy,d0,d1,offPx,wallPx,txt,col,strong){
 
   var accent=col&&col!==DIM.txt; // kapı/pencere/seçili
   ctx.save();ctx.lineCap='round';
-  // Uzatma çizgileri: duvar yüzünden 3px boşluk, ölçü çizgisini 3px geçer
+  const start=dimensionWitnessStart(wallPx,_dimRow?.meta?.baseOff??offPx);
   ctx.strokeStyle=DIM.ext;ctx.lineWidth=1;
   ctx.beginPath();
-  ctx.moveTo(p0.x+sx*(wallPx+3),p0.y+sy*(wallPx+3));ctx.lineTo(q0.x+sx*3,q0.y+sy*3);
-  ctx.moveTo(p1.x+sx*(wallPx+3),p1.y+sy*(wallPx+3));ctx.lineTo(q1.x+sx*3,q1.y+sy*3);
+  ctx.moveTo(p0.x+sx*start,p0.y+sy*start);ctx.lineTo(q0.x+sx*3,q0.y+sy*3);
+  ctx.moveTo(p1.x+sx*start,p1.y+sy*start);ctx.lineTo(q1.x+sx*3,q1.y+sy*3);
   ctx.stroke();
   // Ölçü çizgisi
   ctx.strokeStyle=accent?col+'99':DIM.line;ctx.lineWidth=1;
@@ -3968,7 +3973,7 @@ function drawSheetElevation(row){
   ctx.save();ctx.setLineDash([]);ctx.textAlign='center';ctx.textBaseline='middle';
   for(let i=0;i<detail.length;i++){
     const d=detail[i],last=levels.findLastIndex(l=>l.includes(d));
-    const a=coord(project(d,foot[i]),3),b=point(d,first+last*gap+3);
+    const a=point(d,dimensionWitnessStart((foot[i]-front)*sc(),first)),b=point(d,first+last*gap+3);
     ctx.lineWidth=.7;ctx.strokeStyle=DIM.ext;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
   }
   levels.forEach((chain,j)=>{
@@ -5495,7 +5500,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.242',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.243',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6696,7 +6701,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.242';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.243';syncUI();draw();
 })();
 
 
