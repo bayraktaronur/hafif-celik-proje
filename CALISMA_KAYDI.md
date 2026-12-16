@@ -1,3 +1,6 @@
+## 5.9.245 · 16 Aralık 2026 · Müşteri sunumunda ölçeğe göre ölçülendirme
+Ekranda cephe zincirleri metin genişliğine göre açılır, toplamlar ortak sıradadır. Montaj işaretleri gizlenir, yakalamalar korunur. Görünüm menüsünde dış ölçü konumlarını geri alınabilir şekilde hizalama. %11, %20, %31, 24 duş etiketi, montaj geçişi ve A3 test edildi.
+
 ## 5.9.244 · 16 Aralık 2026 · Cephe ölçü düzeni
 İki kanat arasındaki çıkma ve bitişik cepheler ortak ölçü sıraları kullanır. Parçalar ilk sırada, bölüm toplamları ikinci sırada. %31 görünümde 29 parça, sürükleme ve A3 kontrol edildi.
 

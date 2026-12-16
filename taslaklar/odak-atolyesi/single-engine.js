@@ -1341,9 +1341,16 @@ try{
 function screenText(){return !TH.export&&ctx.canvas===cv;}
 function adaptiveText(){return screenText()&&planTextPrefs?.mode!=='all';}
 function planVisible(key){if(key==='panelJoints'||key==='connections')return true;return !G.viewFilters||G.viewFilters[key]!==false;}
+// The presentation preset is defined by its filters, including restored projects.
+function clientPlan(){
+  const v=G.viewFilters;
+  return screenText()&&isPref()&&v?.architecturalDims&&v.grid===false&&v.innerDims===false&&v.chains===false&&
+    v.rooms!==false&&v.panelColors!==true&&!G.pnlEtiket&&!G.makasGoster;
+}
 function drawPanels(){
   if(!isPref())return;
   var s=sc(),A=pfAnaliz();
+  const clean=clientPlan();
   G._ekNok=[];G._pnlOrta=[];G._ekT=[];
   A.runs.forEach(function(r){r.slots.forEach(function(p,i){
     if(i>0){
@@ -1365,6 +1372,7 @@ function drawPanels(){
       var col=p.acik?null:(p.tip==='yarim'?TH.pnlYarim:p.tip==='ozel'?TH.pnlOzel:null);
       if(col&&planVisible('panelColors')){var p1=P(p.a,0),p2=P(p.b,0);ctx.strokeStyle=col;ctx.lineWidth=wpx;ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();}
       // derz
+      if(clean)return;
       if(i>0){
         // H profil: yalnız duvar kalınlığı içinde — ek çizgisi + iç yüzlere yaslanan kısa başlıklar (I/H görünümü)
         var wp=h*2*s,ins=Math.min(0.8,wp*0.08)/s;           // yüzden hafif içeride
@@ -1395,7 +1403,7 @@ function drawPanels(){
   // bağlantı işaretleri
   {
     A.bag.forEach(function(b){
-      if(b.tip==='H')return;
+      if(b.tip==='H'||clean&&b.tip!=='kose')return;
       var nd=b.nid?getNode(b.nid):null;if(!nd)return;
       var c=toCv(nd.x,nd.y),R=Math.max(6,Math.min(10,5+s*2));
       if(b.cornerPost){c.x+=b.postUx*R*2.2;c.y+=b.postUy*R*2.2;}
@@ -3415,6 +3423,18 @@ function drawRoomLabel(room,pts,cx,cy,ad,hl){
     }
     // Fit labels to the room width at their actual position, including paper exports.
     var cuts=[];for(var pi=0;pi<pts.length;pi++){var pa=pts[pi],pb=pts[(pi+1)%pts.length];if((pa.y>cy)!==(pb.y>cy))cuts.push(pa.x+(cy-pa.y)*(pb.x-pa.x)/(pb.y-pa.y));}cuts.sort(function(a,b){return a-b;});var available=Infinity;for(var ci=0;ci+1<cuts.length;ci+=2)if(cx>=cuts[ci]&&cx<=cuts[ci+1])available=Math.max(10,Math.min(cx-cuts[ci],cuts[ci+1]-cx)*2-16);
+    if(clientPlan()&&!hl&&/^(duş|wc)(?:\s+\d+)?$/i.test(ad.trim())){
+      const title=/^duş/i.test(ad)?'Duş':'WC';
+      const width=Math.max(...pts.map(p=>p.x))-Math.min(...pts.map(p=>p.x));
+      const height=Math.max(...pts.map(p=>p.y))-Math.min(...pts.map(p=>p.y));
+      ctx.save();ctx.font='600 10px '+FF;
+      const scale=Math.min(1.15,(width-3)/ctx.measureText(title).width,(height-4)/11);
+      ctx.restore();
+      if(scale<.8)return null;
+      ctx.save();ctx.font='600 '+10*scale+'px '+FF;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=TH.roomName;
+      const w=ctx.measureText(title).width;
+      ctx.fillText(title,cx,cy);ctx.restore();return {x:cx-w/2,y:cy-6,w,h:12};
+    }
     if((TH.clientSheet||TH.axisSheet)&&/^duş(?:\s+\d+)?$/i.test(ad.trim())){
       ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=TH.roomName;
       ctx.font='600 '+Math.max(8,Math.min(12,(available+10)/2))+'px '+FF;
@@ -3522,7 +3542,7 @@ function drawNodes(){
     var isSel=G.secili&&G.secili.id===n.id&&G.seciliTip==='node';
     var connCount=G.segs.filter(function(s){return s.n1===n.id||s.n2===n.id;}).length;
     // Düğüm noktası — yalnızca seçiliyse veya önemli bir kavşaksa göster
-    if(isSel||connCount>2||(connCount===1&&cizimAraci()&&(isPref()||G.snapNodeId===n.id&&!G._faceHit))){
+    if(isSel||connCount>2&&!clientPlan()||(connCount===1&&cizimAraci()&&(isPref()||G.snapNodeId===n.id&&!G._faceHit))){
       ctx.beginPath();ctx.arc(p.x,p.y,isSel?7:5,0,Math.PI*2);
       ctx.fillStyle=isSel?'#58a6ff':(connCount>2?'#f0883e':'#4a6a8a');
       ctx.fill();
@@ -3578,7 +3598,7 @@ function drawElemanlar(){
   var chosen=adaptive&&G.seciliTip==='eleman'?G.secili?.id:null;
   var labels=adaptive?(G._lblHits||[]).slice():[];
   var openings=G.elemanlar;
-  if(adaptive&&(planTextPrefs.mode==='selected'||sc()<.5*size)){
+  if(adaptive&&(clientPlan()||planTextPrefs.mode==='selected'||sc()<.5*size)){
     if(chosen==null)return;
     openings=openings.filter(e=>e.id===chosen);
   }else if(chosen!=null)openings=openings.slice().sort((a,b)=>Number(b.id===chosen)-Number(a.id===chosen));
@@ -3804,6 +3824,9 @@ function _dimLine(ax,ay,ux,uy,sx,sy,d0,d1,offPx,wallPx,txt,col,strong){
   var tw=ctx.measureText(txt).width;
   if(len<10&&!_dimUc){ctx.restore();return;}
   var fits=tw+8<=len;
+  if(clientPlan()&&adaptiveText()&&!fits&&!accent&&len<tw+3){
+    ctx.restore();return;
+  }
   var lift=TH.clientSheet||styled&&fits?fs*.5+2:fits?fs*0.5+3:fs*1.5+4; // sığmazsa bir sıra dışarı
   var mx=(q0.x+q1.x)/2+sx*lift,my=(q0.y+q1.y)/2+sy*lift;
   if(TH.clientSheet&&strong&&Math.abs(uy)>.999&&offPx>25&&len>80)my+=Math.min(21,Math.max(0,(len-tw)/2-3));
@@ -3872,7 +3895,13 @@ function pfDimensionRange(r,A){
 }
 // Project a continuous exterior elevation onto one set of witness lines. Join
 // only through real return walls. Parallel faces on separate buildings stay apart.
-function sheetElevations(A,rangesOnly=false){
+// All lengths stay in model units. Only label visibility depends on pixel space.
+function fitsDimChain(refs,s){
+  ctx.save();ctx.font='500 10px '+FF;
+  const fits=refs.every((p,i)=>!i||(p-refs[i-1])*s>=ctx.measureText(fmtCm(p-refs[i-1]).replace('.',',')).width+8);
+  ctx.restore();return fits;
+}
+function sheetElevations(A,rangesOnly=false,overview=false){
   const joints=sheetJointIndex(A);
   const covered=new Set(),rows=[],ends=new Map(),edges=[];
   const eq=(a,b)=>Math.abs(a-b)<.01;
@@ -3907,11 +3936,26 @@ function sheetElevations(A,rangesOnly=false){
     }
     if(range.every((d,i)=>!i||d>range[i-1]))ranges.set(r,range);
   }
+  const arrange=rangesOnly&&clientPlan()&&adaptiveText();
   const layout=new Map(),bays=[];
+  function overviewBand(group,front){
+    const {v,sign}=group[0],s=sc();
+    if(group.some((e,i)=>!ranges.has(e.r)||dimGizli(e.r.owner,'toplam')||
+        i&&!eq(group[i-1].ticks.at(-1),e.ticks[0])))return;
+    const start=group[0].ticks[0],end=group.at(-1).ticks.at(-1);
+    const hasDetail=!overview&&group.some(e=>eq(e.depth,front)&&e.ticks.length>2&&fitsDimChain(e.range,s)&&!dimGizli(e.r.owner,'zincir'));
+    const anchor=20+(hasDetail?22:0);
+    const band={v,sign,front,anchor,start,end,count:group.length,positions:[]};
+    for(const e of group){
+      const detail=hasDetail&&eq(e.depth,front)&&e.ticks.length>2&&fitsDimChain(e.range,s)&&!dimGizli(e.r.owner,'zincir');
+      layout.set(e.r,{group:band,part:true,detail,offset:(front-e.depth+e.r.owner.k/2)*s+anchor-(detail?22:0)});
+    }
+    bays.push(band);
+  }
   // Only connect a projection to its own flanking runs. Leave unrelated
   // walls and manually positioned dimension strings where they are.
   function projectBay(g,bay){
-    const i=g.indexOf(bay[0]),band=g.slice(i-1,i+bay.length+1);
+    const i=g.indexOf(bay[0]),band=overview?g:g.slice(i-1,i+bay.length+1);
     const {v,sign}=bay[0];
     if(band.some((e,k)=>!ranges.has(e.r)||e.r.owner.dimSide&&e.r.owner.dimSide!==sign*(v?-e.r.uy:e.r.ux)*(e.r.items[0].rev?-1:1)
         ||k&&!eq(e.ticks[0],band[k-1].ticks.at(-1))))return false;
@@ -3939,8 +3983,9 @@ function sheetElevations(A,rangesOnly=false){
   const follow=new Map(),incoming=new Set();
   for(const a of edges){const b=next(a);if(b){follow.set(a,b);incoming.add(b);}}
   function add(group){
-    if(rangesOnly)return;
     const {v,sign}=group[0],front=Math.max(...group.map(e=>e.depth));
+    if(arrange){overviewBand(group,front);return;}
+    if(rangesOnly)return;
     if(group.some(e=>dimGizli(e.r.owner,'toplam')||dimGizli(e.r.owner,'zincir')||e.r.owner.dimOff||e.r.owner.dimSide))return;
     const refs=[],witness=[];
     group.forEach((e,i)=>{
@@ -4036,7 +4081,8 @@ function drawDimsPanel(){
   G._dimHits=[];
   // Keep individual rows draggable on screen, using the same endpoints as the sheet.
   const faceDims=TH.axisSheet||(!planVisible('chains')&&G.viewFilters?.architecturalDims);
-  const elevations=faceDims&&planVisible("outerDims")?sheetElevations(A,!TH.axisSheet):null;
+  const clean=clientPlan(),overview=clean&&adaptiveText()&&!fitsDimChain([0,125.5],s);
+  const elevations=faceDims&&planVisible("outerDims")?sheetElevations(A,!TH.axisSheet,overview):null;
   elevations?.rows.forEach(drawSheetElevation);
   A.runs.forEach(function(r){
     if(elevations?.covered.has(r))return;
@@ -4049,7 +4095,7 @@ function drawDimsPanel(){
     var sx=nx*side*sgn,sy=ny*side*sgn,wallPx=o.k*s/2;
     var off1=Math.max(wallPx+10,dimBase(o,side,els.filter(function(e){return e.segId===o.id;}),wallPx)+(o.dimOff||0)*s);
     const placement=elevations?.layout.get(r);
-    if(placement&&o.dimOff==null)off1=placement.offset;
+    if(placement&&o.dimOff==null&&!o.dimSide)off1=placement.offset;
     var dimSel=G.seciliTip==='dim'&&G.secili&&G.secili.id===o.id;
     var baseCol=isSegSel(o.id)?'#58a6ff':DIM.txt;
     var axis=elevations?.ranges.get(r)||(TH.axisSheet?sheetAxisChain(r,A):null),limits=axis||pfDimensionRange(r,A),C0=limits[0],C1=limits[limits.length-1],aks=G.olcuModu==='aks',pts;
@@ -4079,6 +4125,7 @@ function drawDimsPanel(){
     }
     var archPts=axis||[C0].concat((r.birlesim||[]).filter(function(p){return p>C0+.3&&p<C1-.3;})).concat([C1]);
     var archChain=(TH.clientSheet||!!G.viewFilters?.architecturalDims)&&archPts.length>2&&!(zincirVar&&aks)&&!dimGizli(o,'zincir');
+    if(clean&&adaptiveText()&&archChain&&(overview||placement?.detail===false||!fitsDimChain(archPts,s)))archChain=false;
     // Step the vertical string beyond the neighbouring horizontal return.
     if(TH.clientSheet&&archChain&&Math.abs(r.uy)>.999){
       const nearEnd=r.nodes.some(n=>(n.pos<.01||n.pos>r.L-.01)&&A.runs.some(q=>
@@ -4093,7 +4140,11 @@ function drawDimsPanel(){
     }
     if(!dimGizli(o,'toplam')){
       var offT=off1+(zincirVar?22:0)+(archChain?22:0);
-      if(placement?.part)placement.group.positions.push(offT-placement.offset+placement.group.anchor);
+      if(placement?.part)placement.group.positions.push(offT-placement.offset+placement.group.anchor-(placement.detail?22:0));
+      if(overview&&placement&&!placement.part){
+        offT+=22;
+      }
+      if(clean&&adaptiveText()&&!placement&&L*s<38&&!dimSel&&!archChain)return;
       if(TH.clientSheet&&!archChain&&Math.abs(r.uy)>.999){
         // Align the return with an actual tick instead of bisecting a neighbouring label.
         const cross=A.runs.find(q=>q.dis&&Math.abs(q.ux)>.999&&q.nodes.length>3&&
@@ -5540,7 +5591,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.244',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.245',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6741,7 +6792,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.244';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.245';syncUI();draw();
 })();
 
 
@@ -8616,10 +8667,25 @@ window.Wall3D={build,panelColor};
     document.querySelectorAll('[data-view-filter]').forEach(el=>el.checked=v[el.dataset.viewFilter]);
     const name=Object.keys(presets).find(n=>keys.every(k=>v[k]===presets[n][k]))||'custom';
     document.querySelectorAll('[data-view-preset]').forEach(el=>el.value=name);
+    const action=document.getElementById('autoAlignDimensions');if(action)action.hidden=!isPref();
   }
   const options='<option value="custom">Özel görünüm</option><option value="presentation">Müşteri sunumu</option><option value="drawing">Çizim · sade</option><option value="panels">Panel / montaj detayı</option><option value="trusses">Makas yerleşimi</option><option value="full">Tüm detaylar</option>';
   const box=document.createElement('div');box.className='sb';box.id='viewFilters';
-  box.innerHTML='<div class="sb-t">Görünüm filtreleri</div><label class="field-label" for="viewPreset">Çalışma görünümü</label><select id="viewPreset" data-view-preset class="si full">'+options+'</select><p class="panel-help">Yalnız görünüm değişir; çizim ve metraj korunur. PNG çıktısı bu filtreleri kullanır.</p><details open><summary>Görünür katmanlar · tikle aç / kapat</summary><div class="view-filter-grid">'+keys.map(k=>'<label><input type="checkbox" data-view-filter="'+k+'"> '+labels[k]+'</label>').join('')+'</div></details><p class="panel-help">H birleşimleri, çektirme U ve köşe direkleri daima görünür. Izgarayı gizlemek yakalamayı kapatmaz. “Panel / montaj detayı” mevcut planın detay görünümüdür.</p>';
+  box.innerHTML='<div class="sb-t">Görünüm filtreleri</div><label class="field-label" for="viewPreset">Çalışma görünümü</label><select id="viewPreset" data-view-preset class="si full">'+options+'</select><p class="panel-help">Yalnız görünüm değişir; çizim ve metraj korunur. PNG çıktısı bu filtreleri kullanır.</p><details open><summary>Görünür katmanlar · tikle aç / kapat</summary><div class="view-filter-grid">'+keys.map(k=>'<label><input type="checkbox" data-view-filter="'+k+'"> '+labels[k]+'</label>').join('')+'</div></details><p class="panel-help">Müşteri sunumunda bağlantı rozetleri gizlenir. Yakalama noktaları korunur. Izgarayı gizlemek yakalamayı kapatmaz. “Panel / montaj detayı” mevcut planın detay görünümüdür.</p>';
+  const align=document.createElement('button');
+  align.id='autoAlignDimensions';align.type='button';align.className='sib full';
+  align.textContent='Ölçüleri otomatik hizala';
+  align.title='Dış duvar ölçülerinin elle verilen konumlarını sıfırla. Gizlenen ölçüler korunur. Ctrl+Z ile geri al.';
+  align.onclick=()=>{
+    if(!isPref())return;
+    const walls=pfAnaliz().runs.filter(r=>r.dis).flatMap(r=>r.items.map(i=>i.seg));
+    if(walls.some(o=>o.dimOff!=null||o.dimSide!=null)){
+      Studio.edit(()=>{for(const o of walls){delete o.dimOff;delete o.dimSide;}});
+      updateDimRestore();
+    }
+    draw();
+  };
+  box.querySelector('details').before(align);
   box.querySelector('details').insertAdjacentHTML('beforebegin',
     '<label class="field-label" for="planTextMode">Ekran yazıları</label><select class="si full" id="planTextMode"><option value="auto">Otomatik · yakınlığa göre</option><option value="selected">Yalnız seçili kapı / pencere ölçüsü</option><option value="all">Tüm etiketler</option></select>'+
     '<label class="field-label" for="planTextSize">Oda ve doğrama yazı boyutu</label><select class="si full" id="planTextSize"><option value="0.85">Küçük · %85</option><option value="1">Normal · %100</option><option value="1.2">Büyük · %120</option></select>'+
