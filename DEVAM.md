@@ -1,3 +1,6 @@
+## 5.9.239 · 16 Aralık 2026 · Prefabrik
+Müşteri ve prefabrik mimari paftasında H aksları arası, köşede gerçek direk dış ucundan ölçü. Duşta yalnız isim, kod ve açıklama tablosu yok. Berat A3 PDF kontrolünde 24 duş, 31 alan, müşteri profilinde sıfır doğrama etiketi ve mimaride 95 ölçü. İmalat ve ekran katmanları korunur.
+
 ## 5.9.238 · 16 Aralık 2026 · Prefabrik
 PDF ve PNG için müşteri, mimari, imalat ve ekran katmanları profilleri. Müşteri görünümü kısa kenarları, bağlantı ve doğrama etiketlerini sadeleştirir. Berat V6 antetsiz A3 PDF kontrol edildi. 55 alan etiketi, müşteri profilinde sıfır ve mimari ile imalatta 95 doğrama ölçüsü. PNG paneline seçim aktarıldı.
 
