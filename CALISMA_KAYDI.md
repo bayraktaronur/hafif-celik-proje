@@ -1,3 +1,6 @@
+## 5.9.233 · 16 Aralık 2026 · Prefabrik
+Kademe kaplaması montajlı alın yüzüne döner. Büyük sahnelerde kamera hareketinde sade önizleme ve sabit nokta verisi, yazılımsal çizimde satır sınırı. V6 üç bölüm testinde iki dönüş, 16.380 → 153.996 yüzey geri yükleme, 464,32 m² ve 106 levha doğrulandı. Edge yazılımsal test, roof-stepped-gable ve uyarlanmış roof-child-chain geçti. Yerel V5/V6 güncel. V6-01 açık.
+
 ## 5.9.232 · 16 Aralık 2026 · Prefabrik
 Tek tarafı kademeli simetrik ana beşik çatıda açıklık bazlı mahya ve saçak kotu. tests/roof-stepped-gable.cjs dört yön, kesim, alan ve yavru bağlantı testi geçti. Yerel V5/V6 güncel. Üç bölümlü test 464,32 m² ve 106 levha. V6-01 imalat kontrolü açık.
 
