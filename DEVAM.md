@@ -1,3 +1,6 @@
+## 5.9.231 · 16 Aralık 2026 · Prefabrik
+Yavru çatı ilk dış noktası karşı duvarın dış köşe hizasını iki yönde yakalar. Kesikli kılavuz yalnız önizlemede. Edge yerel V6 (246, 183.25) ve ters yön, serbest konum, köşe önceliği, yeni arayüze uyarlanan tests/roof-child-chain.cjs geçti. V5 ve V6 yerel uygulamaları güncellendi, çizim verisi değişmedi.
+
 ## 5.9.230 · 16 Aralık 2026 · Prefabrik
 Panel ortası yeni planlarda ve eski H varsayılanında açık. Özel seçimler korunur. Edge ana program ve yerel V5/V6 açılış, kapatma, yenileme, boş plan ve tests/panel-menu.cjs F5/Ctrl+F5 geçti. Çizim verisi değişmedi.
 
