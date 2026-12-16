@@ -709,9 +709,15 @@ PlanLibraryCore.install(FurnitureCatalog);
       if(!finite(e.en,1,5000)||!finite(e.yuk,1,5000)||!finite(e.t,0,1))fail('Açıklık ölçüsü veya konumu geçersiz: '+e.id);
       if(e.ad!==undefined&&typeof e.ad!=='string')fail('Açıklık adı metin olmalı.');
     }
-    d.fixtures=d.fixtures.filter(f=>!['wallwc','wc','basin','vanity'].includes(f.kind));
+    if(d.sistem==='prefabrik')for(const f of d.fixtures){
+      const wc=f.kind==='wallwc'||f.kind==='wc',basin=f.kind==='basin'||f.kind==='vanity';
+      if(!wc&&!basin)continue;
+      const depth=wc?54:39,delta=(depth-f.d)/2,angle=(f.angle||0)*Math.PI/180;
+      f.x-=delta*Math.sin(angle);f.y+=delta*Math.cos(angle);
+      f.kind=wc?'prefWallWC':'prefPedestal';f.w=wc?36:45;f.d=depth;
+    }
     for(const f of d.fixtures){
-      if(!['shower','washer','hob','sink','fridge',...Object.keys(furniture.items)].includes(f.kind)||!finite(f.x,-1e7,1e7)||!finite(f.y,-1e7,1e7)||!finite(f.w,1,500)||!finite(f.d,1,500)||!finite(f.angle,0,359)||typeof f.mirror!=='boolean')fail('Vitrifiye ölçüsü veya konumu geçersiz.');
+      if(!['prefWallWC','prefPedestal','shower','washer','hob','sink','fridge',...Object.keys(furniture.items)].includes(f.kind)||!finite(f.x,-1e7,1e7)||!finite(f.y,-1e7,1e7)||!finite(f.w,1,500)||!finite(f.d,1,500)||!finite(f.angle,0,359)||typeof f.mirror!=='boolean')fail('Vitrifiye ölçüsü veya konumu geçersiz.');
     }
     for(const f of d.fixtures)if(f.locked!==undefined&&typeof f.locked!=='boolean')fail('Tefriş kilidi geçersiz.');
     for(const c of d.counters){
@@ -5649,7 +5655,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.248',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.249',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6893,7 +6899,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.248';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.249';syncUI();draw();
 })();
 
 
@@ -7198,8 +7204,8 @@ window.OpeningCatalog=(function(){
 /* Free-standing sanitary fixtures: centimetres, independent of panel snapping. */
 (function(){
  'use strict';
- const names={shower:'Duş kabini',washer:'Çamaşır makinesi',hob:'Ocak',sink:'Mutfak evyesi',fridge:'Buzdolabı',...Object.fromEntries(Object.entries(FurnitureCatalog.items).map(([k,v])=>[k,v.name]))};
- const standard={washer:{w:60,d:60},hob:{w:60,d:50},sink:{w:46,d:46},fridge:{w:75,d:70}};
+ const names={...(isPref()?{prefWallWC:'Asma klozet · Prefabrik',prefPedestal:'Ayaklı lavabo · Prefabrik'}:{}),shower:'Duş kabini',washer:'Çamaşır makinesi',hob:'Ocak',sink:'Mutfak evyesi',fridge:'Buzdolabı',...Object.fromEntries(Object.entries(FurnitureCatalog.items).map(([k,v])=>[k,v.name]))};
+ const standard={prefWallWC:{w:36,d:54},prefPedestal:{w:45,d:39},washer:{w:60,d:60},hob:{w:60,d:50},sink:{w:46,d:46},fridge:{w:75,d:70}};
  const $=id=>document.getElementById(id);let draft=null,ghost=null,moving=null,step=1,handles=[],alignment=true,guides=[];
  G.fixtures=G.fixtures||[];
  const button=document.createElement('button');button.className='t';button.id='t-fixture';button.textContent='♧ Vitrifiye ekle';button.onclick=open;document.querySelector('.tool-group').append(button);
@@ -7217,6 +7223,19 @@ window.OpeningCatalog=(function(){
  function symbol(c,f,x,y,s,color){c.save();c.translate(x,y);c.rotate(f.angle*Math.PI/180);c.scale(f.mirror?-s:s,s);c.translate(-f.w/2,-f.d/2);c.strokeStyle=color;c.lineWidth=1.2/s;c.fillStyle=TH.opening;const w=f.w,d=f.d;if(PlanLibraryCore.draw(c,f,PlanPresentation.surface(),{selected:color==='#ffd469'||color==='#8ee4c6'})){c.restore();return;}PlanPresentation.fixture(c,f,PlanPresentation.surface());
  const rect=(x,y,w,h)=>{c.strokeRect(x,y,w,h);};const line=(x,y,a,b)=>{c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke();};const ellipse=(x,y,rx,ry)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.stroke();};
  if(FurnitureCatalog.draw(c,f)){}
+ else if(f.kind==='prefWallWC'){
+   const mid=w/2;
+   function bowl(inset,top){const radius=mid-inset;line(inset,top,w-inset,top);line(inset,top,inset,d-mid);line(w-inset,top,w-inset,d-mid);c.beginPath();c.arc(mid,d-mid,radius,0,Math.PI);c.stroke()}
+   bowl(.6,.6);bowl(3,9);ellipse(mid,d*.57,w*.30,d*.28);ellipse(mid,21,3,3);
+   for(const x of [mid-9,mid+9])ellipse(x,5,1.25,1.25);
+ }
+ else if(f.kind==='prefPedestal'){
+   const mid=w/2;
+   line(0,0,w,0);line(0,0,0,d*.58);line(w,0,w,d*.58);
+   c.beginPath();c.ellipse(mid,d*.58,mid,d*.42,0,0,Math.PI);c.stroke();
+   ellipse(mid,d*.58,mid-3,d*.35);ellipse(mid,d*.58,2,2);ellipse(mid,4,1.6,1.6);line(mid,5,mid,12);
+   c.save();c.setLineDash([1.5,1.5]);line(mid-7,0,mid-7,8);line(mid+7,0,mid+7,8);c.restore();
+ }
  else if(f.kind==='shower'){rect(0,0,w,d);rect(3,3,w-6,d-6);ellipse(w-8,8,2,2);line(w-11,11,w-24,24);line(w-12,8,w-25,8);line(w-8,12,w-8,25);}
  else if(f.kind==='hob'){
    rect(0,0,w,d);for(const x of [w*.32,w*.77])for(const y of [d*.25,d*.75]){ellipse(x,y,8,8);ellipse(x,y,4,4);line(x-6,y-6,x-3,y-3);line(x+3,y+3,x+6,y+6);}for(let i=0;i<4;i++)ellipse(6,12+i*8,1.5,1.5);

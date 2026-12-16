@@ -1,3 +1,6 @@
+## 5.9.249 · 16 Aralık 2026 · Prefabrik donatılar
+Asma klozet ve ayaklı lavabo eklendi. Eski dört tipin konumları prefabrik projelerde dönüştürülür. Ana uygulama, PDF ve 44 satır kontrol edildi. Sırada 60 mm özel boy omega yerleşimi var. [Teknik not](analizler/2026-12-16-omega-yerlesimi.md)
+
 ## 5.9.248 · 16 Aralık 2026 · Donatılar
 İki lavabo ve iki klozet tipi kaldırıldı. Eski kayıtlarda yükleme sırasında elenir. Ana programda ve SP264 kopyasında duş, evye ve mahal adları korundu. PDF ve 44 malzeme satırı doğrulandı. Sonraki iş imalat farklarının incelenmesi.
 
