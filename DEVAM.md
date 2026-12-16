@@ -1,3 +1,6 @@
+## 5.9.252 · 17 Aralık 2026 · Prefabrik 3B kontrolü
+DEV-MOUSE252 ve DEV-VIEW252 tamamlandı. [Kontrol](tests/prefab-view-252.cjs) · [Başlat](taslaklar/odak-atolyesi/prefabrik-252.html). Sol tuş döndürür, orta kaydırır, sağ kamerayı oynatmaz. Kaplama ve en seçimi doğrudan 3B ve metraja yansır. Yazılım çiziminde işçi ve ayrı çizgi katmanı, WebGL tekrarlarında görüntü önbelleği kullanılır. 27/200 profil, çizgi kademeleri, eski kayıt, omega, yazılım ve WebGL 2200 × 1400 PNG kontrolleri geçti. Yerel proje ve çıktılar paylaşılmadı. Sırada ikinci DWG ile imalat kontrolü ve gerçek cihazda gezinme doğrulaması var.
+
 ## 5.9.251 · 17 Aralık 2026 · Prefabrik görünüm ve fare
 DEV-MOUSE251 ve DEV-VIEW251 tamamlandı. [Kontrol](tests/prefab-view-251.cjs) · [Başlat](taslaklar/odak-atolyesi/prefabrik-251.html). Plan, çatı, tavan, omega ve 3B gezinme, kayıtlı kaplama, metal kiremit görsel dokusu, veranda açısı ve gölgeli sunum güncellendi. Hızlı hareketten sonra tam görünüm yenilenir. WebGL ve yazılım çiziminde 2200 × 1400 PNG ve 54 omega kontrol edildi. Desen temsilidir. İkinci DWG ile imalat kontrolü açık, özel çizimler ve çıktılar yerelde kaldı.
 
