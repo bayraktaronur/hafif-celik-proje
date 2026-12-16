@@ -1371,22 +1371,7 @@ function drawPanels(){
       // tip tonu
       var col=p.acik?null:(p.tip==='yarim'?TH.pnlYarim:p.tip==='ozel'?TH.pnlOzel:null);
       if(col&&planVisible('panelColors')){var p1=P(p.a,0),p2=P(p.b,0);ctx.strokeStyle=col;ctx.lineWidth=wpx;ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();}
-      // derz
       if(clean)return;
-      if(i>0){
-        // H profil: yalnız duvar kalınlığı içinde — ek çizgisi + iç yüzlere yaslanan kısa başlıklar (I/H görünümü)
-        var wp=h*2*s,ins=Math.min(0.8,wp*0.08)/s;           // yüzden hafif içeride
-        var c1=P(p.a,h-ins),c2=P(p.a,-h+ins);
-        var gw=Math.max(1.1,Math.min(2.4,wp*0.09));
-        ctx.lineCap='butt';ctx.strokeStyle=TH.pnlGap;ctx.lineWidth=gw;
-        ctx.beginPath();ctx.moveTo(c1.x,c1.y);ctx.lineTo(c2.x,c2.y);ctx.stroke();
-        if(wp>=7){
-          var fl=Math.min(12,wp*0.42)/s,fo=h-ins-Math.max(0.9,gw*0.6)/s; // başlık uzunluğu ve yüze mesafe
-          var f1a=P(p.a-fl/2,fo),f1b=P(p.a+fl/2,fo),f2a=P(p.a-fl/2,-fo),f2b=P(p.a+fl/2,-fo);
-          ctx.lineWidth=Math.max(1,gw*0.85);
-          ctx.beginPath();ctx.moveTo(f1a.x,f1a.y);ctx.lineTo(f1b.x,f1b.y);ctx.moveTo(f2a.x,f2a.y);ctx.lineTo(f2b.x,f2b.y);ctx.stroke();
-        }
-      }
       // numara
       var specialWidth=Math.abs(p.w-125.5)>.01&&Math.abs(p.w-62.75)>.01;
       if((specialWidth&&(!adaptiveText()||G.pnlEtiket||(wpx>=7&&p.w*s>=40)))||(!p.acik&&G.pnlEtiket&&p.no&&wpx>=8&&p.w*s>=22)){
@@ -1400,37 +1385,79 @@ function drawPanels(){
       }
     });
   });
-  // bağlantı işaretleri
-  {
-    A.bag.forEach(function(b){
-      if(b.tip==='H'||clean&&b.tip!=='kose')return;
-      var nd=b.nid?getNode(b.nid):null;if(!nd)return;
-      var c=toCv(nd.x,nd.y),R=Math.max(6,Math.min(10,5+s*2));
-      if(b.cornerPost){c.x+=b.postUx*R*2.2;c.y+=b.postUy*R*2.2;}
-      var lab={kose:'',H3:'3',U:'U',X:'4',ozelB:'!',uc:''}[b.tip];
-      var col={kose:TH.pfKose,H3:TH.pfH3,U:TH.pfU,X:b.uyari?'#f85149':TH.pfH4,ozelB:'#f85149',uc:TH.pnlTick}[b.tip];
-      ctx.save();
-      if(b.tip==='kose'){
-        // Opaque plan symbol; the hollow steel section remains in the 3D model.
-        // Never enlarge the footprint over adjoining panels at low zoom.
-        var rect=pfKoseRect(b.nid,parseFloat(b.k)||10),center=toCv(rect.x+rect.w/2,rect.y+rect.h/2);
-        var pw=rect.w*s,ph=rect.h*s,lw=Math.min(1.2,pw/3,ph/3);
-        ctx.fillStyle=TH.export?'#c4cfda':'#9eb2c4';ctx.strokeStyle=TH.export?'#687c8e':'#536b80';ctx.lineWidth=lw;
-        // CAD recorder needs one exact contour, not fill plus inset outlines.
-        if(typeof ctx.setLayer==='function')ctx.strokeRect(center.x-pw/2,center.y-ph/2,pw,ph);
-        else{
-          ctx.fillRect(center.x-pw/2,center.y-ph/2,pw,ph);
-          ctx.strokeRect(center.x-pw/2+lw/2,center.y-ph/2+lw/2,pw-lw,ph-lw);
-        }
+  ctx.restore();
+  drawPrefabSections(A);
+}
+// Project each joint from the same run and branch directions as the panel
+// analysis. Minimum symbol sizes are visual only, never model coordinates.
+function drawPrefabSections(A){
+  if(!isPref())return;
+  const s=sc(),paper=TH.export,minimum=paper?3.2:5;
+  const branches=new Map();
+  for(const seg of G.segs){
+    if(seg.tip==='veranda')continue;
+    const a=getNode(seg.n1),b=getNode(seg.n2);if(!a||!b)continue;
+    const l=Math.hypot(b.x-a.x,b.y-a.y);if(l<.001)continue;
+    for(const [id,d] of [[seg.n1,1],[seg.n2,-1]]){
+      if(!branches.has(id))branches.set(id,[]);
+      branches.get(id).push({x:(b.x-a.x)*d/l,y:(b.y-a.y)*d/l,k:seg.k});
+    }
+  }
+  const ink=paper?'#23374b':'#457c91',channel=paper?'#81411c':'#c9793b';
+  ctx.save();ctx.lineCap='butt';ctx.lineJoin='miter';
+  for(const b of A.bag){
+    const r=b.run,n=b.nid?getNode(b.nid):r&&{x:r.ax+r.ux*b.pos,y:r.ay+r.uy*b.pos};
+    if(!n)continue;
+    const c=toCv(n.x,n.y),k=parseFloat(b.k)||10;
+    const lw=paper?.62:Math.max(1,Math.min(1.7,k*s*.105));
+    ctx.lineWidth=lw;ctx.strokeStyle=ink;
+    if(b.tip==='kose'){
+      const q=pfKoseRect(b.nid,k),p=toCv(q.x+q.w/2,q.y+q.h/2);
+      const w=Math.max(q.w*s,minimum*.75),h=Math.max(q.h*s,minimum*.75);
+      ctx.fillStyle=paper?'#fff':'#122333';
+      ctx.fillRect(p.x-w/2,p.y-h/2,w,h);
+      ctx.strokeStyle=paper?'#20364b':'#88c9d7';
+      ctx.strokeRect(p.x-(w-lw)/2,p.y-(h-lw)/2,w-lw,h-lw);
+      continue;
+    }
+    const arms=branches.get(b.nid)||[];
+    const axis=r?{x:r.ux,y:r.uy}:arms[0];
+    if(!axis)continue;
+    const perp=a=>Math.abs(axis.x*a.y-axis.y*a.x)>.01;
+    const half=(t)=>Math.max(minimum,t*s)/2-lw/2;
+    const lip=Math.max(minimum*.48,2.7*s);
+    const path=(v,pts)=>{
+      ctx.beginPath();
+      pts.forEach(([a,t],i)=>{
+        const x=c.x+v.x*a-v.y*t,y=c.y+v.y*a+v.x*t;
+        if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+      });
+      ctx.stroke();
+    };
+    const main=r?.items.find(i=>b.pos>=i.off-.01&&b.pos<=i.off+i.L+.01)?.seg.k||axis.k||k;
+    const h=half(main);
+    if(['H','H3','X'].includes(b.tip)){
+      path(axis,[[0,-h],[0,h]]);
+      for(const d of [-h,h])path(axis,[[-lip,d],[lip,d]]);
+    }
+    if(b.tip==='H')continue;
+    if(b.tip==='U')ctx.strokeStyle=channel;
+    for(const a of arms){
+      if(b.cornerPost){
+        if(a.x*b.postUx+a.y*b.postUy<.999)continue;
+      }else if((r||b.tip==='X')&&!perp(a))continue;
+      const w=half(a.k);
+      let start=b.uc?0:h;
+      if(b.cornerPost){
+        const post=A.bag.find(j=>j.nid===b.nid&&j.tip==='kose');
+        const q=pfKoseRect(b.nid,parseFloat(post?.k)||k);
+        start=Math.max(0,(q.x+q.w/2-n.x)*a.x+(q.y+q.h/2-n.y)*a.y+(Math.abs(a.x)*q.w+Math.abs(a.y)*q.h)/2)*s+lw/2;
       }
-      else if(b.tip==='uc'){ctx.fillStyle=col;ctx.beginPath();ctx.arc(c.x,c.y,R*0.45,0,Math.PI*2);ctx.fill();}
-      else{
-        ctx.fillStyle=col;ctx.beginPath();ctx.arc(c.x,c.y,R,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle='#fff';ctx.font='800 '+Math.round(R*1.15)+'px '+FF;ctx.textAlign='center';ctx.textBaseline='middle';
-        ctx.fillText(lab,c.x,c.y+0.5);
-      }
-      ctx.restore();
-    });
+      path(a,[[start+lip,-w],[start,-w],[start,w],[start+lip,w]]);
+    }
+    if(!paper&&(b.uyari||b.tip==='ozelB')){
+      ctx.fillStyle='#ff765d';ctx.font='bold 12px '+FF;ctx.fillText('!',c.x+h+3,c.y-h-2);
+    }
   }
   ctx.restore();
 }
@@ -3542,7 +3569,7 @@ function drawNodes(){
     var isSel=G.secili&&G.secili.id===n.id&&G.seciliTip==='node';
     var connCount=G.segs.filter(function(s){return s.n1===n.id||s.n2===n.id;}).length;
     // Düğüm noktası — yalnızca seçiliyse veya önemli bir kavşaksa göster
-    if(isSel||connCount>2&&!clientPlan()||(connCount===1&&cizimAraci()&&(isPref()||G.snapNodeId===n.id&&!G._faceHit))){
+    if(isSel||connCount>2&&!isPref()||(connCount===1&&cizimAraci()&&(isPref()||G.snapNodeId===n.id&&!G._faceHit))){
       ctx.beginPath();ctx.arc(p.x,p.y,isSel?7:5,0,Math.PI*2);
       ctx.fillStyle=isSel?'#58a6ff':(connCount>2?'#f0883e':'#4a6a8a');
       ctx.fill();
@@ -5591,7 +5618,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.245',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.246',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6792,7 +6819,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.245';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.246';syncUI();draw();
 })();
 
 
@@ -8671,7 +8698,7 @@ window.Wall3D={build,panelColor};
   }
   const options='<option value="custom">Özel görünüm</option><option value="presentation">Müşteri sunumu</option><option value="drawing">Çizim · sade</option><option value="panels">Panel / montaj detayı</option><option value="trusses">Makas yerleşimi</option><option value="full">Tüm detaylar</option>';
   const box=document.createElement('div');box.className='sb';box.id='viewFilters';
-  box.innerHTML='<div class="sb-t">Görünüm filtreleri</div><label class="field-label" for="viewPreset">Çalışma görünümü</label><select id="viewPreset" data-view-preset class="si full">'+options+'</select><p class="panel-help">Yalnız görünüm değişir; çizim ve metraj korunur. PNG çıktısı bu filtreleri kullanır.</p><details open><summary>Görünür katmanlar · tikle aç / kapat</summary><div class="view-filter-grid">'+keys.map(k=>'<label><input type="checkbox" data-view-filter="'+k+'"> '+labels[k]+'</label>').join('')+'</div></details><p class="panel-help">Müşteri sunumunda bağlantı rozetleri gizlenir. Yakalama noktaları korunur. Izgarayı gizlemek yakalamayı kapatmaz. “Panel / montaj detayı” mevcut planın detay görünümüdür.</p>';
+  box.innerHTML='<div class="sb-t">Görünüm filtreleri</div><label class="field-label" for="viewPreset">Çalışma görünümü</label><select id="viewPreset" data-view-preset class="si full">'+options+'</select><p class="panel-help">Yalnız görünüm değişir; çizim ve metraj korunur. PNG çıktısı bu filtreleri kullanır.</p><details open><summary>Görünür katmanlar · tikle aç / kapat</summary><div class="view-filter-grid">'+keys.map(k=>'<label><input type="checkbox" data-view-filter="'+k+'"> '+labels[k]+'</label>').join('')+'</div></details><p class="panel-help">H profilleri, U bağlantıları ve köşe direkleri tüm prefabrik planlarda kesitleriyle görünür. Izgarayı gizlemek yakalamayı kapatmaz. “Panel / montaj detayı” mevcut planın detay görünümüdür.</p>';
   const align=document.createElement('button');
   align.id='autoAlignDimensions';align.type='button';align.className='sib full';
   align.textContent='Ölçüleri otomatik hizala';
@@ -9409,7 +9436,7 @@ window.Wall3D={build,panelColor};
      const shop=profile==='shop',client=profile==='client';
      G.viewFilters={...G.viewFilters,rooms:true,outerDims:true,innerDims:!client,openings:!client,chains:shop,architecturalDims:profile==='architecture',panelColors:shop};
      G.pnlEtiket=shop;G.makasGoster=false;G.olcuModu='panel';
-     if(!shop)steps=[['ODA',drawRooms],['DUVAR',drawSegs],['DONATI_METIN',drawElemanlar],['OLCU',drawDims]];
+     if(!shop)steps=[['ODA',drawRooms],['DUVAR',drawSegs],['DONATI_METIN',drawElemanlar],['PANEL_BAGLANTI',()=>{if(isPref())drawPrefabSections(pfAnaliz());}],['OLCU',drawDims]];
      if(client||profile==='architecture')TH={...TH,clientSheet:client,axisSheet:isPref()};
    }
    for(const [name,fn] of (steps||[['ODA',drawRooms],['MAKAS',drawMakas],['DUVAR',drawSegs],['PANEL_BAGLANTI',drawPanels],['KAPLAMA',drawAlciGorsel],['DONATI_METIN',drawElemanlar],['OLCU',drawDims]])){target.setLayer?.(name);if(window.PlanPresentation?.active()&&name==='DUVAR'&&target.canvas){PlanPresentation.wallLayer(target,fn);}else fn();}

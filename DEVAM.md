@@ -1,3 +1,6 @@
+## 5.9.246 · 16 Aralık 2026 · Prefabrik bağlantı kesitleri
+Tüm prefabrik kat planlarında H, üçlü H, dörtlü bağlantı, U ve köşe direği kesitleri görünür. Müşteri ve mimari paftalarda bağlantı katmanı korunur. Beş görünüm, dört çıktı profili ve A3 PDF kontrol edildi.
+
 ## 5.9.245 · 16 Aralık 2026 · Müşteri sunumunda ölçeğe göre ölçülendirme
 Ekranda cephe zincirleri metin genişliğine göre açılır, toplamlar ortak sıradadır. Montaj işaretleri gizlenir, yakalamalar korunur. Görünüm menüsünde dış ölçü konumlarını geri alınabilir şekilde hizalama. %11, %20, %31, 24 duş etiketi, montaj geçişi ve A3 test edildi.
 
