@@ -1,3 +1,6 @@
+## 5.9.238 · 16 Aralık 2026 · Prefabrik
+PDF ve PNG için müşteri, mimari, imalat ve ekran katmanları profilleri. Müşteri görünümü kısa kenarları, bağlantı ve doğrama etiketlerini sadeleştirir. Berat V6 antetsiz A3 PDF kontrol edildi. 55 alan etiketi, müşteri profilinde sıfır ve mimari ile imalatta 95 doğrama ölçüsü. PNG paneline seçim aktarıldı.
+
 ## 5.9.237 · 16 Aralık 2026 · Prefabrik
 Göz menüsünde otomatik, seçili ve tüm etiketler ile üç ekran yazı boyutu. Genel görünümde oda adı öncelikli. Berat V6 tarayıcı testinde uzak, seçili, yakın ve ayrı tuvalde doğrama ölçüsü sayıları 0, 1, 95 ve 95. Ana program menüsü ve tercih kalıcılığı doğrulandı. Baskı ve metraj kuralları değişmedi.
 
