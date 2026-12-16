@@ -1,3 +1,6 @@
+## 5.9.235 · 16 Aralık 2026 · Prefabrik
+WebGL yokken hafif sunum, zemin, ışık, doku, kenar ve zemine gölge eklendi. Kamera hareketinde düşük çözünürlük ve tampon tekrar kullanımı etkin. Edge WebGL kapalı Berat üç bölüm testi, ayar değişimleri, kademeli çatı ve yavru çatı zinciri geçti. Yüksek çözünürlüklü 3B çıktı halen WebGL gerektirir.
+
 ## 5.9.234 · 16 Aralık 2026 · Prefabrik
 Alın ve kademe aynı Betopan düzleminde. Kullanıcı ölçüsü 125 × 250 cm, Tuna Excel kalem 40 referans kalınlığı 8 mm. Net yüzey, dikdörtgen artıklarla kesim taslağı, CSV ve yükleme listesi. Üç bölüm Edge testi 26,45 m², 38 parça, 13 levha. Ölçü değişikliği, kayıt, eğim, roof-stepped-gable ve uyarlanmış roof-child-chain geçti. V5/V6 yerel. Kesim payı, yedek ve imalat teyidi açık.
 

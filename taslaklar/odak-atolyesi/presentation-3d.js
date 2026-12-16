@@ -67,7 +67,7 @@
  const outlineFragment=`precision highp float;varying float side;uniform float strength;uniform float width;
  void main(){float aa=1.0-smoothstep(max(0.0,1.0-1.5/width),1.0,abs(side));gl_FragColor=vec4(.055,.065,.07,aa*(.25+.75*strength));}`;
  function makeProgram(v,f){const p=gl.createProgram();for(const [type,src]of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s);gl.deleteShader(s);}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
- function init(){if(lost)return false;if(initError)throw Error(initError);if(program&&shadow)return true;gl=canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true});if(!gl)throw Error('Sunum için WebGL kullanılamıyor. Çalışma görünümü açık.');
+ function init(){if(lost)return false;if(initError)throw Error(initError);if(program&&shadow)return true;gl=canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true});if(!gl){initError='WebGL kullanılamıyor.';throw Error(initError);}
   try{const derivatives=gl.getExtension('OES_standard_derivatives');
   program=makeProgram(vertexShader,(derivatives?'#extension GL_OES_standard_derivatives : enable\n#define RECEIVER_GRADIENT\n':'')+fragmentShader);depthProgram=makeProgram(depthVertex,depthFragment);outlineProgram=makeProgram(outlineVertex,outlineFragment);
   const size=Math.min(2048,gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)),texture=gl.createTexture(),frame=gl.createFramebuffer(),depth=gl.createRenderbuffer();
@@ -110,7 +110,7 @@
   extent=extent.map(v=>v+80);const rows=[x.map(v=>v/extent[0]),y.map(v=>v/extent[1]),z.map(v=>-v/extent[2])],m=[];for(let c=0;c<3;c++)m.push(rows[0][c],rows[1][c],rows[2][c],0);m.push(...rows.map(r=>-dot(r,center)),1);return m;
  }
  function bind(prog,b,depthOnly=false){gl.bindBuffer(gl.ARRAY_BUFFER,b.buffer);for(const [name,off]of [['position',0],['normal',12],['color',24],['surface',36]]){const at=gl.getAttribLocation(prog,name);if(at<0)continue;gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,3,gl.FLOAT,false,48,off);} }
- function render(ctx,w,h,items,edges,project,options={}){const t=performance.now();try{
+ function render(ctx,w,h,items,edges,project,options={}){if(initError){stats.error=initError;return false;}const t=performance.now();try{
   if(!project.matrix)throw Error('Ortak kamera dönüşümü bulunamadı.');if(!init())return false;const cfg=current(),preset=presets[cfg.light],data=prepare(items,edges),sun=unit(preset.sun),lm=lightMatrix(data.bounds,sun),limit=Math.min(4096,gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),...gl.getParameter(gl.MAX_VIEWPORT_DIMS)),ratio=options.exactPixels?1:Math.min(2,Math.max(1,devicePixelRatio||1)),cw=Math.round(w*ratio),ch=Math.round(h*ratio);
   if(options.exactPixels&&(w>limit||h>limit))throw Error('Bu cihaz seçilen PNG boyutunu desteklemiyor.');
   if(canvas.width!==Math.min(limit,cw)||canvas.height!==Math.min(limit,ch)){canvas.width=Math.min(limit,cw);canvas.height=Math.min(limit,ch);}gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true);

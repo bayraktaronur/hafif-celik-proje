@@ -5197,7 +5197,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.234',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.235',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6397,7 +6397,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.234';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.235';syncUI();draw();
 })();
 
 
@@ -7092,8 +7092,8 @@ window.Wall3D={build,panelColor};
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;stats.backend='fallback';});
  canvas.addEventListener('webglcontextrestored',()=>{gl=null;lost=false;window.RoofStudio?.repaint();});
  function init(){
-  if(lost)return false;if(gl)return true;
-  gl=canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true});if(!gl)return false;
+  if(lost||stats.noContext)return false;if(gl)return true;
+  gl=canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true});if(!gl){stats.noContext=true;return false;}
   const shader=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};
   program=gl.createProgram();
   gl.attachShader(program,shader(gl.VERTEX_SHADER,'attribute vec3 p; attribute vec4 c; attribute vec3 g; varying vec4 color; varying vec3 glaze; void main(){gl_Position=vec4(p,1.0);color=c;glaze=g;}'));
@@ -7117,7 +7117,9 @@ window.Wall3D={build,panelColor};
  function render(ctx,w,h,items,edges,project,options={}){
   if(!options.technical&&window.Presentation3D?.active()){
    if(Presentation3D.render(ctx,w,h,items,edges,project,{...options,display:state})){Object.assign(stats,Presentation3D.stats);return true;}
+   if(!Presentation3D.stats.error)Presentation3D.stats.error='Grafik bağlantısı kesildi.';
    if(options.exactPixels)throw Error('Sunum görüntüsü oluşturulamadı. Çalışma görünümüne geçin veya grafik desteğini kontrol edin.');
+   return false;
   }
   try{if(!init())return false;}catch(e){stats.error=e.message;return false;}
   const start=performance.now(),ratio=options.exactPixels||options.moving?1:Math.min(2,Math.max(1.5,devicePixelRatio||1)),cw=Math.min(4096,Math.ceil(w*ratio)),ch=Math.min(4096,Math.ceil(h*ratio));
@@ -7663,18 +7665,49 @@ window.Wall3D={build,panelColor};
     if(!moving&&window.Paint3D&&items!==sceneCache?.items)items=Paint3D.decorate(items);
     if(window.Scene3D&&Scene3D.render(ctx,w,h,items,edges,project,{moving}))return;
     if(moving){
-      const k=.65;ctx.save();ctx.scale(1/k,1/k);
-      try{raster3D(ctx,w*k,h*k,items,edges,p=>{const q=project(p);q.x*=k;q.y*=k;return q;});}finally{ctx.restore();}return;
+      const k=Math.min(.6,Math.sqrt(220000/(w*h)));ctx.save();ctx.scale(1/k,1/k);
+      try{raster3D(ctx,w*k,h*k,items,[],p=>{const q=project(p);q.x*=k;q.y*=k;return q;},true);}finally{ctx.restore();}return;
     }
     raster3D(ctx,w,h,items,edges,project);
   }
   // Depth-buffered triangles avoid painter-order errors at crossing roofs and parapets.
-  function raster3D(ctx,w,h,items,edges,project){
-    const width=Math.ceil(w),height=Math.ceil(h),pixels=new Uint8ClampedArray(width*height*4),depth=new Float64Array(width*height),vergeMask=new Uint8Array(width*height);depth.fill(-Infinity);
-    for(let i=0;i<pixels.length;i+=4){pixels[i]=13;pixels[i+1]=23;pixels[i+2]=34;pixels[i+3]=255;}
-    const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
-    const glassDepth=new Float64Array(width*height),glassColor=new Float32Array(width*height*4);glassDepth.fill(-Infinity);
-    for(const item of items){const poly=item.poly.map(project),color=rgb(item.color),shade=item.shade||1;
+  // Two bounded buffers keep drag frames independent of the full-size view.
+  const softwareFrames=[];
+  function raster3D(ctx,w,h,items,edges,project,moving=false){
+    const width=Math.ceil(w),height=Math.ceil(h),n=width*height;
+    const cfg=window.Presentation3D?.active()?Presentation3D.current():null;
+    const preset=cfg&&Presentation3D.presets[cfg.light],light=Scene3D.state.theme==='light';
+    const strength=cfg?cfg.outlines/100:(Scene3D.state.outlines?1:0);
+    Object.assign(Scene3D.stats,{backend:'software',view:cfg?'presentation':'working'});
+    let frame=softwareFrames[+moving];
+    if(!frame||frame.layer.width!==width||frame.layer.height!==height){
+      const layer=document.createElement('canvas');layer.width=width;layer.height=height;
+      const image=new ImageData(width,height);
+      frame=softwareFrames[+moving]={image,layer,words:new Uint32Array(image.data.buffer),depth:new Float64Array(n),vergeMask:new Uint8Array(n),
+        glassDepth:moving?null:new Float64Array(n),glassColor:moving?null:new Float32Array(n*4)};
+    }
+    const {words,depth,vergeMask,glassDepth,glassColor}=frame,pixels=frame.image.data;
+    depth.fill(-Infinity);glassDepth?.fill(-Infinity);vergeMask.fill(0);
+    const shadow=cfg?.shadows&&!moving;
+    words.fill(shadow?0:light?0xfff2f4f4:0xff22170d);
+    const palette=new Map();
+    function rgb(hex){
+      let c=palette.get(hex);
+      if(!c){c=[1,3,5].map((i,j)=>parseInt(hex.slice(i,i+2),16)*(preset?.warm[j]||1));palette.set(hex,c);}
+      return c;
+    }
+    if(!strength)edges=[];
+    for(const item of items){
+      const poly=item.poly.map(project),color=rgb(item.color);
+      let shade=item.shade||1;
+      const mask=item.kind==='vergeTrim'||item.kind==='vergeLip'?1:
+        item.kind==='wallPanel'||item.kind==='cladding'||item.kind==='foundation'||item.kind==='concrete'?2:0;
+      if(cfg&&poly.length>=3){
+        const [p,q,r]=item.poly,dx=q.x-p.x,dy=q.y-p.y,dz=q.z-p.z,u=r.x-p.x,v=r.y-p.y,t=r.z-p.z;
+        const x=dy*t-dz*v,y=dz*u-dx*t,z=dx*v-dy*u,s=preset.sun;
+        const diffuse=Math.abs(x*s[0]+y*s[1]+z*s[2])/(Math.sqrt(x*x+y*y+z*z)||1);
+        shade*=.46+.49*preset.ambient+.42*preset.key*diffuse;
+      }
       for(let j=1;j<poly.length-1;j++){const a=poly[0],b=poly[j],c=poly[j+1],D=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y);if(Math.abs(D)<1e-6)continue;
         const x0=Math.max(0,Math.floor(Math.min(a.x,b.x,c.x))),x1=Math.min(width-1,Math.ceil(Math.max(a.x,b.x,c.x))),y0=Math.max(0,Math.floor(Math.min(a.y,b.y,c.y))),y1=Math.min(height-1,Math.ceil(Math.max(a.y,b.y,c.y)));
         // Narrow diagonal sheet ribs otherwise visit the whole bounding box.
@@ -7693,12 +7726,39 @@ window.Wall3D={build,panelColor};
           }
           if(lo<=hi){left=Math.max(x0,Math.floor(lo)-1);right=Math.min(x1,Math.ceil(hi)+1);}
          }
-         for(let x=left;x<=right;x++){const u=((b.y-c.y)*(x+.5-c.x)+(c.x-b.x)*(y+.5-c.y))/D,v=((c.y-a.y)*(x+.5-c.x)+(a.x-c.x)*(y+.5-c.y))/D,t=1-u-v;if(u<-.00001||v<-.00001||t<-.00001)continue;const d=u*a.depth+v*b.depth+t*c.depth,k=y*width+x;if(item.alpha<1){if(d>glassDepth[k]){glassDepth[k]=d;glassColor[k*4]=color[0]*shade;glassColor[k*4+1]=color[1]*shade;glassColor[k*4+2]=color[2]*shade;glassColor[k*4+3]=item.alpha;}continue;}if(d>=depth[k]){depth[k]=d;vergeMask[k]=['vergeTrim','vergeLip'].includes(item.kind)?1:0;pixels[k*4]=color[0]*shade;pixels[k*4+1]=color[1]*shade;pixels[k*4+2]=color[2]*shade;}}}
+         for(let x=left;x<=right;x++){const u=((b.y-c.y)*(x+.5-c.x)+(c.x-b.x)*(y+.5-c.y))/D,v=((c.y-a.y)*(x+.5-c.x)+(a.x-c.x)*(y+.5-c.y))/D,t=1-u-v;if(u<-.00001||v<-.00001||t<-.00001)continue;const d=u*a.depth+v*b.depth+t*c.depth,k=y*width+x;if(!moving&&item.alpha<1){if(d>glassDepth[k]){glassDepth[k]=d;glassColor[k*4]=color[0]*shade;glassColor[k*4+1]=color[1]*shade;glassColor[k*4+2]=color[2]*shade;glassColor[k*4+3]=item.alpha;}continue;}if(d>=depth[k]){depth[k]=d;vergeMask[k]=mask;pixels[k*4]=color[0]*shade;pixels[k*4+1]=color[1]*shade;pixels[k*4+2]=color[2]*shade;}}}
       }
     }
-    for(let k=0;k<depth.length;k++)if(glassDepth[k]>depth[k]){const a=glassColor[k*4+3];for(let c=0;c<3;c++)pixels[k*4+c]=pixels[k*4+c]*(1-a)+glassColor[k*4+c]*a;depth[k]=glassDepth[k];}
-    for(const e of edges){const a=project(e.p),b=project(e.q),steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*2)),color=rgb(e.color||COLORS[e.type]||(e.type==='panel'?'#d9e8ed':'#879ba9'));for(let i=0;i<=steps;i++){const t=i/steps,x=Math.round(a.x+(b.x-a.x)*t),y=Math.round(a.y+(b.y-a.y)*t),d=a.depth+(b.depth-a.depth)*t;if(x<0||x>=width||y<0||y>=height)continue;const k=y*width+x;if(vergeMask[k]&&['ridge','hip'].includes(e.type)&&d<=depth[k]+2)continue;if(d>=depth[k]-2){pixels[k*4]=color[0];pixels[k*4+1]=color[1];pixels[k*4+2]=color[2];}}}
-    const layer=document.createElement('canvas');layer.width=width;layer.height=height;layer.getContext('2d').putImageData(new ImageData(pixels,width,height),0,0);ctx.drawImage(layer,0,0);
+    if(!moving)for(let k=0;k<depth.length;k++)if(glassDepth[k]>depth[k]){const a=glassColor[k*4+3];for(let c=0;c<3;c++)pixels[k*4+c]=pixels[k*4+c]*(1-a)+glassColor[k*4+c]*a;depth[k]=glassDepth[k];vergeMask[k]=0;}
+    if(cfg&&!moving){
+      for(let k=width+1;k<n;k++){
+        if(depth[k]===-Infinity)continue;
+        const edge=strength&&(Math.abs(depth[k]-depth[k-1])>12||Math.abs(depth[k]-depth[k-width])>12);
+        const noise=cfg.textures&&vergeMask[k]===2?((Math.imul(k,16807)^(k>>>5))&7)-3.5:0;
+        if(!noise&&!edge)continue;
+        const gain=edge?1-.75*strength:1;
+        for(let c=0;c<3;c++)pixels[4*k+c]=pixels[4*k+c]*gain+noise;
+      }
+    }
+    if(shadow){
+      ctx.save();ctx.fillStyle=light?'#f4f4f2':'#0d1722';ctx.fillRect(0,0,w,h);
+      ctx.fillStyle=light?'#cdd1d1':'#080e15';
+      const [sx,sy,sz]=preset.sun;
+      for(const item of items){
+        if(!item.roof&&item.kind!=='trapezProfile'&&item.kind!=='wallPanel'&&item.kind!=='cladding'&&item.kind!=='wall')continue;
+        ctx.beginPath();
+        for(const p of item.poly){
+          const q=project({x:p.x-p.z*sx/sz,y:p.y-p.z*sy/sz,z:0});
+          ctx.lineTo(q.x,q.y);
+        }
+        ctx.fill();
+      }
+      ctx.restore();
+      for(let k=0;k<n;k++)if(depth[k]!==-Infinity)pixels[k*4+3]=255;
+    }
+
+    for(const e of edges){const a=project(e.p),b=project(e.q),steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*2)),color=rgb(e.color||COLORS[e.type]||(e.type==='panel'?'#d9e8ed':'#879ba9'));for(let i=0;i<=steps;i++){const t=i/steps,x=Math.round(a.x+(b.x-a.x)*t),y=Math.round(a.y+(b.y-a.y)*t),d=a.depth+(b.depth-a.depth)*t;if(x<0||x>=width||y<0||y>=height)continue;const k=y*width+x;if(vergeMask[k]===1&&['ridge','hip'].includes(e.type)&&d<=depth[k]+2)continue;if(d>=depth[k]-2){pixels[k*4]=color[0];pixels[k*4+1]=color[1];pixels[k*4+2]=color[2];pixels[k*4+3]=255;}}}
+    frame.layer.getContext('2d').putImageData(frame.image,0,0);ctx.drawImage(frame.layer,0,0);
   }
   function panelEdges3D(m,zoneId,layer='top'){
     const rows=(layer==='top'?m.cutList:m.layerCuts.filter(r=>r.layer===layer)).filter(r=>r.zoneId===zoneId),edges=[];
@@ -7732,7 +7792,7 @@ window.Wall3D={build,panelColor};
        if(window.Paint3D)scene.items=Paint3D.decorate(scene.items);scene.points=scene.items.flatMap(i=>i.poly);scene.hint=$('roofHint').textContent;sceneCache=scene;sceneKeyCache=sceneKey;sceneStats.builds++;
       }
       $('roofHint').textContent=scene.hint;Camera3D.state.yaw=angle;const project=Camera3D.project(scene.points,w,h,{fitCache:scene.fitCache??={}});
-      const moving=!!motionTimer&&!target&&scene.items.length>10000&&!window.Presentation3D?.active();
+      const moving=!!motionTimer&&!target&&scene.items.length>10000&&(!window.Presentation3D?.active()||!!Presentation3D.stats.error);
       renderScene3D(ctx,w,h,moving?motionItems(scene):scene.items,scene.edges,project,moving);
       if(!target)window.RainEdit3D?.draw(ctx,scene,project);
     }else{
