@@ -1,7 +1,7 @@
 /* Local GPU presentation renderer. Reuses exact scene polygons; no model edits or external assets. */
 (function(){
  'use strict';
- const defaults={mode:'working',light:'day',shadows:true,textures:true,outlines:35};let outlinePreview=null;
+ const defaults={mode:document.documentElement.dataset.system==='prefabrik'?'presentation':'working',light:'day',shadows:true,textures:true,outlines:18};let outlinePreview=null;
  const presets={day:{sun:[-.5,.65,.85],key:1.02,ambient:.52,warm:[1.02,1,.96]},soft:{sun:[-.3,.4,.9],key:.65,ambient:.76,warm:[1,1,1]},evening:{sun:[-.8,.4,.4],key:.9,ambient:.55,warm:[1.12,.96,.78]}};
  const canvas=document.createElement('canvas');let gl,program,depthProgram,outlineProgram,shadow,cache,lost=false,shadowKey='',initError='';
  const stats={backend:'webgl',view:'presentation',uploads:0,shadowBuilds:0};
@@ -13,6 +13,7 @@
  const rgb=hex=>[1,3,5].map(i=>parseInt((hex||'#a0a0a0').slice(i,i+2),16)/255);
  function normal(poly){const a=poly[0];for(let i=1;i<poly.length-1;i++){const b=poly[i],c=poly[i+1],n=cross([b.x-a.x,b.y-a.y,b.z-a.z],[c.x-a.x,c.y-a.y,c.z-a.z]);if(Math.hypot(...n)>1e-7)return unit(n);}return [0,0,1];}
  function material(item){
+  if(item.metalTile)return [3,.48,-1];
   if(item.soffitMaterial==='wood')return [0,.84,0];
   if(item.soffitMaterial==='plaster')return [1,.87,0];
   if(item.material==='glass'||item.alpha<1)return [4,.12,0];
@@ -47,16 +48,27 @@
  void main(){
   if(linePass>.5){gl_FragColor=vec4(base,1.0);return;}
   vec3 V=normalize(mix(viewDirection,eye-world,perspective));vec3 N=normalize(n);if(dot(N,V)<0.0)N=-N;
-  float vis=visibility(N),nd=max(dot(N,sun),0.0),rough=mat.y,metal=mat.z;
+  float vis=visibility(N),nd=max(dot(N,sun),0.0),rough=mat.y,metal=max(.0,mat.z);
   if(mat.x>4.5){float sh=(1.0-vis)*.23;vec3 c=groundColor*mix(vec3(1.0),vec3(.72,.78,.84),sh*3.0);gl_FragColor=vec4(c,1.0);return;}
   vec3 albedo=pow(base,vec3(2.2));float grain=1.0;
   if(textures>.5){float a=noise(floor(world*2.0)),b=noise(floor(world*.18));if(mat.x>.5&&mat.x<1.5)grain=.985+.03*a;if(mat.x>1.5&&mat.x<2.5)grain=.92+.10*b+.04*a;}
+  // Decorative metal tile finish in model coordinates. No quantity inputs.
+  if(textures>.5&&mat.z<-.5&&length(N.xy)>.00001){
+    vec2 axis=normalize(vec2(N.y,-N.x))*sign(N.z);
+    float a=dot(world.xy,axis)*.34148,l=fract(dot(world.xy,vec2(-axis.y,axis.x))*.0297);
+    float strength=1.0;
+    #ifdef RECEIVER_GRADIENT
+    strength=1.0-smoothstep(1.1,3.14,fwidth(a));
+    #endif
+    grain*=.85+strength*(.14*cos(a)+.11*sin(a)+.078*cos(a*2.0)-.3*max(.0,1.0-l*9.0)+.12*(l-.5));
+  }
   float sky=.5+.5*N.z;vec3 hemi=mix(vec3(.8,.77,.73),vec3(.88,.94,1.04),sky)*ambient;
   vec3 diffuse=albedo*grain*(hemi+warm*keyLight*nd*(.28+.72*vis));
   vec3 H=normalize(sun+V);float gloss=mix(180.0,8.0,rough);vec3 f0=mix(vec3(.035),albedo,metal);
   vec3 spec=f0*pow(max(dot(N,H),0.0),gloss)*(1.0-rough*.65)*keyLight*vis;
   vec3 c=diffuse+spec;
-  if(mat.x>3.5&&mat.x<4.5){float fres=.10+.60*pow(1.0-max(dot(N,V),0.0),5.0);vec3 R=reflect(-V,N);float skyLine=smoothstep(-.3,.65,R.z);vec3 env=mix(vec3(.25,.29,.28),vec3(.74,.83,.88),skyLine);float cloud=pow(max(0.0,sin(R.x*4.0+R.z*3.0)),7.0)*.12;env+=cloud;vec3 glass=mix(base*.66,env,.45+fres*.45);gl_FragColor=vec4(glass,.42+fres*.35);return;}
+  if(useShadow>.5&&mat.x<2.5)c*=1.0-.22*exp(-max(world.z,.0)*.034);
+  if(mat.x>3.5&&mat.x<4.5){float fres=.10+.60*pow(1.0-max(dot(N,V),0.0),5.0);vec3 R=reflect(-V,N);float skyLine=smoothstep(-.3,.65,R.z);vec3 env=mix(vec3(.25,.29,.28),vec3(.74,.83,.88),skyLine);float cloud=pow(max(0.0,sin(R.x*4.0+R.z*3.0)),7.0)*.12;env+=cloud;vec3 glass=mix(base*.66,env,.45+fres*.45);glass+=vec3(.07,.14,.20)*smoothstep(.0,260.0,world.z);gl_FragColor=vec4(glass,.60+fres*.35);return;}
   c=pow(max(c,vec3(0.0)),vec3(1.0/2.2));gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);
  }`;
  const depthVertex='attribute vec3 position;uniform mat4 lightMatrix;void main(){gl_Position=lightMatrix*vec4(position,1.0);}';
@@ -65,7 +77,7 @@
  const outlineVertex=`attribute vec3 start;attribute vec3 end;attribute vec2 corner;uniform mat4 camera;uniform vec2 viewport;uniform float width;varying float side;
  void main(){vec4 a=camera*vec4(start,1.0),b=camera*vec4(end,1.0);vec2 delta=(b.xy/max(b.w,.0001)-a.xy/max(a.w,.0001))*viewport;float len=length(delta);vec2 n=vec2(-delta.y,delta.x)/max(len,.0001);vec4 p=mix(a,b,corner.x);p.xy+=n*corner.y*width/viewport*p.w;p.z-=.00001*p.w;if(a.w<=0.0||b.w<=0.0||len<.01)p=vec4(2.0,2.0,2.0,1.0);side=corner.y;gl_Position=p;}`;
  const outlineFragment=`precision highp float;varying float side;uniform float strength;uniform float width;
- void main(){float aa=1.0-smoothstep(max(0.0,1.0-1.5/width),1.0,abs(side));gl_FragColor=vec4(.055,.065,.07,aa*(.25+.75*strength));}`;
+ void main(){float aa=1.0-smoothstep(max(0.0,1.0-1.5/width),1.0,abs(side));gl_FragColor=vec4(.055,.065,.07,aa*(.045+.78*strength));}`;
  function makeProgram(v,f){const p=gl.createProgram();for(const [type,src]of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s);gl.deleteShader(s);}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
  function init(){if(lost)return false;if(initError)throw Error(initError);if(program&&shadow)return true;gl=canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true});if(!gl){initError='WebGL kullanılamıyor.';throw Error(initError);}
   try{const derivatives=gl.getExtension('OES_standard_derivatives');
@@ -111,16 +123,20 @@
  }
  function bind(prog,b,depthOnly=false){gl.bindBuffer(gl.ARRAY_BUFFER,b.buffer);for(const [name,off]of [['position',0],['normal',12],['color',24],['surface',36]]){const at=gl.getAttribLocation(prog,name);if(at<0)continue;gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,3,gl.FLOAT,false,48,off);} }
  function render(ctx,w,h,items,edges,project,options={}){if(initError){stats.error=initError;return false;}const t=performance.now();try{
-  if(!project.matrix)throw Error('Ortak kamera dönüşümü bulunamadı.');if(!init())return false;const cfg=current(),preset=presets[cfg.light],data=prepare(items,edges),sun=unit(preset.sun),lm=lightMatrix(data.bounds,sun),limit=Math.min(4096,gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),...gl.getParameter(gl.MAX_VIEWPORT_DIMS)),ratio=options.exactPixels?1:Math.min(2,Math.max(1,devicePixelRatio||1)),cw=Math.round(w*ratio),ch=Math.round(h*ratio);
+  if(!project.matrix)throw Error('Ortak kamera dönüşümü bulunamadı.');if(!init())return false;const cfg=current(),preset=presets[cfg.light],data=prepare(items,edges),sun=unit(preset.sun),lm=lightMatrix(data.bounds,sun),limit=Math.min(4096,gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),...gl.getParameter(gl.MAX_VIEWPORT_DIMS)),ratio=options.exactPixels?1:options.navigating?Math.min(1,Math.sqrt(900000/(w*h))):Math.min(2,Math.max(1.5,devicePixelRatio||1)),cw=Math.round(w*ratio),ch=Math.round(h*ratio);
   if(options.exactPixels&&(w>limit||h>limit))throw Error('Bu cihaz seçilen PNG boyutunu desteklemiyor.');
   if(canvas.width!==Math.min(limit,cw)||canvas.height!==Math.min(limit,ch)){canvas.width=Math.min(limit,cw);canvas.height=Math.min(limit,ch);}gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true);
-  if(cfg.shadows&&shadowKey!==cfg.light){gl.bindFramebuffer(gl.FRAMEBUFFER,shadow.frame);gl.viewport(0,0,shadow.size,shadow.size);gl.clearColor(1,1,1,1);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(depthProgram);gl.uniformMatrix4fv(gl.getUniformLocation(depthProgram,'lightMatrix'),false,new Float32Array(lm));bind(depthProgram,data.opaque,true);gl.drawArrays(gl.TRIANGLES,0,data.opaque.count);shadowKey=cfg.light;stats.shadowBuilds++;}
+  if(cfg.shadows&&shadowKey!==cfg.light){
+   // The depth program reads positions only. Do not retain pointers to freed
+   // normals or colours when a scene changes or an export rebuilds buffers.
+   for(let i=0;i<gl.getParameter(gl.MAX_VERTEX_ATTRIBS);i++)gl.disableVertexAttribArray(i);
+   gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,shadow.frame);gl.viewport(0,0,shadow.size,shadow.size);gl.clearColor(1,1,1,1);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(depthProgram);gl.uniformMatrix4fv(gl.getUniformLocation(depthProgram,'lightMatrix'),false,new Float32Array(lm));bind(depthProgram,data.opaque,true);gl.drawArrays(gl.TRIANGLES,0,data.opaque.count);shadowKey=cfg.light;stats.shadowBuilds++;}
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);const dark=options.background==='dark'||(!options.background&&options.display?.theme==='dark'),bg=dark?[.085,.11,.14]:options.background==='white'?[1,1,1]:[.955,.956,.948];gl.clearColor(...bg,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);
   const matrix=(name,v)=>gl.uniformMatrix4fv(gl.getUniformLocation(program,name),false,new Float32Array(v)),vec=(name,v)=>gl.uniform3fv(gl.getUniformLocation(program,name),v),num=(name,v)=>gl.uniform1f(gl.getUniformLocation(program,name),v);
   matrix('camera',project.matrix);matrix('lightMatrix',lm);vec('sun',sun);vec('warm',preset.warm);vec('eye',Object.values(project.eye));const yaw=Camera3D.state.yaw*Math.PI/180,pitch=Camera3D.state.pitch*Math.PI/180;vec('viewDirection',[Math.sin(yaw)*Math.cos(pitch),Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch)]);num('perspective',project.perspective?1:0);vec('groundColor',bg);num('darkGround',dark?1:0);num('keyLight',preset.key);num('ambient',preset.ambient);num('useShadow',cfg.shadows?1:0);num('textures',cfg.textures?1:0);num('shadowSize',shadow.size);num('linePass',0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadow.texture);gl.uniform1i(gl.getUniformLocation(program,'shadowMap'),0);
   bind(program,data.ground);gl.drawArrays(gl.TRIANGLES,0,data.ground.count);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);bind(program,data.opaque);gl.drawArrays(gl.TRIANGLES,0,data.opaque.count);gl.disable(gl.POLYGON_OFFSET_FILL);
-  if(cfg.outlines>0){gl.useProgram(outlineProgram);gl.bindBuffer(gl.ARRAY_BUFFER,data.outlines.buffer);for(let i=0;i<gl.getParameter(gl.MAX_VERTEX_ATTRIBS);i++)gl.disableVertexAttribArray(i);for(const [name,size,off] of [['start',3,0],['end',3,12],['corner',2,24]]){const at=gl.getAttribLocation(outlineProgram,name);gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,size,gl.FLOAT,false,32,off);}
-   gl.uniformMatrix4fv(gl.getUniformLocation(outlineProgram,'camera'),false,new Float32Array(project.matrix));gl.uniform2f(gl.getUniformLocation(outlineProgram,'viewport'),canvas.width,canvas.height);const strength=cfg.outlines/100;gl.uniform1f(gl.getUniformLocation(outlineProgram,'strength'),strength);gl.uniform1f(gl.getUniformLocation(outlineProgram,'width'),(1+2.2*strength)*(options.lineScale||1)*canvas.width/w);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,data.outlines.count);gl.depthMask(true);gl.disable(gl.BLEND);for(let i=0;i<gl.getParameter(gl.MAX_VERTEX_ATTRIBS);i++)gl.disableVertexAttribArray(i);gl.useProgram(program);}
+  if(cfg.outlines>0&&!options.navigating){gl.useProgram(outlineProgram);gl.bindBuffer(gl.ARRAY_BUFFER,data.outlines.buffer);for(let i=0;i<gl.getParameter(gl.MAX_VERTEX_ATTRIBS);i++)gl.disableVertexAttribArray(i);for(const [name,size,off] of [['start',3,0],['end',3,12],['corner',2,24]]){const at=gl.getAttribLocation(outlineProgram,name);gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,size,gl.FLOAT,false,32,off);}
+   gl.uniformMatrix4fv(gl.getUniformLocation(outlineProgram,'camera'),false,new Float32Array(project.matrix));gl.uniform2f(gl.getUniformLocation(outlineProgram,'viewport'),canvas.width,canvas.height);const strength=cfg.outlines/100;gl.uniform1f(gl.getUniformLocation(outlineProgram,'strength'),strength);gl.uniform1f(gl.getUniformLocation(outlineProgram,'width'),(.72+2.15*strength)*(options.lineScale||1)*canvas.width/w);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,data.outlines.count);gl.depthMask(true);gl.disable(gl.BLEND);for(let i=0;i<gl.getParameter(gl.MAX_VERTEX_ATTRIBS);i++)gl.disableVertexAttribArray(i);gl.useProgram(program);}
   if(options.display?.grid){num('linePass',1);bind(program,data.grid);gl.drawArrays(gl.LINES,0,data.grid.count);num('linePass',0);}
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);bind(program,data.glass);const view=[Math.sin(yaw)*Math.cos(pitch),Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch)];for(const g of data.groups.slice().sort((a,b)=>dot(a.center,view)-dot(b.center,view)))gl.drawArrays(gl.TRIANGLES,g.start,g.count);gl.depthMask(true);gl.disable(gl.BLEND);
   ctx.drawImage(canvas,0,0,w,h);Object.assign(stats,{backend:'webgl',view:'presentation',width:canvas.width,height:canvas.height,antialias:gl.getContextAttributes().antialias,ms:performance.now()-t,error:null});return true;

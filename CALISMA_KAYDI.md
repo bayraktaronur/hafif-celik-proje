@@ -1,3 +1,6 @@
+## 5.9.251 · 17 Aralık 2026 · Prefabrik görünüm ve fare
+DEV-MOUSE251 ve DEV-VIEW251 tamamlandı. [Kontrol](tests/prefab-view-251.cjs) · [Başlat](taslaklar/odak-atolyesi/prefabrik-251.html). Plan, çatı, tavan, omega ve 3B gezinme, kayıtlı kaplama, metal kiremit görsel dokusu, veranda açısı ve gölgeli sunum güncellendi. Hızlı hareketten sonra tam görünüm yenilenir. WebGL ve yazılım çiziminde 2200 × 1400 PNG ve 54 omega kontrol edildi. Desen temsilidir. İkinci DWG ile imalat kontrolü açık, özel çizimler ve çıktılar yerelde kaldı.
+
 ## 5.9.250 · 17 Aralık 2026 · Prefabrik omega
 DEV-OMEGA60 tamamlandı. [Yerleşim, kapsam ve açık imalat kontrolleri](analizler/2026-12-17-omega60.md). Çavuşoğulları 54/54 hat ve 7/7 boy eşleşti. Metraj, Excel ve diğer prefabrik örnekleri sınandı. Sonraki adım ikinci DWG ile bölme ve yuvarlamayı doğrulamak. Özel dosyalar yerelde.
 

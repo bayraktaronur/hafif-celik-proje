@@ -25,7 +25,7 @@
   if(inlineHost){inlineHost.dataset.working=String(v.mode!=='presentation');body.querySelectorAll('input,select,button').forEach(el=>el.disabled=v.mode!=='presentation');}
   if(v.outlines>0)lastOutline=v.outlines;
   $('roofContours').setAttribute('aria-pressed',String(v.mode==='presentation'?v.outlines>0:Scene3D.state.outlines));$('roofContours').title=v.mode==='presentation'?'Kenar çizgileri · %'+v.outlines+' · Görsel ayarlardan düzenle':'Kenarları göster / gizle';
-  const error=v.mode==='presentation'?Presentation3D.stats.error:null;$('presentationStatus').textContent=error?'WebGL kullanılamıyor. Hafif sunum açık. Gölge yalnızca zeminde gösterilir.':'';controls.title=error||'Aynı kamera ve modelle çalışma / sunum karşılaştırması';controls.dataset.error=error?'true':'false';
+  const error=v.mode==='presentation'?Presentation3D.stats.error:null;$('presentationStatus').textContent=error?'Sunum yazılımla çiziliyor. Hareket durduğunda ayrıntılar ve gölgeler yenilenir.':'';controls.title=error||'Aynı kamera ve modelle çalışma / sunum karşılaştırması';controls.dataset.error=error?'true':'false';
   if(!visible&&dialog.open)dialog.close();
  }
  $('presentationOutlines').oninput=e=>{pending=Number(e.target.value);Presentation3D.previewOutline(pending);sync();if(!frame)frame=requestAnimationFrame(()=>{frame=0;RoofStudio.repaint();});};

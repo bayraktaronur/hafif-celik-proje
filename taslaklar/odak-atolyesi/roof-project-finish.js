@@ -19,8 +19,21 @@
  $('roof-panel-model').querySelector('header').after(box);
  for(const el of box.querySelectorAll('select,button'))el.style.cssText+=';min-height:44px;padding:8px;border:1px solid #66858e;border-radius:6px;background:#1e303b;color:#e6f0f2;font:inherit;max-width:100%';
  function widths(value){const m=RoofCore.MATERIALS.find(m=>m.id===$('finishMaterial').value);$('finishWidth').replaceChildren(...m.widths.map(w=>new Option(w+' cm',w)));$('finishWidth').value=String(m.widths.includes(+value)?+value:m.widths.at(-1));}
- function sync(){if(box.contains(document.activeElement))return;$('finishMaterial').value=G.opt.kaplama;widths(G.opt.trapezEn);$('finishColor').replaceChildren(...palette.map(p=>new Option(p[1],p[0])));const color=G.paint3D?.roof;if(color&&!palette.some(p=>p[0]===color.code))$('finishColor').add(new Option(colorLabel(),color.code));$('finishColor').value=color?.code||'';}
- $('finishMaterial').onchange=()=>widths(100);
+ function sync(){if(box.contains(document.activeElement))return;
+  // Imported and mixed roofs can differ from the default for new roofs.
+  const field=$('finishMaterial'),width=$('finishWidth'),zones=G.roofs||[];
+  const first=zones[0],material=first?.material||G.opt.kaplama,cm=first?.width??G.opt.trapezEn;
+  const mixed=zones.some(z=>z.material!==material||z.width!==cm);
+  field.querySelector('[data-existing]')?.remove();
+  if(mixed||!['trapez','sandvic'].includes(material)){
+    const current=new Option(mixed?'Farklı kaplama veya enler':description().split(' · ')[0],'existing');
+    current.dataset.existing='';current.disabled=true;field.add(current);field.value='existing';
+    width.replaceChildren(new Option(mixed||!cm?'—':cm+' cm',cm));width.disabled=true;
+    $('finishApply').disabled=true;
+    $('finishStatus').textContent='Mevcut kaplama korunuyor. Rengi Boyacı üzerinden değiştirebilirsiniz. Tüm çatılara uygulamak için yeni bir kaplama seçin.';
+  }else{if(width.disabled)$('finishStatus').textContent='2B, 3B, metraj ve çıktılar aynı proje bilgisini kullanır.';field.value=material;width.disabled=false;widths(cm);$('finishApply').disabled=false;}
+  $('finishColor').replaceChildren(...palette.map(p=>new Option(p[1],p[0])));const color=G.paint3D?.roof;if(color&&!palette.some(p=>p[0]===color.code))$('finishColor').add(new Option(colorLabel(),color.code));$('finishColor').value=color?.code||'';}
+ $('finishMaterial').onchange=()=>{ $('finishApply').disabled=false;$('finishWidth').disabled=false;widths(100);$('finishStatus').textContent='Uyguladığınızda tüm çatıların kaplaması ve eni güncellenir.'; };
  $('finishApply').onclick=()=>{try{const ok=apply({material:$('finishMaterial').value,width:+$('finishWidth').value,color:$('finishColor').value});$('finishStatus').textContent=ok?'Projenin tüm çatıları güncellendi. Kaydetme ve geri alma ortak proje üzerinden çalışır.':'Değişiklik uygulanamadı; önceki proje korundu.';}catch(e){$('finishStatus').textContent=e.message;}};
  new MutationObserver(sync).observe($('roofProperties'),{childList:true});
  window.RoofProjectFinish={apply,colorLabel,description,sync};sync();

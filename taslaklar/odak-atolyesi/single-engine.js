@@ -4481,10 +4481,39 @@ function drawSnapInd(){
 }
 
 // ═══ MOUSE ═══════════════════════════════════════════════════════════════
+// One wheel model for centimetre plans, the SVG inspection drawing and 3D.
+function viewWheelFactor(e){
+  const delta=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?120:1);
+  return Math.exp(-Math.max(-480,Math.min(480,delta))*.0011);
+}
+function middleFit(el,fit){
+  let down,last;
+  el.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});
+  el.addEventListener('pointerdown',e=>{
+    down=null;
+    if(e.button!==1){last=null;return;}
+    down={x:e.clientX,y:e.clientY,t:e.timeStamp};
+    el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener('pointermove',e=>{
+    if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>4)down=last=null;
+  });
+  el.addEventListener('pointercancel',()=>down=last=null);
+  el.addEventListener('pointerup',e=>{
+    if(!down||e.button!==1||e.timeStamp-down.t>360){down=last=null;return;}
+    if(last&&down.t-last.t<410&&Math.hypot(down.x-last.x,down.y-last.y)<6){last=null;fit();}
+    else last=down;
+    down=null;
+  });
+}
+middleFit(cv,()=>Studio.fit());
+cv.addEventListener('pointercancel',()=>G.panning=false);
+
+
 cv.addEventListener('mousedown',function(e){
   var r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
   if(e.button===0)G._dragPress={px:px,py:py,cm:toCm(px,py),active:false};
-  if(e.button===2||e.button===1){G.panning=true;G.panSt={x:px,y:py};G.panOrig={x:G.pan.x,y:G.pan.y};return;}
+  if(e.button===2||e.button===1){e.preventDefault();G.panning=true;G.panSt={x:px,y:py};return;}
   var sp=snapPoint(px,py);
   if(!G.drawing){var kh=hitKapiHandle(px,py);if(kh){kapiCevir(kh);return;}}
 
@@ -4611,7 +4640,7 @@ cv.addEventListener('mousemove',function(e){
     if(Math.hypot(px-G._dragPress.px,py-G._dragPress.py)<6)return;
     G._dragPress.active=true;pushH();
   }
-  if(G.panning){G.pan.x=G.panOrig.x+(px-G.panSt.x);G.pan.y=G.panOrig.y+(py-G.panSt.y);reqDraw();return;}
+  if(G.panning){if(!(e.buttons&6)){G.panning=false;return;}G.pan.x+=px-G.panSt.x;G.pan.y+=py-G.panSt.y;G.panSt={x:px,y:py};reqDraw();return;}
   var sp=snapPoint(px,py);
   var cm=toCm(px,py);G.mouseCm=cm;
   document.getElementById('infoR').textContent=Math.round(cm.x)+'cm,'+Math.round(cm.y)+'cm | Z:'+Math.round(G.zoom*100)+'%';
@@ -4712,8 +4741,8 @@ cv.addEventListener('contextmenu',function(e){
 cv.addEventListener('wheel',function(e){
   e.preventDefault();
   var r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
-  var f=e.deltaY<0?1.12:0.9,nz=Math.max(0.1,Math.min(10,G.zoom*f));
-  G.pan.x=px-(px-G.pan.x)*(nz/G.zoom);G.pan.y=py-(py-G.pan.y)*(nz/G.zoom);G.zoom=nz;draw();
+  var f=viewWheelFactor(e),nz=Math.max(0.1,Math.min(10,G.zoom*f));
+  G.pan.x=px-(px-G.pan.x)*(nz/G.zoom);G.pan.y=py-(py-G.pan.y)*(nz/G.zoom);G.zoom=nz;reqDraw();
 },{passive:false});
 
 // ═══ KLAVYE ══════════════════════════════════════════════════════════════
@@ -5669,7 +5698,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.250',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.251',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6913,7 +6942,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.250';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.251';syncUI();draw();
 })();
 
 
@@ -7591,6 +7620,7 @@ window.Wall3D={build,panelColor};
   const W=dist-Z,near=radius*.15,far=dist+radius*8;
   return [2*scale/w*dist*X+tx*W,-2*scale/h*dist*Y+ty*W,(far+near)/(far-near)*W-2*far*near/(far-near),W];};
  const o=clip({x:0,y:0,z:0});projection.matrix=[...['x','y','z'].flatMap(k=>{const p={x:0,y:0,z:0};p[k]=1;return clip(p).map((v,i)=>v-o[i]);}),...o];
+ projection.camera={c,dist,scale,perspective,ox:w/2+state.panX-offsetX*scale,oy:h/2+state.panY-offsetY*scale,ca:Math.cos(a),sa:Math.sin(a),cb:Math.cos(b),sb:Math.sin(b)};
  projection.eye={x:c.x+dist*Math.sin(a)*Math.cos(b),y:c.y+dist*Math.cos(a)*Math.cos(b),z:c.z+dist*Math.sin(b)};projection.perspective=perspective;return projection;
  }
  window.Camera3D={state,preset,reset,project};
@@ -7601,7 +7631,7 @@ window.Wall3D={build,panelColor};
  'use strict';
  const canvas=document.createElement('canvas');let gl,program,buffer,lost=false;
  let prepared=null;
- const state={theme:'light',outlines:true,grid:true},stats={backend:'uninitialized'};
+ const state={theme:'light',outlines:true,grid:false},stats={backend:'uninitialized'};
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;stats.backend='fallback';});
  canvas.addEventListener('webglcontextrestored',()=>{gl=null;lost=false;window.RoofStudio?.repaint();});
  function init(){
@@ -7631,7 +7661,7 @@ window.Wall3D={build,panelColor};
   if(!options.technical&&window.Presentation3D?.active()){
    if(Presentation3D.render(ctx,w,h,items,edges,project,{...options,display:state})){Object.assign(stats,Presentation3D.stats);return true;}
    if(!Presentation3D.stats.error)Presentation3D.stats.error='Grafik bağlantısı kesildi.';
-   if(options.exactPixels)throw Error('Sunum görüntüsü oluşturulamadı. Çalışma görünümüne geçin veya grafik desteğini kontrol edin.');
+   // The same presentation pass is also available for software PNG output.
    return false;
   }
   try{if(!init())return false;}catch(e){stats.error=e.message;return false;}
@@ -7748,7 +7778,7 @@ window.Wall3D={build,panelColor};
   const dialog=document.createElement('dialog');dialog.id='roofDialog';dialog.innerHTML=`
     <header class="roof-head"><strong>Çatı planı</strong><small>Bölümleri yerleştir · Birleşimleri kontrol et · Kaplama metrajını al</small><button id="roofUndo" title="Geri al">↶</button><button id="roofRedo" title="İleri al">↷</button><button id="roofClose">Kat planına dön ✕</button></header>
     <div class="roof-body"><aside class="roof-left"><h3>ÇATI BÖLÜMLERİ</h3><div id="roofZones"></div><button id="roofFromPlan">Plandan ana çatı</button><label>Veranda / ek çatı<select id="roofVerandaRoom"></select></label><select id="roofVerandaType"><option value="tek-parapet">Açık veranda · ana parapeti sürdür</option><option selected value="tek">Sundurma · tek eğim</option><option value="besik">Beşik çatı</option><option value="karga">Karga burun · eğim devamı</option></select><label>Ana çatı bağlantısı<select id="roofVerandaParent"></select></label><p>Türü seçip oluştur / güncelle düğmesine basın. Sundurma baş makas tarafında köşe direği / duvar üst kotundan başlar; yan saçak bağlantısında düşüm payı kullanılır. Başlangıç eğimi %5; beşikte %33. Ayarlar sağ panelde değiştirilebilir.</p><label>Veranda kirişleri<select id="roofVerandaBeam"><option value="no">Hayır</option><option value="yes">Yalnız ön kiriş · 100×100×2 mm</option><option value="all">Ön + sol + sağ kiriş · 100×100×2 mm</option></select></label><button id="roofFromVeranda">Veranda oluştur / güncelle</button><details><summary>Elle ek çatı çizimi</summary><label>Çizilecek bölüm biçimi<select id="roofNewType" aria-label="Yeni çatı türü">${Object.entries(TYPES).map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label><button id="roofDraw">＋ Bölüm çiz</button><button id="roofJoin">＋ Birleşen bölüm çiz</button><p>Çizmek için iki karşı köşeye tıklayın. Birleşen bölümler aynı grupta kesilir; ayrı sundurmalar kendi grubunda kalır.</p></details><details><summary>Fotoğraf rehberi</summary><p>Beşik / kırma ana çatı; çapraz giriş çatısı; ayrı kotta sundurma; eğimin verandaya devamı; çokgen çıkma ve parapetli gizli çatı bu bölüm sistemiyle kurulur.</p><p>Örnekler: 4, 11, 12 → alt sundurma; 5 → kırma + beşik giriş; 10, 15, 36 → çokgen çıkma; 20, 37 → parapet. Fotoğraf 30 ve 31 aynı görünümdür.</p><p>Çatı kotu, eğimi ve kaplaması fotoğraftan ölçü alınarak belirlenmez; proje ölçüsü girilir.</p></details></aside>
-    <section class="roof-center"><nav class="roof-tabs"><button data-roof-view="plan" class="active">Plan</button><button data-roof-view="3d">3B</button><button id="roofCutaway" aria-pressed="false" title="Seçili alt katmanları kademeli aç">3B kesit</button><button data-roof-view="ceiling">Tavan</button><button data-roof-view="section">Kesit</button><button data-roof-view="report">Metraj / kesim</button><span class="roof-fill"></span><button id="roofStrips" title="Seçili bölümde levha kapatma enleri">Kaplama yerleşimi</button><select id="roofLayoutLayer" aria-label="Gösterilen kaplama katmanı"><option value="top">Üst örtü</option></select><button id="roofWallDetails">Panel / H / köşe</button><button id="roofHide">Çatıyı gizle</button><select id="roofProjection" aria-label="3B izdüşüm"><option value="parallel">Paralel</option><option value="perspective">Perspektif</option></select><select id="roofViewpoint" aria-label="3B bakış yönü"><option value="iso">İzometrik</option><option value="front">Ön</option><option value="back">Arka</option><option value="left">Sol</option><option value="right">Sağ</option><option value="top">Üst</option></select><button id="roofZoomIn" aria-label="3B yakınlaştır">+</button><button id="roofZoomOut" aria-label="3B uzaklaştır">−</button><button id="roofFit">Sığdır</button><button id="roofTheme" title="3B zemin rengini değiştir">Koyu zemin</button><button id="roofContours" aria-pressed="true">Kenarlar</button><button id="roofPNG">PNG</button><button id="roofCSV">CSV</button></nav><div class="roof-stage" id="roofStage"><canvas id="roofCanvas" aria-label="Çatı çizimi"></canvas><div id="roofHint"></div><input id="roofCamera" type="range" min="0" max="359" value="35" aria-label="3B bakış açısı" hidden></div><div id="roofReport" hidden></div><div class="roof-legend">${['ridge','hip','valley','eave','verge','step'].map(k=>`<span><i style="background:${COLORS[k]}"></i>${EDGE[k]}</span>`).join('')}</div><div id="roofStats" class="roof-stats"></div></section>
+    <section class="roof-center"><nav class="roof-tabs"><button data-roof-view="plan" class="active">Plan</button><button data-roof-view="3d">3B</button><button id="roofCutaway" aria-pressed="false" title="Seçili alt katmanları kademeli aç">3B kesit</button><button data-roof-view="ceiling">Tavan</button><button data-roof-view="section">Kesit</button><button data-roof-view="report">Metraj / kesim</button><span class="roof-fill"></span><button id="roofStrips" title="Seçili bölümde levha kapatma enleri">Kaplama yerleşimi</button><select id="roofLayoutLayer" aria-label="Gösterilen kaplama katmanı"><option value="top">Üst örtü</option></select><button id="roofWallDetails">Panel / H / köşe</button><button id="roofHide">Çatıyı gizle</button><select id="roofProjection" aria-label="3B izdüşüm"><option value="parallel">Paralel</option><option value="perspective">Perspektif</option></select><select id="roofViewpoint" aria-label="3B bakış yönü"><option value="architectural">Sunum açısı</option><option value="iso">İzometrik</option><option value="front">Ön</option><option value="back">Arka</option><option value="left">Sol</option><option value="right">Sağ</option><option value="top">Üst</option></select><button id="roofZoomIn" aria-label="3B yakınlaştır">+</button><button id="roofZoomOut" aria-label="3B uzaklaştır">−</button><button id="roofFit">Sığdır</button><button id="roofTheme" title="3B zemin rengini değiştir">Koyu zemin</button><button id="roofContours" aria-pressed="true">Kenarlar</button><button id="roofPNG">PNG</button><button id="roofCSV">CSV</button></nav><div class="roof-stage" id="roofStage"><canvas id="roofCanvas" aria-label="Çatı çizimi"></canvas><div id="roofHint"></div><input id="roofCamera" type="range" min="0" max="359" value="35" aria-label="3B bakış açısı" hidden></div><div id="roofReport" hidden></div><div class="roof-legend">${['ridge','hip','valley','eave','verge','step'].map(k=>`<span><i style="background:${COLORS[k]}"></i>${EDGE[k]}</span>`).join('')}</div><div id="roofStats" class="roof-stats"></div></section>
     <aside class="roof-right" id="roofProperties"></aside></div><div id="roofNotice" role="status">Tüm ölçüler cm. Çatı geometrisi ve kaplama hesabı; taşıyıcı kesit / bağlantı hesabı içermez.</div>`;
   document.body.append(dialog);
   const tab=document.createElement('button');tab.id='roofWorkspace';tab.className='tb';tab.textContent='Çatı planı';tab.onclick=open;document.querySelector('.workspace-actions').prepend(tab);
@@ -8174,35 +8204,158 @@ window.Wall3D={build,panelColor};
     }return out;
   }
   function projected3D(m,w,h){const points=[...m.faces.flatMap(f=>f.poly.map(p=>({...p,z:C.height(f,p)}))),...planStructure().flatMap(i=>i.poly)];Camera3D.state.yaw=angle;return Camera3D.project(points,w,h);}
+  // Prefer an oblique view from the veranda, when one side is identifiable.
+  let initialCamera=true;
+  function presentationAngle(scene){
+    let x=0,y=0,n=0;
+    for(const item of scene?.items||[])if(item.kind==='post')for(const p of item.poly){x+=p.x;y+=p.y;n++;}
+    let yaw=35;
+    if(n&&G.nodes.length){
+      const xs=G.nodes.map(p=>p.x),ys=G.nodes.map(p=>p.y);
+      const dx=x/n-(Math.max(...xs)+Math.min(...xs))/2,dy=y/n-(Math.max(...ys)+Math.min(...ys))/2;
+      if(Math.max(Math.abs(dx),Math.abs(dy))>50)yaw=((Math.abs(dx)>Math.abs(dy)?(dx>0?90:270):(dy>0?0:180))+34)%360;
+    }
+    Camera3D.reset();Camera3D.state.pitch=13;Camera3D.state.yaw=angle=yaw;
+    $('roofCamera').value=angle;$('roofViewpoint').value='architectural';
+  }
   function renderScene3D(ctx,w,h,items,edges,project,moving=false){
     if(!moving&&window.Paint3D&&items!==sceneCache?.items)items=Paint3D.decorate(items);
-    if(window.Scene3D&&Scene3D.render(ctx,w,h,items,edges,project,{moving}))return;
+    if(window.Scene3D&&Scene3D.render(ctx,w,h,items,edges,project,{moving,navigating:!!motionTimer}))return;
     if(moving){
       const k=Math.min(.6,Math.sqrt(220000/(w*h)));ctx.save();ctx.scale(1/k,1/k);
       try{raster3D(ctx,w*k,h*k,items,[],p=>{const q=project(p);q.x*=k;q.y*=k;return q;},true);}finally{ctx.restore();}return;
     }
-    raster3D(ctx,w,h,items,edges,project);
+    const k=Math.max(1,Math.min(2.25,Math.sqrt(4100000/(w*h))));
+    const p=v=>{const q=project(v);q.x*=k;q.y*=k;return q;};
+    const c=project.camera;p.camera={...c,scale:c.scale*k,ox:c.ox*k,oy:c.oy*k};
+    ctx.save();ctx.scale(1/k,1/k);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    try{raster3D(ctx,w*k,h*k,items,edges,p);}finally{ctx.restore();}
   }
   // Depth-buffered triangles avoid painter-order errors at crossing roofs and parapets.
   // Two bounded buffers keep drag frames independent of the full-size view.
+  // Orthographic sun depth in centimetres. Reuse across camera changes.
+  let solarCache;
+  function solarField(items,sun){
+    if(solarCache?.items===items&&solarCache.sun===sun)return solarCache;
+    const sx=sun[0]/sun[2],sy=sun[1]/sun[2];
+    let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,ground=0;
+    const faces=items.filter(i=>!(i.alpha<1)&&i.poly.length>=3&&i.kind!=='openingMark');
+    for(const item of faces)for(const p of item.poly){
+      const x=p.x-sx*p.z,y=p.y-sy*p.z;
+      x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1);ground=Math.min(ground,p.z);
+    }
+    const res=1536,scale=(res-32)/Math.max(x1-x0,y1-y0,200),map=new Float32Array(res*res);
+    x0-=16/scale;y0-=16/scale;map.fill(-Infinity);
+    for(const item of faces){
+      const pts=item.poly.map(p=>({x:(p.x-sx*p.z-x0)*scale,y:(p.y-sy*p.z-y0)*scale,z:p.z}));
+      for(let i=2;i<pts.length;i++){
+        const a=pts[0],b=pts[i-1],c=pts[i],det=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+        if(Math.abs(det)<1e-7)continue;
+        const zx=((b.z-a.z)*(c.y-a.y)-(c.z-a.z)*(b.y-a.y))/det;
+        const zy=((b.x-a.x)*(c.z-a.z)-(c.x-a.x)*(b.z-a.z))/det;
+        const end=Math.max(a.y,b.y,c.y);
+        for(let y=Math.ceil(Math.min(a.y,b.y,c.y));y<=end;y++){
+          let lo=Infinity,hi=-Infinity;
+          for(let t=0;t<3;t++){
+            const p=t===0?a:t===1?b:c,q=t===0?b:t===1?c:a;
+            if(y<Math.min(p.y,q.y)||y>Math.max(p.y,q.y)||q.y===p.y)continue;
+            const x=p.x+(y-p.y)*(q.x-p.x)/(q.y-p.y);
+            lo=Math.min(x,lo);hi=Math.max(x,hi);
+          }
+          for(let x=Math.ceil(lo);x<=hi;x++){
+            const k=y*res+x,z=a.z+(x-a.x)*zx+(y-a.y)*zy;
+            if(z>map[k])map[k]=z;
+          }
+        }
+      }
+    }
+    return solarCache={items,sun,ground,shade(x,y,z){
+      const a=Math.round((x-sx*z-x0)*scale),b=Math.round((y-sy*z-y0)*scale);
+      if(a<6||b<6||a>=res-6||b>=res-6)return 0;
+      const k=b*res+a,d=map[k]-z;
+      const step=d>40?2:1,bias=1.6+1.8*step/scale;
+      let sum=0;
+      for(let i=-2;i<=2;i++){
+        const t=k+res*i*step;
+        for(let j=-2;j<=2;j++){
+          if(map[t+j*step]>z+bias)sum+=(3-Math.abs(i))*(3-Math.abs(j));
+        }
+      }
+      return sum/81;
+    }};
+  }
+  // Presentation pass. Invert the camera at visible pixels only. The tile repeat
+  // is a visual finish, never a cut length, pitch or new manufacturing surface.
+  function finishPixels(frame,items,width,height,camera,cfg,preset,light,strength,white){
+    const {depth,vergeMask:mask,glassDepth,glassColor}=frame,pixels=frame.image.data;
+    const {ox,oy,c,sa,ca,sb,cb,dist,scale,perspective}=camera;
+    const shadow=cfg?.shadows?solarField(items,preset.sun):null;
+    const ground=shadow?.ground||0,aa=Math.min(1,scale*3);
+    for(let y=0,k=0;y<height;y++){
+      const v=(y+.5-oy)/scale;
+      const floorDepth=(ground-c.z+v*cb)/(sb+(perspective?v*cb/dist:0));
+      const bg=white?255:light?246-10*y/height:22-8*y/height;
+      for(let x=0;x<width;x++,k++){
+        const d=depth[k],empty=d===-Infinity,glass=glassDepth[k]>d;
+        let gain=1,grain=0,r=pixels[4*k],g=pixels[4*k+1],b=pixels[4*k+2];
+        if(empty){
+          if(!cfg&&!glass)continue;
+          r=light?bg:bg-6;g=light?bg:bg+4;b=light?bg-(white?0:1):bg+16;
+        }
+        if(cfg&&(!empty||shadow&&sb>.005&&(!perspective||floorDepth<dist))){
+          const u=(x+.5-ox)/scale,f=empty?(perspective?1-floorDepth/dist:1):perspective?dist/(dist+d):1;
+          const zCam=empty?floorDepth:d*f,D=v*f*sb+zCam*cb;
+          const X=c.x+u*f*ca+D*sa,Y=c.y-u*f*sa+D*ca,Z=empty?ground:c.z-v*f*cb+zCam*sb;
+          if(shadow){
+            const occ=shadow.shade(X,Y,Z);
+            if(empty){r*=1-.225*occ;g*=1-.208*occ;b*=1-.181*occ;}
+            else if(mask[k]!==3){
+              const sunLoss=.27*occ*preset.key;
+              r*=1-sunLoss;g*=1-sunLoss*.94;b*=1-sunLoss*.81;
+              gain*=1-.105*Math.exp(-Math.max(0,Z-ground)*.036);
+            }
+          }
+          if(!empty){
+            if(cfg.textures&&mask[k]===2)grain=((Math.imul(Math.floor(X*2)+Math.floor(Y*2)*241+Math.floor(Z*2)*7817,2654435761)>>>27)-15.5)*.19;
+            if(cfg.textures&&mask[k]===3){
+              const axis=frame.tileAxis[k]*Math.PI/32767,tx=Math.cos(axis),ty=Math.sin(axis);
+              const wave=(X*tx+Y*ty)*.34148,course=(-X*ty+Y*tx)*.0297;
+              const ridge=Math.cos(wave),lip=course-Math.floor(course);
+              gain*=.93+aa*(.073*ridge+.055*Math.sin(wave)+.039*Math.cos(wave*2)-.16*Math.max(0,1-lip*9)+.06*(lip-.5));
+            }
+            if(strength&&x&&y&&(Math.abs(d-depth[k-1])>12||Math.abs(d-depth[k-width])>12))gain*=1-.6*strength;
+          }
+        }
+        if(glass){
+          const a=glassColor[k*4+3]/255,sky=Math.max(0,Math.min(1,((1-y/height)-.24)*2.2));
+          const alpha=cfg?.textures ? .68 : a;
+          r=r*gain*(1-alpha)+(cfg?.textures?75+64*sky:glassColor[k*4])*alpha;
+          g=g*gain*(1-alpha)+(cfg?.textures?101+65*sky:glassColor[k*4+1])*alpha;
+          b=b*gain*(1-alpha)+(cfg?.textures?119+68*sky:glassColor[k*4+2])*alpha;
+          depth[k]=glassDepth[k];mask[k]=0;gain=1;grain=0;
+        }
+        pixels[4*k]=r*gain+grain;pixels[4*k+1]=g*gain+grain;pixels[4*k+2]=b*gain+grain;
+      }
+    }
+  }
+
   const softwareFrames=[];
-  function raster3D(ctx,w,h,items,edges,project,moving=false){
+  function raster3D(ctx,w,h,items,edges,project,moving=false,options={}){
     const width=Math.ceil(w),height=Math.ceil(h),n=width*height;
-    const cfg=window.Presentation3D?.active()?Presentation3D.current():null;
+    const cfg=!options.technical&&window.Presentation3D?.active()?Presentation3D.current():null;
     const preset=cfg&&Presentation3D.presets[cfg.light],light=Scene3D.state.theme==='light';
     const strength=cfg?cfg.outlines/100:(Scene3D.state.outlines?1:0);
-    Object.assign(Scene3D.stats,{backend:'software',view:cfg?'presentation':'working'});
+    Object.assign(Scene3D.stats,{backend:'software',view:cfg?'presentation':'working',width,height,triangles:items.reduce((n,i)=>n+i.poly.length-2,0)});
     let frame=softwareFrames[+moving];
     if(!frame||frame.layer.width!==width||frame.layer.height!==height){
       const layer=document.createElement('canvas');layer.width=width;layer.height=height;
       const image=new ImageData(width,height);
-      frame=softwareFrames[+moving]={image,layer,words:new Uint32Array(image.data.buffer),depth:new Float64Array(n),vergeMask:new Uint8Array(n),
-        glassDepth:moving?null:new Float64Array(n),glassColor:moving?null:new Float32Array(n*4)};
+      frame=softwareFrames[+moving]={image,layer,words:new Uint32Array(image.data.buffer),depth:new Float32Array(n),vergeMask:new Uint8Array(n),tileAxis:moving?null:new Int16Array(n),
+        glassDepth:moving?null:new Float32Array(n),glassColor:moving?null:new Uint8ClampedArray(n*4)};
     }
     const {words,depth,vergeMask,glassDepth,glassColor}=frame,pixels=frame.image.data;
     depth.fill(-Infinity);glassDepth?.fill(-Infinity);vergeMask.fill(0);
-    const shadow=cfg?.shadows&&!moving;
-    words.fill(shadow?0:light?0xfff2f4f4:0xff22170d);
+    words.fill(options.background==='white'?0xffffffff:light?0xfff2f4f4:0xff22170d);
     const palette=new Map();
     function rgb(hex){
       let c=palette.get(hex);
@@ -8213,13 +8366,16 @@ window.Wall3D={build,panelColor};
     for(const item of items){
       const poly=item.poly.map(project),color=rgb(item.color);
       let shade=item.shade||1;
-      const mask=item.kind==='vergeTrim'||item.kind==='vergeLip'?1:
+      let tileAxis=0;
+      const mask=item.metalTile?3:item.kind==='vergeTrim'||item.kind==='vergeLip'?1:
         item.kind==='wallPanel'||item.kind==='cladding'||item.kind==='foundation'||item.kind==='concrete'?2:0;
       if(cfg&&poly.length>=3){
         const [p,q,r]=item.poly,dx=q.x-p.x,dy=q.y-p.y,dz=q.z-p.z,u=r.x-p.x,v=r.y-p.y,t=r.z-p.z;
         const x=dy*t-dz*v,y=dz*u-dx*t,z=dx*v-dy*u,s=preset.sun;
         const diffuse=Math.abs(x*s[0]+y*s[1]+z*s[2])/(Math.sqrt(x*x+y*y+z*z)||1);
-        shade*=.46+.49*preset.ambient+.42*preset.key*diffuse;
+        if(item.metalTile)tileAxis=Math.round(Math.atan2(-x*Math.sign(z),y*Math.sign(z))*32767/Math.PI);
+        const lit=.52+.49*preset.ambient+.34*preset.key*diffuse;
+        shade=(item.kind==='trapezProfile'?shade:.6+.4*shade)*lit;
       }
       for(let j=1;j<poly.length-1;j++){const a=poly[0],b=poly[j],c=poly[j+1],D=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y);if(Math.abs(D)<1e-6)continue;
         const x0=Math.max(0,Math.floor(Math.min(a.x,b.x,c.x))),x1=Math.min(width-1,Math.ceil(Math.max(a.x,b.x,c.x))),y0=Math.max(0,Math.floor(Math.min(a.y,b.y,c.y))),y1=Math.min(height-1,Math.ceil(Math.max(a.y,b.y,c.y)));
@@ -8239,37 +8395,11 @@ window.Wall3D={build,panelColor};
           }
           if(lo<=hi){left=Math.max(x0,Math.floor(lo)-1);right=Math.min(x1,Math.ceil(hi)+1);}
          }
-         for(let x=left;x<=right;x++){const u=((b.y-c.y)*(x+.5-c.x)+(c.x-b.x)*(y+.5-c.y))/D,v=((c.y-a.y)*(x+.5-c.x)+(a.x-c.x)*(y+.5-c.y))/D,t=1-u-v;if(u<-.00001||v<-.00001||t<-.00001)continue;const d=u*a.depth+v*b.depth+t*c.depth,k=y*width+x;if(!moving&&item.alpha<1){if(d>glassDepth[k]){glassDepth[k]=d;glassColor[k*4]=color[0]*shade;glassColor[k*4+1]=color[1]*shade;glassColor[k*4+2]=color[2]*shade;glassColor[k*4+3]=item.alpha;}continue;}if(d>=depth[k]){depth[k]=d;vergeMask[k]=mask;pixels[k*4]=color[0]*shade;pixels[k*4+1]=color[1]*shade;pixels[k*4+2]=color[2]*shade;}}}
+         for(let x=left;x<=right;x++){const u=((b.y-c.y)*(x+.5-c.x)+(c.x-b.x)*(y+.5-c.y))/D,v=((c.y-a.y)*(x+.5-c.x)+(a.x-c.x)*(y+.5-c.y))/D,t=1-u-v;if(u<-.00001||v<-.00001||t<-.00001)continue;const d=u*a.depth+v*b.depth+t*c.depth+(item.metalTile ? .35 : 0),k=y*width+x;if(!moving&&item.alpha<1){if(d>glassDepth[k]){glassDepth[k]=d;glassColor[k*4]=color[0]*shade;glassColor[k*4+1]=color[1]*shade;glassColor[k*4+2]=color[2]*shade;glassColor[k*4+3]=255*item.alpha;}continue;}if(d>=depth[k]){depth[k]=d;vergeMask[k]=mask;if(mask===3&&!moving)frame.tileAxis[k]=tileAxis;pixels[k*4]=color[0]*shade;pixels[k*4+1]=color[1]*shade;pixels[k*4+2]=color[2]*shade;}}}
       }
     }
-    if(!moving)for(let k=0;k<depth.length;k++)if(glassDepth[k]>depth[k]){const a=glassColor[k*4+3];for(let c=0;c<3;c++)pixels[k*4+c]=pixels[k*4+c]*(1-a)+glassColor[k*4+c]*a;depth[k]=glassDepth[k];vergeMask[k]=0;}
-    if(cfg&&!moving){
-      for(let k=width+1;k<n;k++){
-        if(depth[k]===-Infinity)continue;
-        const edge=strength&&(Math.abs(depth[k]-depth[k-1])>12||Math.abs(depth[k]-depth[k-width])>12);
-        const noise=cfg.textures&&vergeMask[k]===2?((Math.imul(k,16807)^(k>>>5))&7)-3.5:0;
-        if(!noise&&!edge)continue;
-        const gain=edge?1-.75*strength:1;
-        for(let c=0;c<3;c++)pixels[4*k+c]=pixels[4*k+c]*gain+noise;
-      }
-    }
-    if(shadow){
-      ctx.save();ctx.fillStyle=light?'#f4f4f2':'#0d1722';ctx.fillRect(0,0,w,h);
-      ctx.fillStyle=light?'#cdd1d1':'#080e15';
-      const [sx,sy,sz]=preset.sun;
-      for(const item of items){
-        if(!item.roof&&item.kind!=='trapezProfile'&&item.kind!=='wallPanel'&&item.kind!=='cladding'&&item.kind!=='wall')continue;
-        ctx.beginPath();
-        for(const p of item.poly){
-          const q=project({x:p.x-p.z*sx/sz,y:p.y-p.z*sy/sz,z:0});
-          ctx.lineTo(q.x,q.y);
-        }
-        ctx.fill();
-      }
-      ctx.restore();
-      for(let k=0;k<n;k++)if(depth[k]!==-Infinity)pixels[k*4+3]=255;
-    }
-
+    if(!moving)finishPixels(frame,items,width,height,project.camera||{c:{x:0,y:0,z:0},ox:0,oy:0,ca:1,sa:0,sb:0,cb:1,scale:1},project.camera?cfg:null,preset,light,strength,options.background==='white');
+    if(cfg)edges=edges.filter(e=>e.type==='panel'||e.type==='valley'||e.type==='step');
     for(const e of edges){const a=project(e.p),b=project(e.q),steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*2)),color=rgb(e.color||COLORS[e.type]||(e.type==='panel'?'#d9e8ed':'#879ba9'));for(let i=0;i<=steps;i++){const t=i/steps,x=Math.round(a.x+(b.x-a.x)*t),y=Math.round(a.y+(b.y-a.y)*t),d=a.depth+(b.depth-a.depth)*t;if(x<0||x>=width||y<0||y>=height)continue;const k=y*width+x;if(vergeMask[k]===1&&['ridge','hip'].includes(e.type)&&d<=depth[k]+2)continue;if(d>=depth[k]-2){pixels[k*4]=color[0];pixels[k*4+1]=color[1];pixels[k*4+2]=color[2];pixels[k*4+3]=255;}}}
     frame.layer.getContext('2d').putImageData(frame.image,0,0);ctx.drawImage(frame.layer,0,0);
   }
@@ -8280,7 +8410,7 @@ window.Wall3D={build,panelColor};
     }return edges;
   }
   function paint(target){
-    if(!dialog.open&&!target)return;const cv=target||$('roofCanvas'),rect=$('roofStage').getBoundingClientRect(),w=target?cv.width:Math.max(1,rect.width),h=target?cv.height:Math.max(1,rect.height),ratio=target?1:devicePixelRatio||1;if(!target){cv.width=w*ratio;cv.height=h*ratio;}
+    if(!dialog.open&&!target)return;const cv=target||$('roofCanvas'),rect=$('roofStage').getBoundingClientRect(),w=target?cv.width:Math.max(1,rect.width),h=target?cv.height:Math.max(1,rect.height),ratio=target?1:devicePixelRatio||1;if(!target){if(cv.width!==Math.floor(w*ratio))cv.width=w*ratio;if(cv.height!==Math.floor(h*ratio))cv.height=h*ratio;}
     const ctx=cv.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='#0d1722';ctx.fillRect(0,0,w,h);let m;try{m=model();}catch(e){notice(e.message,true);return;}
     if(mode==='section'){section(ctx,w,h);return;}if(mode==='report')return;
     if(mode==='ceiling'){
@@ -8298,14 +8428,19 @@ window.Wall3D={build,panelColor};
         if(z.parapet)items.push(...ParapetOptions.band(z,G.roofs,C,m.parapetLayout));
       });
       const ceiling=CeilingPanels.build();if(!hideRoof)items.push(...ceiling.surfaces);
-      if(!hideRoof)(!cutaway&&window.MountedSoffit?.roofFaces?MountedSoffit.roofFaces(m,G.roofs,C):m.faces).forEach(f=>{const z=G.roofs.find(z=>z.id===f.zoneId),view=C.roofLayerView(f,z,cutaway,!!G.opt.osb);items.push(...view.surfaces);if(!view.top)return;f=view.top;if(z.material==='trapez')items.push(...C.trapezSurfaces(f).map(item=>({...item,color:roofColor(z.id),shade:roofShade(f)*(item.profileShade||1)})));else items.push({poly:f.poly.map(p=>({...p,z:C.height(f,p)})),color:roofColor(z.id),zone:z.id,shade:roofShade(f),roof:true});});
+      if(!hideRoof)(!cutaway&&window.MountedSoffit?.roofFaces?MountedSoffit.roofFaces(m,G.roofs,C):m.faces).forEach(f=>{const z=G.roofs.find(z=>z.id===f.zoneId),view=C.roofLayerView(f,z,cutaway,!!G.opt.osb);items.push(...view.surfaces);if(!view.top)return;f=view.top;if(z.material==='trapez')items.push(...C.trapezSurfaces(f).map(item=>({...item,color:roofColor(z.id),shade:roofShade(f)*(item.profileShade||1)})));else items.push({poly:f.poly.map(p=>({...p,z:C.height(f,p)})),color:roofColor(z.id),zone:z.id,shade:roofShade(f),roof:true,metalTile:z.material==='metal'});});
       if(!hideRoof&&!cutaway){const rain=RainDrainage.mesh(m,G.roofs,C,G.rainDrainage);for(const group of [fasciaSurfaces(m),soffitSurfaces(m),trimSurfaces(m).filter(i=>!window.MountedSoffit||i.kind!=="vergeBottom"),rain.items])for(const surface of group)items.push(surface);if(rain.warnings.length)$('roofHint').textContent+=' · Dere / iniş: '+rain.warnings.join(' ');}if(cutaway&&!hideRoof)$('roofHint').textContent='3B kesit · Üst örtü → nem bariyeri / membran → OSB (yalnız seçilen katmanlar) · Kalınlıklar temsili; metraj değişmez.';
       scene=FoundationData.compose(items,[...(!hideRoof&&!cutaway&&showStrips?panelEdges3D(m,selected,$('roofLayoutLayer').value):[]),...(hideRoof||cutaway?[]:edges3D(m)),...(hideRoof?[]:ceiling.lines)],G.foundation);
 
        if(window.Paint3D)scene.items=Paint3D.decorate(scene.items);scene.points=scene.items.flatMap(i=>i.poly);scene.hint=$('roofHint').textContent;sceneCache=scene;sceneKeyCache=sceneKey;sceneStats.builds++;
       }
+      if(initialCamera&&!target&&scene.items.length){
+        initialCamera=false;
+        if(isPref()&&!G.cameraViews?.length&&window.Presentation3D?.active())presentationAngle(scene);
+        else $('roofViewpoint').value='iso';
+      }
       $('roofHint').textContent=scene.hint;Camera3D.state.yaw=angle;const project=Camera3D.project(scene.points,w,h,{fitCache:scene.fitCache??={}});
-      const moving=!!motionTimer&&!target&&scene.items.length>10000&&(!window.Presentation3D?.active()||!!Presentation3D.stats.error);
+      const moving=!!motionTimer&&!target&&(Scene3D.stats.backend==='software'||scene.items.length>10000&&(!window.Presentation3D?.active()||!!Presentation3D.stats.error));
       renderScene3D(ctx,w,h,moving?motionItems(scene):scene.items,scene.edges,project,moving);
       if(!target)window.RainEdit3D?.draw(ctx,scene,project);
     }else{
@@ -8388,13 +8523,16 @@ window.Wall3D={build,panelColor};
   }
   function setView(v){window.RoofWorkflow?.cancel();mode=v;action=null;drag=null;render();window.SingleStorey?.markRoof(v);}
   function startDraw(join){if(window.RoofWorkflow)return RoofWorkflow.start(join);if(join&&!get()){notice('Birleşeceği çatı bölümünü önce seçin.',true);return;}mode='plan';action={join:join?get().group:null,h:join?get().h:+G.opt.h||280,defaults:join?{pitch:get().pitch,material:get().material,width:get().width,packageArea:get().packageArea}:{}};render();}
-  const canvas=$('roofCanvas');canvas.addEventListener('contextmenu',e=>{if(mode==='3d')e.preventDefault();});canvas.addEventListener('pointerdown',e=>{if(mode==='3d'){drag={camera:true,pan:e.button!==0||e.shiftKey,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);e.preventDefault();return;}if(mode!=='plan')return;const p=world(e);hover=p;if(e.button===1){drag={pan:true,start:{x:e.clientX,y:e.clientY},view:{...view}};canvas.setPointerCapture(e.pointerId);e.preventDefault();return;}if(e.button!==0)return;
+  const canvas=$('roofCanvas');
+  middleFit(canvas,()=>$('roofFit').click());
+  window.addEventListener('blur',()=>{if(drag?.camera||drag?.pan){drag=null;endCameraMotion();if(dialog.open)paint();}});
+  canvas.addEventListener('contextmenu',e=>{if(mode==='3d')e.preventDefault();});canvas.addEventListener('pointerdown',e=>{if(mode==='3d'){drag={camera:true,pan:e.button!==0||e.shiftKey,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);e.preventDefault();return;}if(mode!=='plan'&&!(mode==='ceiling'&&e.button===1))return;const p=world(e);hover=p;if(e.button===1){drag={pan:true,start:{x:e.clientX,y:e.clientY}};canvas.setPointerCapture(e.pointerId);e.preventDefault();return;}if(e.button!==0)return;
     if(action){const p2={x:Math.round(p.x),y:Math.round(p.y)};if(!action.start){action.start=p2;render();return;}const a=action.start,w=Math.abs(p2.x-a.x),d=Math.abs(p2.y-a.y);if(w<10||d<10){notice('Bölüm eni ve uzunluğu en az 10 cm olmalı.',true);return;}add(make({...action.defaults,name:(action.join?'Birleşen çatı ':'Çatı ')+(G.roofs.length+1),type:$('roofNewType').value,x:Math.min(a.x,p2.x),y:Math.min(a.y,p2.y),w,d,h:action.h,group:action.join||undefined}));return;}
     const visible=model().faces.filter(f=>C.contains(f.poly,p)).sort((a,b)=>C.height(b,p)-C.height(a,p));const hit=visible.length?G.roofs.find(z=>z.id===visible[0].zoneId):[...G.roofs].reverse().find(z=>C.contains(C.footprint(z),C.untransform(z,p))); if(hit){selected=hit.id;drag=hit.attachment||hit.production?null:{zone:clone(hit),start:p};canvas.setPointerCapture(e.pointerId);render();}
-  });canvas.addEventListener('pointermove',e=>{if(drag?.camera){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(drag.pan){Camera3D.state.panX+=dx;Camera3D.state.panY+=dy;}else{angle=(angle+dx*.5+360)%360;Camera3D.state.pitch=Math.max(-89,Math.min(90,Camera3D.state.pitch+dy*.4));$('roofCamera').value=angle;}cameraPaint();return;}hover=world(e);if(drag?.pan){view.x=drag.view.x+e.clientX-drag.start.x;view.y=drag.view.y+e.clientY-drag.start.y;}if(action||drag)paint();});
+  });canvas.addEventListener('pointermove',e=>{if(drag?.camera){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(drag.pan){Camera3D.state.panX+=dx;Camera3D.state.panY+=dy;}else{angle=(angle+dx*.5+360)%360;Camera3D.state.pitch=Math.max(-89,Math.min(90,Camera3D.state.pitch+dy*.4));$('roofCamera').value=angle;}cameraPaint();return;}hover=world(e);if(drag?.pan){view.x+=e.clientX-drag.start.x;view.y+=e.clientY-drag.start.y;drag.start={x:e.clientX,y:e.clientY};}if(action||drag)paint();});
   canvas.addEventListener('pointerup',e=>{if(drag?.camera)endCameraMotion();if(drag?.zone){const p=world(e),dx=p.x-drag.start.x,dy=p.y-drag.start.y,z=drag.zone;drag=null;if(Math.hypot(dx,dy)>2/view.scale)commit(()=>{const target=G.roofs.find(r=>r.id===z.id);target.x=Math.round(z.x+dx);target.y=Math.round(z.y+dy);});}drag=null;paint();});canvas.addEventListener('pointercancel',()=>{drag=null;paint();});
-  canvas.addEventListener('wheel',e=>{if(mode==='3d'){e.preventDefault();Camera3D.state.zoom=Math.max(.15,Math.min(12,Camera3D.state.zoom*Math.exp(-e.deltaY*.001)));cameraPaint();return;}if(mode!=='plan')return;e.preventDefault();const p=world(e),old=at(p);view.scale=Math.max(.01,Math.min(8,view.scale*Math.exp(-e.deltaY*.001)));view.x=old.x-p.x*view.scale;view.y=old.y-p.y*view.scale;paint();},{passive:false});
-  dialog.querySelectorAll('[data-roof-view]').forEach(b=>b.onclick=()=>setView(b.dataset.roofView));$('roofClose').onclick=close;$('roofCutaway').onclick=()=>{cutaway=!cutaway;hideRoof=false;$('roofHide').textContent='Çatıyı gizle';$('roofCutaway').setAttribute('aria-pressed',String(cutaway));$('roofCutaway').classList.toggle('active',cutaway);setView('3d');};$('roofLayoutLayer').onchange=()=>{showStrips=true;if(mode!=='3d')mode='plan';render();};$('roofFromPlan').onclick=fromPlan;$('roofFromVeranda').onclick=fromVeranda;$('roofDraw').onclick=()=>startDraw(false);$('roofJoin').onclick=()=>startDraw(true);$('roofWallDetails').onclick=()=>{showWallDetails=!showWallDetails;setView('3d');};$('roofHide').onclick=()=>{hideRoof=!hideRoof;$('roofHide').textContent=hideRoof?'Çatıyı göster':'Çatıyı gizle';setView('3d');};$('roofProjection').onchange=e=>{Camera3D.state.projection=e.target.value;setView('3d');};$('roofViewpoint').onchange=e=>{Camera3D.preset(e.target.value);angle=Camera3D.state.yaw;$('roofCamera').value=angle;setView('3d');};$('roofZoomIn').onclick=()=>{Camera3D.state.zoom=Math.min(12,Camera3D.state.zoom*1.2);setView('3d');};$('roofZoomOut').onclick=()=>{Camera3D.state.zoom=Math.max(.15,Camera3D.state.zoom/1.2);setView('3d');};$('roofFit').onclick=()=>{if(mode==='3d'){Camera3D.reset();paint();}else fit();};$('roofStrips').onclick=()=>{showStrips=!showStrips;$('roofStrips').classList.toggle('active',showStrips);if(showStrips&&mode!=='3d')mode='plan';render();};$('roofUndo').onclick=()=>{geriAl();render();};$('roofRedo').onclick=()=>{ileriAl();render();};$('roofCamera').oninput=e=>{angle=+e.target.value;cameraPaint();};
+  canvas.addEventListener('wheel',e=>{if(mode==='3d'){e.preventDefault();const c=Camera3D.state,r=canvas.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,z=Math.max(.15,Math.min(12,c.zoom*viewWheelFactor(e)));c.panX=x-(x-c.panX)*z/c.zoom;c.panY=y-(y-c.panY)*z/c.zoom;c.zoom=z;cameraPaint();return;}if(mode!=='plan'&&mode!=='ceiling')return;e.preventDefault();const p=world(e),old=at(p);view.scale=Math.max(.01,Math.min(8,view.scale*viewWheelFactor(e)));view.x=old.x-p.x*view.scale;view.y=old.y-p.y*view.scale;paint();},{passive:false});
+  dialog.querySelectorAll('[data-roof-view]').forEach(b=>b.onclick=()=>setView(b.dataset.roofView));$('roofClose').onclick=close;$('roofCutaway').onclick=()=>{cutaway=!cutaway;hideRoof=false;$('roofHide').textContent='Çatıyı gizle';$('roofCutaway').setAttribute('aria-pressed',String(cutaway));$('roofCutaway').classList.toggle('active',cutaway);setView('3d');};$('roofLayoutLayer').onchange=()=>{showStrips=true;if(mode!=='3d')mode='plan';render();};$('roofFromPlan').onclick=fromPlan;$('roofFromVeranda').onclick=fromVeranda;$('roofDraw').onclick=()=>startDraw(false);$('roofJoin').onclick=()=>startDraw(true);$('roofWallDetails').onclick=()=>{showWallDetails=!showWallDetails;setView('3d');};$('roofHide').onclick=()=>{hideRoof=!hideRoof;$('roofHide').textContent=hideRoof?'Çatıyı göster':'Çatıyı gizle';setView('3d');};$('roofProjection').onchange=e=>{Camera3D.state.projection=e.target.value;setView('3d');};$('roofViewpoint').onchange=e=>{initialCamera=false;if(e.target.value==='architectural')presentationAngle(sceneCache);else Camera3D.preset(e.target.value);angle=Camera3D.state.yaw;$('roofCamera').value=angle;setView('3d');};$('roofZoomIn').onclick=()=>{Camera3D.state.zoom=Math.min(12,Camera3D.state.zoom*1.2);setView('3d');};$('roofZoomOut').onclick=()=>{Camera3D.state.zoom=Math.max(.15,Camera3D.state.zoom/1.2);setView('3d');};$('roofFit').onclick=()=>{if(mode==='3d'){Camera3D.reset();paint();}else fit();};$('roofStrips').onclick=()=>{showStrips=!showStrips;$('roofStrips').classList.toggle('active',showStrips);if(showStrips&&mode!=='3d')mode='plan';render();};$('roofUndo').onclick=()=>{geriAl();render();};$('roofRedo').onclick=()=>{ileriAl();render();};$('roofCamera').oninput=e=>{angle=+e.target.value;cameraPaint();};
   window.addEventListener('keydown',e=>{if(!dialog.open||document.getElementById('roofLevelDialog')?.open||document.getElementById('rainDialog')?.open||document.getElementById('presentationDialog')?.open||document.getElementById('egepenDetailsDialog')?.open)return;if(e.target.closest?.(".roof-task-tabs")&&["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.stopImmediatePropagation();if(window.RainEdit3D?.key(e)){e.preventDefault();return;}if(window.RoofWorkflow?.key(e))return;if(e.key==='Escape'){e.preventDefault();if(action||drag){action=null;drag=null;render();}else close();}if((e.ctrlKey||e.metaKey)&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();if(e.key.toLowerCase()==='y'||e.shiftKey)ileriAl();else geriAl();render();}},true);
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});new ResizeObserver(()=>paint()).observe($('roofStage'));
   function save(data,name,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
@@ -8426,12 +8564,16 @@ window.Wall3D={build,panelColor};
     const scale=Math.min(out.width/w,out.height/h),dx=(out.width-w*scale)/2,dy=(out.height-h*scale)/2,p=Camera3D.project(fit?Presentation3D.framingPoints(sceneCache.points):sceneCache.points,w,h,fit?{padding:[64,64],fill:.96}:{}),project=v=>{const q=p(v);return {...q,x:dx+q.x*scale,y:dy+q.y*scale};};
     if(p.matrix){project.matrix=p.matrix.map((v,i)=>i%4===0?v*w*scale/out.width:i%4===1?v*h*scale/out.height:v);project.eye=p.eye;project.perspective=p.perspective;}
     const ctx=out.getContext('2d');if(!ctx)throw Error('PNG tuvali oluşturulamadı.');
-    if(!Scene3D.render(ctx,out.width,out.height,sceneCache.items,[...sceneCache.edges,...(options.technical&&!hideRoof&&!cutaway&&window.RoofHatch?RoofHatch.edges(model(),G.roofs):[])],project,{exactPixels:true,background:options.background,lineScale:scale,technical:!!options.technical}))throw Error('Yüksek çözünürlüklü çıktı için 3D grafik desteği kullanılamıyor.');
+    const lines=options.technical&&!hideRoof&&!cutaway&&window.RoofHatch?[...sceneCache.edges,...RoofHatch.edges(model(),G.roofs)]:sceneCache.edges;
+    if(!Scene3D.render(ctx,out.width,out.height,sceneCache.items,lines,project,{exactPixels:true,background:options.background,lineScale:scale,technical:!!options.technical})){
+      const c=p.camera;project.camera={...c,scale:c.scale*scale,ox:c.ox*scale+dx,oy:c.oy*scale+dy};
+      raster3D(ctx,out.width,out.height,sceneCache.items,lines,project,false,options);
+    }
     let x=Infinity,y=Infinity,X=-Infinity,Y=-Infinity;for(const v of sceneCache.points){const q=project(v);x=Math.min(x,q.x);y=Math.min(y,q.y);X=Math.max(X,q.x);Y=Math.max(Y,q.y);}
     return {width:out.width,height:out.height,bounds:{x,y,X,Y},triangles:Scene3D.stats.triangles,presentation:Presentation3D.active()};
    }finally{Object.assign(Camera3D.state,camera);Object.assign(Scene3D.state,display);}
   }
-  window.RoofStudio={getCamera:()=>({...Camera3D.state,yaw:angle}),setCamera(v){Object.assign(Camera3D.state,v);angle=v.yaw;$("roofCamera").value=angle;$("roofProjection").value=v.projection;paint();},renderImage,sceneStats,verandaBase,seat,raster3D,vergeEdges,edges3D,trimSurfaces,panelEdges3D,commit,notice,world,repaint:paint,open,close,add,make,fromPlan,fromVeranda,verandaStructure,planVerandaPosts,planStructure,betopanTakeoff,fasciaSurfaces,soffitSurfaces,model,render,fit,setView,verandaMembers,billRows,summary,csv,canvasPoint:at,select(id){selected=id;render();},getSelected:()=>selected};
+  window.RoofStudio={getCamera:()=>({...Camera3D.state,yaw:angle}),setCamera(v){initialCamera=false;Object.assign(Camera3D.state,v);angle=v.yaw;$("roofCamera").value=angle;$("roofProjection").value=v.projection;paint();},renderImage,sceneStats,verandaBase,seat,raster3D,vergeEdges,edges3D,trimSurfaces,panelEdges3D,commit,notice,world,repaint:paint,open,close,add,make,fromPlan,fromVeranda,verandaStructure,planVerandaPosts,planStructure,betopanTakeoff,fasciaSurfaces,soffitSurfaces,model,render,fit,setView,verandaMembers,billRows,summary,csv,canvasPoint:at,select(id){selected=id;render();},getSelected:()=>selected};
 })();
 
 
@@ -9928,7 +10070,7 @@ window.PrefabOmega60={build,layout,settings};
  #omegaView button:hover,#omegaBill:hover,#omegaRoof:hover{border-color:#82d7b6}
  #omegaView #omegaSave{color:#0b3028;background:#91d9bc;font-weight:600}
  #omegaView .oBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,34%);gap:16px;padding:16px 20px 0}
- #omegaPlot{width:100%;height:min(53vh,570px);background:#0b1721;border-radius:9px;display:block}
+ #omegaPlot{touch-action:none;user-select:none;cursor:grab;width:100%;height:min(53vh,570px);background:#0b1721;border-radius:9px;display:block}
  #omegaView aside{max-height:min(53vh,570px);overflow:auto;display:block;background:transparent;position:static;width:auto;padding:0;border:0}
  #omegaView #omegaTotal{font-size:17px;color:#a2e3cf;font-weight:600}
  #omegaView .oRow{display:grid;align-items:center;grid-template-columns:14px 1fr 55px 82px;gap:8px;width:100%;text-align:right;border-radius:0;border:0;border-bottom:1px solid #344958;background:transparent;padding:8px}
@@ -9946,7 +10088,7 @@ window.PrefabOmega60={build,layout,settings};
  `;
  document.head.append(style);
  const dialog=document.createElement('dialog');dialog.id='omegaView';
- dialog.innerHTML=`<header><div><small>PREFABRİK　 /　 TAVAN MONTAJI</small><h2>60 mm duvar omegası</h2></div><button id="omegaClose">Kapat</button></header>
+ dialog.innerHTML=`<header><div><small>PREFABRİK　 /　 TAVAN MONTAJI</small><h2>60 mm duvar omegası</h2></div><div><button id="omegaOut" aria-label="Uzaklaştır">−</button> <button id="omegaIn" aria-label="Yakınlaştır">+</button> <button id="omegaFit">Sığdır</button> <button id="omegaClose">Kapat</button></div></header>
  <form class="oControls"><label>Yerleşim yönü<select id="omegaAxis"><option value="auto">Otomatik · çatı yönü</option><option value="y">Dikey</option><option value="x">Yatay</option></select></label>
  <label>Aralık (cm)<input type="number" id="omegaStep" step="0.01" min="10" max="200" required></label>
  <label>Tek parça sınırı (mm)<input type="number" id="omegaLimit" min="500" max="30000" required></label>
@@ -9959,12 +10101,42 @@ window.PrefabOmega60={build,layout,settings};
  <p>Varsayılan 5000 mm sınırı ve 10 mm yuvarlama örnek imalata dayanır. Tam 5 mm farkta kısa boy seçilir. Bölme ve oturma yerlerini üretim öncesinde doğrulayın. Duvar üstündeki 2500 mm stoklar ayrıca sayılır.</p></details>`;
  document.body.append(dialog);
  let plan,chosen=null;
+ const plot=by('omegaPlot');
+ let homeBox,plotPan;
+ function position(box){plot.setAttribute('viewBox',box.join(' '))}
+ function resetPlot(){if(homeBox)position(homeBox)}
+ function zoomPlot(factor,e){
+   const b=plot.viewBox.baseVal,ctm=plot.getScreenCTM();
+   if(!homeBox||!ctm||!b.width)return;
+   const q=e?new DOMPoint(e.clientX,e.clientY).matrixTransform(ctm.inverse()):{x:b.x+b.width/2,y:b.y+b.height/2};
+   const r=homeBox[2]/b.width/Math.min(32,Math.max(.15,homeBox[2]/b.width*factor));
+   position([q.x+(b.x-q.x)*r,q.y+(b.y-q.y)*r,b.width*r,b.height*r]);
+ }
+ by('omegaFit').onclick=resetPlot;
+ by('omegaIn').onclick=()=>zoomPlot(1.25);
+ by('omegaOut').onclick=()=>zoomPlot(.8);
+ middleFit(plot,resetPlot);
+ plot.addEventListener('wheel',e=>{e.preventDefault();zoomPlot(viewWheelFactor(e),e)},{passive:false});
+ plot.onpointerdown=e=>{
+   if(e.button>1||!homeBox)return;
+   e.preventDefault();plot.setPointerCapture(e.pointerId);plot.style.cursor='grabbing';plotPan=e;
+ };
+ plot.onpointermove=e=>{
+   if(!plotPan||e.pointerId!==plotPan.pointerId)return;
+   const b=plot.viewBox.baseVal,s=plot.getScreenCTM().a;
+   position([b.x-(e.clientX-plotPan.clientX)/s,b.y-(e.clientY-plotPan.clientY)/s,b.width,b.height]);plotPan=e;
+ };
+ function stopPlotPan(){plotPan=null;plot.style.cursor='grab'}
+ plot.onpointerup=plot.onpointercancel=plot.onlostpointercapture=dialog.onclose=stopPlotPan;
+ window.addEventListener('blur',stopPlotPan);
+
+
  const palette=['#ff9d70','#64d7c4','#cea0fa','#9fd373','#f2cc6d','#7cbaf5','#fa92b2','#8fe3fa'];
  function draw(){
   const {parts,rows}=plan,lines=G.segs.map(s=>[getNode(s.n1),getNode(s.n2),s]).filter(([a,b])=>a&&b),points=lines.flatMap(([a,b])=>[a,b]);
   if(!points.length){by('omegaPlot').replaceChildren();return}
   const X=points.map(p=>p.x),Y=points.map(p=>p.y),left=Math.min(...X),top=Math.min(...Y),w=Math.max(...X)-left,h=Math.max(...Y)-top,pad=Math.max(w,h)*.05+10;
-  by('omegaPlot').setAttribute('viewBox',[left-pad,top-pad,w+2*pad,h+2*pad].join(' '));
+  if(!homeBox){homeBox=[left-pad,top-pad,w+2*pad,h+2*pad];resetPlot();}
   const L=(p,q,col,k,alpha,title='')=>'<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="'+col+'" stroke-width="'+k+'" opacity="'+alpha+'"><title>'+esc(title)+'</title></line>';
   let html=lines.map(([a,b,s])=>L(a,b,s.tip==='veranda'?'#678291':'#b0c4d0',s.tip==='veranda'?10:s.k,.75)).join('');
   rows.forEach(({mm,parts},i)=>{const active=chosen===null||chosen===mm;
@@ -9989,7 +10161,7 @@ window.PrefabOmega60={build,layout,settings};
   by('omegaNotice').textContent=[...notes,...(parts.some(p=>p.split)?['Ara akslarda bölünen parçaların mesnetlerini kontrol edin.']:[]),...(!parts.length?['Bu aralıkta yerleşim çıkmadı. Kapalı alanları ve hat yönünü kontrol edin.']:[])].join(' ');
   draw();
  }
- function open(mm){show();if(typeof mm==="number"){chosen=mm;draw()}dialog.showModal()}
+ function open(mm){homeBox=null;show();if(typeof mm==="number"){chosen=mm;draw()}dialog.showModal()}
  by('omegaRows').onclick=e=>{const b=e.target.closest('button');if(!b)return;chosen=+b.dataset.mm===chosen?null:+b.dataset.mm;draw()};
  by('omegaClose').onclick=()=>dialog.close();
  by('omegaReset').onclick=()=>{by('omegaStep').value=60;by('omegaLimit').value=5000;by('omegaAxis').value='auto';by('omegaExact').value='round';by('omegaNotice').textContent='Varsayılanları kaydetmek için Projeye uygula düğmesine basın.'};
