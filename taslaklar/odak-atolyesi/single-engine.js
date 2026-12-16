@@ -709,8 +709,9 @@ PlanLibraryCore.install(FurnitureCatalog);
       if(!finite(e.en,1,5000)||!finite(e.yuk,1,5000)||!finite(e.t,0,1))fail('Açıklık ölçüsü veya konumu geçersiz: '+e.id);
       if(e.ad!==undefined&&typeof e.ad!=='string')fail('Açıklık adı metin olmalı.');
     }
+    d.fixtures=d.fixtures.filter(f=>!['wallwc','wc','basin','vanity'].includes(f.kind));
     for(const f of d.fixtures){
-      if(!['wallwc','wc','basin','vanity','shower','washer','hob','sink','fridge',...Object.keys(furniture.items)].includes(f.kind)||!finite(f.x,-1e7,1e7)||!finite(f.y,-1e7,1e7)||!finite(f.w,1,500)||!finite(f.d,1,500)||!finite(f.angle,0,359)||typeof f.mirror!=='boolean')fail('Vitrifiye ölçüsü veya konumu geçersiz.');
+      if(!['shower','washer','hob','sink','fridge',...Object.keys(furniture.items)].includes(f.kind)||!finite(f.x,-1e7,1e7)||!finite(f.y,-1e7,1e7)||!finite(f.w,1,500)||!finite(f.d,1,500)||!finite(f.angle,0,359)||typeof f.mirror!=='boolean')fail('Vitrifiye ölçüsü veya konumu geçersiz.');
     }
     for(const f of d.fixtures)if(f.locked!==undefined&&typeof f.locked!=='boolean')fail('Tefriş kilidi geçersiz.');
     for(const c of d.counters){
@@ -5648,7 +5649,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.247',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.248',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6892,7 +6893,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.247';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.248';syncUI();draw();
 })();
 
 
@@ -7197,8 +7198,8 @@ window.OpeningCatalog=(function(){
 /* Free-standing sanitary fixtures: centimetres, independent of panel snapping. */
 (function(){
  'use strict';
- const names={wallwc:'Gömme klozet',wc:'Takım klozet',basin:'Ayaklı lavabo',vanity:'Dolaplı lavabo',shower:'Duş kabini',washer:'Çamaşır makinesi',hob:'Ocak',sink:'Mutfak evyesi',fridge:'Buzdolabı',...Object.fromEntries(Object.entries(FurnitureCatalog.items).map(([k,v])=>[k,v.name]))};
- const standard={basin:{w:44.52,d:38.97},wallwc:{w:36.07,d:57.61},wc:{w:36.07,d:65.98},washer:{w:60,d:60},hob:{w:60,d:50},sink:{w:46,d:46},fridge:{w:75,d:70}};
+ const names={shower:'Duş kabini',washer:'Çamaşır makinesi',hob:'Ocak',sink:'Mutfak evyesi',fridge:'Buzdolabı',...Object.fromEntries(Object.entries(FurnitureCatalog.items).map(([k,v])=>[k,v.name]))};
+ const standard={washer:{w:60,d:60},hob:{w:60,d:50},sink:{w:46,d:46},fridge:{w:75,d:70}};
  const $=id=>document.getElementById(id);let draft=null,ghost=null,moving=null,step=1,handles=[],alignment=true,guides=[];
  G.fixtures=G.fixtures||[];
  const button=document.createElement('button');button.className='t';button.id='t-fixture';button.textContent='♧ Vitrifiye ekle';button.onclick=open;document.querySelector('.tool-group').append(button);
@@ -7206,7 +7207,7 @@ window.OpeningCatalog=(function(){
  dialog.innerHTML='<form method="dialog"><h3>Vitrifiye ekle</h3><label>Ürün<select id="fixtureKind"></select></label><label>Ölçü seçimi<select id="fixturePreset"></select></label><div id="fixturePreview" style="height:130px;text-align:center"></div><label>En (cm)<input id="fixtureWidth" type="number" min="1" max="500" step="0.1" required></label><label>Derinlik (cm)<input id="fixtureDepth" type="number" min="1" max="500" step="0.1" required></label><p id="fixtureSizeHelp" style="font-size:12px">Ürünün gerçek dış ölçülerini girin.</p><label>Yerleştirme<select id="fixtureSnap"><option value="1">1 cm yakalama</option><option value="0">Serbest</option></select></label><p>R: 90° döndür · M: aynala · Esc: iptal</p><button type="submit" class="sib">Yerleştir</button><button type="button" class="sib" id="fixtureCancel">İptal</button></form>';
  document.body.append(dialog);dialog.querySelectorAll('input,select').forEach(el=>el.style.cssText='display:block;width:100%;margin:6px 0 12px;padding:9px;background:#101b29;color:#d6e6ef;border:1px solid #40566b;border-radius:5px');
  $('fixtureKind').innerHTML=Object.entries(names).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('');
- function presets(){const kind=$('fixtureKind').value,fixed=standard[kind];['fixturePreset','fixtureWidth','fixtureDepth'].forEach(id=>{$(id).parentElement.hidden=!!fixed;$(id).disabled=!!fixed;});$('fixtureSizeHelp').hidden=!!fixed;const options=FurnitureCatalog.items[kind]?FurnitureCatalog.items[kind].sizes.map(s=>s.join('/')):kind==='shower'?['70/70','80/80','90/90','80/100','90/100','80/110']:kind==='vanity'?['50/','60/','70/','80/']:[];$('fixturePreset').innerHTML=options.map(v=>'<option value="'+v+'">'+v.replace('/', ' × ')+' cm</option>').join('')+'<option value="">Özel ölçü</option>';dimensions();}
+ function presets(){const kind=$('fixtureKind').value,fixed=standard[kind];['fixturePreset','fixtureWidth','fixtureDepth'].forEach(id=>{$(id).parentElement.hidden=!!fixed;$(id).disabled=!!fixed;});$('fixtureSizeHelp').hidden=!!fixed;const options=FurnitureCatalog.items[kind]?FurnitureCatalog.items[kind].sizes.map(s=>s.join('/')):kind==='shower'?['70/70','80/80','90/90','80/100','90/100','80/110']:[];$('fixturePreset').innerHTML=options.map(v=>'<option value="'+v+'">'+v.replace('/', ' × ')+' cm</option>').join('')+'<option value="">Özel ölçü</option>';dimensions();}
  function dimensions(){const fixed=standard[$('fixtureKind').value];const [w,d]=fixed?[fixed.w,fixed.d]:($('fixturePreset').value||'').split('/');$('fixtureWidth').value=w||'';$('fixtureDepth').value=d||'';preview();}
  function preview(){const w=+$('fixtureWidth').value,d=+$('fixtureDepth').value;$('fixturePreview').innerHTML=w&&d?'<canvas width="180" height="130"></canvas>':'<p>Önizleme için en ve derinliği girin.</p>';if(w&&d){const c=$('fixturePreview').firstChild;symbol(c.getContext('2d'),{kind:$('fixtureKind').value,w,d,angle:0,mirror:false},90,65,Math.min(110/w,110/d),'#c5d6e6');}}
  const alignLabel=document.createElement('label');alignLabel.innerHTML='<input id="fixturePlaceAlign" type="checkbox" checked style="width:auto"> Kenar / merkez hizalama';dialog.querySelector('form').insertBefore(alignLabel,dialog.querySelector('button[type=submit]'));$('fixturePlaceAlign').onchange=e=>{alignment=e.target.checked;};
@@ -7227,23 +7228,6 @@ window.OpeningCatalog=(function(){
    // Keep the label readable through rotation and mirroring; no dimension labels.
    c.save();c.translate(w/2,d/2-2);c.scale(f.mirror?-1:1,1);c.rotate(-f.angle*Math.PI/180);
    c.fillStyle=color;c.font='bold 12px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('Ç.M',0,0);c.restore();
- }
- else if(f.kind==='vanity'){rect(0,0,w,d);ellipse(w/2,d*.54,Math.min(w*.38,d*.42),d*.43);ellipse(w/2,d*.57,Math.min(w*.33,d*.37),d*.35);ellipse(w/2,d*.25,1.5,1.5);ellipse(w/2,d*.48,2,2);}
- else if(f.kind==='basin'){
-   // Tapered back, rounded bowl and curved inner lip from the supplied plan.
-   c.beginPath();c.moveTo(w*.025,0);c.lineTo(w*.975,0);
-   c.bezierCurveTo(w*.985,d*.17,w,d*.34,w,d*.53);
-   c.bezierCurveTo(w,d*.84,w*.79,d,w*.5,d);
-   c.bezierCurveTo(w*.21,d,0,d*.84,0,d*.53);
-   c.bezierCurveTo(0,d*.34,w*.015,d*.17,w*.025,0);c.closePath();c.fill();c.stroke();
-   c.beginPath();c.moveTo(w*.09,d*.33);c.bezierCurveTo(w*.13,d*.22,w*.87,d*.22,w*.91,d*.33);c.stroke();
-   ellipse(w/2,d*.12,1.3,1.3);ellipse(w/2,d*.4,2.9,2.9);ellipse(w/2,d*.4,2,2);
- }else {
-   const radius=w/2,front=d-radius,back=f.kind==='wc'?d*.27:0;
-   c.beginPath();c.moveTo(0,back);c.lineTo(0,front);c.arc(w/2,front,radius,Math.PI,0,true);c.lineTo(w,back);c.closePath();c.fill();c.stroke();
-   if(f.kind==='wc'){
-     c.fillRect(0,0,w,back);rect(0,0,w,back);c.beginPath();c.moveTo(0,back-4);c.quadraticCurveTo(0,back-1.5,3,back-1.5);c.lineTo(w-3,back-1.5);c.quadraticCurveTo(w,back-1.5,w,back-4);c.stroke();ellipse(w/2,back*.45,1.7,1.7);
-   }else line(0,1.3,w,1.3);
  }
  c.restore();}
  function local(f,p){const a=-f.angle*Math.PI/180,dx=p.x-f.x,dy=p.y-f.y;return {x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)};}

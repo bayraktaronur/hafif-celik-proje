@@ -1,3 +1,6 @@
+## 5.9.248 · 16 Aralık 2026 · Donatılar
+İki lavabo ve iki klozet tipi kaldırıldı. Eski kayıtlarda yükleme sırasında elenir. Ana programda ve SP264 kopyasında duş, evye ve mahal adları korundu. PDF ve 44 malzeme satırı doğrulandı. Sonraki iş imalat farklarının incelenmesi.
+
 ## 5.9.247 · 16 Aralık 2026 · Prefabrik ızgara ve aks takibi
 F7 görsel ızgarayı yakalamadan ayrı değiştirir. 62,75 ve 125,5 cm modülleri, dört panelde vurgu, yakınlığa göre seyrelme, çizimde yerel eksen ve en yakın kesin hizalar. Ana program, Berat V6, %11, %31, %120 ve iki yönde panel adımı kontrol edildi.
 
