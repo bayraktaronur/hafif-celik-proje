@@ -1,3 +1,6 @@
+## 5.9.229 · 16 Aralık 2026 · Prefabrik
+Büyük çatılarda 3D yüzeyler sırayla ekleniyor. prefabrik-229.html tests/panel-menu.cjs F5 ve Ctrl+F5 geçti. 11 bölümlü V6 beton ve çatı görünümü Edge ile açıldı. V6-01 açık kontrol: kademe birleşimleri, ortak makas aksları ve tahliye. Yerel outputs/Berat-Spor-Tesisi-v6.json SHA256 6B346CC6E87F9BBD8B194D30994E6B46007C88ACCE1021DAF693A7C29BBE42DD. Müşteri dosyası depoya eklenmedi.
+
 
 ## JUNCTION-226 · 8 Aralık 2026 · 226
 
