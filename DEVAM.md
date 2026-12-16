@@ -1,3 +1,6 @@
+## 5.9.236 · 16 Aralık 2026 · Prefabrik
+Zemin kat çiziminde her karede tüm tuval temizlenir ve gerçek piksel ölçeği geri yüklenir. Grafik bağlamı geri geldiğinde plan yenilenir. Berat V6 üzerinde ölçek sıfırlama ve kaydırma testi %100, 125, 150 ve 200 ile geçti. Yavru çatı testi geçti. Opera oturumunda ilk sıfırlamayı neyin tetiklediği doğrulanmadı.
+
 ## 5.9.235 · 16 Aralık 2026 · Prefabrik
 WebGL yokken hafif sunum, zemin, ışık, doku, kenar ve zemine gölge eklendi. Kamera hareketinde düşük çözünürlük ve tampon tekrar kullanımı etkin. Edge WebGL kapalı Berat üç bölüm testi, ayar değişimleri, kademeli çatı ve yavru çatı zinciri geçti. Yüksek çözünürlüklü 3B çıktı halen WebGL gerektirir.
 
