@@ -1,3 +1,6 @@
+## 5.9.244 · 16 Aralık 2026 · Cephe ölçü düzeni
+İki kanat arasındaki çıkma ve bitişik cepheler ortak ölçü sıraları kullanır. Parçalar ilk sırada, bölüm toplamları ikinci sırada. %31 görünümde 29 parça, sürükleme ve A3 kontrol edildi.
+
 ## 5.9.243 · 16 Aralık 2026 · Ölçü çizgileri
 Plan ve paftada otomatik ölçü yardımcı çizgileri ilk sıradan duvara doğru en fazla 12 piksel uzar. Girintide yatay ve düşey hizalama, fare bırakma ve A3 kontrol edildi.
 

@@ -3772,7 +3772,8 @@ function _dimLine(ax,ay,ux,uy,sx,sy,d0,d1,offPx,wallPx,txt,col,strong){
   var len=Math.hypot(q1.x-q0.x,q1.y-q0.y);if(len<3)return;
   if(TH.clientSheet&&len<36&&strong)return; // keep short return details on technical sheets
   if(ctx.nativeDimension){ctx.nativeDimension({p0,p1,q0,q1,wallPx,txt,sx,sy});return;}
-  if(TH.axisSheet)txt=String(txt).replace('.',',');
+  const styled=TH.axisSheet||(_dimRow?.meta?.architectural && !TH.export);
+  if(styled)txt=String(txt).replace('.',',');
 
   var accent=col&&col!==DIM.txt; // kapı/pencere/seçili
   ctx.save();ctx.lineCap='round';
@@ -3793,20 +3794,24 @@ function _dimLine(ax,ay,ux,uy,sx,sy,d0,d1,offPx,wallPx,txt,col,strong){
   // Yazı
   var ang=Math.atan2(uy,ux);if(ang>Math.PI/2+1e-6||ang<=-Math.PI/2+1e-6)ang+=Math.PI;
   var fs=Math.round(Math.max(10,Math.min(13,11*Math.sqrt(G.zoom))));
+  if(styled&&!TH.export){
+    fs=strong?12:11;
+    fs=Math.min(fs,Math.max(9,(len-5)/(txt.length*.57)));
+  }
   if(TH.axisSheet&&!strong)fs=Math.min(10,Math.max(7.5,(len-4)/(txt.length*.56)));
   ctx.font=(strong?'600 ':'500 ')+fs+'px '+FF;
   try{ctx.fontVariantNumeric='tabular-nums';}catch(_){}
   var tw=ctx.measureText(txt).width;
   if(len<10&&!_dimUc){ctx.restore();return;}
   var fits=tw+8<=len;
-  var lift=TH.clientSheet?fs*.5+2:fits?fs*0.5+3:fs*1.5+4; // sığmazsa bir sıra dışarı
+  var lift=TH.clientSheet||styled&&fits?fs*.5+2:fits?fs*0.5+3:fs*1.5+4; // sığmazsa bir sıra dışarı
   var mx=(q0.x+q1.x)/2+sx*lift,my=(q0.y+q1.y)/2+sy*lift;
   if(TH.clientSheet&&strong&&Math.abs(uy)>.999&&offPx>25&&len>80)my+=Math.min(21,Math.max(0,(len-tw)/2-3));
   if(!fits&&_dimUc){ // uçtaki küçük parça (köşe payı 5/10): yazıyı ölçü çizgisinin dışına, uca doğru al
     lift=fs*0.5+3;var sh=(len/2+tw/2+6)*_dimUc;
     mx=(q0.x+q1.x)/2+sx*lift+ux*sh;my=(q0.y+q1.y)/2+sy*lift+uy*sh;
   }
-  if(_dimRow&&G._dimHits)G._dimHits.push({segId:_dimRow.meta.segId,row:_dimRow.row,side:_dimRow.meta.side,
+  if(_dimRow&&!_dimRow.summary&&G._dimHits)G._dimHits.push({segId:_dimRow.meta.segId,row:_dimRow.row,side:_dimRow.meta.side,
     sx:sx,sy:sy,shift:offPx-(_dimRow.meta.baseOff??offPx),off:offPx,q0:q0,q1:q1,tx:mx,ty:my,tw:tw});
   ctx.translate(mx,my);ctx.rotate(ang);
   ctx.textAlign='center';ctx.textBaseline='middle';
@@ -3902,7 +3907,29 @@ function sheetElevations(A,rangesOnly=false){
     }
     if(range.every((d,i)=>!i||d>range[i-1]))ranges.set(r,range);
   }
-  if(rangesOnly)return {rows,covered,ranges};
+  const layout=new Map(),bays=[];
+  // Only connect a projection to its own flanking runs. Leave unrelated
+  // walls and manually positioned dimension strings where they are.
+  function projectBay(g,bay){
+    const i=g.indexOf(bay[0]),band=g.slice(i-1,i+bay.length+1);
+    const {v,sign}=bay[0];
+    if(band.some((e,k)=>!ranges.has(e.r)||e.r.owner.dimSide&&e.r.owner.dimSide!==sign*(v?-e.r.uy:e.r.ux)*(e.r.items[0].rev?-1:1)
+        ||k&&!eq(e.ticks[0],band[k-1].ticks.at(-1))))return false;
+    const front=Math.max(...band.map(e=>e.depth)),s=sc();
+    const pad=TH.axisSheet?17:26;
+    const manual=band.filter(e=>e.r.owner.dimOff!=null);
+    const rowsAt=manual.map(e=>{
+      const o=e.r.owner,side=o.dimSide||dimAutoSide(o,[]);
+      const base=dimBase(o,side,G.elemanlar.filter(el=>el.segId===o.id),o.k*s/2);
+      return (e.depth-front-o.k/2)*s+Math.max(o.k*s/2+10,base+o.dimOff*s);
+    });
+    const anchor=rowsAt.find(p=>p>=14&&rowsAt.filter(q=>Math.abs(p-q)<1).length>=2)??pad;
+    const group={v,sign,front,anchor,start:bay[0].ticks[0],end:bay.at(-1).ticks.at(-1),positions:[],count:bay.length};
+    if(group.end<=group.start)return false;
+    for(const e of band)layout.set(e.r,{group,part:bay.includes(e),offset:(front-e.depth+e.r.owner.k/2)*s+anchor});
+    bays.push(group);
+    return true;
+  }
   function next(e){
     const id=e.ids[1],turn=other(e,id);
     if(!turn||turn.v===e.v)return;
@@ -3912,6 +3939,7 @@ function sheetElevations(A,rangesOnly=false){
   const follow=new Map(),incoming=new Set();
   for(const a of edges){const b=next(a);if(b){follow.set(a,b);incoming.add(b);}}
   function add(group){
+    if(rangesOnly)return;
     const {v,sign}=group[0],front=Math.max(...group.map(e=>e.depth));
     if(group.some(e=>dimGizli(e.r.owner,'toplam')||dimGizli(e.r.owner,'zincir')||e.r.owner.dimOff||e.r.owner.dimSide))return;
     const refs=[],witness=[];
@@ -3945,7 +3973,7 @@ function sheetElevations(A,rangesOnly=false){
       const middle=g.slice(i+1,j);
       if(middle.every(e=>e.depth>g[i].depth+.01)&&(!bay||middle.length<bay.length))bay=middle;
     }
-    if(bay)add(bay);
+    if(bay){if(ctx.nativeDimension||!projectBay(g,bay))add(bay);}
     else {
       // End a wing at a deep setback, avoiding witness lines across other bays.
       const part=[];
@@ -3960,7 +3988,7 @@ function sheetElevations(A,rangesOnly=false){
       if(part.length>1&&part.length===g.length)add(part);
     }
   }
-  return {rows,covered,ranges};
+  return {rows,covered,ranges,layout,bays};
 }
 function drawSheetElevation(row){
   const {v,sign,front,refs,witness,detail,foot}=row;
@@ -4020,6 +4048,8 @@ function drawDimsPanel(){
     var it0=r.items[0],sgn=it0.rev?-1:1;
     var sx=nx*side*sgn,sy=ny*side*sgn,wallPx=o.k*s/2;
     var off1=Math.max(wallPx+10,dimBase(o,side,els.filter(function(e){return e.segId===o.id;}),wallPx)+(o.dimOff||0)*s);
+    const placement=elevations?.layout.get(r);
+    if(placement&&o.dimOff==null)off1=placement.offset;
     var dimSel=G.seciliTip==='dim'&&G.secili&&G.secili.id===o.id;
     var baseCol=isSegSel(o.id)?'#58a6ff':DIM.txt;
     var axis=elevations?.ranges.get(r)||(TH.axisSheet?sheetAxisChain(r,A):null),limits=axis||pfDimensionRange(r,A),C0=limits[0],C1=limits[limits.length-1],aks=G.olcuModu==='aks',pts;
@@ -4033,7 +4063,7 @@ function drawDimsPanel(){
       if(Math.abs(lastB-pts[pts.length-1])>0.3)pts.push(lastB);
       if(Math.abs(C1-pts[pts.length-1])>0.3)pts.push(C1);
     }
-    var meta={segId:o.id,side:side,sx:sx,sy:sy,wallPx:wallPx,baseOff:off1};
+    var meta={segId:o.id,architectural:faceDims,side:side,sx:sx,sy:sy,wallPx:wallPx,baseOff:off1};
     var zincirVar=planVisible('chains')&&pts.length>2&&!dimGizli(o,'zincir');
     if(zincirVar){
       _dimRow={row:'zincir',meta:meta,off:off1};
@@ -4063,6 +4093,7 @@ function drawDimsPanel(){
     }
     if(!dimGizli(o,'toplam')){
       var offT=off1+(zincirVar?22:0)+(archChain?22:0);
+      if(placement?.part)placement.group.positions.push(offT-placement.offset+placement.group.anchor);
       if(TH.clientSheet&&!archChain&&Math.abs(r.uy)>.999){
         // Align the return with an actual tick instead of bisecting a neighbouring label.
         const cross=A.runs.find(q=>q.dis&&Math.abs(q.ux)>.999&&q.nodes.length>3&&
@@ -4073,10 +4104,19 @@ function drawDimsPanel(){
         }
       }
       _dimRow={row:'toplam',meta:meta,off:offT};
-      _dimLine(a.x,a.y,r.ux,r.uy,sx,sy,C0,C1,offT,wallPx,fmtCm(C1-C0),dimSel&&G.seciliDimRow==='toplam'?'#58a6ff':baseCol,true);
+      _dimLine(a.x,a.y,r.ux,r.uy,sx,sy,C0,C1,offT,wallPx,fmtCm(C1-C0),dimSel&&G.seciliDimRow==='toplam'?'#58a6ff':baseCol,!placement?.part);
     }
     _dimRow=null;
   });
+  // Keep the subtotal outside the furthest visible component row.
+  for(const group of elevations?.bays||[]){
+    const {v,sign,front,start,end,positions}=group;
+    if(positions.length!==group.count)continue;
+    const k=Math.max(group.anchor,...positions),a=front*sign;
+    _dimRow={meta:{architectural:true,baseOff:k},summary:true};
+    _dimLine(v?a:0,v?0:a,v?0:1,v?1:0,v?sign:0,v?0:sign,start,end,k+22,0,fmtCm(end-start),DIM.txt,true);
+    _dimRow=null;
+  }
   // veranda sınırları: evin köşe direğinin bittiği yerden (duvarın dış yüzünden) ölçülür
   function verUcPay(nid,sg){
     var m=0;G.segs.forEach(function(o){if(o.tip==='veranda'||o===sg||(o.n1!==nid&&o.n2!==nid))return;if(!isParallel(o,sg))m=Math.max(m,o.k/2);});return m;
@@ -5500,7 +5540,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.243',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.244',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6701,7 +6741,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.243';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.244';syncUI();draw();
 })();
 
 
