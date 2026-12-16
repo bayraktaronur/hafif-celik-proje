@@ -14,7 +14,7 @@
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.137',projectName,paint3D:clone(G.paint3D||{}),sheetInfo:clone(G.sheetInfo||{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.227',projectName,paint3D:clone(G.paint3D||{}),sheetInfo:clone(G.sheetInfo||{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -422,7 +422,15 @@
   },true);
   window.addEventListener('blur',()=>{G.altKey=false;G.shiftLock=false;G.lockAxis=null;G.panning=false;$('lockInd').style.display='none';$('shiftLbl').textContent='';});
   window.addEventListener('beforeunload',e=>{persist();if(!allowReload&&(hasWork()||documents.some(d=>hasWork(d.project)))){e.preventDefault();e.returnValue='';}});
-  window.addEventListener('pagehide',persist);
+  // Keep the refreshing browser tab independent of other open Studio windows.
+  const reloadKey=WORKSPACE+'.reload.'+location.pathname;
+  window.addEventListener('pagehide',()=>{
+    persist();
+    try{
+      sessionStorage.removeItem(reloadKey);
+      if(documentsReady&&!gesture&&!restoring&&lastWorkspace)sessionStorage.setItem(reloadKey,lastWorkspace);
+    }catch{} // Regular local recovery remains available.
+  });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)persist();});
   setInterval(persist,BACKUP_MS);
   window.Studio={applyTransaction(input){const d=PlanProject.validate(input);return edit(()=>apply(d),{preserveLayout:true});},state,snapshot,loadProject,analyze,issues,fit,tab,demo,openingError,edit,toast,
@@ -451,7 +459,12 @@
     if(saved){try{apply(PlanProject.validate(saved.project));fit();fileSnapshot='';lastStored=snapshot();toast('Son otomatik yedek geri getirildi.');$('saveState').textContent='Yedek geri getirildi · '+new Date(saved.savedAt).toLocaleString('tr-TR');}catch{pendingRecovery=saved;$('recoveryBanner').hidden=false;return;}}
     storageReady=true;
     try{
-      const workspace=JSON.parse(localStorage.getItem(WORKSPACE)||'null');
+      let reload=null;
+      try{
+        if(performance.getEntriesByType('navigation')[0]?.type==='reload')reload=sessionStorage.getItem(reloadKey);
+        sessionStorage.removeItem(reloadKey);
+      }catch{}
+      const workspace=JSON.parse(reload||localStorage.getItem(WORKSPACE)||'null');
       if(workspace&&Array.isArray(workspace.documents)&&workspace.documents.length){
         const checked=workspace.documents.map(d=>({...d,project:PlanProject.validate(d.project),history:[],future:[]}));
         const active=Number.isInteger(workspace.active)&&checked[workspace.active]?workspace.active:0;

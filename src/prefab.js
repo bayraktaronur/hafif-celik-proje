@@ -649,7 +649,35 @@
     });
     return [...groups.values()].sort((a,b)=>a.grup.localeCompare(b.grup,'tr')).concat([...lengths.values()].map(r=>({...r,adet:Math.round(r.adet*100)/100})),original.filter(r=>!r.grup.startsWith('Paneller —')&&r.grup!=='Duvar uzunlukları'));
   };
-  window.Prefab={quick,resolve,linked,swap,swapLocal,split,merge,mergeSelected,makeFull,fitWideWindow,remove,issues,rebuildLayout,reorientProduction,snapTargets,trussMove,trussSelect,
+    function moveNeighbor(owner,index,dir,openingId){
+    const run=pfAnaliz().runs.find(r=>r.owner.id===owner);
+    if(!run||Math.abs(dir)!==1||!run.slots[index+dir])return Studio.toast('Bu yönde komşu panel yok.',true);
+    const first=Math.min(index,index+dir),a=run.slots[first],b=run.slots[first+1];
+    if(!run.items.some(it=>it.off<=a.a+.001&&it.off+it.L>=b.b-.001))
+      return Studio.toast('Duvar birleşimi üzerinden panel taşınamaz.',true);
+    const affected=openings(run).filter(o=>o.a<b.b-.001&&o.b>a.a+.001);
+    if(affected.some(o=>![a,b].some(p=>o.a>=p.a-.001&&o.b<=p.b+.001)))
+      return Studio.toast('Açıklık panel ekini aşıyor. Önce panel düzenini düzeltin.',true);
+    const oldAxes=supportedAxes(),items=pieces(run);
+    [items[first],items[first+1]]=[items[first+1],items[first]];
+    const ok=Studio.edit(()=>{
+      rebuildLayout(run,items,{local:true,moveOpenings:true});
+      run.owner.pnlCfg.flexible=true;
+      const fresh=pfRunOf(run.owner).run;
+      if(fresh.cfgHata||fresh.slots.length!==items.length||fresh.slots.some((p,i)=>Math.abs(p.w-items[i].w)>.001))throw Error('Panel kesimleri korunamadı.');
+      for(const o of affected){
+        const pos=openings(fresh).find(t=>t.e.id===o.e.id);
+        const shift=o.a<a.b-.001?b.w:-a.w;
+        if(!pos||Math.abs(pos.a-o.a-shift)>.001)throw Error('Açıklığın panel içindeki konumu korunamadı.');
+      }
+      const retained=new Set(supportedAxes());
+      if(oldAxes.some(k=>!retained.has(k)))throw Error('Bu taşıma makas altındaki H desteğini kaldırıyor. İşlem iptal edildi.');
+    });
+    if(!ok)return;
+    if(!openingId)Prefab.select(owner,index+dir);
+    Studio.toast('Komşu paneller yer değiştirdi. Panel ölçüleri korundu.');
+  }
+window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,mergeSelected,makeFull,fitWideWindow,remove,issues,rebuildLayout,reorientProduction,snapTargets,trussMove,trussSelect,
     select(ownerId,index){const r=pfAnaliz().runs.find(r=>r.owner.id===ownerId||r.items.some(it=>it.seg.id===ownerId));if(r?.slots[index])select(r,r.slots[index]);},
     mode(value){G.selectionMode=value;G.secili=null;G.seciliTip=null;G.selPanels=[];G.panelAnchor=null;G.selSegs=[];setTool('sec');updateSidebar();draw();}
   };
@@ -667,7 +695,7 @@
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.137';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.227';syncUI();draw();
 })();
 
 

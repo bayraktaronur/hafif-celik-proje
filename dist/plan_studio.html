@@ -1140,6 +1140,41 @@ function fmtCm(v){ // 376.5 / 62.75 / 250
 //                 köşe (L) → Köşe direği · çapraz (X) → işaretlenir · boşta biten duvar ucu → Serbest uç
 //   Paneller:     Tam 125,5 · Yarım 62,75 · Özel (≤125,5, ölçüsü serbest) · Kapılı / Pencereli
 var PF_TOL=1.0;
+// Preserve the existing building corner when a wall is added outside its footprint.
+function pfCornerBoundary(nid){
+  var connected=G.segs.filter(function(s){return s.tip!=='veranda'&&(s.n1===nid||s.n2===nid);});
+  // Retain the established branch when closing a room reclassifies its walls.
+  var origin=getNode(nid),arms=origin&&origin.pfCornerArms;
+  if(arms&&connected.length===3){
+    var established=connected.filter(function(s){var n=getNode(s.n1===nid?s.n2:s.n1),dx=n.x-origin.x,dy=n.y-origin.y,L=Math.hypot(dx,dy);return L>0&&arms.some(function(a){return Math.abs(dx/L-a[0])<.001&&Math.abs(dy/L-a[1])<.001;});});
+    if(established.length===2)return established;
+  }
+  var branches=connected.filter(function(s){return s.pfCornerRoot===nid;});
+  var outside=branches.length===1?connected.filter(function(s){return s!==branches[0];}):connected.filter(function(s){return s.dis;});
+  if(outside.length>2)outside=outside.filter(function(s){return (G.rooms||[]).some(function(r){var ids=r.nodeIds||[];return ids.some(function(id,i){var next=ids[(i+1)%ids.length];return id===s.n1&&next===s.n2||id===s.n2&&next===s.n1;});});});
+  if(outside.length!==2)return null;
+  var n=getNode(nid),a=getNode(outside[0].n1===nid?outside[0].n2:outside[0].n1),b=getNode(outside[1].n1===nid?outside[1].n2:outside[1].n1);
+  return Math.abs((a.x-n.x)*(b.x-n.x)+(a.y-n.y)*(b.y-n.y))<.01?outside:null;
+}
+function pfCornerExtension(sn,axis,sign){
+  var pair=pfCornerBoundary(sn.id);if(!pair)return null;
+  var cross=axis==='x'?'y':'x';
+  if(!pair.some(function(s){var n=getNode(s.n1===sn.id?s.n2:s.n1);return Math.abs(n[cross]-sn[cross])<.01&&(n[axis]-sn[axis])*sign<0;}))return null;
+  // Only an empty continuation beyond the building corner; never an existing wall.
+  if(G.segs.some(function(s){if(s.n1!==sn.id&&s.n2!==sn.id)return false;var n=getNode(s.n1===sn.id?s.n2:s.n1);return Math.abs(n[cross]-sn[cross])<.01&&(n[axis]-sn[axis])*sign>0;}))return null;
+  return Math.max.apply(null,pair.map(function(s){return s.k;}))/2;
+}
+// Resolve a new continuation at either endpoint before room classification changes.
+function pfSetNewCornerRoot(seg){
+  if(!isPref()||seg.tip==='veranda')return;
+  var a=getNode(seg.n1),b=getNode(seg.n2);if(!a||!b)return;
+  var dx=b.x-a.x,dy=b.y-a.y;
+  if(Math.abs(dx)>.01&&Math.abs(dy)>.01)return;
+  var axis=Math.abs(dx)>Math.abs(dy)?'x':'y',sign=b[axis]>a[axis]?1:-1;
+  if(window.Modular&&Modular.strict()&&((axis==='x')===catiYatay()))seg.panelAxisMode='shared';
+  if(pfCornerExtension(a,axis,sign)!==null)seg.pfCornerRoot=a.id;
+  else if(pfCornerExtension(b,axis,-sign)!==null)seg.pfCornerRoot=b.id;
+}
 function pfRuns(){
   var segs=G.segs.filter(function(s){return s.tip!=='veranda'&&getNode(s.n1)&&getNode(s.n2)&&_segLen(s)>=1;});
   var at={};
@@ -1148,8 +1183,8 @@ function pfRuns(){
   function duzDevam(s,nid){ // nid'den s'nin tam karşısına devam eden segment
     // An exterior corner post terminates the exterior run. A collinear
     // interior wall connects to the post with U; it is not its continuation.
-    var connected=at[nid]||[],outside=connected.filter(function(q){return q.dis;});
-    if(outside.length===2&&connected.some(function(q){return !q.dis;})){
+    var connected=at[nid]||[],outside=pfCornerBoundary(nid)||connected.filter(function(q){return q.dis;});
+    if(outside.length===2&&connected.some(function(q){return outside.indexOf(q)<0;})){
       var u=yon(outside[0],nid),v=yon(outside[1],nid);
       if(Math.abs(u.x*v.x+u.y*v.y)<0.99)return null;
     }
@@ -1229,7 +1264,15 @@ function pfDizilim(run){
   run.cfgHata=false;
   if(cfg&&cfg.dizi&&cfg.dizi.length){
     var top=cfg.dizi.reduce(function(a,b){return a+b;},0),x=A0;
-    if(top<=U+0.6){
+    // An explicit layout belongs to its established physical start. Prepending
+    // a wall must not move the existing panel widths to the new free end.
+    var anchor=cfg.anchor&&getNode(cfg.anchor.nid);
+    if(anchor)x=Math.max(A0,(anchor.x-run.ax)*run.ux+(anchor.y-run.ay)*run.uy+cfg.anchor.offset);
+    var layoutStart=x;
+    if(top<=A1-layoutStart+0.6){
+      var prefix=[],px=layoutStart;
+      while(px-A0>0.6){var pa=Math.max(A0,px-PF.PANEL);prefix.push({a:pa,b:px,oto:true});px=pa;}
+      sl=prefix.reverse();
       cfg.dizi.forEach(function(w){sl.push({a:x,b:x+w});x+=w;});
       // Extending a configured wall creates further manufactured panels, never
       // one arbitrary-length remainder spanning several full panel modules.
@@ -1340,22 +1383,39 @@ function pfAnaliz(){
   // 2) uç payları: birleşen duvar, karşı duvarın YÜZÜNDEN başlar (yarım kalınlık kadar kısalır)
   function cornerPost(o,nid){
     if(o.thru.length)return null;
-    var exterior=o.ends.filter(function(r){var it=r.items[0].from===nid?r.items[0]:r.items[r.items.length-1];return it.seg.dis;});
+    var boundary=pfCornerBoundary(nid);
+    var exterior=o.ends.filter(function(r){var it=r.items[0].from===nid?r.items[0]:r.items[r.items.length-1];return boundary?boundary.indexOf(it.seg)>=0:it.seg.dis;});
     if(exterior.length!==2||o.ends.length<3)return null;
     if(Math.abs(exterior[0].ux*exterior[1].ux+exterior[0].uy*exterior[1].uy)>.99)return null;
     return {exterior:exterior,interior:o.ends.filter(function(r){return exterior.indexOf(r)<0;})};
+  }
+  function splitT(o,nid,post){
+    if(!post||o.ends.length!==3)return null;
+    // Already supported outside-corner extensions retain their established layout.
+    var interior=post.interior[0];
+    if(interior&&(interior.items.every(function(it){return it.seg.dis;})||interior.items.some(function(it){return it.seg.pfCornerRoot===nid;})))return null;
+    function arm(r){var sign=r.nodes[0].nid===nid?1:-1;return {x:r.ux*sign,y:r.uy*sign};}
+    for(var i=0;i<3;i++)for(var j=i+1;j<3;j++){
+      var a=arm(o.ends[i]),b=arm(o.ends[j]);
+      if(a.x*b.x+a.y*b.y<-.999&&kUc(o.ends[i],nid)===kUc(o.ends[j],nid)){
+        var branch=o.ends.find(function(r){return r!==o.ends[i]&&r!==o.ends[j];}),c=arm(branch);
+        if(Math.abs(a.x*c.x+a.y*c.y)<.001)return {main:[o.ends[i],o.ends[j]],branch:branch,k:kUc(o.ends[i],nid)};
+      }
+    }
+    return null;
   }
   runs.forEach(function(r){
     r.s0=0;r.s1=0;r.f0=0;r.f1=0; // f: ölçü zincirinin uç yüzü (aks ucundan içeri +, dışarı −)
     [[r.nodes[0].nid,'s0','f0'],[r.nodes[r.nodes.length-1].nid,'s1','f1']].forEach(function(e){
       var o=ni[e[0]];if(!o)return;
-      var post=cornerPost(o,e[0]);
+      var post=cornerPost(o,e[0]),tee=splitT(o,e[0],post);
+      if(tee){r[e[1]]=r===tee.branch?tee.k/2:0;r[e[2]]=0;return;}
       if(post){
         if(post.exterior.indexOf(r)>=0){
           var other=post.exterior[0]===r?post.exterior[1]:post.exterior[0];
           if(_koseAna(r,other,e[0])!==r)r[e[1]]=kUc(other,e[0])/2;
           r[e[2]]=-kUc(other,e[0])/2;
-        }else{r[e[1]]=Math.max.apply(null,post.exterior.map(function(q){return kUc(q,e[0]);}))/2;r[e[2]]=r[e[1]];}
+        }else{r[e[1]]=Math.max.apply(null,post.exterior.map(function(q){return kUc(q,e[0]);}))/2;r[e[2]]=r[e[1]];if(r.items.every(function(it){return it.seg.dis;})||r.items.some(function(it){return it.seg.pfCornerRoot===e[0];}))r.cornerExtension=true;}
         return;
       }
       if(o.thru.length){r[e[1]]=kAt(o.thru[0].run,o.thru[0].pos)/2;r[e[2]]=r[e[1]];return;} // T/X: ana duvarın yüzü
@@ -1392,7 +1452,7 @@ function pfAnaliz(){
   if(window.Modular&&Modular.strict()){
     var panelRefs={},fixedPanelRefs={};
     runs.forEach(function(r){
-      if(r.makasParalel)return;
+      if(r.makasParalel||r.cornerExtension)return;
       var axis=Math.abs(r.ux)>.999?'x':'y',key=comp[r.nodes[0].nid]+axis;
       var start=(axis==='x'?r.ax:r.ay)+(r.s0||0);
       panelRefs[key]=Math.min(panelRefs[key]===undefined?Infinity:panelRefs[key],start);
@@ -1405,7 +1465,18 @@ function pfAnaliz(){
     });
     runs.forEach(function(r){if(!r.makasParalel){var axis=Math.abs(r.ux)>.999?'x':'y';var key=comp[r.nodes[0].nid]+axis;r.panelOrg=fixedPanelRefs[key]===undefined?panelRefs[key]:fixedPanelRefs[key];}});
   }
-  runs.forEach(function(r){r.slots=pfDizilim(r);r.mx=r.ax+r.ux*r.L/2;r.my=r.ay+r.uy*r.L/2;});
+  runs.forEach(function(r){if(r.cornerExtension){
+    var axis=Math.abs(r.ux)>.999?'x':'y',org=axis==='x'?r.ax:r.ay;
+    r.panelOrg=org+(r.s0||0);
+    if(r.cfg&&r.cfg.dizi&&r.cfg.dizi.length){
+      var an=r.cfg.anchor&&getNode(r.cfg.anchor.nid),start=an?an[axis]+r.cfg.anchor.offset:org+(r.s0||0);
+      var atStart=r.items.some(function(it){return it.seg.pfCornerRoot===r.nodes[0].nid;});
+      // The free edge of an established cut layout is its continuation axis.
+      // A cut first panel must not add its corner deduction to every new panel.
+      r.panelOrg=start+(atStart?r.cfg.dizi.reduce(function(a,w){return a+w;},0):0);
+    }
+  }if(r.makasParalel&&r.items.some(function(it){return it.seg.panelAxisMode==='shared';}))r.panelOrg=r.makasOrg;
+  r.slots=pfDizilim(r);r.mx=r.ax+r.ux*r.L/2;r.my=r.ay+r.uy*r.L/2;});
   runs.sort(function(p,q){return (q.dis-p.dis)||(Math.round(p.my)-Math.round(q.my))||(p.mx-q.mx);});
   var say={T:0,Y:0,K:0,P:0,'Ö':0};
   runs.forEach(function(r){r.slots.forEach(function(p){var k=panelKod(p);say[k]++;p.no=k+say[k];});});
@@ -1415,7 +1486,19 @@ function pfAnaliz(){
   Object.keys(ni).forEach(function(nid){
     var o=ni[nid];
     var post=cornerPost(o,nid);
+    var tee=splitT(o,nid,post);
+    if(tee){var main=tee.main[0];bag.push({nid:nid,tip:'H3',run:main,pos:main.nodes[0].nid===nid?0:main.L,k:tee.k+'/'+kUc(tee.branch,nid),olcu:'ana '+tee.k+' / kol '+kUc(tee.branch,nid)+' cm'});return;}
     if(post){
+      // A new exterior continuation forms one three-way H, not post + U.
+      // Keep the neighbouring panel seams and their manufacturing lengths.
+      var extension=post.interior.length===1&&post.interior[0].cornerExtension?post.interior[0]:null;
+      if(extension&&o.ends.length===3){
+        var branch=post.exterior.find(function(r){return Math.abs(r.ux*extension.ux+r.uy*extension.uy)<.01;});
+        if(branch){var mainK=kUc(extension,nid),branchK=kUc(branch,nid);
+          bag.push({nid:nid,tip:'H3',run:extension,pos:extension.nodes[0].nid===nid?0:extension.L,k:mainK+'/'+branchK,olcu:'ana '+mainK+' / kol '+branchK+' cm'});
+          return;
+        }
+      }
       var pk1=kUc(post.exterior[0],nid),pk2=kUc(post.exterior[1],nid);
       bag.push({nid:nid,tip:'kose',k:kEt(pk1,pk2),olcu:pk1===pk2?pk1+' cm':pk1+' / '+pk2+' cm'});
       post.interior.forEach(function(r){var sign=r.nodes[0].nid===nid?1:-1;bag.push({nid:nid,tip:'U',k:String(kUc(r,nid)),olcu:'Köşe direğine iç duvar bağlantısı',cornerPost:true,postUx:sign*r.ux,postUy:sign*r.uy});});
@@ -1610,7 +1693,28 @@ function pfKoseCevir(){var n=G.secili;if(!n||G.seciliTip!=='node')return;pushH()
 //     dik duvar köşede de karşı duvarın yüzünde biter → köşe düğümünü yarım kalınlık kadar ileri al.
 //  2) Var olan bir düğüme kapanırken yeni duvar eksene çok yakın ama eğikse (≤5°), başlangıç düğümünü
 //     önceki duvar doğrultusunda kaydırarak duvarı tam yatay/dikey yap (L kapanışlarında 5 cm'lik yamukluk).
+function pfRememberCornerExtensions(){
+  if(!isPref())return;
+  G.nodes.forEach(function(n){
+    var connected=G.segs.filter(function(s){return s.tip!=='veranda'&&(s.n1===n.id||s.n2===n.id);});
+    if(connected.length!==3)return;
+    var pair=pfCornerBoundary(n.id);if(!pair)return;
+    n.pfCornerArms=pair.map(function(s){var p=getNode(s.n1===n.id?s.n2:s.n1),L=Math.hypot(p.x-n.x,p.y-n.y);return[(p.x-n.x)/L,(p.y-n.y)/L];});
+  });
+  pfAnaliz().runs.forEach(function(r){
+    if(r.cfg&&r.cfg.dizi&&r.cfg.dizi.length&&!r.cfg.anchor){
+      r.cfg.anchor={nid:r.nodes[0].nid,offset:r.s0||0};
+    }
+    if(!r.cornerExtension)return;
+    [r.nodes[0].nid,r.nodes[r.nodes.length-1].nid].forEach(function(nid){
+      var pair=pfCornerBoundary(nid);if(!pair)return;
+      r.items.forEach(function(it){if((it.seg.n1===nid||it.seg.n2===nid)&&pair.indexOf(it.seg)<0)it.seg.pfCornerRoot=nid;});
+    });
+  });
+}
 function cizimKoseDuzelt(sn,en,varOlanaKapaniyor){
+  // Preview and commit must retain the same panel reference through room closure.
+  pfRememberCornerExtensions();
   var production=window.Modular&&Modular.strict();
   var prev=G.segs.filter(function(s){return s.n1===sn.id||s.n2===sn.id;});
   if(prev.length!==1)return;
@@ -1629,6 +1733,7 @@ function cizimKoseDuzelt(sn,en,varOlanaKapaniyor){
     var component=_bilesenler(),existing=pfAnaliz().runs;
     var oldIssues=new Set(Modular.inspect().map(function(i){return i.key;}));
     var probe={id:'__closing_grid_probe',n1:sn.id,n2:en.id,k:G.defaultK};
+    pfSetNewCornerRoot(probe);
     G.segs.push(probe);
     var shiftsExistingGrid;
     try{shiftsExistingGrid=Modular.inspect().some(function(i){return i.code==='module-width'&&i.id!==probe.id&&!oldIssues.has(i.key);});}
@@ -2681,7 +2786,7 @@ function drawNumBuf(){
 // Önizlemede hayali paneller (prefabrik): derz çentikleri + "3 tam + 1 yarım" etiketi
 function pfCizimOnizleme(sn,ep){
   if(!isPref()||G.tool!=='duvar'||!window.Modular||!Modular.strict()||Math.hypot(ep.x-sn.x,ep.y-sn.y)<1)return null;
-  var saved={nodes:G.nodes,segs:G.segs,elemanlar:G.elemanlar,secili:G.secili,_compLo:G._compLo,_makasLo:G._makasLo},savedId=ID;
+  var saved={rooms:G.rooms,nodes:G.nodes,segs:G.segs,elemanlar:G.elemanlar,secili:G.secili,_compLo:G._compLo,_makasLo:G._makasLo},savedId=ID;
   try{
     G.nodes=G.nodes.map(function(n){return Object.assign({},n);});
     G.segs=JSON.parse(JSON.stringify(G.segs));
@@ -2691,10 +2796,11 @@ function pfCizimOnizleme(sn,ep){
     var closing=!!b;
     if(!b){b={id:'__preview_end',x:ep.x,y:ep.y};G.nodes.push(b);}
     cizimKoseDuzelt(a,b,closing);
-    var seg={id:'__preview_wall',n1:a.id,n2:b.id,k:G.defaultK};G.segs.push(seg);
+    var seg={id:'__preview_wall',n1:a.id,n2:b.id,k:G.defaultK};pfSetNewCornerRoot(seg);G.segs.push(seg);
     // Resolve T connections in the temporary graph so preview and commit use
     // the same building grid and real junction face deductions.
     normalizeGraph();
+    detectRooms();
     var run=pfAnaliz().runs.find(function(r){return r.items.some(function(it){return it.seg.id===seg.id;});});
     if(!run)return null;
     var it=run.items.find(function(it){return it.seg.id===seg.id;});
@@ -2898,6 +3004,7 @@ function addSeg(n1id,n2id,k,tip,explicitThickness){
   // used by the user's preview and corner allowance during this draw action.
   if(isPref()&&explicitThickness)ns.kSabit=true;
   if(tip==='veranda')ns.tip='veranda';
+  pfSetNewCornerRoot(ns);
   G.segs.push(ns);
   normalizeGraph(); // T / X birleşimlerini böl → paylaşımlı duvarlar graph'a bağlanır
   detectRooms();
@@ -3422,6 +3529,12 @@ var WC_SEL='#58a6ff';
 var WC_IN='#607888';
 
 function drawSegs(){
+  // Free ends stop at the measured node; only connected joints need cap coverage.
+  var wallDegree=Object.create(null);
+  G.segs.forEach(function(s){if(s.tip!=='veranda'){
+    wallDegree[s.n1]=(wallDegree[s.n1]||0)+1;
+    wallDegree[s.n2]=(wallDegree[s.n2]||0)+1;
+  }});
   G.segs.forEach(function(seg){
     var n1=getNode(seg.n1),n2=getNode(seg.n2);
     if(!n1||!n2)return;
@@ -3435,7 +3548,10 @@ function drawSegs(){
     ctx.save();
     ctx.strokeStyle=isSel?'#58a6ff':TH.wall;
     ctx.lineWidth=lw;
-    ctx.lineCap='square';
+    ctx.lineCap='butt';
+    var ux=(p2.x-p1.x)/len,uy=(p2.y-p1.y)/len;
+    var cap1=seg.tip!=='veranda'&&wallDegree[seg.n1]>1?lw/2:0;
+    var cap2=seg.tip!=='veranda'&&wallDegree[seg.n2]>1?lw/2:0;
     if(seg.tip==='veranda'){
       // Veranda sınırı: aynı kalınlıkta kesik çizgi (duvar değil)
       var dl=Math.max(6,lw*1.2);
@@ -3444,7 +3560,7 @@ function drawSegs(){
     }
     ctx.lineJoin='miter';
     ctx.miterLimit=10;
-    ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(p1.x-ux*cap1,p1.y-uy*cap1);ctx.lineTo(p2.x+ux*cap2,p2.y+uy*cap2);ctx.stroke();
     ctx.restore();
     // Ölçü kotu
     // Seçili tutamaçlar
@@ -3858,6 +3974,11 @@ var _dimRow=null,_dimUc=0; // _dimLine'ın kaydettiği hit bilgisi
 //   1. sıra: dış yüz → köşe payı (5 / 10) → her panel (125,5 / 62,75 / özel) → köşe payı → dış yüz
 //   2. sıra: dış yüzden dış yüze toplam (ör. 8 panel + 2×10 = 1024)
 // Nasıl çizildiğinden (tek tek ya da tek seferde) bağımsız, hep aynı sonuç.
+function pfDimensionRange(r,A){
+  A=A||pfAnaliz();
+  function end(nid,f){return A.bag.some(b=>b.nid===nid&&['H','H3','X'].includes(b.tip))?0:f;}
+  return [end(r.nodes[0].nid,r.f0),r.L-end(r.nodes[r.nodes.length-1].nid,r.f1)];
+}
 function drawDimsPanel(){
   var s=sc(),A=pfAnaliz();
   G._dimHits=[];
@@ -3872,7 +3993,7 @@ function drawDimsPanel(){
     var off1=Math.max(wallPx+10,dimBase(o,side,els.filter(function(e){return e.segId===o.id;}),wallPx)+(o.dimOff||0)*s);
     var dimSel=G.seciliTip==='dim'&&G.secili&&G.secili.id===o.id;
     var baseCol=isSegSel(o.id)?'#58a6ff':DIM.txt;
-    var C0=r.f0,C1=L-r.f1,aks=G.olcuModu==='aks',pts;
+    var limits=pfDimensionRange(r,A),C0=limits[0],C1=limits[1],aks=G.olcuModu==='aks',pts;
     if(aks){
       // SADE: panel ölçüleri yok; dış yüzden → bölme duvarı akslarına → dış yüze (odadan odaya)
       pts=[C0];(r.birlesim||[]).forEach(function(p){if(p>C0+0.3&&p<C1-0.3)pts.push(p);});pts.push(C1);
@@ -5311,7 +5432,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.137',projectName,paint3D:clone(G.paint3D||{}),sheetInfo:clone(G.sheetInfo||{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.227',projectName,paint3D:clone(G.paint3D||{}),sheetInfo:clone(G.sheetInfo||{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -5573,7 +5694,9 @@ updateStatus();
     if(!isPref()||G.inputUnit==='cm'||G.tool==='veranda')return{L:v,acik:fmtCm(v)+' cm aks'};
     if(window.Modular&&Modular.strict()){
       const axis=dir.y===0?'x':'y',sign=dir[axis]>=0?1:-1;
-      const ref=Modular.reference(sn,axis),parallel=(axis==='x')===catiYatay();
+      const parallel=(axis==='x')===catiYatay(),extension=parallel?null:pfCornerExtension(sn,axis,sign);
+      if(extension!==null)return{L:extension+v*PF.PANEL,acik:fmtCm(v)+' panel + '+fmtCm(extension)+' cm köşe bağlantı payı'};
+      const ref=Modular.reference(sn,axis,parallel);
       const base=ref===null?sn[axis]+(parallel?0:sign*(pfBasPay(sn,axis==='x')||G.defaultK/2)):ref;
       const end=Modular.cornerAxis(sn,axis,base+(Math.round((sn[axis]-base)/PF.YARIM)+sign*v*2)*PF.YARIM);
       return{L:Math.abs(end-sn[axis]),acik:fmtCm(v)+' modül · ortak aks; uç panel birleşim yüzünde kesilir'};
@@ -5717,7 +5840,15 @@ updateStatus();
   },true);
   window.addEventListener('blur',()=>{G.altKey=false;G.shiftLock=false;G.lockAxis=null;G.panning=false;$('lockInd').style.display='none';$('shiftLbl').textContent='';});
   window.addEventListener('beforeunload',e=>{persist();if(!allowReload&&(hasWork()||documents.some(d=>hasWork(d.project)))){e.preventDefault();e.returnValue='';}});
-  window.addEventListener('pagehide',persist);
+  // Keep the refreshing browser tab independent of other open Studio windows.
+  const reloadKey=WORKSPACE+'.reload.'+location.pathname;
+  window.addEventListener('pagehide',()=>{
+    persist();
+    try{
+      sessionStorage.removeItem(reloadKey);
+      if(documentsReady&&!gesture&&!restoring&&lastWorkspace)sessionStorage.setItem(reloadKey,lastWorkspace);
+    }catch{} // Regular local recovery remains available.
+  });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)persist();});
   setInterval(persist,BACKUP_MS);
   window.Studio={applyTransaction(input){const d=PlanProject.validate(input);return edit(()=>apply(d),{preserveLayout:true});},state,snapshot,loadProject,analyze,issues,fit,tab,demo,openingError,edit,toast,
@@ -5746,7 +5877,12 @@ updateStatus();
     if(saved){try{apply(PlanProject.validate(saved.project));fit();fileSnapshot='';lastStored=snapshot();toast('Son otomatik yedek geri getirildi.');$('saveState').textContent='Yedek geri getirildi · '+new Date(saved.savedAt).toLocaleString('tr-TR');}catch{pendingRecovery=saved;$('recoveryBanner').hidden=false;return;}}
     storageReady=true;
     try{
-      const workspace=JSON.parse(localStorage.getItem(WORKSPACE)||'null');
+      let reload=null;
+      try{
+        if(performance.getEntriesByType('navigation')[0]?.type==='reload')reload=sessionStorage.getItem(reloadKey);
+        sessionStorage.removeItem(reloadKey);
+      }catch{}
+      const workspace=JSON.parse(reload||localStorage.getItem(WORKSPACE)||'null');
       if(workspace&&Array.isArray(workspace.documents)&&workspace.documents.length){
         const checked=workspace.documents.map(d=>({...d,project:PlanProject.validate(d.project),history:[],future:[]}));
         const active=Number.isInteger(workspace.active)&&checked[workspace.active]?workspace.active:0;
@@ -6203,6 +6339,53 @@ updateStatus();
     });
     if(!ok){_mSeg=getSeg(segId);$('mbg').classList.add('open');}else Studio.toast('Kapılı/pencereli panel uca alındı; '+count+' hattın H konumları eşleştirildi.');
   };
+  // Drawing seams are not physical opening limits. Consolidate only straight,
+  // same-specification degree-two seams; keep every panel boundary explicitly.
+  function openingSection(seg){
+    const R=pfRunOf(seg);if(!R)return null;
+    const r=R.run,items=r.items.slice().sort((a,b)=>a.off-b.off);
+    let lo=items.findIndex(it=>it.seg.id===seg.id),hi=lo;
+    const joins=(a,b)=>{
+      const ids=[a.seg.n1,a.seg.n2].filter(id=>id===b.seg.n1||id===b.seg.n2);
+      return ids.length===1&&G.segs.filter(s=>s.n1===ids[0]||s.n2===ids[0]).length===2&&
+        a.seg.k===b.seg.k&&a.seg.dis===b.seg.dis&&a.seg.tip===b.seg.tip&&
+        Math.abs(a.off+a.L-b.off)<EPS;
+    };
+    while(lo>0&&joins(items[lo-1],items[lo]))lo--;
+    while(hi+1<items.length&&joins(items[hi],items[hi+1]))hi++;
+    return{r,items:items.slice(lo,hi+1)};
+  }
+  function consolidateOpeningSection(section,seg){
+    const {r,items}=section,first=items[0],last=items.at(-1),ids=new Set(items.map(it=>it.seg.id));
+    const oldOpenings=openings(r).filter(o=>ids.has(o.e.segId));
+    const oldNodes=new Set(items.flatMap(it=>[it.seg.n1,it.seg.n2]));
+    const widths=r.slots.map(p=>p.w),cfg=copy(r.cfg||r.owner.pnlCfg||{});
+    const start=first.off,end=last.off+last.L;
+    const n1=first.rev?first.seg.n2:first.seg.n1,n2=last.rev?last.seg.n1:last.seg.n2;
+    seg.n1=n1;seg.n2=n2;
+    G.segs=G.segs.filter(s=>s.id===seg.id||!ids.has(s.id));
+    G.nodes=G.nodes.filter(n=>!oldNodes.has(n.id)||G.segs.some(s=>s.n1===n.id||s.n2===n.id));
+    for(const o of oldOpenings){o.e.segId=seg.id;o.e.t=(o.a-start)/(end-start);}
+    r.items.forEach(it=>{delete it.seg.pnlCfg;delete it.seg.pnlTers;});
+    const fresh=pfRunOf(seg).run;
+    delete cfg.anchor;fresh.owner.pnlCfg={...cfg,dizi:widths,explicit:true};
+    return seg;
+  }
+  const addOpeningToPanel=window.modalOk;
+  window.modalOk=function(){
+    if(!isPref()||!_mSeg){addOpeningToPanel();return;}
+    const section=openingSection(_mSeg);
+    if(!section||section.items.length<2){addOpeningToPanel();return;}
+    const segId=_mSeg.id;
+    const ok=Studio.edit(()=>{
+      _mSeg=consolidateOpeningSection(section,_mSeg);
+      const count=G.elemanlar.length,savePush=window.pushH;
+      try{window.pushH=()=>{};addOpeningToPanel();}finally{window.pushH=savePush;}
+      if(G.elemanlar.length!==count+1)throw Error('Pencere/kapı yerleştirilemedi; duvar ve panel düzeni korundu.');
+      const error=Studio.openingError(G.elemanlar.at(-1));if(error)throw Error(error);
+    },{preserveLayout:true}); // Inner panel operation validates its own layout; seam removal preserves it.
+    if(!ok){_mSeg=getSeg(segId);$('mbg').classList.add('open');}
+  };
   function host(cm){
     let best=null;
     pfAnaliz().runs.forEach(r=>{
@@ -6367,7 +6550,35 @@ updateStatus();
     });
     return [...groups.values()].sort((a,b)=>a.grup.localeCompare(b.grup,'tr')).concat([...lengths.values()].map(r=>({...r,adet:Math.round(r.adet*100)/100})),original.filter(r=>!r.grup.startsWith('Paneller —')&&r.grup!=='Duvar uzunlukları'));
   };
-  window.Prefab={quick,resolve,linked,swap,swapLocal,split,merge,mergeSelected,makeFull,fitWideWindow,remove,issues,rebuildLayout,reorientProduction,snapTargets,trussMove,trussSelect,
+    function moveNeighbor(owner,index,dir,openingId){
+    const run=pfAnaliz().runs.find(r=>r.owner.id===owner);
+    if(!run||Math.abs(dir)!==1||!run.slots[index+dir])return Studio.toast('Bu yönde komşu panel yok.',true);
+    const first=Math.min(index,index+dir),a=run.slots[first],b=run.slots[first+1];
+    if(!run.items.some(it=>it.off<=a.a+.001&&it.off+it.L>=b.b-.001))
+      return Studio.toast('Duvar birleşimi üzerinden panel taşınamaz.',true);
+    const affected=openings(run).filter(o=>o.a<b.b-.001&&o.b>a.a+.001);
+    if(affected.some(o=>![a,b].some(p=>o.a>=p.a-.001&&o.b<=p.b+.001)))
+      return Studio.toast('Açıklık panel ekini aşıyor. Önce panel düzenini düzeltin.',true);
+    const oldAxes=supportedAxes(),items=pieces(run);
+    [items[first],items[first+1]]=[items[first+1],items[first]];
+    const ok=Studio.edit(()=>{
+      rebuildLayout(run,items,{local:true,moveOpenings:true});
+      run.owner.pnlCfg.flexible=true;
+      const fresh=pfRunOf(run.owner).run;
+      if(fresh.cfgHata||fresh.slots.length!==items.length||fresh.slots.some((p,i)=>Math.abs(p.w-items[i].w)>.001))throw Error('Panel kesimleri korunamadı.');
+      for(const o of affected){
+        const pos=openings(fresh).find(t=>t.e.id===o.e.id);
+        const shift=o.a<a.b-.001?b.w:-a.w;
+        if(!pos||Math.abs(pos.a-o.a-shift)>.001)throw Error('Açıklığın panel içindeki konumu korunamadı.');
+      }
+      const retained=new Set(supportedAxes());
+      if(oldAxes.some(k=>!retained.has(k)))throw Error('Bu taşıma makas altındaki H desteğini kaldırıyor. İşlem iptal edildi.');
+    });
+    if(!ok)return;
+    if(!openingId)Prefab.select(owner,index+dir);
+    Studio.toast('Komşu paneller yer değiştirdi. Panel ölçüleri korundu.');
+  }
+window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,mergeSelected,makeFull,fitWideWindow,remove,issues,rebuildLayout,reorientProduction,snapTargets,trussMove,trussSelect,
     select(ownerId,index){const r=pfAnaliz().runs.find(r=>r.owner.id===ownerId||r.items.some(it=>it.seg.id===ownerId));if(r?.slots[index])select(r,r.slots[index]);},
     mode(value){G.selectionMode=value;G.secili=null;G.seciliTip=null;G.selPanels=[];G.panelAnchor=null;G.selSegs=[];setTool('sec');updateSidebar();draw();}
   };
@@ -6385,7 +6596,7 @@ updateStatus();
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.137';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.227';syncUI();draw();
 })();
 
 
@@ -6409,14 +6620,16 @@ updateStatus();
       return v>=Math.min(start,end)-.05&&v<=Math.max(start,end)+.05;
     });
   }
-  function reference(sn,axis){
+  function reference(sn,axis,sharedAxis){
     const A=pfAnaliz(),comp=_bilesenler();let component=comp[sn.id];
     if(!G.segs.some(s=>s.n1===sn.id||s.n2===sn.id)){
       const host=G.segs.find(s=>{const a=getNode(s.n1),b=getNode(s.n2),dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(!L||s.tip==='veranda')return false;const t=((sn.x-a.x)*dx+(sn.y-a.y)*dy)/L;return t>=-TOL&&t<=L+TOL&&Math.abs((sn.x-a.x)*dy-(sn.y-a.y)*dx)/L<TOL;});
       if(!host)return null;component=comp[host.n1];
     }
     const runs=A.runs.filter(r=>comp[r.nodes[0].nid]===component&&(axis==='x'?Math.abs(r.ux):Math.abs(r.uy))>.999);
-    runs.sort((a,b)=>(Number(b.dis)-Number(a.dis))||((axis==='x'?a.ay:a.ax)-(axis==='x'?b.ay:b.ax)));
+    const extension=runs.find(r=>r.cornerExtension&&r.nodes.some(n=>n.nid===sn.id));if(extension&&!sharedAxis)return extension.panelOrg;
+    runs.sort((a,b)=>Number(a.cornerExtension||false)-Number(b.cornerExtension||false));
+    runs.sort((a,b)=>(Number(a.cornerExtension||false)-Number(b.cornerExtension||false))||(Number(b.dis)-Number(a.dis))||((axis==='x'?a.ay:a.ax)-(axis==='x'?b.ay:b.ax)));
     const r=runs[0];return r?(Number.isFinite(r.panelOrg)?r.panelOrg:(axis==='x'?r.ax:r.ay)+(r.slots[0]?.a||0)):null;
   }
   function cornerAxis(sn,axis,value){
@@ -6441,11 +6654,13 @@ updateStatus();
     });
     groups.forEach(group=>{
       // One common physical panel reference for parallel walls of each building.
-      group.sort((a,b)=>(Number(b.r.dis)-Number(a.r.dis))||((a.axis==='x'?a.r.ay:a.r.ax)-(b.axis==='x'?b.r.ay:b.r.ax)));
+      group.sort((a,b)=>(Number(a.r.cornerExtension||false)-Number(b.r.cornerExtension||false))||(Number(b.r.dis)-Number(a.r.dis))||((a.axis==='x'?a.r.ay:a.r.ax)-(b.axis==='x'?b.r.ay:b.r.ax)));
       const ref=group[0],base=Number.isFinite(ref.r.panelOrg)?ref.r.panelOrg:(ref.axis==='x'?ref.r.ax:ref.r.ay)+(ref.r.slots[0]?.a||0);
       group.forEach(({r,axis})=>{
         const org=axis==='x'?r.ax:r.ay;
-        const aligned=value=>Math.abs((value-base)/PF.YARIM-Math.round((value-base)/PF.YARIM))*PF.YARIM<TOL;
+        const sharedAxis=r.makasParalel&&r.items.some(it=>it.seg.panelAxisMode==='shared');
+        const localBase=r.cornerExtension&&!sharedAxis?r.panelOrg:base;
+        const aligned=value=>Math.abs((value-localBase)/PF.YARIM-Math.round((value-localBase)/PF.YARIM))*PF.YARIM<TOL;
         const add=(code,key,message)=>list.push({code,id:r.owner.id,type:'seg',key:code+'|'+key,message});
         r.slots.forEach((p,i)=>{
           const atEnd=i===0||i===r.slots.length-1;
@@ -6466,7 +6681,7 @@ updateStatus();
           const freeEnd=atEnd&&[r.nodes[0].nid,r.nodes.at(-1).nid].some(id=>G.segs.filter(s=>s.n1===id||s.n2===id).length===1);
           const valid=deductions.some(d=>[PF.PANEL,PF.YARIM].some(w=>Math.abs(p.w+d-w)<TOL))||(freeEnd&&Math.abs(p.w-G.defaultK/2)<TOL);
           if(!valid)add('module-width',r.owner.id+':'+p.a.toFixed(2)+':'+p.w.toFixed(2),fmtCm(p.w)+' cm panel, tam/yarım modül ve mevcut birleşim paylarıyla açıklanamıyor. Panel ölçüsünü düzeltin veya Özel durum modunu seçin.');
-          if(i>0&&!aligned(org+p.a))add('module-axis',axis+':'+(org+p.a).toFixed(2),axis.toUpperCase()+' yönünde '+fmtCm(org+p.a)+' cm H noktası ortak 62,75 cm aksına uymuyor (referans '+fmtCm(base)+' cm).');
+          if(i>0&&!aligned(org+p.a))add('module-axis',axis+':'+(org+p.a).toFixed(2),axis.toUpperCase()+' yönünde '+fmtCm(org+p.a)+' cm H noktası 62,75 cm panel aksına uymuyor (bu duvarın referansı '+fmtCm(localBase)+' cm).');
         });
         r.birlesim.forEach(pos=>{if(!aligned(org+pos))add('module-junction',axis+':'+(org+pos).toFixed(2),fmtCm(org+pos)+' cm birleşim ortak tam/yarım panel aksından kaçıyor. U bağlantısı serbest bir yerleşim izni değildir.');});
       });
@@ -6495,7 +6710,7 @@ updateStatus();
     try{
       const p=snap(x,y),sn=G.drawing&&getNode(G.drawStart);
       if(sn&&G.moduleAxisSnap!==false&&!G._snapInfo&&['panel','grid','axis','lock'].includes(G.snapType)){
-        const axis=Math.abs(p.x-sn.x)>=Math.abs(p.y-sn.y)?'x':'y',base=reference(sn,axis),step=G.panelDrawMode==='full'?PF.PANEL:PF.YARIM;
+        const axis=Math.abs(p.x-sn.x)>=Math.abs(p.y-sn.y)?'x':'y',sign=p[axis]>=sn[axis]?1:-1,parallel=(axis==='x')===catiYatay(),extension=parallel?null:pfCornerExtension(sn,axis,sign),base=extension!==null?sn[axis]+sign*extension:reference(sn,axis,parallel),step=G.panelDrawMode==='full'?PF.PANEL:PF.YARIM;
         // Both directions share physical axes. Corners shorten the end panel;
         // their allowance is not added again to the next axis.
         if(base!==null){p[axis]=cornerAxis(sn,axis,base+Math.round((p[axis]-base)/step)*step);p[axis==='x'?'y':'x']=sn[axis==='x'?'y':'x'];G.snapPt=p;G.snapNodeId=null;G.snapType='panel';G._snapLbl='Ortak '+axis.toUpperCase()+' aksı';}
@@ -8192,7 +8407,7 @@ window.Wall3D={build,panelColor};
  const button=document.createElement('button');button.id='t-dimension';button.className='t';button.textContent='↔ Ölçülendir';document.querySelector('.tool-group').append(button);
  const dialog=document.createElement('dialog');dialog.id='dimensionDialog';dialog.style.cssText='background:#192334;color:#d6e6ef;border:1px solid #40566b;border-radius:12px;padding:24px';dialog.innerHTML='<form><h3>Ölçülendir</h3><label>Ölçü türü <select id="dimensionKind"><option value="horizontal">Yatay</option><option value="vertical">Dikey</option><option value="aligned">Hizalı / çapraz</option><option value="diameter">Çap · Ø</option></select></label><p>İki nokta seçin, ardından ölçünün yerini tıklayın.<br>Çap için çemberin karşılıklı iki ucunu seçin.</p><label id="dimensionOffsetLabel">Ölçü uzaklığı · cm <input id="dimensionOffset" type="number" step="0.1" value="20"></label><p><button class="sib" type="submit">Uygula</button> <button class="sib" type="button" id="dimensionCancel">İptal</button></p></form>';document.body.append(dialog);
  function edit(a){TextNotes.cancel();mode=null;points=[];preview=null;editing=a||null;$('dimensionKind').value=a?.dimKind||'horizontal';$('dimensionOffset').value=a?.dimOffset||0;$('dimensionOffsetLabel').hidden=!a;dialog.showModal();}
- button.onclick=()=>edit();$('dimensionCancel').onclick=()=>dialog.close();dialog.querySelector('form').onsubmit=e=>{e.preventDefault();const kind=$('dimensionKind').value;if(editing){Studio.edit(()=>{editing.dimKind=kind;editing.dimOffset=+$('dimensionOffset').value;});}else{mode=kind;points=[];setTool('dimension');Studio.toast('İlk ölçü noktasını seçin. Esc: iptal.');}dialog.close();cv.focus();};
+ button.onclick=()=>edit();$('dimensionCancel').onclick=()=>dialog.close();dialog.querySelector('form').onsubmit=e=>{e.preventDefault();const kind=$('dimensionKind').value;if(editing){Studio.edit(()=>{editing.dimKind=kind;editing.dimOffset=+$('dimensionOffset').value;});}else{mode=kind;points=[];setTool('dimension');snap=null;cycle=0;Studio.toast('Köşe, panel ucu veya H merkezini seçin. Tab: yakın noktayı değiştir · Alt: serbest · Esc: iptal.');}dialog.close();cv.focus();};
  function geometry(a){const t=a.angle*Math.PI/180,p={x:a.x,y:a.y},q={x:a.x+a.w*Math.cos(t),y:a.y+a.w*Math.sin(t)},raw=a.dimOffset||0;let half=0;
  // Keep the same wall-face clearance as automatic dimension rows at every zoom.
  const dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy);if(L)for(const s of G.segs){const A=getNode(s.n1),B=getNode(s.n2);if(!A||!B)continue;const cross=n=>Math.abs((n.x-p.x)*dy-(n.y-p.y)*dx)/L,along=n=>((n.x-p.x)*dx+(n.y-p.y)*dy)/L;if(cross(A)<.01&&cross(B)<.01&&Math.max(along(A),along(B))>=0&&Math.min(along(A),along(B))<=L)half=Math.max(half,s.k/2);}
@@ -8200,13 +8415,37 @@ window.Wall3D={build,panelColor};
  if(a.dimKind==='horizontal'){u={x:p.x,y:p.y+o};v={x:q.x,y:p.y+o};value=Math.abs(q.x-p.x);}else if(a.dimKind==='vertical'){u={x:p.x+o,y:p.y};v={x:p.x+o,y:q.y};value=Math.abs(q.y-p.y);}else{const n={x:-Math.sin(t),y:Math.cos(t)};u={x:p.x+n.x*o,y:p.y+n.y*o};v={x:q.x+n.x*o,y:q.y+n.y*o};value=a.w;}return {p,q,u,v,value};}
  function paint(a,selected){const g=geometry(a),dx=g.v.x-g.u.x,dy=g.v.y-g.u.y,L=Math.hypot(dx,dy);if(L<.001)return;const ux=dx/L,uy=dy/L;ctx.save();ctx.strokeStyle=DIM.ext;ctx.lineWidth=1;ctx.beginPath();for(const [p,q]of [[g.p,g.u],[g.q,g.v]]){const c=toCv(p.x,p.y),d=toCv(q.x,q.y);ctx.moveTo(c.x,c.y);ctx.lineTo(d.x,d.y);}ctx.stroke();_dimLine(g.u.x,g.u.y,ux,uy,uy,-ux,0,L,0,0,(a.dimKind==='diameter'?'Ø ':'')+fmtCm(g.value),selected?DIM.sel:DIM.txt,false);ctx.restore();}
  function hit(a,p){const {u,v}=geometry(a),dx=v.x-u.x,dy=v.y-u.y,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((p.x-u.x)*dx+(p.y-u.y)*dy)/L)):0;return Math.hypot(p.x-u.x-t*dx,p.y-u.y-t*dy)<8/sc();}
- function point(e){const r=cv.getBoundingClientRect(),p=toCm(e.clientX-r.left,e.clientY-r.top);let best=p,d=10/sc();for(const n of G.nodes){const len=Math.hypot(n.x-p.x,n.y-p.y);if(len<d){best={x:n.x,y:n.y};d=len;}}return best;}
+ let snap=null,near=[],cycle=0,lastPointer=null;
+ function candidates(){
+  const out=[],add=(x,y,label)=>{if(!out.some(p=>Math.hypot(p.x-x,p.y-y)<.001&&p.label===label))out.push({x,y,label});};
+  if(isPref()){
+   const A=pfAnaliz();
+   for(const r of A.runs){
+    const at=(d,label)=>add(r.ax+r.ux*d,r.ay+r.uy*d,label),limits=pfDimensionRange(r,A);
+    at(limits[0],'Dış uç / birleşim');at(limits[1],'Dış uç / birleşim');
+    for(const p of r.slots){at(p.a,'Panel ucu');at(p.b,'Panel ucu');}
+   }
+   for(const b of A.bag){
+    const n=b.nid?getNode(b.nid):b.run?{x:b.run.ax+b.run.ux*b.pos,y:b.run.ay+b.run.uy*b.pos}:null;if(!n)continue;
+    if(['H','H3','X'].includes(b.tip))add(n.x,n.y,b.tip==='H'?'H merkezi':b.tip==='H3'?'Üçlü H merkezi':'Dörtlü H merkezi');
+    if(b.tip==='kose'){const q=pfKoseRect(b.nid,parseFloat(b.k)||10);for(const x of [q.x,q.x+q.w])for(const y of [q.y,q.y+q.h])add(x,y,'Köşe dış sınırı');add(n.x,n.y,'Köşe merkezi');}
+   }
+  }else for(const n of G.nodes)add(n.x,n.y,'Duvar ucu');
+  return out;
+ }
+ function snapPoint(p,free=false,index=0){
+  near=free?[]:candidates().map(q=>({...q,d:Math.hypot(q.x-p.x,q.y-p.y)})).filter(q=>q.d<=12/sc()).sort((a,b)=>a.d-b.d||Number(b.label.includes('H merkezi'))-Number(a.label.includes('H merkezi')));
+  // Coincident references are one target; prefer the physical H name.
+  near=near.filter((q,i)=>!near.slice(0,i).some(v=>Math.hypot(v.x-q.x,v.y-q.y)<.001));
+  snap=near.length?near[index%near.length]:null;return snap?{x:snap.x,y:snap.y}:p;
+ }
+ function point(e){const r=cv.getBoundingClientRect(),p=toCm(e.clientX-r.left,e.clientY-r.top);if(lastPointer&&Math.hypot(p.x-lastPointer.x,p.y-lastPointer.y)*sc()>2)cycle=0;lastPointer=p;return points.length===2?p:snapPoint(p,e.altKey,cycle);}
  function make(p){const a=points[0],b=points[1]||p,dx=b.x-a.x,dy=b.y-a.y,t=Math.atan2(dy,dx);let offset=0;if(points.length===2)offset=mode==='horizontal'?p.y-a.y:mode==='vertical'?p.x-a.x:-(p.x-a.x)*Math.sin(t)+(p.y-a.y)*Math.cos(t);return {id:'dim-'+crypto.randomUUID(),shape:'line',dimKind:mode,dimOffset:offset,divide:false,x:a.x,y:a.y,w:Math.hypot(dx,dy),h:0,angle:(t*180/Math.PI+360)%360,size:12,text:'',style:'solid',color:'#a9dce8',showDims:true};}
  const stop=e=>{e.preventDefault();e.stopImmediatePropagation();};window.addEventListener('mousedown',e=>{if(e.target!==cv||e.button!==0||G.tool!=='dimension'||!mode)return;stop(e);const p=point(e);if(points.length<2){if(points.length&&Math.hypot(p.x-points[0].x,p.y-points[0].y)<.01)return;points.push(p);Studio.toast(points.length===1?'İkinci ölçü noktasını seçin.':'Ölçünün yerini tıklayın.');}else{const a=make(p);Studio.edit(()=>G.annotations.push(a));mode=null;points=[];preview=null;setTool('sec');draw();}},true);
- window.addEventListener('mousemove',e=>{if(e.target===cv&&G.tool==='dimension'&&mode&&points.length){preview=make(point(e));draw();}},true);
- window.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode){stop(e);mode=null;points=[];preview=null;setTool('sec');draw();}},true);
- const drawBase=drawElemanlar;window.drawElemanlar=function(){drawBase();if(!TH.export&&G.tool==='dimension'&&preview)paint(preview,true);};
- window.PlanDimensions={edit,paint,hit,geometry};
+ window.addEventListener('mousemove',e=>{if(e.target===cv&&G.tool==='dimension'&&mode){const p=point(e);if(points.length)preview=make(p);draw();}},true);
+ window.addEventListener('keydown',e=>{if(e.key==='Tab'&&mode&&points.length<2&&lastPointer&&near.length){stop(e);cycle++;const p=snapPoint(lastPointer,false,cycle);if(points.length)preview=make(p);draw();return;}if(e.key==='Escape'&&mode){stop(e);mode=null;points=[];preview=null;setTool('sec');draw();}},true);
+ const drawBase=drawElemanlar;window.drawElemanlar=function(){drawBase();if(!TH.export&&G.tool==='dimension'){if(preview)paint(preview,true);if(snap&&points.length<2){const p=toCv(snap.x,snap.y);ctx.save();ctx.strokeStyle='#70e0db';ctx.fillStyle='#70e0db';ctx.lineWidth=1.5;ctx.strokeRect(p.x-5,p.y-5,10,10);ctx.font='12px sans-serif';ctx.fillText(snap.label+(near.length>1?' · Tab: diğer nokta':''),p.x+12,p.y-12);ctx.restore();}}};
+ window.PlanDimensions={edit,paint,hit,geometry,candidates,snapPoint};
 })();
 
 </script><script>
@@ -8840,6 +9079,104 @@ window.Paint3D={decorate,sync,defaults};
  }
  window.ProjectSpecs={facade,propagate,fromRoofs,covers,billRows,render,windowHex:()=>colors[G.opt.windowColor]||colors.beyaz};
  const old=window.optPanelGuncelle;window.optPanelGuncelle=function(){const legacy=document.getElementById('optBox');if(legacy)legacy._html=null;old();render();};optPanelGuncelle();
+})();
+
+</script>
+<style>
+#openingActions{position:fixed;z-index:2147483600;width:min(265px,95vw);max-height:65vh;overflow:auto;background:#142435;color:#eff6ff;border:1px solid #42607a;border-radius:12px;box-shadow:0 12px 32px #0006;padding:6px;font:14px/1.4 "Segoe UI",sans-serif}
+#openingActions strong{display:block;color:#71e0c2;border-bottom:1px solid #35485d;padding:9px}
+#openingActions button{display:block;text-align:left;width:100%;background:none;color:inherit;border:0;border-radius:6px;font:inherit;padding:9px;cursor:pointer}
+#openingActions button:hover,#openingActions button:focus-visible{background:#27445b}
+#openingActions button:disabled{opacity:.45;cursor:default}
+
+</style><script>
+(()=>{
+function centerWindowPanel(e){
+ const R=pfRunOf(getSeg(e.segId)),r=R?.run,it=r?.items.find(i=>i.seg.id===e.segId);
+ if(!it)return Studio.toast('Panel hattı bulunamadı.',true);
+ const start=Math.max(r.s0,it.off),end=Math.min(r.L-r.s1,it.off+it.L),mid=(start+end)/2;
+ const width=e.en===160?166:PF.PANEL;
+ const side=(end-start-width)/2;
+ if(e.en>width||side<-.001||side>.001&&side<10)return Studio.toast('Bu bölümde eşit yan parçalar için yeterli yer yok.',true);
+ if(G.elemanlar.some(o=>o!==e&&o.segId===e.segId))return Studio.toast('Bu bölümde başka bir açıklık var. Panel sırasını elle düzenleyin.',true);
+ const left=[];
+ let rest=side;
+ while(rest>PF.PANEL+.001){const piece=rest-PF.PANEL<10?PF.YARIM:PF.PANEL;left.push(piece);rest-=piece}
+ if(rest>.001)left.push(rest);
+ const parts=[...left,width,...left.slice().reverse()];
+ const outside=(a,b)=>r.slots.map(p=>Math.min(b,p.b)-Math.max(a,p.a)).filter(w=>w>.001);
+ const widths=[...outside(r.s0,start),...parts,...outside(end,r.L-r.s1)];
+ if(widths.some(w=>w<9.999))return Studio.toast('Komşu bölümde 10 cm altı kesim oluşuyor.',true);
+ const ok=Studio.edit(()=>{
+ e.t=((it.rev?it.L-(mid-it.off):mid-it.off)-e.en/2)/it.L;
+ Prefab.rebuildLayout(r,widths.map(w=>({w})),{moveOpenings:false,local:true});
+ r.owner.pnlCfg.flexible=true;
+ });
+ if(ok)Studio.toast('Pencere paneli ortalandı · '+parts.map(w=>w.toLocaleString('tr-TR')).join(' + ')+' cm');
+}
+
+const menu=document.createElement('div');menu.id='openingActions';menu.hidden=true;document.body.append(menu);
+const close=()=>{menu.hidden=true;menu.replaceChildren()};
+let down;
+window.addEventListener('pointerdown',ev=>{
+ if(menu.contains(ev.target))return;
+ close();down=ev.target===cv&&ev.button===2&&G.tool==='sec'&&!G.drawing?{x:ev.clientX,y:ev.clientY}:null
+},true);
+window.addEventListener('pointermove',ev=>{if(down&&Math.hypot(ev.clientX-down.x,ev.clientY-down.y)>4)down=null},true);
+window.addEventListener('keydown',ev=>{if(!menu.hidden&&ev.key!=='Tab'){ev.stopPropagation();if(ev.key==='Escape')close()}},true);
+window.addEventListener('blur',close);window.addEventListener('resize',close);
+cv.addEventListener('wheel',close);
+cv.addEventListener('contextmenu',ev=>{
+ if(!down||G.drawing||Math.hypot(ev.clientX-down.x,ev.clientY-down.y)>4)return;
+ down=null;
+ const r=cv.getBoundingClientRect(),h=hitTestAll(ev.clientX-r.left,ev.clientY-r.top);
+ const px=ev.clientX-r.left,py=ev.clientY-r.top;
+ const opening=G.elemanlar.includes(h?.obj)?h.obj:null;
+ const seg=opening?getSeg(opening.segId):hitTestSeg(px,py);
+ const pair=isPref()&&seg&&seg.tip!=='veranda'?pfRunOf(seg):null;
+ const run=pair?.run,it=pair?.item,pt=toCm(px,py);
+ const along=run&&(opening?it.off+(it.rev?it.L*(1-opening.t)-opening.en/2:opening.t*it.L+opening.en/2):(pt.x-run.ax)*run.ux+(pt.y-run.ay)*run.uy);
+ const index=run?run.slots.findIndex(p=>along>=p.a-.001&&along<=p.b+.001):-1;
+ if(!opening&&index<0)return;
+ ev.preventDefault();ev.stopImmediatePropagation();G.panning=false;
+ Studio.tab('properties');
+ if(opening){G.selSegs=[];G.selPanels=[];G.secili=opening;G.seciliTip='eleman';updateSidebar();draw()}
+ else Prefab.select(run.owner.id,index);
+ const e=G.secili,door=opening?.tip_==='kapi';
+ const moves=()=>{
+  if(index<0)return;
+  const vertical=Math.abs(run.uy)>Math.abs(run.ux),sign=Math.sign(vertical?run.uy:run.ux);
+  for(const side of [-1,1]){
+   const dir=sign*side;
+   const label=vertical?(side<0?'↑ Yukarı taşı':'↓ Aşağı taşı'):(side<0?'← Sola taşı':'→ Sağa taşı');
+   const b=item(label,()=>{close();Prefab.moveNeighbor(run.owner.id,index,dir,opening?.id)});
+   b.disabled=!run.slots[index+dir];
+   b.title=b.disabled?'Bu yönde komşu panel yok':'Komşu panelle tüm açıklıkları birlikte değiştir';
+  }
+ };
+ const fit=()=>{menu.style.left=Math.max(4,Math.min(ev.clientX,innerWidth-menu.offsetWidth-8))+'px';menu.style.top=Math.max(4,Math.min(ev.clientY,innerHeight-menu.offsetHeight-8))+'px'};
+ const title=text=>{menu.replaceChildren();const t=document.createElement('strong');t.textContent=text;menu.append(t)};
+ const item=(label,fn)=>{const b=document.createElement('button');b.textContent=label;menu.append(b);b.onclick=()=>{if(G.secili!==e||(opening&&!G.elemanlar.includes(e)))return close();fn()};return b};
+ const properties=()=>{close();document.getElementById('sbSel').scrollIntoView({block:'nearest'})};
+ const change=()=>{
+ title(door?'Kapı değiştir':'Pencere değiştir');item('← Geri',main);
+ const s=getSeg(e.segId),{L}=elemanSinir(e,s),center=e.t*L+e.en/2;
+ for(const p of OpeningCatalog.filter(p=>p.tip_===e.tip_)){
+ const a=center-p.en/2,b=a+p.en;
+ const btn=item(p.ad+' · '+p.en+' × '+p.yuk,()=>{
+ close();Studio.edit(()=>Object.assign(e,{en:p.en,yuk:p.yuk,t:a/L,catalogId:p.id,ad:p.ad},door?{kapiTip:p.kapiTip,hand:p.hand,mentese:p.hand==='sag'?'b':'a'}:{penTip:p.penTip}));updateSidebar();draw()
+ });
+ if(a<ucBosluk(s,s.n1)||b>L-ucBosluk(s,s.n2)||G.elemanlar.some(o=>o!==e&&o.segId===e.segId&&o.t*L<b&&o.t*L+o.en>a)){btn.disabled=true;btn.title='Bu konuma sığmıyor'}
+ if(e.catalogId===p.id)btn.style.color='#71e0c2';
+ }fit()
+ };
+ const main=()=>{
+ menu.hidden=false;if(!opening){title('Panel · '+run.slots[index].w.toLocaleString('tr-TR')+' cm');item('Özellikler',properties);moves();fit();return}title((door?'Kapı':'Pencere')+' · '+e.en+' × '+e.yuk+' cm');
+ item('Özellikler',properties);item('Değiştir ›',change);moves();if(!door&&isPref())item('Paneli duvarda ortala',()=>{close();centerWindowPanel(e)});
+ if(door&&e.kapiTip!=='surme')item('Açılış yönünü çevir',()=>{close();kapiCevir('yan')});
+ item('Sil',()=>{close();seciliSil()}).style.color='#ff9696';fit()
+ };main()
+},true)
 })();
 
 </script></body></html>
