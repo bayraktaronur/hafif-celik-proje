@@ -1,3 +1,6 @@
+## 5.9.228 · 16 Aralık 2026 · Prefabrik
+Güncel prefabrik giriş taslaklar/odak-atolyesi/prefabrik.html ve prefabrik-228.html. H kayması için onay, sağ tık menüsü ve yenilemede görünüm koruma eklendi. Zemin betonu ve 3D açıldı. tests/panel-menu.cjs geçti. Önceki köşe U / H3 testi açık (76/77).
+
 ## 5.9.227 · 16 Aralık 2026 · Plan Studio
 Sağ tık menüsü, komşu panel taşıma, pencere paneli ortalama ve yenilemede sekme görünümü eklendi. tests/panel-menu.cjs geçti. tests/prefab.cjs önceki sürümle aynı 76/77, H3 ve köşe + U beklentisi incelenecek.
 

@@ -18,10 +18,26 @@ for(const file of process.argv.length>2?process.argv.slice(2):['plan_cizim.html'
  await p.evaluate(d=>{Studio.openDocument(d);Studio.fit()},d);
  const click=async y=>{const [x1,y1]=await p.evaluate(y=>{const r=cv.getBoundingClientRect(),a=toCv(564.75,y);return[r.left+a.x,r.top+a.y]},y);await p.mouse.click(x1,y1,{button:'right'})};
  const action=label=>p.locator('#openingActions button').filter({hasText:label}).click();
+ const noShift=[];p.on('dialog',d=>noShift.push(d.message()));
  await click(67.75);await action('Aşağı taşı');near(await p.evaluate(()=>G.elemanlar[0].t*512),153.25);
  await click(318.75);await action('Aşağı taşı');near(await p.evaluate(()=>G.elemanlar[1].t*512),404.25);
  await click(67.75);await action('Aşağı taşı');near(await p.evaluate(()=>G.elemanlar[0].t*512),27.75);
+ assert.equal(noShift.length,0);
  await p.evaluate(()=>{G.pan={x:122,y:62};G.zoom=.55;draw()});await reload('Control+F5');
+ 
+ const check=await p.evaluate(()=>{
+   const orig=window.confirm,messages=[];
+   try{
+    const snapshot=Studio.snapshot(),history=G.hist.length;
+    window.confirm=text=>{messages.push(text);return false};
+    for(const key of ['moveNeighbor','swap','swapLocal']){
+      if(key==='moveNeighbor')Prefab.moveNeighbor('e101',3,1);
+      else{Prefab.select('e101',3);Prefab[key](1)}
+    }
+    return {messages,same:snapshot===Studio.snapshot()&&G.hist.length===history};
+   }finally{window.confirm=orig}
+ });
+ assert.equal(check.messages.length,3);assert.ok(check.messages.every(t=>t.includes('62,75 cm sola')));assert.ok(check.same);
  assert.deepEqual(errors,[]);await p.close();
 }
 }finally{await b.close()}

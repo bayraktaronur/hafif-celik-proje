@@ -217,13 +217,40 @@
     }
     return ok;
   }
-  function swap(dir){return operation(({run,index})=>{
+  // Compare the shared joint, not the direction of the selected panel.
+  function confirmJointShift(run,index,dir,local){
+    const i=Math.min(index,index+dir),a=run.slots[i],b=run.slots[i+1];
+    if(!a||!b||Math.abs(dir)!==1)return true;
+    const delta=b.w-a.w;
+    if(Math.abs(delta)<.0005)return true;
+    const horizontal=axis(run)==='x',old=origin(run)+a.b;
+    const direction=horizontal?(delta<0?'sola':'sağa'):(delta<0?'yukarı':'aşağı');
+    const cm=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:3});
+    const peers=local?[run]:linked(run);
+    const comp=_bilesenler();
+    const aligned=pfAnaliz().runs.some(r=>axis(r)===axis(run)&&
+      comp[r.nodes[0].nid]===comp[run.nodes[0].nid]&&!peers.some(p=>p.owner.id===r.owner.id)&&
+      r.slots.slice(1).some(p=>Math.abs(origin(r)+p.a-old)<EPS));
+    const lines=['H aksı değişecek', '',
+      (a.no||'Panel')+' ('+cm(a.w)+' cm) ↔ '+(b.no||'Panel')+' ('+cm(b.w)+' cm)',
+      'Aradaki H birleşimi '+cm(Math.abs(delta))+' cm '+direction+' kayacak.',
+      (horizontal?'X':'Y')+' aksı  '+cm(old)+' → '+cm(old+delta)+' cm'];
+    if(aligned)lines.push('Paralel duvardaki H ile mevcut hizası bozulacak.');
+    if(peers.length>1)lines.push('Bağlı duvarların panel dizilimi de güncellenecek.');
+    return window.confirm(lines.concat(['','Taşımaya devam edilsin mi?']).join('\n'));
+  }
+  function swapConfirmed(dir,local,mutator){
+    const current=resolve();
+    if(current&&!confirmJointShift(current.run,current.index,dir,local))return false;
+    return operation(mutator);
+  }
+  function swap(dir){return swapConfirmed(dir,false,({run,index})=>{
     const target=index+dir;if(target<0||target>=run.slots.length)throw Error('Bu yönde komşu panel yok.');
     const items=pieces(run);[items[index],items[target]]=[items[target],items[index]];
     const result=rebuildLayout(run,items),p=result.next.find(p=>p.key===index);
     return{...result,selected:ref(run,p)};
   });}
-  function swapLocal(dir){return operation(({run,index})=>{
+  function swapLocal(dir){return swapConfirmed(dir,true,({run,index})=>{
     const target=index+dir;if(target<0||target>=run.slots.length)throw Error('Bu yönde komşu panel yok.');
     const first=Math.min(index,target),a=run.slots[first],b=run.slots[first+1];
     if(run.nodes.some(n=>Math.abs(n.pos-a.b)<EPS&&G.segs.filter(s=>s.n1===n.nid||s.n2===n.nid).length>2))throw Error('İki panel arasındaki duvar birleşimi taşınamaz.');
@@ -658,6 +685,7 @@
     const affected=openings(run).filter(o=>o.a<b.b-.001&&o.b>a.a+.001);
     if(affected.some(o=>![a,b].some(p=>o.a>=p.a-.001&&o.b<=p.b+.001)))
       return Studio.toast('Açıklık panel ekini aşıyor. Önce panel düzenini düzeltin.',true);
+    if(!confirmJointShift(run,index,dir,true))return false;
     const oldAxes=supportedAxes(),items=pieces(run);
     [items[first],items[first+1]]=[items[first+1],items[first]];
     const ok=Studio.edit(()=>{
@@ -695,7 +723,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.227';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.228';syncUI();draw();
 })();
 
 

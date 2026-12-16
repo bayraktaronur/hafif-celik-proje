@@ -5168,7 +5168,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.137',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.228',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -5581,7 +5581,15 @@ updateStatus();
   },true);
   window.addEventListener('blur',()=>{G.altKey=false;G.shiftLock=false;G.lockAxis=null;G.panning=false;$('lockInd').style.display='none';$('shiftLbl').textContent='';});
   window.addEventListener('beforeunload',e=>{persist();if(!allowReload&&(hasWork()||documents.some(d=>hasWork(d.project)))){e.preventDefault();e.returnValue='';}});
-  window.addEventListener('pagehide',persist);
+  const reloadKey=WORKSPACE+'.reload.'+location.pathname;
+  window.addEventListener('pagehide',()=>{
+    persist();
+    try{
+      sessionStorage.removeItem(reloadKey);
+      if(documentsReady&&!gesture&&!restoring&&lastWorkspace)sessionStorage.setItem(reloadKey,lastWorkspace);
+    }catch{} // Regular local recovery remains available.
+  });
+
   document.addEventListener('visibilitychange',()=>{if(document.hidden)persist();});
   setInterval(persist,BACKUP_MS);
   window.Studio={applyTransaction(input){const d=PlanProject.validate(input);return edit(()=>apply(d),{preserveLayout:true});},state,snapshot,loadProject,analyze,issues,fit,tab,demo,openingError,edit,toast,
@@ -5610,7 +5618,13 @@ updateStatus();
     if(saved){try{apply(PlanProject.validate(saved.project));fit();fileSnapshot='';lastStored=snapshot();toast('Son otomatik yedek geri getirildi.');$('saveState').textContent='Yedek geri getirildi · '+new Date(saved.savedAt).toLocaleString('tr-TR');}catch{pendingRecovery=saved;$('recoveryBanner').hidden=false;return;}}
     storageReady=true;
     try{
-      const workspace=JSON.parse(localStorage.getItem(WORKSPACE)||'null');
+      let reload=null;
+      try{
+        if(performance.getEntriesByType('navigation')[0]?.type==='reload')reload=sessionStorage.getItem(reloadKey);
+        sessionStorage.removeItem(reloadKey);
+      }catch{}
+      const workspace=JSON.parse(reload||localStorage.getItem(WORKSPACE)||'null');
+
       if(workspace&&Array.isArray(workspace.documents)&&workspace.documents.length){
         const checked=workspace.documents.map(d=>({...d,project:PlanProject.validate(d.project),history:[],future:[]}));
         const active=Number.isInteger(workspace.active)&&checked[workspace.active]?workspace.active:0;
@@ -5846,13 +5860,40 @@ updateStatus();
     }
     return ok;
   }
-  function swap(dir){return operation(({run,index})=>{
+  // Compare the shared joint, not the direction of the selected panel.
+  function confirmJointShift(run,index,dir,local){
+    const i=Math.min(index,index+dir),a=run.slots[i],b=run.slots[i+1];
+    if(!a||!b||Math.abs(dir)!==1)return true;
+    const delta=b.w-a.w;
+    if(Math.abs(delta)<.0005)return true;
+    const horizontal=axis(run)==='x',old=origin(run)+a.b;
+    const direction=horizontal?(delta<0?'sola':'sağa'):(delta<0?'yukarı':'aşağı');
+    const cm=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:3});
+    const peers=local?[run]:linked(run);
+    const comp=_bilesenler();
+    const aligned=pfAnaliz().runs.some(r=>axis(r)===axis(run)&&
+      comp[r.nodes[0].nid]===comp[run.nodes[0].nid]&&!peers.some(p=>p.owner.id===r.owner.id)&&
+      r.slots.slice(1).some(p=>Math.abs(origin(r)+p.a-old)<EPS));
+    const lines=['H aksı değişecek', '',
+      (a.no||'Panel')+' ('+cm(a.w)+' cm) ↔ '+(b.no||'Panel')+' ('+cm(b.w)+' cm)',
+      'Aradaki H birleşimi '+cm(Math.abs(delta))+' cm '+direction+' kayacak.',
+      (horizontal?'X':'Y')+' aksı  '+cm(old)+' → '+cm(old+delta)+' cm'];
+    if(aligned)lines.push('Paralel duvardaki H ile mevcut hizası bozulacak.');
+    if(peers.length>1)lines.push('Bağlı duvarların panel dizilimi de güncellenecek.');
+    return window.confirm(lines.concat(['','Taşımaya devam edilsin mi?']).join('\n'));
+  }
+  function swapConfirmed(dir,local,mutator){
+    const current=resolve();
+    if(current&&!confirmJointShift(current.run,current.index,dir,local))return false;
+    return operation(mutator);
+  }
+  function swap(dir){return swapConfirmed(dir,false,({run,index})=>{
     const target=index+dir;if(target<0||target>=run.slots.length)throw Error('Bu yönde komşu panel yok.');
     const items=pieces(run);[items[index],items[target]]=[items[target],items[index]];
     const result=rebuildLayout(run,items),p=result.next.find(p=>p.key===index);
     return{...result,selected:ref(run,p)};
   });}
-  function swapLocal(dir){return operation(({run,index})=>{
+  function swapLocal(dir){return swapConfirmed(dir,true,({run,index})=>{
     const target=index+dir;if(target<0||target>=run.slots.length)throw Error('Bu yönde komşu panel yok.');
     const first=Math.min(index,target),a=run.slots[first],b=run.slots[first+1];
     if(run.nodes.some(n=>Math.abs(n.pos-a.b)<EPS&&G.segs.filter(s=>s.n1===n.nid||s.n2===n.nid).length>2))throw Error('İki panel arasındaki duvar birleşimi taşınamaz.');
@@ -6278,7 +6319,36 @@ updateStatus();
     });
     return [...groups.values()].sort((a,b)=>a.grup.localeCompare(b.grup,'tr')).concat([...lengths.values()].map(r=>({...r,adet:Math.round(r.adet*100)/100})),original.filter(r=>!r.grup.startsWith('Paneller —')&&r.grup!=='Duvar uzunlukları'));
   };
-  window.Prefab={quick,resolve,linked,swap,swapLocal,split,merge,mergeSelected,makeFull,fitWideWindow,remove,issues,rebuildLayout,reorientProduction,snapTargets,trussMove,trussSelect,
+  function moveNeighbor(owner,index,dir,openingId){
+    const run=pfAnaliz().runs.find(r=>r.owner.id===owner);
+    if(!run||Math.abs(dir)!==1||!run.slots[index+dir])return Studio.toast('Bu yönde komşu panel yok.',true);
+    const first=Math.min(index,index+dir),a=run.slots[first],b=run.slots[first+1];
+    if(!run.items.some(it=>it.off<=a.a+.001&&it.off+it.L>=b.b-.001))
+      return Studio.toast('Duvar birleşimi üzerinden panel taşınamaz.',true);
+    const affected=openings(run).filter(o=>o.a<b.b-.001&&o.b>a.a+.001);
+    if(affected.some(o=>![a,b].some(p=>o.a>=p.a-.001&&o.b<=p.b+.001)))
+      return Studio.toast('Açıklık panel ekini aşıyor. Önce panel düzenini düzeltin.',true);
+    if(!confirmJointShift(run,index,dir,true))return false;
+    const oldAxes=supportedAxes(),items=pieces(run);
+    [items[first],items[first+1]]=[items[first+1],items[first]];
+    const ok=Studio.edit(()=>{
+      rebuildLayout(run,items,{local:true,moveOpenings:true});
+      run.owner.pnlCfg.flexible=true;
+      const fresh=pfRunOf(run.owner).run;
+      if(fresh.cfgHata||fresh.slots.length!==items.length||fresh.slots.some((p,i)=>Math.abs(p.w-items[i].w)>.001))throw Error('Panel kesimleri korunamadı.');
+      for(const o of affected){
+        const pos=openings(fresh).find(t=>t.e.id===o.e.id);
+        const shift=o.a<a.b-.001?b.w:-a.w;
+        if(!pos||Math.abs(pos.a-o.a-shift)>.001)throw Error('Açıklığın panel içindeki konumu korunamadı.');
+      }
+      const retained=new Set(supportedAxes());
+      if(oldAxes.some(k=>!retained.has(k)))throw Error('Bu taşıma makas altındaki H desteğini kaldırıyor. İşlem iptal edildi.');
+    });
+    if(!ok)return;
+    if(!openingId)Prefab.select(owner,index+dir);
+    Studio.toast('Komşu paneller yer değiştirdi. Panel ölçüleri korundu.');
+  }
+window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,mergeSelected,makeFull,fitWideWindow,remove,issues,rebuildLayout,reorientProduction,snapTargets,trussMove,trussSelect,
     select(ownerId,index){const r=pfAnaliz().runs.find(r=>r.owner.id===ownerId||r.items.some(it=>it.seg.id===ownerId));if(r?.slots[index])select(r,r.slots[index]);},
     mode(value){G.selectionMode=value;G.secili=null;G.seciliTip=null;G.selPanels=[];G.panelAnchor=null;G.selSegs=[];setTool('sec');updateSidebar();draw();}
   };
@@ -6296,7 +6366,7 @@ updateStatus();
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.137';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.228';syncUI();draw();
 })();
 
 
