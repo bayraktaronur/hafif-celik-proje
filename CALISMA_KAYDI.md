@@ -1,3 +1,6 @@
+## 5.9.241 · 16 Aralık 2026 · Prefabrik
+Müşteri ve mimari çıktılarında girintiler komşu duvarın dış yüzüne bağlanır. H aksları ve dış köşe direği korunur. Geri çekilen yan cephede gereksiz ara ölçüler kaldırıldı. A3 kontrolünde iki duş sırası da 1506 cm, girinti uçları 120,5 cm.
+
 ## 5.9.240 · 16 Aralık 2026 · Prefabrik
 Müşteri ve mimari çıktı profillerinde bağlantılı kademeli cepheler için ortak ölçü zincirleri ve toplamlar. Berat A3 kontrolü iki yanda 512 + 251 = 763, girişte beş parça 1390,5, üst cephe 4904,5 cm. 24 Duş etiketi ve yavru çatı testi geçti. Özel taşınmış ve gizlenmiş ölçüler korunur.
 

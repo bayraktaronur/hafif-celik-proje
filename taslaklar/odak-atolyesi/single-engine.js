@@ -3868,6 +3868,24 @@ function sheetElevations(A){
     edges.push(edge);
   }
   function other(e,id){const list=ends.get(id);return list?.length===2?list.find(a=>a!==e):null;}
+  // At a re-entrant corner the adjacent wall's exposed face is inside the
+  // axis interval. Only convex corners use the outside of the corner post.
+  const ranges=new Map();
+  for(const edge of edges){
+    const r=edge.r,range=sheetAxisChain(r,A);
+    for(const [i,id] of edge.ids.entries()){
+      const turn=other(edge,id);
+      if(!turn||turn.v===edge.v)continue;
+      const dir=edge.v?r.uy:r.ux;
+      const axis=edge.v?getNode(id).y:getNode(id).x;
+      const offset=(turn.sign*turn.depth-axis)*(i?1:-1);
+      if(offset>=-.001)continue;
+      const first=(dir>0)===(i===0),pos=first?0:range.length-1;
+      range[pos]=first?-offset:r.L+offset;
+      edge.ticks[i?edge.ticks.length-1:0]=turn.sign*turn.depth;
+    }
+    if(range.every((d,i)=>!i||d>range[i-1]))ranges.set(r,range);
+  }
   function next(e){
     const id=e.ids[1],turn=other(e,id);
     if(!turn||turn.v===e.v)return;
@@ -3891,6 +3909,7 @@ function sheetElevations(A){
     const detail=[],foot=[];
     group.forEach((e,i)=>{
       detail.push(refs[i]);foot.push(witness[i]);
+      if(!eq(e.depth,front))return;
       for(const t of e.ticks.slice(1,-1))if(t>refs[i]+.01&&t<refs[i+1]-.01){detail.push(t);foot.push(e.depth);}
     });
     detail.push(refs.at(-1));foot.push(witness.at(-1));
@@ -3924,7 +3943,7 @@ function sheetElevations(A){
       if(part.length>1&&part.length===g.length)add(part);
     }
   }
-  return {rows,covered};
+  return {rows,covered,ranges};
 }
 function drawSheetElevation(row){
   const {v,sign,front,refs,witness,detail,foot}=row;
@@ -3984,7 +4003,7 @@ function drawDimsPanel(){
     var off1=Math.max(wallPx+10,dimBase(o,side,els.filter(function(e){return e.segId===o.id;}),wallPx)+(o.dimOff||0)*s);
     var dimSel=G.seciliTip==='dim'&&G.secili&&G.secili.id===o.id;
     var baseCol=isSegSel(o.id)?'#58a6ff':DIM.txt;
-    var axis=TH.axisSheet?sheetAxisChain(r,A):null,limits=axis||pfDimensionRange(r,A),C0=limits[0],C1=limits[limits.length-1],aks=G.olcuModu==='aks',pts;
+    var axis=elevations?.ranges.get(r)||(TH.axisSheet?sheetAxisChain(r,A):null),limits=axis||pfDimensionRange(r,A),C0=limits[0],C1=limits[limits.length-1],aks=G.olcuModu==='aks',pts;
     if(aks){
       // SADE: panel ölçüleri yok; dış yüzden → bölme duvarı akslarına → dış yüze (odadan odaya)
       pts=[C0];(r.birlesim||[]).forEach(function(p){if(p>C0+0.3&&p<C1-0.3)pts.push(p);});pts.push(C1);
@@ -5446,7 +5465,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.240',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.241',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6647,7 +6666,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.240';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.241';syncUI();draw();
 })();
 
 
