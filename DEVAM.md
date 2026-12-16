@@ -1,3 +1,6 @@
+## 5.9.237 · 16 Aralık 2026 · Prefabrik
+Göz menüsünde otomatik, seçili ve tüm etiketler ile üç ekran yazı boyutu. Genel görünümde oda adı öncelikli. Berat V6 tarayıcı testinde uzak, seçili, yakın ve ayrı tuvalde doğrama ölçüsü sayıları 0, 1, 95 ve 95. Ana program menüsü ve tercih kalıcılığı doğrulandı. Baskı ve metraj kuralları değişmedi.
+
 ## 5.9.236 · 16 Aralık 2026 · Prefabrik
 Zemin kat çiziminde her karede tüm tuval temizlenir ve gerçek piksel ölçeği geri yüklenir. Grafik bağlamı geri geldiğinde plan yenilenir. Berat V6 üzerinde ölçek sıfırlama ve kaydırma testi %100, 125, 150 ve 200 ile geçti. Yavru çatı testi geçti. Opera oturumunda ilk sıfırlamayı neyin tetiklediği doğrulanmadı.
 

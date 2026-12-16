@@ -1332,6 +1332,14 @@ function panelMetraj(){
   M.A=A;
   return M;
 }
+// Screen-only annotation preferences. Offscreen paper and CAD capture retain full labels.
+var planTextPrefs={mode:'auto',size:1};
+try{
+  var savedPlanText=JSON.parse(localStorage.getItem('studio.planText.v1'));
+  if(['auto','all','selected'].includes(savedPlanText?.mode)&&[.85,1,1.2].includes(savedPlanText.size))planTextPrefs=savedPlanText;
+}catch{}
+function screenText(){return !TH.export&&ctx.canvas===cv;}
+function adaptiveText(){return screenText()&&planTextPrefs?.mode!=='all';}
 function planVisible(key){if(key==='panelJoints'||key==='connections')return true;return !G.viewFilters||G.viewFilters[key]!==false;}
 function drawPanels(){
   if(!isPref())return;
@@ -1373,7 +1381,7 @@ function drawPanels(){
       }
       // numara
       var specialWidth=Math.abs(p.w-125.5)>.01&&Math.abs(p.w-62.75)>.01;
-      if(specialWidth||(!p.acik&&G.pnlEtiket&&p.no&&wpx>=8&&p.w*s>=22)){
+      if((specialWidth&&(!adaptiveText()||G.pnlEtiket||(wpx>=7&&p.w*s>=40)))||(!p.acik&&G.pnlEtiket&&p.no&&wpx>=8&&p.w*s>=22)){
         var m=P((p.a+p.b)/2,0),ang=Math.atan2(r.uy,r.ux);
         if(ang>Math.PI/2+1e-6||ang<=-Math.PI/2+1e-6)ang+=Math.PI;
         var fs=Math.max(7,Math.min(11,wpx*0.7)),txt=specialWidth?((G.pnlEtiket&&p.no?p.no+' · ':'')+fmtCm(p.w)+' cm'):p.no;
@@ -3390,9 +3398,40 @@ function drawRoomLabel(room,pts,cx,cy,ad,hl){
     var alt=(room.ozelAd&&room.tip&&ODA_TIPLER[room.tip]&&room.ozelAd.toLowerCase().indexOf(ODA_TIPLER[room.tip].toLowerCase())<0)?ODA_TIPLER[room.tip]:'';
     var fsA=E?15:Math.round(Math.max(11,Math.min(16,13*Math.sqrt(G.zoom))));
     var fsB=E?12:Math.round(Math.max(9,Math.min(13,10.5*Math.sqrt(G.zoom))));
+    var compact=false;
+    if(screenText()&&planTextPrefs){
+      var size=planTextPrefs.size;
+      if(adaptiveText()){
+        var span=Math.max(...pts.map(p=>p.y))-Math.min(...pts.map(p=>p.y));
+        compact=!hl&&(sc()<.48*size||span<63*size);
+        if(compact){alt='';fsA=10;}
+      }
+      fsA*=size;fsB*=size;
+    }
     // Fit labels to the room width at their actual position, including paper exports.
     var cuts=[];for(var pi=0;pi<pts.length;pi++){var pa=pts[pi],pb=pts[(pi+1)%pts.length];if((pa.y>cy)!==(pb.y>cy))cuts.push(pa.x+(cy-pa.y)*(pb.x-pa.x)/(pb.y-pa.y));}cuts.sort(function(a,b){return a-b;});var available=Infinity;for(var ci=0;ci+1<cuts.length;ci+=2)if(cx>=cuts[ci]&&cx<=cuts[ci+1])available=Math.max(10,Math.min(cx-cuts[ci],cuts[ci+1]-cx)*2-16);
-    ctx.font='600 '+fsA+'px '+FF;var labelWidth=ctx.measureText(ad).width;ctx.font='400 '+fsB+'px '+FF;labelWidth=Math.max(labelWidth,ctx.measureText(alt||room.area.toFixed(1)+' m²').width);var fit=Math.min(1,available/Math.max(1,labelWidth));fsA*=fit;fsB*=fit;
+    ctx.font='600 '+fsA+'px '+FF;var labelWidth=ctx.measureText(ad).width;ctx.font='400 '+fsB+'px '+FF;if(!compact)labelWidth=Math.max(labelWidth,ctx.measureText(alt||room.area.toFixed(1)+' m²').width);var fit=Math.min(1,available/Math.max(1,labelWidth));fsA*=fit;fsB*=fit;
+    if(compact){
+      var lines=[ad],limit=available===10?available:available+8;
+      ctx.font='600 '+(10*size)+'px '+FF;
+      var measure=t=>ctx.measureText(t).width;
+      if(measure(ad)>limit&&span>36*size){
+        var words=ad.split(' '),best=measure(ad);
+        for(var k=1;k<words.length;k++){
+          var pair=[words.slice(0,k).join(' '),words.slice(k).join(' ')];
+          var longest=Math.max(...pair.map(measure));
+          if(longest<best){best=longest;lines=pair;}
+        }
+      }
+      var width=Math.max(1,...lines.map(measure));
+      fsA=10*size*Math.min(1,limit/width);
+      if(fsA<8||span<lines.length*(fsA+2)+6)return null;
+      ctx.font='600 '+fsA+'px '+FF;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=TH.roomName;
+      lines.forEach((line,i)=>ctx.fillText(line,cx,cy+(i-(lines.length-1)/2)*(fsA+2)));
+      width=Math.max(...lines.map(measure));
+      var height=lines.length*(fsA+2);
+      return {x:cx-width/2-3,y:cy-height/2,w:width+6,h:height};
+    }
     var lh=fsA*0.62+fsB*0.62+3,y1=cy-(alt?lh:lh/2),yAlt=y1+fsA*0.62+fsB*0.62+2,yA=(alt?yAlt+fsB+3:y1+fsA*0.62+fsB*0.62+3);
     ctx.textAlign='center';ctx.textBaseline='middle';
 
@@ -3435,7 +3474,7 @@ function drawRooms(){
     if(room.lx===undefined){lp={x:pts.reduce(function(s,p){return s+p.x;},0)/pts.length,y:pts.reduce(function(s,p){return s+p.y;},0)/pts.length};}
     var cx=lp.x,cy=lp.y;
     var hit=drawRoomLabel(room,pts,cx,cy,roomLabel(room),isSel||(G.lblDrag&&G.lblDrag.active&&G.lblDrag.roomId===room.id));
-    if(!TH.export)G._lblHits.push(Object.assign({roomId:room.id},hit));
+    if(!TH.export&&hit)G._lblHits.push(Object.assign({roomId:room.id},hit));
   });
 }
 
@@ -3497,23 +3536,34 @@ function drawElemanlar(){
   });
   // Draw dimensions last so neighbouring opening symbols cannot paint over them.
   if(!planVisible('openings'))return;
-  var labels=[];
-  G.elemanlar.forEach(function(e){
+  var adaptive=adaptiveText(),size=screenText()&&planTextPrefs?planTextPrefs.size:1;
+  var chosen=adaptive&&G.seciliTip==='eleman'?G.secili?.id:null;
+  var labels=adaptive?(G._lblHits||[]).slice():[];
+  var openings=G.elemanlar;
+  if(adaptive&&(planTextPrefs.mode==='selected'||sc()<.5*size)){
+    if(chosen==null)return;
+    openings=openings.filter(e=>e.id===chosen);
+  }else if(chosen!=null)openings=openings.slice().sort((a,b)=>Number(b.id===chosen)-Number(a.id===chosen));
+  openings.forEach(function(e){
     var seg=getSeg(e.segId);if(!seg)return;
     var a=getNode(seg.n1),b=getNode(seg.n2);if(!a||!b)return;
     var dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(L<.1)return;
     var ux=dx/L,uy=dy/L,mid=e.t*L+e.en/2,p=toCv(a.x+ux*mid,a.y+uy*mid);
     var angle=Math.atan2(dy,dx);if(angle>Math.PI/2||angle<=-Math.PI/2)angle+=Math.PI;
     var side=-segRoomSide(seg,mid)||(e.tip_==='kapi'?-kapiYan(e):1);
-    var text=fmtCm(e.en)+'/'+fmtCm(e.yuk),font=TH.export?11:10;
+    var text=fmtCm(e.en)+'/'+fmtCm(e.yuk),font=TH.export?11:10*size;
     ctx.save();ctx.font='600 '+font+'px '+FF;ctx.textAlign='center';ctx.textBaseline='middle';
     var w=ctx.measureText(text).width+6,h=font+4,cx,cy,box;
-    for(var row=0;row<4;row++){
+    var priority=chosen!=null&&e.id===chosen;
+    if(adaptive&&!priority&&e.en*sc()<w+3){ctx.restore();return;}
+    var rows=adaptive&&!priority?1:4;
+    for(var row=0;row<rows;row++){
       var offset=seg.k*sc()/2+10+row*(font+6);cx=p.x-uy*side*offset;cy=p.y+ux*side*offset;
       var bw=Math.abs(Math.cos(angle))*w+Math.abs(Math.sin(angle))*h,bh=Math.abs(Math.sin(angle))*w+Math.abs(Math.cos(angle))*h;
       box={x:cx-bw/2,y:cy-bh/2,w:bw,h:bh};
       if(!labels.some(function(q){return box.x<q.x+q.w+2&&box.x+box.w+2>q.x&&box.y<q.y+q.h+2&&box.y+box.h+2>q.y;}))break;
     }
+    if(adaptive&&!priority&&row===rows){ctx.restore();return;}
     labels.push(box);ctx.translate(cx,cy);ctx.rotate(angle);
     ctx.fillStyle=TH.opening;ctx.fillRect(-w/2,-h/2,w,h);
     ctx.fillStyle=TH.export?TH.wall:TH.roomName;ctx.fillText(text,0,0);ctx.restore();
@@ -5203,7 +5253,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.236',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.237',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6404,7 +6454,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.236';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.237';syncUI();draw();
 })();
 
 
@@ -8283,6 +8333,17 @@ window.Wall3D={build,panelColor};
   const options='<option value="custom">Özel görünüm</option><option value="presentation">Müşteri sunumu</option><option value="drawing">Çizim · sade</option><option value="panels">Panel / montaj detayı</option><option value="trusses">Makas yerleşimi</option><option value="full">Tüm detaylar</option>';
   const box=document.createElement('div');box.className='sb';box.id='viewFilters';
   box.innerHTML='<div class="sb-t">Görünüm filtreleri</div><label class="field-label" for="viewPreset">Çalışma görünümü</label><select id="viewPreset" data-view-preset class="si full">'+options+'</select><p class="panel-help">Yalnız görünüm değişir; çizim ve metraj korunur. PNG çıktısı bu filtreleri kullanır.</p><details open><summary>Görünür katmanlar · tikle aç / kapat</summary><div class="view-filter-grid">'+keys.map(k=>'<label><input type="checkbox" data-view-filter="'+k+'"> '+labels[k]+'</label>').join('')+'</div></details><p class="panel-help">H birleşimleri, çektirme U ve köşe direkleri daima görünür. Izgarayı gizlemek yakalamayı kapatmaz. “Panel / montaj detayı” mevcut planın detay görünümüdür.</p>';
+  box.querySelector('details').insertAdjacentHTML('beforebegin',
+    '<label class="field-label" for="planTextMode">Ekran yazıları</label><select class="si full" id="planTextMode"><option value="auto">Otomatik · yakınlığa göre</option><option value="selected">Yalnız seçili kapı / pencere ölçüsü</option><option value="all">Tüm etiketler</option></select>'+
+    '<label class="field-label" for="planTextSize">Oda ve doğrama yazı boyutu</label><select class="si full" id="planTextSize"><option value="0.85">Küçük · %85</option><option value="1">Normal · %100</option><option value="1.2">Büyük · %120</option></select>'+
+    '<p class="panel-help">Otomatik görünümde ayrıntılar için yaklaşın veya öğeyi seçin. Bu iki ayar baskıyı etkilemez.</p>');
+  const modeInput=box.querySelector('#planTextMode'),sizeInput=box.querySelector('#planTextSize');
+  modeInput.value=planTextPrefs.mode;sizeInput.value=String(planTextPrefs.size);
+  modeInput.onchange=sizeInput.onchange=()=>{
+    planTextPrefs={mode:modeInput.value,size:Number(sizeInput.value)};
+    try{localStorage.setItem('studio.planText.v1',JSON.stringify(planTextPrefs));}catch{}
+    draw();
+  };
   document.getElementById('propertiesPane').prepend(box);
   box.addEventListener('change',e=>{if(e.target.dataset.viewFilter)set({[e.target.dataset.viewFilter]:e.target.checked});else if(e.target.hasAttribute('data-view-preset'))preset(e.target.value);});
   const quick=document.createElement('select');quick.id='quickViewPreset';quick.className='ss';quick.setAttribute('aria-label','Çalışma görünümü');quick.setAttribute('data-view-preset','');quick.innerHTML=options;quick.onchange=()=>preset(quick.value);document.getElementById('selectionMode').after(quick);
