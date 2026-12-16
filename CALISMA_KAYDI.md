@@ -1,3 +1,6 @@
+## 5.9.234 · 16 Aralık 2026 · Prefabrik
+Alın ve kademe aynı Betopan düzleminde. Kullanıcı ölçüsü 125 × 250 cm, Tuna Excel kalem 40 referans kalınlığı 8 mm. Net yüzey, dikdörtgen artıklarla kesim taslağı, CSV ve yükleme listesi. Üç bölüm Edge testi 26,45 m², 38 parça, 13 levha. Ölçü değişikliği, kayıt, eğim, roof-stepped-gable ve uyarlanmış roof-child-chain geçti. V5/V6 yerel. Kesim payı, yedek ve imalat teyidi açık.
+
 ## 5.9.233 · 16 Aralık 2026 · Prefabrik
 Kademe kaplaması montajlı alın yüzüne döner. Büyük sahnelerde kamera hareketinde sade önizleme ve sabit nokta verisi, yazılımsal çizimde satır sınırı. V6 üç bölüm testinde iki dönüş, 16.380 → 153.996 yüzey geri yükleme, 464,32 m² ve 106 levha doğrulandı. Edge yazılımsal test, roof-stepped-gable ve uyarlanmış roof-child-chain geçti. Yerel V5/V6 güncel. V6-01 açık.
 
