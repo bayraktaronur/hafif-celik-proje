@@ -1,3 +1,6 @@
+## 5.9.227 · 16 Aralık 2026 · Plan Studio
+Sağ tık menüsü, komşu panel taşıma, pencere paneli ortalama ve yenilemede sekme görünümü eklendi. tests/panel-menu.cjs geçti. tests/prefab.cjs önceki sürümle aynı 76/77, H3 ve köşe + U beklentisi incelenecek.
+
 
 ## JUNCTION-226 · 8 Aralık 2026 · 226
 
