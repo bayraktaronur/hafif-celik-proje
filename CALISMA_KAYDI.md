@@ -1,3 +1,6 @@
+## 5.9.253 · 17 Aralık 2026 · 3B hareket kalitesi ve görünüm menüsü
+DEV-MOUSE253 ve DEV-VIEW253 tamamlandı. [Kontrol](tests/prefab-view-253.cjs) · [Başlat](taslaklar/odak-atolyesi/prefabrik-253.html). Dönüş sırasında da aynı ışık, cam, çizgi, trapez ve gölgeler korunur. Orta tuş ekran ölçeği düzeltildi. Kısa sağ tık menüyü açar. Opera ayarları kullanıcının seçimiyle korundu. [Aşağı ve sağa sürükleme](https://help.opera.com/en/latest/shortcuts/) sekmeyi kapatabilir. Opera yazılım ve WebGL testi, tutma ve bırakma görüntü eşitliği, kaydırma, tekerlek, omega ve PNG geçti. Hızlı dönüşte yazılım kare atlayabilir. Yerel proje ve deneme görüntüleri bilgisayarda kaldı. Sırada ikinci DWG ile imalat kontrolü var.
+
 ## 5.9.252 · 17 Aralık 2026 · Prefabrik 3B kontrolü
 DEV-MOUSE252 ve DEV-VIEW252 tamamlandı. [Kontrol](tests/prefab-view-252.cjs) · [Başlat](taslaklar/odak-atolyesi/prefabrik-252.html). Sol tuş döndürür, orta kaydırır, sağ kamerayı oynatmaz. Kaplama ve en seçimi doğrudan 3B ve metraja yansır. Yazılım çiziminde işçi ve ayrı çizgi katmanı, WebGL tekrarlarında görüntü önbelleği kullanılır. 27/200 profil, çizgi kademeleri, eski kayıt, omega, yazılım ve WebGL 2200 × 1400 PNG kontrolleri geçti. Yerel proje ve çıktılar paylaşılmadı. Sırada ikinci DWG ile imalat kontrolü ve gerçek cihazda gezinme doğrulaması var.
 

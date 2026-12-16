@@ -4496,7 +4496,7 @@ function middleFit(el,fit){
     el.setPointerCapture(e.pointerId);
   });
   el.addEventListener('pointermove',e=>{
-    if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>4)down=last=null;
+    if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>2)down=last=null;
   });
   el.addEventListener('pointercancel',()=>down=last=null);
   el.addEventListener('wheel',()=>down=last=null,{passive:true});
@@ -5700,7 +5700,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.252',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.253',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6948,7 +6948,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.252';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.253';syncUI();draw();
 })();
 
 
@@ -7751,33 +7751,13 @@ window.Wall3D={build,panelColor};
   const EDGE={ridge:'Mahya',hip:'Eğik mahya',valley:'Dere',eave:'Saçak',verge:'Alın V',high:'Üst kenar',step:'Kot farkı birleşimi',fold:'Eğim değişimi'};
   const COLORS={ridge:'#ffcd76',hip:'#ffdca1',valley:'#66d7f1',eave:'#d2e0e9',verge:'#a0b2c3',high:'#c39ce4',step:'#e79bdb',fold:'#bb9fe9'};
   let sceneCache=null,sceneKeyCache="",paintFrame=0;const sceneStats={builds:0,hits:0};
-  let motionTimer=0;
   function cameraPaint(){
-    clearTimeout(motionTimer);latest=waiting=null;
-    if(!paintFrame)paintFrame=requestAnimationFrame(()=>{
-      paintFrame=0;motionTimer=-1;paint();
-      motionTimer=setTimeout(()=>{motionTimer=0;if(mode==='3d'&&!drag?.camera)paint();},125);
-    });
+    if(!paintFrame)paintFrame=requestAnimationFrame(()=>{paintFrame=0;paint();});
   }
   function endCameraMotion(){
-    clearTimeout(motionTimer);motionTimer=0;
     if(paintFrame){cancelAnimationFrame(paintFrame);paintFrame=0;}
   }
-  function motionItems(scene){
-    if(scene.preview)return scene.preview;
-    scene.preview=scene.items.filter(item=>{
-      if(item.kind==='pipeClamp'||item.kind==='gutterHanger'||item.kind==='gableOmega')return false;
-      if(!['rainDownpipe','opening','wallJoint','wallPanel','steelDoorSTL'].includes(item.kind))return true;
-      const a=item.poly[0],b=item.poly[1];if(!b)return false;
-      const x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;
-      for(let j=2;j<item.poly.length;j++){
-        const d=item.poly[j],u=d.x-a.x,v=d.y-a.y,w=d.z-a.z;
-        if((y*w-z*v)**2+(z*u-x*w)**2+(x*v-y*u)**2>40000)return true;
-      }
-      return false;
-    });
-    return scene.preview;
-  }
+
 
   let selected=null,mode='plan',action=null,view={scale:1,x:100,y:100},cache=null,cacheKey='',drag=null,hover=null,angle=35,lastPropertyId=null,showStrips=false,showWallDetails=true,hideRoof=false,cutaway=false;
   G.roofs=G.roofs||[];G.roofMaterials=G.roofMaterials||[];
@@ -8224,17 +8204,14 @@ window.Wall3D={build,panelColor};
     Camera3D.reset();Camera3D.state.pitch=13;Camera3D.state.yaw=angle=yaw;
     $('roofCamera').value=angle;$('roofViewpoint').value='architectural';
   }
-  function renderScene3D(ctx,w,h,items,edges,project,moving=false,interactive=false){
-    if(!moving&&window.Paint3D&&items!==sceneCache?.items)items=Paint3D.decorate(items);
-    if(window.Scene3D&&Scene3D.render(ctx,w,h,items,edges,project,{moving,navigating:!!motionTimer})){
-      if(interactive)latest=waiting=null;
+  function renderScene3D(ctx,w,h,items,edges,project,interactive=false){
+    if(window.Paint3D&&items!==sceneCache?.items)items=Paint3D.decorate(items);
+    if(window.Scene3D&&Scene3D.render(ctx,w,h,items,edges,project,{})){
+      if(interactive){latest=waiting=null;sceneStats.current=true;}
       return;
     }
-    if(interactive&&presentCPU(ctx,w,h,sceneCache,project,!!motionTimer))return true;
-    if(moving){
-      const k=Math.min(.6,Math.sqrt(220000/(w*h)));ctx.save();ctx.scale(1/k,1/k);
-      try{raster3D(ctx,w*k,h*k,items,[],p=>{const q=project(p);q.x*=k;q.y*=k;return q;},true);}finally{ctx.restore();}return;
-    }
+    if(interactive&&presentCPU(ctx,w,h,sceneCache,project))return true;
+    if(interactive)sceneStats.current=true;
     const k=Math.max(1,Math.min(2.25,Math.sqrt(4100000/(w*h))));
     const p=v=>{const q=project(v);q.x*=k;q.y*=k;return q;};
     const c=project.camera;p.camera={...c,scale:c.scale*k,ox:c.ox*k,oy:c.oy*k};
@@ -8242,7 +8219,7 @@ window.Wall3D={build,panelColor};
     try{raster3D(ctx,w*k,h*k,items,edges,p);}finally{ctx.restore();}
   }
   // Depth-buffered triangles avoid painter-order errors at crossing roofs and parapets.
-  // Two bounded buffers keep drag frames independent of the full-size view.
+  // The same shading is used for camera motion, resting views and exports.
   // Orthographic sun depth in centimetres. Reuse across camera changes.
   let solarCache;
   function solarField(items,sun){
@@ -8279,11 +8256,33 @@ window.Wall3D={build,panelColor};
         }
       }
     }
-    return solarCache={items,sun,ground,shade(x,y,z){
+    const cells=res>>3,minima=new Float32Array(cells*cells),maxima=new Float32Array(cells*cells);
+    minima.fill(Infinity);maxima.fill(-Infinity);
+    for(let y=0;y<res;y++)for(let x=0;x<res;x++){
+      const d=map[y*res+x],cell=(y>>3)*cells+(x>>3);
+      if(d<minima[cell])minima[cell]=d;
+      if(d>maxima[cell])maxima[cell]=d;
+    }
+    const lo=minima.slice(),hi=maxima.slice();
+    for(let y=0;y<cells;y++)for(let x=0;x<cells;x++){
+      const cell=y*cells+x;
+      for(let v=Math.max(0,y-1);v<=Math.min(cells-1,y+1);v++)for(let u=Math.max(0,x-1);u<=Math.min(cells-1,x+1);u++){
+        minima[cell]=Math.min(minima[cell],lo[v*cells+u]);maxima[cell]=Math.max(maxima[cell],hi[v*cells+u]);
+      }
+    }
+    return solarCache={items,sun,...sampleSun({ground,sx,sy,x0,y0,scale,res,map,minima,maxima})};
+  }
+  function sampleSun(raw){
+    const {ground,sx,sy,x0,y0,scale,res,map,minima,maxima}=raw;
+    return {raw,ground,shade(x,y,z){
       const a=Math.round((x-sx*z-x0)*scale),b=Math.round((y-sy*z-y0)*scale);
       if(a<6||b<6||a>=res-6||b>=res-6)return 0;
       const k=b*res+a,d=map[k]-z;
       const step=d>40?2:1,bias=1.6+1.8*step/scale;
+      // Only do the full 25-tap filter near shadow boundaries.
+      const cell=(b>>3)*(res>>3)+(a>>3);
+      if(z+bias>=maxima[cell])return 0;
+      if(z+bias<minima[cell])return 1;
       let sum=0;
       for(let i=-2;i<=2;i++){
         const t=k+res*i*step;
@@ -8299,7 +8298,7 @@ window.Wall3D={build,panelColor};
   function finishPixels(frame,items,width,height,camera,cfg,preset,light,strength,white){
     const {depth,vergeMask:mask,glassDepth,glassColor}=frame,pixels=frame.image.data;
     const {ox,oy,c,sa,ca,sb,cb,dist,scale,perspective}=camera;
-    const shadow=cfg?.shadows?solarField(items,preset.sun):null;
+    const shadow=cfg?.shadows?(frame.shadow||solarField(items,preset.sun)):null;
     const ground=shadow?.ground||0,aa=Math.min(1,scale*3);
     for(let y=0,k=0;y<height;y++){
       const v=(y+.5-oy)/scale;
@@ -8352,7 +8351,7 @@ window.Wall3D={build,panelColor};
   // A transparent, separate ink layer allows changes in line weight without
   // re-projecting the scene. Preserve physical H/U seams even with ink off.
   function inkLayer(frame,width,height){
-    const ink=new ImageData(width,height),dst=ink.data,depth=frame.depth,m=frame.vergeMask;
+    const ink=frame.ink??=new ImageData(width,height),dst=ink.data,depth=frame.depth,m=frame.vergeMask;dst.fill(0);
 
     for(let y=1,k=width+1;y<height-1;y++,k+=2)for(let x=1;x<width-1;x++,k++){
       if(depth[k]===-Infinity)continue;
@@ -8367,7 +8366,7 @@ window.Wall3D={build,panelColor};
       dst[(k+width)*4+3]=Math.max(dst[(k+width)*4+3],op*.58);
     }
     if(frame.seams)for(const k of frame.seams)dst[k*4+3]=215;
-    const layer=typeof OffscreenCanvas==='function'?new OffscreenCanvas(width,height):Object.assign(document.createElement('canvas'),{width,height});
+    const layer=frame.inkLayer??=typeof OffscreenCanvas==='function'?new OffscreenCanvas(width,height):Object.assign(document.createElement('canvas'),{width,height});
     layer.getContext('2d').putImageData(ink,0,0);return layer;
   }
   function composite(ctx,base,ink,x,y,w,h,strength){
@@ -8376,58 +8375,6 @@ window.Wall3D={build,panelColor};
     if(ink&&strength>0){ctx.globalAlpha=Math.min(1,strength*1.24);ctx.drawImage(ink,x,y,w,h);}
     ctx.restore();
   }
-  // The worker receives plain geometry only once per scene. Later requests
-  // contain just a camera and style. Only the newest pending view is retained.
-  function sunWorker(){
-    const window=self,softwareFrames=[],Scene3D={state:{},stats:{}},Presentation3D={active:()=>!!settings,current:()=>settings,presets:{}};
-    self.Presentation3D=Presentation3D;
-    let settings,solarCache,items,edges,COLORS;
-    self.onmessage=({data:d})=>{
-      try{
-        if(d.data){
-          const {data,labels}=d;
-          items=[];edges=d.edges;COLORS=d.colors;solarCache=null;
-          Presentation3D.presets=d.presets;
-          for(let i=0;i<data.length;){
-            const [kind,color,metalTile]=labels[data[i++]];
-            const alpha=data[i++],shade=data[i++],count=data[i++],poly=[];
-            for(let n=0;n<count;n++)poly.push({x:data[i++],y:data[i++],z:data[i++]});
-            items.push({kind,color,metalTile,alpha,shade,poly});
-          }
-        }
-        settings=d.cfg;Scene3D.state=d.display;
-        const {camera:c,w,h}=d,{sa,ca,sb,cb,dist,scale,perspective,ox,oy}=c;
-        function project(p){
-          const x=p.x-c.c.x,y=p.y-c.c.y,z=p.z-c.c.z,depth=x*sa+y*ca,Z=depth*cb+z*sb;
-          const factor=perspective?dist/(dist-Z):1;
-          return {x:ox+(x*ca-y*sa)*scale*factor,y:oy+(depth*sb-z*cb)*scale*factor,depth:Z*factor};
-        }
-        project.camera=c;
-        const {base,ink}=raster3D(null,w,h,items,edges,project,false,{separate:true});
-        const image=base.transferToImageBitmap(),lines=ink?.transferToImageBitmap();
-        self.postMessage({image,lines},lines?[image,lines]:[image]);
-      }catch(e){self.postMessage({failure:e.message});}
-    };
-  }
-  let cpuWorker=null,cpuFailed=false,uploaded=null,inFlight=null,waiting=null,latest=null,readyFrame=null;
-  const releaseFrame=f=>{f?.image?.close();f?.lines?.close();};
-  function stopSoftware(){
-    cpuWorker?.terminate();cpuWorker=uploaded=inFlight=waiting=latest=null;
-    releaseFrame(readyFrame);readyFrame=null;
-  }
-  function renderFailure(reason){
-    console.warn('3B arka plan çizimi:',reason);cpuFailed=true;stopSoftware();
-    if(dialog.open&&mode==='3d')requestAnimationFrame(()=>paint());
-  }
-  function displayFrame(job,frame,translate=false){
-    const {ctx,w,h,camera:c,cfg,scene,project}=job;
-    const old=frame.job.camera,k=translate?c.scale/old.scale:1;
-    const dx=translate?c.ox-old.ox*k:0,dy=translate?c.oy-old.oy*k:0;
-    ctx.save();ctx.fillStyle=job.display.theme==='light'?'#f4f4f2':'#0d1722';ctx.fillRect(0,0,w,h);
-    composite(ctx,frame.image,frame.lines,dx,dy,w*k,h*k,(cfg?.outlines||0)/100);ctx.restore();
-    window.RainEdit3D?.draw(ctx,scene,project);
-  }
-  // Transfer coordinates in one buffer, without copying entire project objects.
   function packScene(scene){
     const data=new Float64Array(4*scene.items.length+3*scene.points.length);
     const lookup=new Map(),labels=[];
@@ -8440,67 +8387,224 @@ window.Wall3D={build,panelColor};
     }
     return {data,labels,edges:scene.edges,colors:COLORS,presets:Presentation3D.presets};
   }
+  // A scene has one full-detail representation. Project it into overlapping
+  // vertical bands so each worker can shade glass, shadows and ink independently.
+  function faceBlocks(geometry){
+    // Group neighbouring faces of the joinery and profiles for cheap band culling.
+    const blocks=[];
+    for(let i=0;i<geometry.length;){
+      let x=Infinity,y=Infinity,z=Infinity,X=-Infinity,Y=-Infinity,Z=-Infinity;
+      for(let j=0;j<48&&i<geometry.length;j++){
+        const n=geometry[i];i+=4;
+        for(let m=0;m<n;m++){
+          const a=geometry[i++],b=geometry[i++],c=geometry[i++];
+          x=Math.min(x,a);X=Math.max(X,a);y=Math.min(y,b);Y=Math.max(Y,b);z=Math.min(z,c);Z=Math.max(Z,c);
+        }
+      }
+      blocks.push({end:i,x:(x+X)*.5,y:(y+Y)*.5,z:(z+Z)*.5,rx:(X-x)*.5,ry:(Y-y)*.5,rz:(Z-z)*.5});
+    }
+    return blocks;
+  }
+  function drawBand(frame,layout,c,w,h){
+    const {geometry,blocks}=layout;
+    const {ox,oy,scale,sa,ca,sb,cb,perspective,dist}=c,origin=c.c;
+    const {depth,words,glassDepth,vergeMask,tileAxis}=frame;
+    const glazing=frame.glazing??=new Uint32Array(frame.glassColor.buffer);
+    let pos=0;
+    const near=(.5-ox)/scale,far=(w-ox)/scale;
+    const l=perspective?near/dist:0,r=perspective?far/dist:0;
+    const lx=ca+l*sa*cb,ly=-sa+l*ca*cb,lz=l*sb;
+    const rx=ca+r*sa*cb,ry=-sa+r*ca*cb,rz=r*sb;
+    for(let block of blocks){
+      const x=block.x-origin.x,y=block.y-origin.y,z=block.z-origin.z;
+      if(x*lx+y*ly+z*lz+block.rx*Math.abs(lx)+block.ry*Math.abs(ly)+block.rz*Math.abs(lz)<near||
+         x*rx+y*ry+z*rz-block.rx*Math.abs(rx)-block.ry*Math.abs(ry)-block.rz*Math.abs(rz)>far){
+        pos=block.end;continue;
+      }
+      while(pos<block.end){
+        const n=geometry[pos++],color=geometry[pos++],mask=geometry[pos++],axis=geometry[pos++];
+        const glass=(color>>>24)<255,buffer=glass?glassDepth:depth;
+        let ax=0,ay=0,az=0,bx=0,by=0,bz=0;
+        for(let j=0;j<n;j++){
+          const x=geometry[pos++]-origin.x,y=geometry[pos++]-origin.y,z=geometry[pos++]-origin.z;
+          const d=x*sa+y*ca,v=d*cb+z*sb,p=perspective?dist/(dist-v):1;
+          const cx=ox+(x*ca-y*sa)*scale*p,cy=oy+(d*sb-z*cb)*scale*p,cz=v*p;
+          if(j===0){ax=cx;ay=cy;az=cz;continue;}
+          if(j>1&&Math.max(ax,bx,cx)>=.5&&Math.min(ax,bx,cx)<w&&Math.max(ay,by,cy)>=.5&&Math.min(ay,by,cy)<h){
+            const det=(bx-ax)*(cy-ay)-(cx-ax)*(by-ay);
+            if(Math.abs(det)>1e-6){
+              const dx=((bz-az)*(cy-ay)-(cz-az)*(by-ay))/det;
+              const dy=((cz-az)*(bx-ax)-(bz-az)*(cx-ax))/det;
+              const top=Math.max(0,Math.ceil(Math.min(ay,by,cy)-.5)),bottom=Math.min(h-1,Math.floor(Math.max(ay,by,cy)-.5));
+              const ab=ay===by?0:(bx-ax)/(by-ay),ac=ay===cy?0:(cx-ax)/(cy-ay),bc=by===cy?0:(cx-bx)/(cy-by);
+              const zBase=az+(mask===3 ? .35 : 0);
+              for(let r=top;r<=bottom;r++){
+                const sy=r+.5;
+                let left=Infinity,right=-Infinity;
+                if((sy-ay)*(sy-by)<=0&&ay!==by)left=right=ax+(sy-ay)*ab;
+                if((sy-ay)*(sy-cy)<=0&&ay!==cy){const x=ax+(sy-ay)*ac;left=Math.min(left,x);right=Math.max(right,x);}
+                if((sy-by)*(sy-cy)<=0&&by!==cy){const x=bx+(sy-by)*bc;left=Math.min(left,x);right=Math.max(right,x);}
+                const start=Math.max(0,Math.ceil(left-.500001)),end=Math.min(w-1,Math.floor(right-.499999));
+                let z=zBase+(start+.5-ax)*dx+(sy-ay)*dy;
+                for(let k=r*w+start,limit=r*w+end;k<=limit;k++,z+=dx){
+                  if(z<buffer[k])continue;
+                  buffer[k]=z;
+                  if(glass){glazing[k]=color;continue;}
+                  words[k]=color;vergeMask[k]=mask;
+                  if(mask===3)tileAxis[k]=axis;
+                }
+              }
+            }
+          }
+          bx=cx;by=cy;bz=cz;
+        }
+      }
+    }
+  }
+
+  function sunWorker(){
+    const window=self,softwareFrames=[],Scene3D={state:{},stats:{}},Presentation3D={active:()=>!!settings,current:()=>settings,presets:{}};
+    self.Presentation3D=Presentation3D;
+    let settings,solarCache,layout,COLORS;
+    self.onmessage=({data:d})=>{
+      try{
+        settings=d.cfg;Scene3D.state=d.display;Presentation3D.presets=d.presets;
+        if(d.data){
+          // Compute the material colours and light-space depth map once.
+          const {data,labels}=d,items=[];
+          for(let i=0;i<data.length;){
+            const [kind,color,metalTile]=labels[data[i++]];
+            const alpha=data[i++],shade=data[i++],count=data[i++],poly=[];
+            for(let n=0;n<count;n++)poly.push({x:data[i++],y:data[i++],z:data[i++]});
+            items.push({kind,color,metalTile,alpha,shade,poly});
+          }
+          const geometry=new Float64Array(data.length);
+          raster3D(null,1,1,items,[],null,false,{compile:geometry,separate:true});
+          const sun=settings?.shadows?solarField(items,d.presets[settings.light].sun).raw:null;
+          solarCache=null;
+          layout={geometry,sun,edges:d.edges,colors:d.colors};
+          if(d.share)self.postMessage({layout});
+        }else if(d.layout)layout=d.layout;
+        if(d.data||d.layout){
+          COLORS=layout.colors;
+          layout.blocks=faceBlocks(layout.geometry);
+          layout.shadow=layout.sun?sampleSun(layout.sun):null;
+        }
+        const {camera:c,w,h}=d,{sa,ca,sb,cb,dist,scale,perspective,ox,oy}=c;
+        function project(p){
+          const x=p.x-c.c.x,y=p.y-c.c.y,z=p.z-c.c.z,depth=x*sa+y*ca,Z=depth*cb+z*sb;
+          const factor=perspective?dist/(dist-Z):1;
+          return {x:ox+(x*ca-y*sa)*scale*factor,y:oy+(depth*sb-z*cb)*scale*factor,depth:Z*factor};
+        }
+        project.camera=c;
+        const {base,ink}=raster3D(null,w,h,[],layout.edges,project,false,{separate:true,layout});
+        const image=base.transferToImageBitmap(),lines=ink?.transferToImageBitmap();
+        self.postMessage({image,lines},lines?[image,lines]:[image]);
+      }catch(e){self.postMessage({failure:e.message});}
+    };
+  }
+  let back={},pool=[],cpuFailed=false,uploaded=null,inFlight=null,waiting=null,latest=null,readyFrame=null;
+  const releaseFrame=f=>{f?.image?.close();f?.lines?.close();};
+  function stopSoftware(){
+    for(const worker of pool)worker.terminate();
+    back={};pool=[];uploaded=inFlight=waiting=latest=readyFrame=null;
+  }
+  function renderFailure(reason){
+    console.warn('3B arka plan çizimi:',reason);cpuFailed=true;stopSoftware();
+    if(dialog.open&&mode==='3d')requestAnimationFrame(()=>paint());
+  }
+  function displayFrame(job,frame,translate=false){
+    const {ctx,w,h,camera:c,cfg,scene,project}=job;
+    const old=frame.job.camera,k=translate?c.scale/old.scale:1;
+    // The offsets are raster pixels. Pointer deltas and the canvas context use CSS pixels.
+    const dx=translate?(c.ox-old.ox*k)/job.ratio:0,dy=translate?(c.oy-old.oy*k)/job.ratio:0;
+    ctx.save();ctx.fillStyle=job.display.theme==='light'?'#f4f4f2':'#0d1722';ctx.fillRect(0,0,w,h);
+    composite(ctx,frame.image,frame.lines,dx,dy,w*k,h*k,(cfg?.outlines||0)/100);ctx.restore();
+    window.RainEdit3D?.draw(ctx,scene,project);
+  }
+  function sendBand(job,i,extra){
+    const x=Math.floor(i*job.pw/pool.length),end=Math.floor((i+1)*job.pw/pool.length);
+    const left=Math.max(0,x-2),right=Math.min(job.pw,end+2);
+    job.bands[i]={x,width:end-x,crop:x-left};
+    pool[i].postMessage({...extra,w:right-left,h:job.ph,camera:{...job.camera,ox:job.camera.ox-left},
+      cfg:job.cfg,display:job.display,presets:Presentation3D.presets},extra?.data?[extra.data.buffer]:[]);
+  }
   function pump(){
-    if(!waiting||inFlight||!cpuWorker)return;
-    const d=inFlight=waiting;waiting=null;
-    const {camera,cfg,display,scene,pw:w,ph:h}=d;
+    if(!waiting||inFlight||!pool.length)return;
+    const job=inFlight=waiting;waiting=null;
+    job.bands=[];job.remaining=pool.length;job.image=back.image;job.lines=job.cfg?back.lines:null;back={};
     try{
-      const extra=uploaded===scene?{}:packScene(scene);
-      cpuWorker.postMessage({...extra,w,h,camera,cfg,display},extra.data?[extra.data.buffer]:[]);uploaded=scene;
+      if(uploaded?.scene!==job.scene||uploaded.bake!==job.bake){
+        uploaded={scene:job.scene,bake:job.bake};
+        sendBand(job,0,{...packScene(job.scene),share:pool.length>1});
+      }else for(let i=0;i<pool.length;i++)sendBand(job,i);
     }catch(e){renderFailure(e.message);}
   }
-  function presentCPU(ctx,w,h,scene,project,moving){
-    if(cpuFailed||!window.Worker||!window.OffscreenCanvas||!project.camera)return false;
-    if(!cpuWorker){
-      const src='('+sunWorker.toString().replace('self.onmessage=',()=>[solarField,finishPixels,inkLayer,raster3D].map(f=>f.toString()).join('\n')+'\nself.onmessage=')+')()';
-      const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
-      try{cpuWorker=new Worker(url);}catch(e){cpuFailed=true;return false;}finally{URL.revokeObjectURL(url);}
-      cpuWorker.onerror=e=>renderFailure(e.message);
-      cpuWorker.onmessage=({data})=>{
-        const job=inFlight;inFlight=null;
-        if(data.failure){renderFailure(data.failure);return;}
-        if(job&&latest&&job.scene===latest.scene&&job.key===latest.key&&dialog.open&&mode==='3d'){
-          releaseFrame(readyFrame);readyFrame={...data,job};
-          Object.assign(Scene3D.stats,{width:job.pw,height:job.ph,triangles:job.scene.triangles});
-          displayFrame(latest,readyFrame);sceneStats.completed=(sceneStats.completed||0)+1;
-        }else releaseFrame(data);
-        pump();
-      };
+  function receiveBand(i,data){
+    const job=inFlight;
+    if(data.failure){renderFailure(data.failure);return;}
+    if(!job){releaseFrame(data);return;}
+    if(data.layout){
+      for(let j=1;j<pool.length;j++)sendBand(job,j,data);
+      return;
     }
-    const cfg=Presentation3D.active()?Presentation3D.current():null,display={...Scene3D.state};
-    const ratio=Math.min(Math.max(1.75,devicePixelRatio||1),Math.sqrt(3100000/(w*h)));
+    const {x,width,crop}=job.bands[i];
+    function put(source,dest){
+      if(dest.width!==job.pw||dest.height!==job.ph){dest.width=job.pw;dest.height=job.ph;}
+      const c=dest.getContext('2d');
+      c.clearRect(x,0,width,job.ph);c.drawImage(source,crop,0,width,job.ph,x,0,width,job.ph);
+    }
+    put(data.image,job.image??=document.createElement('canvas'));
+    if(data.lines)put(data.lines,job.lines??=document.createElement('canvas'));
+    releaseFrame(data);
+    if(--job.remaining)return;
+    inFlight=null;
+    // During continuous orbit, publish finished views in order and drop intermediate
+    // requests. Never replace a newer scene or mix two cameras on the same canvas.
+    if(latest&&job.scene===latest.scene&&job.style===latest.style&&!sceneStats.current&&dialog.open&&mode==='3d'){
+      if(readyFrame)back={image:readyFrame.image,lines:readyFrame.lines};
+      readyFrame={image:job.image,lines:job.lines,job};
+      Object.assign(Scene3D.stats,{width:job.pw,height:job.ph,triangles:job.scene.triangles});
+      const match=sameDirection(latest.camera,job.camera);
+      displayFrame(match?latest:job,readyFrame,match&&job.key!==latest.key);
+      sceneStats.completed=(sceneStats.completed||0)+1;
+      sceneStats.current=latest.key===job.key;
+    }
+    pump();
+  }
+  function sameDirection(a,b){
+    return a.sa===b.sa&&a.ca===b.ca&&a.sb===b.sb&&a.cb===b.cb&&a.perspective===b.perspective;
+  }
+  function presentCPU(ctx,w,h,scene,project){
+    if(cpuFailed||!window.Worker||!window.OffscreenCanvas||!project.camera)return false;
+    if(!pool.length){
+      const src='('+sunWorker.toString().replace('self.onmessage=',()=>[solarField,sampleSun,finishPixels,inkLayer,raster3D,faceBlocks,drawBand].map(f=>f.toString()).join('\n')+'\nself.onmessage=')+')()';
+      const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+      const n=Math.max(1,Math.min(8,Math.floor((navigator.hardwareConcurrency||4)*.6),Math.floor(1400000/Math.max(1,scene.points.length))));
+      try{
+        for(let i=0;i<n;i++){
+          const worker=new Worker(url);pool.push(worker);
+          worker.onerror=e=>{if(pool[i]===worker)renderFailure(e.message);};
+          worker.onmessage=({data})=>{if(pool[i]===worker)receiveBand(i,data);else releaseFrame(data);};
+        }
+      }catch(e){stopSoftware();cpuFailed=true;return false;}finally{URL.revokeObjectURL(url);}
+    }
+    const cfg=window.Presentation3D?.active()?Presentation3D.current():null,display={...Scene3D.state};
+    const ratio=Math.min(Math.max(1.5,devicePixelRatio||1),Math.sqrt(3100000/(w*h)));
     const pw=Math.ceil(w*ratio),ph=Math.ceil(h*ratio),p=project.camera;
     const camera={...p,scale:p.scale*ratio,ox:p.ox*ratio,oy:p.oy*ratio};
-    const style=JSON.stringify([display,cfg?.light,cfg?.textures,cfg?.shadows,pw,ph]);
+    const bake=JSON.stringify([cfg?.light,cfg?.shadows]),style=JSON.stringify([display,bake,cfg?.textures,pw,ph]);
     const key=JSON.stringify([camera,style]);
-    const prevJob=latest;
-    const job=latest={ctx,w,h,scene,project,camera,display,cfg,key,style,pw,ph};
+    const job=latest={ctx,w,h,scene,project,camera,display,cfg,key,style,bake,pw,ph,ratio};
     Object.assign(Scene3D.stats,{backend:'software',view:cfg?'presentation':'working',width:pw,height:ph,triangles:scene.triangles??=scene.items.reduce((n,i)=>n+i.poly.length-2,0)});
     const old=readyFrame?.job;
-    if(old?.scene===scene&&old.key===key){
+    sceneStats.current=old?.scene===scene&&old.key===key;
+    if(sceneStats.current){
       waiting=null;displayFrame(job,readyFrame);return true;
     }
-    if(prevJob?.scene===scene&&prevJob.key===key&&prevJob.preview){
-      job.preview=prevJob.preview;
-      ctx.drawImage(job.preview,0,0,w,h);
-      window.RainEdit3D?.draw(ctx,scene,project);
-      if(!moving&&!(inFlight?.scene===scene&&inFlight.key===key)){waiting=job;pump();}
-      return true;
-    }
-    const prev=old?.camera;
-    const sameAngle=old?.scene===scene&&old.style===style&&prev.sa===p.sa&&prev.ca===p.ca&&prev.sb===p.sb&&prev.cb===p.cb&&prev.perspective===p.perspective;
-    const ratioChange=sameAngle?camera.scale/prev.scale:0;
-    if(sameAngle&&ratioChange>.85&&ratioChange<1.9&&Math.abs(camera.ox-prev.ox)<pw*.22&&Math.abs(camera.oy-prev.oy)<ph*.22){
+    if(old?.scene===scene&&old.style===style&&sameDirection(old.camera,camera)){
       displayFrame(job,readyFrame,true);
-    }else{
-      const k=Math.min(.82,Math.sqrt(300000/(w*h)));
-      ctx.save();ctx.scale(1/k,1/k);
-      try{raster3D(ctx,w*k,h*k,motionItems(scene),[],p=>{const q=project(p);q.x*=k;q.y*=k;return q;},true);}
-      finally{ctx.restore();}
-      job.preview=softwareFrames[1].layer;
-      window.RainEdit3D?.draw(ctx,scene,project);
     }
-    if(moving){waiting=null;return true;}
     if(inFlight?.scene===scene&&inFlight.key===key){waiting=null;return true;}
     waiting=job;pump();return true;
   }
@@ -8530,8 +8634,12 @@ window.Wall3D={build,panelColor};
     }
     if(!strength&&!options.separate)edges=[];
     if(cfg)frame.seams=[];
+    frame.shadow=options.layout?.shadow;
+    if(options.layout)drawBand(frame,options.layout,project.camera,width,height);
+    const out=options.compile,rgba=out&&new Uint8ClampedArray(4),word=out&&new Uint32Array(rgba.buffer);
+    let offset=0;
     for(const item of items){
-      const poly=item.poly.map(project),color=rgb(item.color);
+      const poly=out?item.poly:item.poly.map(project),color=rgb(item.color);
       let shade=item.shade||1;
       let tileAxis=0;
       const mask=item.metalTile?3:item.kind==='vergeTrim'||item.kind==='vergeLip'?1:
@@ -8543,6 +8651,12 @@ window.Wall3D={build,panelColor};
         if(item.metalTile)tileAxis=Math.round(Math.atan2(-x*Math.sign(z),y*Math.sign(z))*32767/Math.PI);
         const lit=.52+.49*preset.ambient+.34*preset.key*diffuse;
         shade=(item.kind==='trapezProfile'?shade:.6+.4*shade)*lit;
+      }
+      if(out){
+        rgba[0]=color[0]*shade;rgba[1]=color[1]*shade;rgba[2]=color[2]*shade;rgba[3]=255*(item.alpha??1);
+        out[offset++]=poly.length;out[offset++]=word[0];out[offset++]=mask;out[offset++]=tileAxis;
+        for(const p of poly){out[offset++]=p.x;out[offset++]=p.y;out[offset++]=p.z;}
+        continue;
       }
       for(let j=1;j<poly.length-1;j++){const a=poly[0],b=poly[j],c=poly[j+1],D=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y);if(Math.abs(D)<1e-6)continue;
         const x0=Math.max(0,Math.floor(Math.min(a.x,b.x,c.x))),x1=Math.min(width-1,Math.ceil(Math.max(a.x,b.x,c.x))),y0=Math.max(0,Math.floor(Math.min(a.y,b.y,c.y))),y1=Math.min(height-1,Math.ceil(Math.max(a.y,b.y,c.y)));
@@ -8565,6 +8679,7 @@ window.Wall3D={build,panelColor};
          for(let x=left;x<=right;x++){const u=((b.y-c.y)*(x+.5-c.x)+(c.x-b.x)*(y+.5-c.y))/D,v=((c.y-a.y)*(x+.5-c.x)+(a.x-c.x)*(y+.5-c.y))/D,t=1-u-v;if(u<-.00001||v<-.00001||t<-.00001)continue;const d=u*a.depth+v*b.depth+t*c.depth+(item.metalTile ? .35 : 0),k=y*width+x;if(!moving&&item.alpha<1){if(d>glassDepth[k]){glassDepth[k]=d;glassColor[k*4]=color[0]*shade;glassColor[k*4+1]=color[1]*shade;glassColor[k*4+2]=color[2]*shade;glassColor[k*4+3]=255*item.alpha;}continue;}if(d>=depth[k]){depth[k]=d;vergeMask[k]=mask;if(mask===3&&!moving)frame.tileAxis[k]=tileAxis;pixels[k*4]=color[0]*shade;pixels[k*4+1]=color[1]*shade;pixels[k*4+2]=color[2]*shade;}}}
       }
     }
+    if(out)return;
     if(!moving)finishPixels(frame,items,width,height,project.camera||{c:{x:0,y:0,z:0},ox:0,oy:0,ca:1,sa:0,sb:0,cb:1,scale:1},project.camera?cfg:null,preset,light,strength,options.background==='white');
     if(cfg)edges=edges.filter(e=>e.type==='panel'||e.type==='valley'||e.type==='step');
     for(const e of edges){const a=project(e.p),b=project(e.q),steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*2)),color=rgb(e.color||COLORS[e.type]||(e.type==='panel'?'#d9e8ed':'#879ba9'));for(let i=0;i<=steps;i++){const t=i/steps,x=Math.round(a.x+(b.x-a.x)*t),y=Math.round(a.y+(b.y-a.y)*t),d=a.depth+(b.depth-a.depth)*t;if(x<0||x>=width||y<0||y>=height)continue;const k=y*width+x;if(vergeMask[k]===1&&['ridge','hip'].includes(e.type)&&d<=depth[k]+2)continue;if(d>=depth[k]-2){if(cfg){frame.seams.push(k);continue;}pixels[k*4]=color[0];pixels[k*4+1]=color[1];pixels[k*4+2]=color[2];pixels[k*4+3]=255;}}}
@@ -8581,7 +8696,7 @@ window.Wall3D={build,panelColor};
   }
   function paint(target){
     if(!dialog.open&&!target)return;const cv=target||$('roofCanvas'),rect=$('roofStage').getBoundingClientRect(),w=target?cv.width:Math.max(1,rect.width),h=target?cv.height:Math.max(1,rect.height),ratio=target?1:devicePixelRatio||1;if(!target){if(cv.width!==Math.floor(w*ratio))cv.width=w*ratio;if(cv.height!==Math.floor(h*ratio))cv.height=h*ratio;}
-    const ctx=cv.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='#0d1722';ctx.fillRect(0,0,w,h);let m;try{m=model();}catch(e){notice(e.message,true);return;}
+    const ctx=cv.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);if(mode!=='3d'||target){ctx.fillStyle='#0d1722';ctx.fillRect(0,0,w,h);}let m;try{m=model();}catch(e){notice(e.message,true);return;}
     if(mode==='section'){section(ctx,w,h);return;}if(mode==='report')return;
     if(mode==='ceiling'){
       const ceiling=CeilingPanels.build();
@@ -8594,7 +8709,7 @@ window.Wall3D={build,panelColor};
 
       const sceneKey=JSON.stringify([G.sistem,G.nodes,G.segs,G.elemanlar,G.rooms,G.opt,G.catiYon,G.roofs,G.roofMaterials,G.foundation,G.paint3D,G.rainDrainage,G.loading,showWallDetails,hideRoof,cutaway,showStrips,selected,$('roofLayoutLayer').value]);
       let scene;if(sceneCache&&sceneKey===sceneKeyCache){scene=sceneCache;sceneStats.hits++;}else{
-      const wallModel=(showWallDetails||!isPref())?Wall3D.build():null;const items=wallModel?[...wallModel.surfaces,...planStructure().filter(s=>!hideRoof&&['cladding','gableOmega'].includes(s.kind))]:ProjectSpecs.facade(planStructure());items.push(...planVerandaPosts());if(window.PlanVerandaBeams)items.push(...PlanVerandaBeams.build(G));if(wallModel)$('roofHint').textContent='Sol sürükle: döndür · Tekerlek: yakınlaş · Orta tuş: kaydır · '+(wallModel.warnings.join(' ')||'Plan ölçülerinden üretilir; sürgü ile döndürün.');G.roofs.forEach(z=>{if(hideRoof)return;if(z.sourceRoomId)items.push(...verandaStructure(z));
+      const wallModel=(showWallDetails||!isPref())?Wall3D.build():null;const items=wallModel?[...wallModel.surfaces,...planStructure().filter(s=>!hideRoof&&['cladding','gableOmega'].includes(s.kind))]:ProjectSpecs.facade(planStructure());items.push(...planVerandaPosts());if(window.PlanVerandaBeams)items.push(...PlanVerandaBeams.build(G));if(wallModel)$('roofHint').textContent='Sol sürükle: döndür · Tekerlek: yakınlaş · Orta tuş: kaydır · Sağ tık: görünüm menüsü · '+(wallModel.warnings.join(' ')||'Plan ölçülerinden üretilir; sürgü ile döndürün.');G.roofs.forEach(z=>{if(hideRoof)return;if(z.sourceRoomId)items.push(...verandaStructure(z));
         if(z.parapet)items.push(...ParapetOptions.band(z,G.roofs,C,m.parapetLayout));
       });
       const ceiling=CeilingPanels.build();if(!hideRoof)items.push(...ceiling.surfaces);
@@ -8610,8 +8725,7 @@ window.Wall3D={build,panelColor};
         else $('roofViewpoint').value='iso';
       }
       $('roofHint').textContent=scene.hint;Camera3D.state.yaw=angle;const project=Camera3D.project(scene.points,w,h,{fitCache:scene.fitCache??={}});
-      const moving=!!motionTimer&&!target&&(Scene3D.stats.backend==='software'||scene.items.length>10000&&!window.Presentation3D?.active());
-      if(renderScene3D(ctx,w,h,moving?motionItems(scene):scene.items,scene.edges,project,moving,!target))return;
+      if(renderScene3D(ctx,w,h,scene.items,scene.edges,project,!target))return;
       if(!target)window.RainEdit3D?.draw(ctx,scene,project);
     }else{
       const step=100*view.scale;ctx.strokeStyle='#182737';ctx.lineWidth=1;if(step>12){for(let x=view.x%step;x<w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=view.y%step;y<h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}}
@@ -8691,16 +8805,78 @@ window.Wall3D={build,panelColor};
     const m=model();$('roofStats').innerHTML=`<span><b>${number(m.area)} m²</b><small>Net eğimli yüzey</small></span><span><b>${number(m.lengths.ridge)} m</b><small>Mahya</small></span><span><b>${number(m.lengths.valley)} m</b><small>Dere</small></span><span><b>${m.cutList.length}</b><small>Levha</small></span><span><b>${G.roofs.length}</b><small>Çatı bölümü</small></span>`;
     $('roofHint').textContent=mode==='plan'?(action?'Çatı alanının '+(action.start?'ikinci':'ilk')+' köşesine tıklayın. Esc: iptal.':'Bölümü seçmek / taşımak için tıklayın veya sürükleyin. Tekerlek: yakınlaş · orta tuş: kaydır.') :mode==='3d'?(showStrips?'Seçili bölümün kaplama yerleşimi · '+($('roofLayoutLayer').value==='top'?'net kapatma eni '+(get()?.width||100)+' cm':'alt katman şeması çatı yüzeyinde gösterilir')+' · sürgü ile döndürün.':'Çatı kütlesi görünümü · Panel çizgileri için Kaplama yerleşimi düğmesine basın.'):'Mahya, saçak ve duvar üst kotları · cm';if(window.RoofWorkflow)RoofWorkflow.hint(mode);if(mode==='report')report();requestAnimationFrame(()=>paint());
   }
-  function setView(v){window.RoofWorkflow?.cancel();endCameraMotion();latest=waiting=null;mode=v;action=null;drag=null;render();window.SingleStorey?.markRoof(v);}
+  function setView(v){hideCameraMenu();window.RoofWorkflow?.cancel();endCameraMotion();latest=waiting=null;mode=v;action=null;drag=null;render();window.SingleStorey?.markRoof(v);}
   function startDraw(join){if(window.RoofWorkflow)return RoofWorkflow.start(join);if(join&&!get()){notice('Birleşeceği çatı bölümünü önce seçin.',true);return;}mode='plan';action={join:join?get().group:null,h:join?get().h:+G.opt.h||280,defaults:join?{pitch:get().pitch,material:get().material,width:get().width,packageArea:get().packageArea}:{}};render();}
   const canvas=$('roofCanvas');
-  dialog.addEventListener('close',()=>{if(!dialog.open){drag=null;endCameraMotion();stopSoftware();}});
+  dialog.addEventListener('close',()=>{if(!dialog.open){drag=null;canvas.style.cursor='';endCameraMotion();stopSoftware();}});
+  // Keep mouse actions inside the model. Right click is a local view menu.
+  const stage=$('roofStage'),cameraMenu=document.createElement('div');
+  cameraMenu.id='cameraMenu';cameraMenu.hidden=true;
+  cameraMenu.setAttribute('role','group');cameraMenu.setAttribute('aria-label','3B görünüm');
+  cameraMenu.style.cssText='position:absolute;z-index:60;width:185px;padding:5px;border:1px solid #44616a;border-radius:10px;background:#172630;box-shadow:0 8px 24px #0004';
+  stage.append(cameraMenu);
+  $('roofHint').style.pointerEvents='none';
+  stage.style.overscrollBehavior='contain';stage.style.userSelect='none';
+  let rightPress=null;
+  function hideCameraMenu(){cameraMenu.hidden=true;rightPress=null;}
+  for(const [id,name] of [['fit','Ekrana sığdır'],['architectural','Sunum açısı'],['iso','İzometrik'],['front','Ön görünüş'],['top','Üst görünüş']]){
+    const btn=document.createElement('button');
+    btn.type='button';btn.textContent=name;btn.style.cssText='display:block;width:100%;text-align:left;padding:7px 11px;border:none;font-size:13px';
+    btn.onclick=()=>{
+      hideCameraMenu();
+      if(id==='fit')$('roofFit').click();
+      else {const input=$('roofViewpoint');input.value=id;input.dispatchEvent(new Event('change'));}
+    };
+    cameraMenu.append(btn);
+  }
+  function showCameraMenu(x,y){
+    const rect=stage.getBoundingClientRect();cameraMenu.hidden=false;
+    cameraMenu.style.left=Math.max(2,Math.min(x-rect.left,rect.width-cameraMenu.offsetWidth-4))+'px';
+    cameraMenu.style.top=Math.max(2,Math.min(y-rect.top,rect.height-cameraMenu.offsetHeight-4))+'px';
+  }
+  dialog.addEventListener('close',hideCameraMenu);
+  window.addEventListener('blur',hideCameraMenu);
+  document.addEventListener('pointerdown',e=>{
+    if(!cameraMenu.hidden&&!cameraMenu.contains(e.target))hideCameraMenu();
+  },true);
+  const consume=e=>{e.preventDefault();e.stopImmediatePropagation();};
+  for(const type of ['auxclick','contextmenu','mousedown','mouseup','dragstart']){
+    stage.addEventListener(type,e=>{
+      if(mode!=='3d')return;
+      if(type==='contextmenu'||type==='dragstart'||e.button===1||e.button===2)consume(e);
+    },true);
+  }
+  canvas.addEventListener('pointerdown',e=>{
+    if(mode!=='3d'||e.button!==2)return;
+    consume(e);
+    rightPress={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+    canvas.setPointerCapture(e.pointerId);
+  },true);
+  canvas.addEventListener('pointermove',e=>{
+    if(rightPress?.id!==e.pointerId)return;
+    consume(e);
+    if(Math.hypot(e.clientX-rightPress.x,e.clientY-rightPress.y)>4)rightPress.moved=true;
+    if(!(e.buttons&2))rightPress=null;
+  },true);
+  canvas.addEventListener('pointerup',e=>{
+    if(rightPress?.id!==e.pointerId)return;
+    consume(e);const start=rightPress;rightPress=null;
+    if(e.button===2&&!start.moved&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<=4)showCameraMenu(start.x,start.y);
+  },true);
+  for(const type of ['pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>{rightPress=null;});
+  canvas.addEventListener('wheel',hideCameraMenu,{passive:true});
+  // An explicit Escape still works outside the menu. A native cancel during
+  // navigation must not close the model dialog.
+  canvas.addEventListener('pointerdown',e=>{
+    if(mode==='3d'&&e.button===1)e.preventDefault();
+  },true);
+
   middleFit(canvas,()=>$('roofFit').click());
   canvas.style.touchAction='none';
   function stopViewDrag(){
     if(!drag?.camera&&!drag?.pan)return;
-    const hadMotion=drag.moved;drag=null;canvas.style.cursor='';
-    if(hadMotion||motionTimer||paintFrame){endCameraMotion();if(dialog.open)paint();}
+    drag=null;canvas.style.cursor='';
+    if(paintFrame){endCameraMotion();if(dialog.open)paint();}
   }
   window.addEventListener('blur',stopViewDrag);
   canvas.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)stopViewDrag();});
@@ -8712,12 +8888,13 @@ window.Wall3D={build,panelColor};
   });canvas.addEventListener('pointermove',e=>{if(drag?.camera){
     if(drag.id!==e.pointerId)return;
     if(!(e.buttons&(drag.pan?4:1))){stopViewDrag();return;}
-    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!dx&&!dy)return;drag.moved=true;drag.x=e.clientX;drag.y=e.clientY;if(drag.pan){Camera3D.state.panX+=dx;Camera3D.state.panY+=dy;}else{angle=(angle+dx*.5+360)%360;Camera3D.state.pitch=Math.max(-89,Math.min(90,Camera3D.state.pitch+dy*.4));$('roofCamera').value=angle;}cameraPaint();return;}hover=world(e);if(drag?.pan){view.x+=e.clientX-drag.start.x;view.y+=e.clientY-drag.start.y;drag.start={x:e.clientX,y:e.clientY};}if(action||drag)paint();});
+    if(e.buttons&2){drag.x=e.clientX;drag.y=e.clientY;return;}
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!dx&&!dy)return;drag.x=e.clientX;drag.y=e.clientY;if(drag.pan){Camera3D.state.panX+=dx;Camera3D.state.panY+=dy;}else{angle=(angle+dx*.5+360)%360;Camera3D.state.pitch=Math.max(-89,Math.min(90,Camera3D.state.pitch+dy*.4));$('roofCamera').value=angle;}cameraPaint();return;}hover=world(e);if(drag?.pan){view.x+=e.clientX-drag.start.x;view.y+=e.clientY-drag.start.y;drag.start={x:e.clientX,y:e.clientY};}if(action||drag)paint();});
   canvas.addEventListener('pointerup',e=>{if(mode==='3d'){if(drag?.id===e.pointerId)stopViewDrag();return;}if(drag?.zone){const p=world(e),dx=p.x-drag.start.x,dy=p.y-drag.start.y,z=drag.zone;drag=null;if(Math.hypot(dx,dy)>2/view.scale)commit(()=>{const target=G.roofs.find(r=>r.id===z.id);target.x=Math.round(z.x+dx);target.y=Math.round(z.y+dy);});}drag=null;paint();});canvas.addEventListener('pointercancel',()=>{if(drag?.camera)stopViewDrag();else{drag=null;paint();}});
   canvas.addEventListener('wheel',e=>{if(mode==='3d'){e.preventDefault();if(!e.deltaY)return;const c=Camera3D.state,r=canvas.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,z=Math.max(.15,Math.min(12,c.zoom*viewWheelFactor(e)));c.panX=x-(x-c.panX)*z/c.zoom;c.panY=y-(y-c.panY)*z/c.zoom;c.zoom=z;cameraPaint();return;}if(mode!=='plan'&&mode!=='ceiling')return;e.preventDefault();const p=world(e),old=at(p);view.scale=Math.max(.01,Math.min(8,view.scale*viewWheelFactor(e)));view.x=old.x-p.x*view.scale;view.y=old.y-p.y*view.scale;paint();},{passive:false});
   dialog.querySelectorAll('[data-roof-view]').forEach(b=>b.onclick=()=>setView(b.dataset.roofView));$('roofClose').onclick=close;$('roofCutaway').onclick=()=>{cutaway=!cutaway;hideRoof=false;$('roofHide').textContent='Çatıyı gizle';$('roofCutaway').setAttribute('aria-pressed',String(cutaway));$('roofCutaway').classList.toggle('active',cutaway);setView('3d');};$('roofLayoutLayer').onchange=()=>{showStrips=true;if(mode!=='3d')mode='plan';render();};$('roofFromPlan').onclick=fromPlan;$('roofFromVeranda').onclick=fromVeranda;$('roofDraw').onclick=()=>startDraw(false);$('roofJoin').onclick=()=>startDraw(true);$('roofWallDetails').onclick=()=>{showWallDetails=!showWallDetails;setView('3d');};$('roofHide').onclick=()=>{hideRoof=!hideRoof;$('roofHide').textContent=hideRoof?'Çatıyı göster':'Çatıyı gizle';setView('3d');};$('roofProjection').onchange=e=>{Camera3D.state.projection=e.target.value;setView('3d');};$('roofViewpoint').onchange=e=>{initialCamera=false;if(e.target.value==='architectural')presentationAngle(sceneCache);else Camera3D.preset(e.target.value);angle=Camera3D.state.yaw;$('roofCamera').value=angle;setView('3d');};$('roofZoomIn').onclick=()=>{Camera3D.state.zoom=Math.min(12,Camera3D.state.zoom*1.2);setView('3d');};$('roofZoomOut').onclick=()=>{Camera3D.state.zoom=Math.max(.15,Camera3D.state.zoom/1.2);setView('3d');};$('roofFit').onclick=()=>{if(mode==='3d'){Camera3D.reset();paint();}else fit();};$('roofStrips').onclick=()=>{showStrips=!showStrips;$('roofStrips').classList.toggle('active',showStrips);if(showStrips&&mode!=='3d')mode='plan';render();};$('roofUndo').onclick=()=>{geriAl();render();};$('roofRedo').onclick=()=>{ileriAl();render();};$('roofCamera').oninput=e=>{angle=+e.target.value;cameraPaint();};
-  window.addEventListener('keydown',e=>{if(!dialog.open||document.getElementById('roofLevelDialog')?.open||document.getElementById('rainDialog')?.open||document.getElementById('presentationDialog')?.open||document.getElementById('egepenDetailsDialog')?.open)return;if(e.target.closest?.(".roof-task-tabs")&&["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.stopImmediatePropagation();if(window.RainEdit3D?.key(e)){e.preventDefault();return;}if(window.RoofWorkflow?.key(e))return;if(e.key==='Escape'){e.preventDefault();if(action||drag){action=null;drag=null;render();}else close();}if((e.ctrlKey||e.metaKey)&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();if(e.key.toLowerCase()==='y'||e.shiftKey)ileriAl();else geriAl();render();}},true);
-  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});new ResizeObserver(()=>paint()).observe($('roofStage'));
+  window.addEventListener('keydown',e=>{if(!dialog.open||document.getElementById('roofLevelDialog')?.open||document.getElementById('rainDialog')?.open||document.getElementById('presentationDialog')?.open||document.getElementById('egepenDetailsDialog')?.open)return;if(e.target.closest?.(".roof-task-tabs")&&["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.stopImmediatePropagation();if(window.RainEdit3D?.key(e)){e.preventDefault();return;}if(window.RoofWorkflow?.key(e))return;if(e.key==='Escape'){e.preventDefault();if(!cameraMenu.hidden){hideCameraMenu();return;}if(action||drag){action=null;drag=null;render();}else close();}if((e.ctrlKey||e.metaKey)&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();if(e.key.toLowerCase()==='y'||e.shiftKey)ileriAl();else geriAl();render();}},true);
+  dialog.addEventListener('cancel',e=>{e.preventDefault();if(mode!=='3d')close();});new ResizeObserver(()=>paint()).observe($('roofStage'));
   function save(data,name,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
   function csv(){const m=model(),rows=[...(G.paint3D?.roof?[["Çatı rengi",G.paint3D.roof.code,G.paint3D.roof.name]]:[]),['Çatı kaplama metrajı','Birim','Miktar','Net alan m²','Sipariş alanı m²']];m.totals.forEach(t=>rows.push([t.name,t.unit==='sheet'?'levha':t.unit==='package'?'paket':'m²',t.unit==='sheet'?t.pieces:t.unit==='package'?t.packages:t.purchaseArea,t.area,t.unit==='sheet'?t.blankArea:t.unit==='package'?t.packages*t.coverage:t.purchaseArea]));m.layerTotals.forEach(t=>rows.push([t.zoneName+' / '+t.name,t.unit,t.quantity,t.netArea,t.purchaseArea]));rows.push([],['Alt katman bölümü','Katman','No','Net en cm','Kesim boyu cm']);m.layerCuts.forEach(r=>rows.push([r.name,r.material,r.number,r.width,r.length]));rows.push([],['Kenar','Uzunluk m']);Object.entries(m.lengths).forEach(([k,v])=>rows.push([EDGE[k],v]));rows.push([],['No','Bölüm','Yüz','Şerit','Parça','Kaplama','Net en cm','Boy cm','Adet']);m.cutList.forEach(c=>rows.push([c.number,c.name,c.face,c.strip,c.part,materials().find(m=>m.id===c.material).name,c.width,c.length,1]));rows.push([],['Yağmur suyu','Ölçü / yerleşim','Birim','Miktar']);RainDrainage.billRows(m,G.roofs,C,G.rainDrainage).forEach(r=>rows.push([r.kalem,r.olcu,r.birim,r.miktar]));const finishes=ParapetOptions.schedule(G.roofs,C);
     if(finishes.length){rows.push([],['Parapet imalatı','Bölüm ve kenar','Birim','Net miktar']);finishes.forEach(r=>rows.push([r.kalem,r.olcu,r.birim,r.miktar]));}
