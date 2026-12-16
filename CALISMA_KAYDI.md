@@ -1,3 +1,6 @@
+## 5.9.247 · 16 Aralık 2026 · Prefabrik ızgara ve aks takibi
+F7 görsel ızgarayı yakalamadan ayrı değiştirir. 62,75 ve 125,5 cm modülleri, dört panelde vurgu, yakınlığa göre seyrelme, çizimde yerel eksen ve en yakın kesin hizalar. Ana program, Berat V6, %11, %31, %120 ve iki yönde panel adımı kontrol edildi.
+
 ## 5.9.246 · 16 Aralık 2026 · Prefabrik bağlantı kesitleri
 Tüm prefabrik kat planlarında H, üçlü H, dörtlü bağlantı, U ve köşe direği kesitleri görünür. Müşteri ve mimari paftalarda bağlantı katmanı korunur. Beş görünüm, dört çıktı profili ve A3 PDF kontrol edildi.
 

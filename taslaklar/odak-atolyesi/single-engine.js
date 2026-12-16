@@ -1344,7 +1344,7 @@ function planVisible(key){if(key==='panelJoints'||key==='connections')return tru
 // The presentation preset is defined by its filters, including restored projects.
 function clientPlan(){
   const v=G.viewFilters;
-  return screenText()&&isPref()&&v?.architecturalDims&&v.grid===false&&v.innerDims===false&&v.chains===false&&
+  return screenText()&&isPref()&&v?.architecturalDims&&v.innerDims===false&&v.chains===false&&
     v.rooms!==false&&v.panelColors!==true&&!G.pnlEtiket&&!G.makasGoster;
 }
 function drawPanels(){
@@ -1613,6 +1613,7 @@ function pfCizimSnap(sn,mx,my){
   var paralel=catiYatay()?yatayCiz:!yatayCiz;
   if(paralel){
     var org=pfCizimMakasOrg(sn),c=yatayCiz?mx:my;
+    G._moduleGuide={start:sn.id,axis:yatayCiz?'x':'y',base:org};
     var sc2=org+Math.round((c-org)/step)*step;
     return yatayCiz?{x:sc2,y:sn.y}:{x:sn.x,y:sc2};
   }
@@ -1628,6 +1629,7 @@ function pfCizimSnap(sn,mx,my){
   if(!s0&&!G.segs.some(function(s){return s.n1===sn.id||s.n2===sn.id;}))s0=G.defaultK/2;
   var len=Math.abs(yatayCiz?dx:dy);
   var n=Math.max(1,Math.round((len-s0)/step)),L=s0+n*step;
+  G._moduleGuide={start:sn.id,axis:yatayCiz?'x':'y',base:(yatayCiz?sn.x:sn.y)+sg*s0};
   // Var olan bir düğümün hizası yakınsa (10 px) ona hizala — duvarlar eşit boyda kalsın
   var mc=yatayCiz?sn.x+sg*len:sn.y+sg*len,hb=10/sc(),hz=null;
   G.nodes.forEach(function(nd){if(nd.id===sn.id)return;var c=yatayCiz?nd.x:nd.y;var d=Math.abs(c-mc);if(d<hb){hb=d;hz=c;}});
@@ -2367,7 +2369,7 @@ function setDK(v){G.defaultK=v;buildDK();}
 buildDK();
 
 // ═══ TOGGLELER ═══════════════════════════════════════════════════════════
-function toggleSnap(){G.snapGrid=!G.snapGrid;var b=document.getElementById('snapG-btn');b.className='t '+(G.snapGrid?'son':'');b.textContent=G.snapGrid?'🧲 Snap':'· Snap';}
+function toggleSnap(){G.snapGrid=!G.snapGrid;var b=document.getElementById('snapG-btn');b.className='t '+(G.snapGrid?'son':'');b.textContent=isPref()?'Adım kilidi':G.snapGrid?'🧲 Snap':'· Snap';draw();}
 function toggleSnapW(){G.snapWall=!G.snapWall;var b=document.getElementById('snapW-btn');b.className='t '+(G.snapWall?'son':'');b.textContent=G.snapWall?'📌 Nokta Snap':'· Nokta Snap';}
 
 // ═══ ARAÇ ════════════════════════════════════════════════════════════════
@@ -2711,8 +2713,14 @@ function snapPoint(px,py){
       });
       // Eksen (X veya Y hizalama) — tüm node'larla
       if(sType!=='mid'){
-        var axBest=isPref()?G.gridCm*0.6:8/sc();
+        var axBest=8/sc(),bestX=Math.min(axBest,G.gridCm*.45),bestY=bestX;
         G.nodes.forEach(function(n){
+          if(isPref()){
+            const dx=Math.abs(cm.x-n.x),dy=Math.abs(cm.y-n.y);
+            if(dx<bestX&&dx<dy){bestX=dx;rx=n.x;sType='axis';}
+            if(dy<bestY&&dy<dx){bestY=dy;ry=n.y;sType='axis';}
+            return;
+          }
           if(!isPref()&&Math.hypot(cm.x-n.x,cm.y-n.y)*sc()>140)return; if(Math.abs(cm.x-n.x)<axBest&&Math.abs(cm.x-n.x)<Math.abs(cm.y-n.y)){rx=n.x;sType='axis';}
           if(Math.abs(cm.y-n.y)<axBest&&Math.abs(cm.y-n.y)<Math.abs(cm.x-n.x)){ry=n.y;sType='axis';}
         });
@@ -4390,7 +4398,7 @@ function drawPreview(){
 }
 
 function drawSnapInd(){
-  if(!G.snapPt||(!isPref()&&G.tool==='sec'&&!G.dragging))return;
+  if(!G.snapPt||(G.tool==='sec'&&!G.dragging)||G.dimDrag||G.lblDrag||G.panning)return;
   var target=G._faceHit||G.snapPt,p=toCv(target.x,target.y);
   ctx.save();
   var col={'node':'#FFD700','end':'#FFD700','mid':'#f0883e','axis':'#3fb950','lock':'#3fb950','grid':'#4a6a8a88',
@@ -4404,9 +4412,31 @@ function drawSnapInd(){
   ctx.beginPath();ctx.arc(p.x,p.y,G.snapType==='node'?9:6,0,Math.PI*2);ctx.stroke();
   ctx.beginPath();ctx.moveTo(p.x-12,p.y);ctx.lineTo(p.x+12,p.y);ctx.stroke();
   ctx.beginPath();ctx.moveTo(p.x,p.y-12);ctx.lineTo(p.x,p.y+12);ctx.stroke();
+  if(isPref()){
+    // Show only the nearest exact source of each coordinate, not a fan
+    // of approximate axes from every panel within one grid interval.
+    if(G.snapType==='axis'||G.drawing||G.snapType==='lock'){
+      ctx.lineWidth=1;ctx.setLineDash([5,4]);
+      for(const key of ['x','y']){
+        const cross=key==='x'?'y':'x';
+        let best=null,distance=Infinity;
+        for(const n of G.nodes){
+          if(Math.abs(n[key]-target[key])>.001)continue;
+          const d=Math.abs(n[cross]-target[cross]);
+          if(d*sc()>10&&d<distance){best=n;distance=d;}
+        }
+        if(!best)continue;
+        const q=toCv(best.x,best.y);
+        ctx.strokeStyle=key==='x'?'#5cbbf0':'#63d8ac';
+        ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(p.x,p.y);ctx.stroke();
+        ctx.strokeRect(q.x-2.5,q.y-2.5,5,5);
+      }
+    }
+    ctx.restore();return;
+  }
   if(G.snapType==='axis'||G.drawing){
     // Tüm node'larla aynı X veya Y hizasında extension çizgisi göster
-    var EPS=isPref()?G.gridCm*0.8:0.00001;
+    var EPS=0.00001;
     var cm2=toCm(0,0); // kullanılmıyor, snapPt zaten var
     ctx.strokeStyle='#58a6ff22';ctx.lineWidth=1;ctx.setLineDash([2,6]);
     G.nodes.forEach(function(n){
@@ -5618,7 +5648,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.246',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.247',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -5914,7 +5944,14 @@ updateStatus();
   function sync(){
     $('emptyState').hidden=G.segs.length>0||G.tool!=='sec';
     $('zoomValue').textContent=Math.round(G.zoom*100)+'%';$('undoBtn').disabled=!G.hist.length;$('redoBtn').disabled=!future.length;
-    $('snapG-btn').textContent='Izgara';$('snapW-btn').textContent='Yakalama';
+    $('snapG-btn').textContent=isPref()?'Adım kilidi':'Izgara';
+    const showGrid=$('prefGridVisible');
+    if(showGrid){
+      showGrid.hidden=!isPref();
+      showGrid.classList.toggle('son',planVisible('grid'));
+      showGrid.setAttribute('aria-pressed',String(planVisible('grid')));
+    }
+    $('gridSel').title=isPref()?'Boş alanda yakalama adımı. Duvar çizerken panel modülü ve köşe payı geçerlidir.':'Izgara aralığı';$('snapW-btn').textContent='Yakalama';
     $('snapG-btn').classList.toggle('son',G.snapGrid);$('snapW-btn').classList.toggle('son',G.snapWall);
     $('orthoBtn').classList.toggle('son',G.ortho||isPref());$('orthoBtn').textContent=isPref()?'Dik · panel':'Dik çizim';
     $('canvasSystem').textContent=isPref()?'Prefabrik panel / Kat 01':'Hafif çelik / Kat 01';
@@ -5930,10 +5967,43 @@ updateStatus();
   window.resize=function(){const dpr=Math.min(window.devicePixelRatio||1,3),w=cwrap.clientWidth,h=cwrap.clientHeight;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw();};
   cv.addEventListener('contextrestored',()=>requestAnimationFrame(()=>{if(cv.clientWidth&&cv.clientHeight)draw();}));
   new ResizeObserver(resize).observe(cwrap);
+  function prefabGrid(W,H){
+    const scale=sc(),local=G.drawing&&G.drawStart&&G.tool==='duvar'&&G.panelDrawMode!=='exception';
+    const step=local?(G.panelDrawMode==='full'?PF.PANEL:PF.YARIM):G.gridCm;
+    if(!(step>0&&scale>0&&Number.isFinite(step*scale)))return;
+    const ref=local&&G._moduleGuide?.start===G.drawStart?G._moduleGuide:null;
+    const panel=step===PF.PANEL||step===PF.YARIM;
+    let full=panel?PF.PANEL:step*5;
+    while(full*scale<16)full*=2;
+    const minor=step*scale>=15&&step<full;
+    const spacing=(minor?step:full)*scale;
+    const every=minor?Math.round(full/step):1;
+    const major=panel?4:5;
+    ctx.save();ctx.setLineDash([]);
+    for(const key of ['x','y']){
+      const limit=key==='x'?W:H;
+      const origin=G.pan[key]+(ref?.axis===key?ref.base*scale:0);
+      const rows=[[],[],[]];
+      for(let i=Math.ceil(-origin/spacing),last=Math.floor((limit-origin)/spacing);i<=last;i++){
+        const rank=i%every?0:i%(every*major)?1:2;
+        rows[rank].push(origin+i*spacing);
+      }
+      rows.forEach((positions,rank)=>{
+        ctx.strokeStyle=['#1b2b3b','#23394b','#305268'][rank];ctx.lineWidth=[.65,.85,1][rank];ctx.beginPath();
+        for(const p of positions){
+          if(key==='x'){ctx.moveTo(p,0);ctx.lineTo(p,H);}
+          else{ctx.moveTo(0,p);ctx.lineTo(W,p);}
+        }
+        ctx.stroke();
+      });
+    }
+    ctx.restore();
+  }
   window.drawBg=function(W,H){
-    let g=G.gridCm*sc();while(g<12)g*=5;if(!Number.isFinite(g)||g<=0)return;
+    let g=G.gridCm*sc();if(!Number.isFinite(g)||g<=0)return;while(g<12)g*=5;
     ctx.fillStyle='#101b29';ctx.fillRect(0,0,W,H);
     if(!planVisible('grid'))return;
+    if(isPref())return prefabGrid(W,H);
     ctx.strokeStyle='#1b2b3d';ctx.lineWidth=.6;
     for(let x=((G.pan.x%g)+g)%g;x<W;x+=g){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
     for(let y=((G.pan.y%g)+g)%g;y<H;y+=g){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
@@ -6028,6 +6098,9 @@ updateStatus();
     if(mod&&(key==='y'||key==='z'&&e.shiftKey)){e.preventDefault();e.stopImmediatePropagation();ileriAl();return;}
     if(mod&&key==='z'){e.preventDefault();e.stopImmediatePropagation();geriAl();return;}
     if(e.key==='Home'){e.preventDefault();fit();}
+    if(isPref()&&e.key==='F7'&&!document.querySelector('dialog[open]')&&$('prefGridVisible')){
+      e.preventDefault();if(!e.repeat)$('prefGridVisible').click();return;
+    }
     if(e.key==='F8'){e.preventDefault();Studio.ortho();}
     if(e.key==='F3'){e.preventDefault();toggleSnapW();draw();}
     if(e.key==='Escape')setTimeout(()=>{clearOrphans();draw();},0);
@@ -6819,7 +6892,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.246';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.247';syncUI();draw();
 })();
 
 
@@ -6926,6 +6999,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   }
   const snap=snapPoint;
   window.snapPoint=function(x,y){
+    if(!strict()||G.tool!=='duvar'||!G.drawing||G._moduleGuide?.start!==G.drawStart)G._moduleGuide=null;
     if(!strict()||G.tool!=='duvar')return snap(x,y);
     const alt=G.altKey,grid=G.snapGrid;
     // A modifier or a disabled grid must not silently bypass production rules.
@@ -6936,7 +7010,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
         const axis=Math.abs(p.x-sn.x)>=Math.abs(p.y-sn.y)?'x':'y',sign=p[axis]>=sn[axis]?1:-1,parallel=(axis==='x')===catiYatay(),extension=parallel?null:pfCornerExtension(sn,axis,sign),base=extension!==null?sn[axis]+sign*extension:reference(sn,axis,parallel),step=G.panelDrawMode==='full'?PF.PANEL:PF.YARIM;
         // Both directions share physical axes. Corners shorten the end panel;
         // their allowance is not added again to the next axis.
-        if(base!==null){p[axis]=cornerAxis(sn,axis,base+Math.round((p[axis]-base)/step)*step);p[axis==='x'?'y':'x']=sn[axis==='x'?'y':'x'];G.snapPt=p;G.snapNodeId=null;G.snapType='panel';G._snapLbl='Ortak '+axis.toUpperCase()+' aksı';}
+        if(base!==null){G._moduleGuide={start:G.drawStart,axis,base};p[axis]=cornerAxis(sn,axis,base+Math.round((p[axis]-base)/step)*step);p[axis==='x'?'y':'x']=sn[axis==='x'?'y':'x'];G.snapPt=p;G.snapNodeId=null;G.snapType='panel';G._snapLbl='Ortak '+axis.toUpperCase()+' aksı';}
       }
       return p;
     }finally{G.altKey=alt;G.snapGrid=grid;}
@@ -8692,13 +8766,13 @@ window.Wall3D={build,panelColor};
   function sync(){
     const v=current();
     document.querySelectorAll('[data-view-filter]').forEach(el=>el.checked=v[el.dataset.viewFilter]);
-    const name=Object.keys(presets).find(n=>keys.every(k=>v[k]===presets[n][k]))||'custom';
+    const name=Object.keys(presets).find(n=>keys.every(k=>v[k]===presets[n][k]))||(isPref()?Object.keys(presets).find(n=>keys.every(k=>k==='grid'||v[k]===presets[n][k])):null)||'custom';
     document.querySelectorAll('[data-view-preset]').forEach(el=>el.value=name);
     const action=document.getElementById('autoAlignDimensions');if(action)action.hidden=!isPref();
   }
   const options='<option value="custom">Özel görünüm</option><option value="presentation">Müşteri sunumu</option><option value="drawing">Çizim · sade</option><option value="panels">Panel / montaj detayı</option><option value="trusses">Makas yerleşimi</option><option value="full">Tüm detaylar</option>';
   const box=document.createElement('div');box.className='sb';box.id='viewFilters';
-  box.innerHTML='<div class="sb-t">Görünüm filtreleri</div><label class="field-label" for="viewPreset">Çalışma görünümü</label><select id="viewPreset" data-view-preset class="si full">'+options+'</select><p class="panel-help">Yalnız görünüm değişir; çizim ve metraj korunur. PNG çıktısı bu filtreleri kullanır.</p><details open><summary>Görünür katmanlar · tikle aç / kapat</summary><div class="view-filter-grid">'+keys.map(k=>'<label><input type="checkbox" data-view-filter="'+k+'"> '+labels[k]+'</label>').join('')+'</div></details><p class="panel-help">H profilleri, U bağlantıları ve köşe direkleri tüm prefabrik planlarda kesitleriyle görünür. Izgarayı gizlemek yakalamayı kapatmaz. “Panel / montaj detayı” mevcut planın detay görünümüdür.</p>';
+  box.innerHTML='<div class="sb-t">Görünüm filtreleri</div><label class="field-label" for="viewPreset">Çalışma görünümü</label><select id="viewPreset" data-view-preset class="si full">'+options+'</select><p class="panel-help">Yalnız görünüm değişir; çizim ve metraj korunur. PNG çıktısı bu filtreleri kullanır.</p><details open><summary>Görünür katmanlar · tikle aç / kapat</summary><div class="view-filter-grid">'+keys.map(k=>'<label><input type="checkbox" data-view-filter="'+k+'"> '+labels[k]+'</label>').join('')+'</div></details><p class="panel-help">H profilleri, U bağlantıları ve köşe direkleri tüm prefabrik planlarda kesitleriyle görünür. F7 ızgarayı açar veya gizler. İnce çizgiler yarım paneli, belirgin çizgiler tam paneli gösterir. Uzaklaşınca çizgiler seyrelir, yakalama adımı korunur. “Panel / montaj detayı” mevcut planın detay görünümüdür.</p>';
   const align=document.createElement('button');
   align.id='autoAlignDimensions';align.type='button';align.className='sib full';
   align.textContent='Ölçüleri otomatik hizala';
@@ -8731,6 +8805,12 @@ window.Wall3D={build,panelColor};
   for(const id of ['pnlNoBtn','makasBtn','olcuBtn'])document.getElementById(id).style.display='none';
   const direction=document.getElementById('catiBtn');direction.parentElement.previousElementSibling.textContent='Üretim yönü';
   const drawBase=window.draw;window.draw=function(){drawBase();sync();};
+  const gridButton=document.createElement('button');
+  gridButton.type='button';gridButton.id='prefGridVisible';gridButton.className='t';gridButton.textContent='Izgara';
+  gridButton.title='F7 · Izgarayı göster veya gizle. Yakalama açık kalabilir.';
+  gridButton.onclick=()=>set({grid:!planVisible('grid')});
+  document.getElementById('snapG-btn').before(gridButton);
+  document.getElementById('snapG-btn').title='Boş alanda adım yakalama. Prefabrik duvar üretim kuralları korunur.';
   window.ViewFilters={preset,set,current};sync();draw();
 })();
 
