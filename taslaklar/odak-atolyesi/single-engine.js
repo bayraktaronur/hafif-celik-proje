@@ -53,7 +53,33 @@ function draftStorageKey(key) { return draftSystem ? key + '.' + draftSystem : k
     if(z.type==='bay')throw Error('Çokgen çıkmada planda dönüş kullanılır.');
     let out=clone(z);for(let i=0;i<((steps%4)+4)%4;i++){const p=transform(out,{x:out.w,y:0}),e=out.eaves;out={...out,outline:out.outline?.map(q=>({x:q.y,y:out.w-q.x})),x:p.x,y:p.y,w:out.d,d:out.w,angle:(out.angle+90)%360,eaves:[e[2],e[3],e[1],e[0]]};}return out;
   }
+  // A stepped eave opposite a continuous eave needs a local gable span.
+  // Work in roof coordinates so rotation and the existing overhangs are preserved.
+  function steppedGable(z){
+    if(z.type!=='besik'||!z.outline||z.outline.length<6||z.datum!=='trim'||z.childJoin||z.parapet||z.attachment||z.levelControl||z.ridge!==50||z.production?.role!=='main')return null;
+    const poly=footprint(z),runs=[];
+    for(let i=0;i<poly.length;i++){
+      const a=poly[i],b=poly[(i+1)%poly.length];
+      if(Math.abs(a.x-b.x)<EPS)continue;
+      if(Math.abs(a.y-b.y)>EPS)return null;
+      runs.push({lo:Math.min(a.x,b.x),hi:Math.max(a.x,b.x),y:a.y});
+    }
+    const xs=[...new Set(poly.map(p=>p.x))].sort((a,b)=>a-b),bands=[];
+    for(let i=1;i<xs.length;i++){
+      const left=xs[i-1],right=xs[i],mid=(left+right)/2;
+      const ys=runs.filter(r=>r.lo<mid&&mid<r.hi).map(r=>r.y).sort((a,b)=>a-b);
+      if(ys.length!==2||ys[1]-ys[0]<EPS)return null;
+      bands.push({left,right,lo:ys[0],hi:ys[1]});
+    }
+    if(bands.length<2||!['lo','hi'].some(k=>bands.every(b=>Math.abs(b[k]-bands[0][k])<EPS)))return null;
+    return bands.flatMap(({left,right,lo,hi},i)=>{
+      const origin=transform(z,{x:left,y:lo});
+      const part={...z,x:origin.x,y:origin.y,w:right-left,d:hi-lo,outline:null,eaves:[0,0,0,0]};
+      return zoneFaces(part).map(f=>({...f,key:f.key+'-span-'+i,localSpan:true}));
+    });
+  }
   function zoneFaces(z){
+    const spans=steppedGable(z);if(spans)return spans;
     if(z.outline&&z.type==='kirma')return outlineHip(z);
     const p=z.pitch/100,base=basePolygon(z),outline=footprint(z);let planes;
     if(z.type==='tek')planes=[{a:0,b:p,c:z.h}];
@@ -266,7 +292,9 @@ function draftStorageKey(key) { return draftSystem ? key + '.' + draftSystem : k
         else{const center=e.f.poly.reduce((a,v)=>({x:a.x+v.x/e.f.poly.length,y:a.y+v.y/e.f.poly.length}),{x:0,y:0});type=height(e.f,center)>z+EPS?'eave':'high';}
       }
       const p3={...p,z:height(measure,p)},q3={...q,z:height(measure,q)};
-      edges.push({p:p3,q:q3,type,zoneId:measure.zoneId,group:measure.group,length:Math.hypot(q.x-p.x,q.y-p.y,q3.z-p3.z)/100});
+      const lower=type==='step'&&measure.localSpan&&unique.find(v=>v.f!==measure&&v.f.zoneId===measure.zoneId)?.f;
+      const stepBase=lower?[height(lower,p),height(lower,q)]:null;
+      edges.push({p:p3,q:q3,...(stepBase?{stepBase}:{}),type,zoneId:measure.zoneId,group:measure.group,length:Math.hypot(q.x-p.x,q.y-p.y,q3.z-p3.z)/100});
     }return edges;
   }
   function cuts(fs,zones,materials){
@@ -5168,7 +5196,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.231',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.232',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6368,7 +6396,7 @@ window.Prefab={moveNeighbor,quick,resolve,linked,swap,swapLocal,split,merge,merg
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.231';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.232';syncUI();draw();
 })();
 
 
@@ -7337,6 +7365,7 @@ window.Wall3D={build,panelColor};
     for(const e of m.edges.filter(e=>['verge','step','ridge','hip'].includes(e.type))){
       const zone=G.roofs.find(z=>z.id===e.zoneId);if(zone?.parapet)continue;
       const L=Math.hypot(e.q.x-e.p.x,e.q.y-e.p.y);if(L<.001)continue;
+      if(e.stepBase)out.push({kind:'cladding',zone:e.zoneId,poly:[e.p,e.q,{...e.q,z:e.stepBase[1]},{...e.p,z:e.stepBase[0]}],color:'#d8dedc',shade:.87});
       const topOffset=1.5,bottomOffset=-12;
       const isVerge=['verge','step'].includes(e.type),width=isVerge?8:12,n={x:-(e.q.y-e.p.y)/L*width,y:(e.q.x-e.p.x)/L*width};
       const strip=[{x:e.p.x+n.x,y:e.p.y+n.y},{x:e.q.x+n.x,y:e.q.y+n.y},{x:e.q.x-n.x,y:e.q.y-n.y},{x:e.p.x-n.x,y:e.p.y-n.y}].reverse();

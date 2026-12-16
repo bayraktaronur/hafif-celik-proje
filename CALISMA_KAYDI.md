@@ -1,3 +1,6 @@
+## 5.9.232 · 16 Aralık 2026 · Prefabrik
+Tek tarafı kademeli simetrik ana beşik çatıda açıklık bazlı mahya ve saçak kotu. tests/roof-stepped-gable.cjs dört yön, kesim, alan ve yavru bağlantı testi geçti. Yerel V5/V6 güncel. Üç bölümlü test 464,32 m² ve 106 levha. V6-01 imalat kontrolü açık.
+
 ## 5.9.231 · 16 Aralık 2026 · Prefabrik
 Yavru çatı ilk dış noktası karşı duvarın dış köşe hizasını iki yönde yakalar. Kesikli kılavuz yalnız önizlemede. Edge yerel V6 (246, 183.25) ve ters yön, serbest konum, köşe önceliği, yeni arayüze uyarlanan tests/roof-child-chain.cjs geçti. V5 ve V6 yerel uygulamaları güncellendi, çizim verisi değişmedi.
 
