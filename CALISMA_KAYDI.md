@@ -1,3 +1,15 @@
+## 5.9.256 · 17 Aralık 2026 · İmalat maliyeti
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-256.html) · [Analiz ve kaynaklar](analizler/2026-12-17-imalat-maliyeti.md) · [Kontrol](tests/prefab-cost-256.cjs)
+
+| İş | Durum | Kapsam |
+| --- | --- | --- |
+| DEV-COST256 | Tamamlandı | Plan tüketimi, maliyet birimleri, işçilik ve giderler sipariş fiyatından ayrıldı. İlk sayfadan XLSX okuma, ortak kapsam, miktar ve birim etkisi, eksikler ve sekiz sayfalı rapor sınandı. |
+| DEV-JOIN256 | Açık | Fıratpen bedelleri kullanıcı kararıyla boş. Kapı kasa, kanat ve pervaz alışları, süre ve atölye saat bedeli bekleniyor. Hazır alım senaryosu ayrı. |
+| DEV-COST257 | Açık | Eksik panel, bağlantı ve çatı reçeteleri, işçilik ve ikinci proje kontrolü. Yerel çizim ve fiyat dosyaları aktarılmadı. Diğer bilgisayar doğrulanmadı. |
+
+Eski örnek, birim dosyası ve sipariş yüklenip yeniden açılarak sınandı. Önceki doğrama, yükleme, 2B ve 3B testleri geçti. Önceki açık işler korunuyor.
+
 ## 5.9.255 · 17 Aralık 2026 · Doğrama atölyesi
 [Başlat](taslaklar/odak-atolyesi/prefabrik-255.html) · [Ürün testi](tests/prefab-joinery-255.cjs) · [Gezinti testi](tests/prefab-view-254.cjs)
 DEV-JOIN255 tamamlandı. Görsel katalogda Amerikan panel, melamin, tam ve yarım camlı alüminyum ile Fıratpen PVC seçenekleri yer alıyor. Metraj, doğrama ön imalatı, fiyat analizi ve sevk aynı ürün bilgisini kullanıyor. Proje fiyatları takım veya bileşen bazında kaydediliyor. Plan açıklığı ile ürün ölçüsü ayrı. Sevkte takım bir kez sayılıyor. Yerel örnekte 15 takım ve 6 grup kontrol edildi. Ürün değişimi, kaydetme, Excel, CSV ve 2B/3B gezinti sınandı.

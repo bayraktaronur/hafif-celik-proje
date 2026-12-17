@@ -5719,7 +5719,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.255',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.256',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -6968,7 +6968,7 @@ window.Prefab={panelRef:ref,moveNeighbor,quick,resolve,linked,swap,swapLocal,spl
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.255';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.256';syncUI();draw();
 })();
 
 
@@ -7382,7 +7382,12 @@ function recipe(e,d=info(e)){
  }catch(err){items.length=0;notes.push(err.message)}
  return {items,notes:[...new Set(notes)]}
 }
-function calculate(rates=G.opt.joineryRates||{}){
+function quoteRates(){
+ const rates=G.opt.joineryRates||{},refs=G.opt.joineryRefs;
+ if(!G.opt.quoteEdited&&Array.isArray(refs)&&refs.length===6&&Object.keys(rates).length===3&&Object.entries(rates).every(([k,v])=>k.startsWith('["steel",')?v===refs[0]?.unit:k.startsWith('["melamine",')&&v===refs[1]?.unit))return {};
+ return rates
+}
+function calculate(rates=quoteRates()){
  const map=new Map();
  for(const e of G.elemanlar){
   const d=info(e);
@@ -7550,11 +7555,11 @@ function csv(report,refs){
 }
 function open(focus){
  const dlg=document.createElement('dialog');dlg.className='joinery-sheet';dlg.id='joinerySheet';dlg.setAttribute('aria-label','Doğrama imalat ve fiyat analizi');
- const rates={...G.opt.joineryRates},refs=Array.isArray(G.opt.joineryRefs)?G.opt.joineryRefs:[],keys=[],money=n=>n===null?'—':tr(n)+' TL';
+ const rates={...quoteRates()},refs=Array.isArray(G.opt.joineryRefs)?G.opt.joineryRefs:[],keys=[],money=n=>n===null?'—':tr(n)+' TL';
  const report=()=>calculate(rates),rows=report().rows;
  const field=p=>'<input type="number" aria-label="'+safe(p.label||p.name)+' birim fiyat" data-price="'+(keys.push(p.key)-1)+'" step=".01" min="0" max="999999999" placeholder="Eksik" value="'+(p.rate??'')+'">';
- dlg.innerHTML='<div class="js-flex"><h2>Doğrama atölyesi</h2><button data-book>Excel indir</button><button data-csv>CSV</button><button class="primary" data-save>Fiyatları kaydet</button><button data-close>Kapat</button></div>'+
- '<div class="roll"></div><p>Fiyatları TL olarak girin. Takım fiyatı önceliklidir. Bu alan boşsa tüm parçalar fiyatlandığında toplamları kullanılır. Aynı parçanın fiyatı ortak kullanılır. Yön, kapının açıldığı taraftan okunur.</p>'+
+ dlg.innerHTML='<div class="js-flex"><h2>Doğrama teklifi</h2><button data-cost>İmalat maliyeti</button><button data-book>Excel indir</button><button data-csv>CSV</button><button class="primary" data-save>Fiyatları kaydet</button><button data-close>Kapat</button></div>'+
+ '<div class="roll"></div><p>Bu teklif alanı imalat maliyetinden ayrıdır. Takım fiyatı önceliklidir. Bu alan boşsa tüm parçalar fiyatlandığında toplamları kullanılır. Aynı parçanın fiyatı ortak kullanılır. Yön, kapının açıldığı taraftan okunur.</p>'+
  '<table><thead><tr><th>Ürün ve imalat detayı</th><th>Açıklık / ürün</th><th>Takım</th><th>TL / takım</th><th>Tutar</th></tr></thead><tbody>'+
  rows.map((r,i)=>'<tr class="'+(r.ids.includes(focus)?'focus':'')+'"><td><strong>'+safe(r.label)+'</strong></td><td>'+safe(r.size)+'</td><td>'+r.ids.length+'</td><td>'+field(r)+'</td><td data-total="'+i+'"></td></tr>'+
  '<tr><td colspan="5" style="text-align:left;white-space:normal;padding:0"><details '+(r.ids.includes(focus)?'open':'')+'><summary>İmalat · '+r.items.length+' kalem &nbsp; <small>'+safe(r.ids.join(' · '))+'</small></summary><p class="warn">'+safe(r.notes.join(' '))+'</p>'+
@@ -7582,13 +7587,491 @@ function open(focus){
  function valid(){const x=$('input:invalid');if(!x)return true;const d=x.closest('details');if(d)d.open=true;x.reportValidity();return false}
  $('[data-book]').onclick=()=>{if(valid())workbook(report(),refs)};
  $('[data-csv]').onclick=()=>{if(valid())csv(report(),refs)};
- $('[data-save]').onclick=()=>{if(valid()&&Studio.edit(()=>{G.opt.joineryRates={...rates}})){dlg.close();if(document.getElementById('loadingDialog')?.open)document.getElementById('loadRefresh').click()}};
+ $('[data-save]').onclick=()=>{if(valid()&&Studio.edit(()=>{G.opt.joineryRates={...rates};G.opt.quoteEdited=true})){dlg.close();if(document.getElementById('loadingDialog')?.open)document.getElementById('loadRefresh').click()}};
  $('[data-close]').onclick=()=>dlg.close();
  dlg.onkeydown=e=>e.stopPropagation();dlg.onclose=()=>dlg.remove();
- document.body.appendChild(dlg);refresh();dlg.showModal();dlg.scrollTop=0;return dlg
+ $('[data-cost]').onclick=()=>FactoryCost.open();document.body.appendChild(dlg);refresh();dlg.showModal();dlg.scrollTop=0;return dlg
 }
 return {info,recipe,calculate,open,hand,inspector,windowHardware,append,loading,signature};
 })();
+
+// Prefabrication cost ledger. Only the final reconciliation reads order amounts.
+window.FactoryCost=(()=>{
+'use strict';
+const defaults={
+ "board": [
+  "8 mm Betopan",
+  "TL/m²"
+ ],
+ "glue": [
+  "Deniz tutkalı",
+  "TL/pano"
+ ],
+ "pallet": [
+  "Palet",
+  "TL/pano"
+ ],
+ "galv": [
+  "Galvaniz sac",
+  "TL/kg"
+ ],
+ "paint": [
+  "Boyalı sac · kırmızı / beyaz",
+  "TL/kg"
+ ],
+ "foam": [
+  "Strafor",
+  "TL/m³"
+ ],
+ "kg-corner": [
+  "Köşe direği 98 × 2800",
+  "kg"
+ ],
+ "kg-om100": [
+  "Omega 100 × 2500",
+  "kg"
+ ],
+ "kg-om60": [
+  "Omega 60 × 2500",
+  "kg"
+ ],
+ "kg-base": [
+  "Alt çerçeve 100 × 2500",
+  "kg"
+ ],
+ "kg-pull": [
+  "Çektirme U 100 × 2740",
+  "kg"
+ ],
+ "kg-cap": [
+  "Aşık kapama U 2500",
+  "kg"
+ ],
+ "kg-z": [
+  "Baş makas Z 2500",
+  "kg"
+ ],
+ "kg-purlin": [
+  "Omega aşık 4200",
+  "kg"
+ ],
+ "kg-h": [
+  "H 98 × 2800",
+  "kg"
+ ],
+ "kg-gable": [
+  "Alın V 220 × 2800",
+  "kg"
+ ],
+ "kg-eave": [
+  "Saçak 300 × 2800",
+  "kg"
+ ],
+ "kg-sheet": [
+  "Trapez sac 1000 kapatır · metre",
+  "kg"
+ ],
+ "kg-truss": [
+  "Makas · metre",
+  "kg"
+ ],
+ "kg-doorframe": [
+  "Çelik kapı karkası 2500",
+  "kg"
+ ],
+ "kg-woodframe": [
+  "Amerikan kapı karkası 2500",
+  "kg"
+ ],
+ "tab": [
+  "Dübel kulağı",
+  "TL/adet"
+ ],
+ "flange": [
+  "Flanş",
+  "TL/adet"
+ ],
+ "bolt": [
+  "Makas cıvata ve somun",
+  "TL/adet"
+ ],
+ "white": [
+  "Beyaz alçıpan 12 mm",
+  "TL/levha"
+ ],
+ "green": [
+  "Yeşil alçıpan 12 mm",
+  "TL/levha"
+ ],
+ "osb": [
+  "OSB 3 · 9 mm",
+  "TL/levha"
+ ],
+ "v35": [
+  "Alçıpan vidası 3,5 × 35",
+  "TL/adet"
+ ],
+ "v25": [
+  "Aşık vidası 5,5 × 25",
+  "TL/adet"
+ ],
+ "v60": [
+  "Trapez vidası 5,5 × 60",
+  "TL/adet"
+ ],
+ "vframe": [
+  "Karkas vidası 3,5 × 25",
+  "TL/adet"
+ ],
+ "wool": [
+  "Taş yünü 40 mm",
+  "TL/m²"
+ ],
+ "box": [
+  "Kutu profil 100 × 100 × 3",
+  "TL/m"
+ ],
+ "woodLock": [
+  "İç kapı kol + kilit",
+  "TL/tk"
+ ],
+ "woodHinge": [
+  "İç kapı menteşesi",
+  "TL/adet"
+ ],
+ "steel90": [
+  "Çelik kapı 90/200",
+  "TL/tk"
+ ],
+ "mel80": [
+  "Melamin kapı 80/200",
+  "TL/tk"
+ ]
+};
+const positive=n=>Number.isFinite(n)&&n>=0,round=n=>Math.round((n+Number.EPSILON)*100)/100;
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('tr-TR',{maximumFractionDigits:d}):'—';
+const money=n=>n==null?'—':n.toLocaleString('tr-TR',{style:'currency',currency:'TRY'});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(arr,f)=>arr.reduce((t,x)=>t+f(x),0);
+function basis(r,products){
+ const n=r.name,s=r.size,d=s.match(/\d+(?:\.\d+)?/g)?.map(Number)||[],a=[],m=d[1]/1000;
+ let id='',factor='',note='',scale=1,unit=r.unit;
+ const add=(key,count=1)=>a.push({key,count});
+ const steel=(w,k='galv',x=1)=>a.push({key:k,weight:w,count:x});
+ const exact=(name,size)=>n===name&&s===size;
+ if(exact('Dolu stok pano','100 × 1250 × 2800 mm')){
+  id='stock100';add('board',7);add('foam',.28);add('glue');add('pallet');
+ }else if(n==='Kapılı panel'&&s.startsWith('100 × 1250 × 2800 mm')&&/açıklık (80|90)\/205$/.test(s)){
+  const inner=s.endsWith('80/205'),doors=products.filter(p=>p.door&&p.W===(inner?800:900)&&p.H===2050);
+  if(doors.length&&doors.every(p=>inner?['american','melamine'].includes(p.kind):p.kind==='steel')){
+   id=inner?'innerpanel':'steelpanel';add('board',3.4);add('wool',6.8);steel(inner?'woodframe':'doorframe','galv',2.8/2.5);add('vframe',60);
+   note='Standart 1,80 m² boşluk ve '+(inner?'Amerikan kapı':'çelik kapı')+' karkası kabulü. Teyit gerekli.'
+  }
+ }else if(exact('Köşe direği','98 × 98 × 2800 mm')){
+  id='corner';steel('corner');factor='weld'
+ }else if(exact('Duvar omegası','100 × 2500 mm')||exact('Saçak omegası','100 × 2500 mm')||exact('Baş makas omegası','100 × 2500 mm')){
+  id=n==='Duvar omegası'?'wall100':n==='Saçak omegası'?'eave100':'end100';steel('om100')
+ }else if(n.startsWith('Duvar omegası')&&/^60 × \d+ mm$/.test(s)){
+  id='wall60-'+d[1];steel('om60','galv',m/2.5)
+ }else if(exact('Alt çerçeve','100 × 2500 mm')){id='base100';steel('base')}
+ else if(exact('Çektirme U','100 × 2740 mm')){id='pull100';steel('pull')}
+ else if(exact('Aşık kapama U','2500 mm')){id='cap';steel('cap')}
+ else if(n==='Baş makas Z sacı'&&s.startsWith('70 × 2500 mm')){id='z70';steel('z','paint');factor='weld'}
+ else if(exact('Omega aşık','4200 mm')||exact('Omega aşık','3000 mm')){
+  id='purlin';steel('purlin','galv',1/4.2);scale=d[0]/1000;unit='m'
+ }else if((n==='H'&&s.startsWith('Duvar 10 cm')||n==='Üçlü H'&&s.startsWith('Duvar 10/10 cm'))&&s.includes('yükseklik 280 cm')&&s.includes('Kulaksız')){
+  const dowel=s.endsWith('dübelli'),tri=n==='Üçlü H';
+  id=(tri?'triple':'h')+(dowel?'-d':'-plain');steel('h');
+  if(dowel){add('tab');factor='weld'}
+  if(tri){steel('pull');factor='weld';if(dowel)note='Üçlü H için tek kaynak payı. İkinci işlem teyit edilmeli.'}
+ }else if(n.startsWith('Beyaz alçıpan —')&&s==='120 × 250 cm'){id='white';add('white')}
+ else if(n.startsWith('Yeşil alçıpan —')&&s==='120 × 250 cm'){id='green';add('green')}
+ else if(n.startsWith('OSB —')&&s.endsWith('1220 × 2440 mm')){id='osb';add('osb');note='9 mm OSB 3 kabulü. Kalınlık teyidi gerekli.'}
+ else if(exact('Aşık vidası','5.5 × 25 mm')){id='v25';add('v25')}
+ else if(exact('Trapez sac vidası','5.5 × 60 mm')){id='v60';add('v60')}
+ else if(exact('Yeşil duvar alçıpan vidası','3.5 × 35 mm')){id='v35';add('v35')}
+ else if(exact('Alın V','220 × 2800 mm')){id='gable';steel('gable','paint');note='Boyalı sac 220 mm. Sipariş kesiti kontrol edilmeli.'}
+ else if(exact('Saçak sacı','300 × 2800 mm')){id='eave';steel('eave','paint');note='Boyalı sac 300 mm. Sipariş kesiti kontrol edilmeli.'}
+ else if(exact('Betopan · alın ve kademe','8 × 1250 × 2500 mm')){id='gboard';add('board',3.125)}
+ else if(n.startsWith('27/200 Trapez sac')&&/1000 × \d+ mm$/.test(s)){id='sheet';steel('sheet','paint',d.at(-1)/1000);note='Kırmızı/beyaz sac varsayımı. Renk ve levha boyu teyit edilmeli.'}
+ else if(/^(Baş|Orta) makas — yerleşim$/.test(n)&&/mesnet açıklığı \d+ mm$/.test(s)){
+  id=n.startsWith('Baş')?'endtruss':'truss';const length=d.at(-1)/1000;steel('truss','galv',length);add('bolt',length*3);factor='assembly';note='Mesnet açıklığı üzerinden tahmin. Baş makas omegası ayrıca sayıldı.'
+ }else if((n==='Veranda serbest direği'||n==='Veranda kirişi')&&/^100 × 100 × \d+ mm$/.test(s)){
+  id=(n==='Veranda kirişi'?'beam':'post')+d[2];add('box',d[2]/1000);if(n!=='Veranda kirişi'){add('flange');factor='weld'}note='3 mm kutu profil kabulü. Kesim firesi ve flanş teyit edilmeli.'
+ }
+ return {id,a,factor,note,scale,unit}
+}
+function calculate(settings=G.opt.factory||{},stock=LoadingList.calculate().rows,products=Joinery.calculate({}).rows){
+ const rates=settings.rates||{},params=settings.params||{},fields=new Map(),rows=[],parts=[];
+ function read(key,label,unit,group='Girdiler'){
+  const def=settings.labels?.[key]||defaults[key],value=positive(rates[key])?rates[key]:null;
+  if(!fields.has(key))fields.set(key,{key,label:def?.[0]||label||key,unit:def?.[1]||unit||'TL',source:def?.[2]||'',group,value});
+  return value
+ }
+ const pct=k=>positive(params[k])?params[k]/100:0, fixed=pct('overhead'),risk=pct('reserve');
+ function line(label,size,qty,unit,id,note,mode,list,employee=0,loss=0){
+  const missing=list.filter(p=>p.value===null).map(p=>p.name);
+  if(!list.length)missing.push('Reçete');
+  if(employee===null)missing.push('İşçilik');
+  const any=list.some(p=>p.value!=null);
+  const net=sum(list,x=>(x.value??0)*x.amount);
+  const waste=net*loss,base=net+waste+(employee??0),support=base*fixed,other=(base+support)*risk;
+  const total=missing.length?null:round(base+support+other);
+  rows.push({label,size,qty,unit,id,note,mode,missing,net:any?round(net):null,waste:any?round(waste):null,labor:employee==null||!any?null:round(employee),support:round(support),other:round(other),total});
+  for(const p of list)parts.push({label,size,mode,...p,subtotal:p.value===null?null:round(p.amount*p.value)})
+ }
+ for(const r of stock){
+  if(r.group==='Kapı / PVC'||r.sources?.some(s=>s.joineryRule))continue;
+  const rule=basis(r,products),provisional=!positive(r.qty),q=provisional?r.calculated:r.qty;
+  if(!positive(q)||q===0)continue;
+  const qty=+(q*rule.scale).toFixed(6);
+  const manual=JSON.stringify(['stock',r.name,r.size,r.unit]);
+  const note=[rule.note,provisional?'Taslak adet. Sevk kesinleşmedi.':'',r.calculated!==q?'Plan '+fmt(r.calculated)+' → yükleme '+fmt(q):''].filter(Boolean).join(' ');
+  const list=rule.a.map(p=>{
+   const weight=p.weight?read('kg-'+p.weight,'Birim ağırlık · '+p.weight,'kg','Ağırlıklar'):1;
+   const value=read(p.key),c=fields.get(p.key);
+   return {name:c.label+(p.weight?' · '+fields.get('kg-'+p.weight).label:''),source:c.source,unit:c.unit,amount:weight===null?null:weight*p.count*qty,value:weight===null?null:value}
+  });
+  if(!list.length&&!/kontrolü gerekli|kural bekliyor/.test(r.size+' '+r.name)){
+   const value=read(manual,r.name+' · '+r.size,'TL/'+r.unit,'Diğer ürünler');
+   list.push({name:r.name,source:'Doğrudan birim maliyet',amount:q,value,unit:r.unit})
+  }
+  const labor=rule.factor?(positive(params[rule.factor])?sum(list,x=>x.amount*x.value)*pct(rule.factor):null):0;
+  line(r.name,r.size,qty,rule.unit,rule.id,note,rule.factor==='weld'?'Kaynak':rule.factor==='assembly'?'Montaj':rule.a.length?'Reçete':'Birim maliyet',list,labor,rule.a.length?pct('waste'):0)
+ }
+ for(const r of products){
+  const qty=r.ids.length,tag='item:'+r.key;
+  const minutes=read('min:'+r.key,r.label+' · '+r.size,'dk/takım','İşçilik'),hour=read('hour','Atölye işçiliği','TL/saat','İşçilik');
+  const wood=['melamine','american'].includes(r.kind);
+  const input=r.items.filter(p=>!(wood&&p.name==='İç kapı kilidi')).map(p=>{
+   const key=wood&&p.name.includes('rozet')?'woodLock':wood&&p.name==='İç kapı menteşesi'?'woodHinge':'';
+   if(key)return {name:defaults[key][0],unit:p.unit,source:settings.labels?.[key]?.[2]||p.source,amount:p.amount,value:read(key,null,null,'Doğrama parçaları')};
+   return ({name:p.name,unit:p.unit,source:p.dim+' · '+p.source,amount:p.amount,value:read('part:'+p.key,p.name+' '+(r.tone||'')+(['tk','adet'].includes(p.unit)?' '+p.dim:''),'TL/'+p.unit,'Doğrama parçaları')})});
+  const kit=read(tag,r.label+' · '+r.size,'TL/takım','Hazır takım');
+  const note=r.notes.join(' ');
+  if(kit!==null)line(r.label,r.size,qty,'tk',tag,note,'Hazır alım',[{name:r.label,unit:'tk',amount:qty,value:kit,source:'Hazır takım'}]);
+  else line(r.label,r.size,qty,'tk',tag,note,'Atölye',input,minutes===null||hour===null?null:qty*minutes*hour/60,pct('waste'))
+ }
+ for(const x of settings.examples||[])read(x.rate,x.label,'TL/tk','Hazır alım senaryosu');
+ return {rows,parts,fields:[...fields.values()],total:round(sum(rows,r=>r.total??0)),missing:rows.filter(r=>r.total===null).length}
+}
+
+// Read the saved values from the first worksheet. No formula execution or external requests.
+async function orderFile(file){
+ if(file.size>25000000)throw Error('Dosya 25 MB sınırını aşıyor.');
+ const buf=await file.arrayBuffer(),v=new DataView(buf),u16=i=>v.getUint16(i,true),u32=i=>v.getUint32(i,true),dec=new TextDecoder();
+ let pos=buf.byteLength-22;
+ while(pos>=Math.max(0,buf.byteLength-65557)&&u32(pos)!==0x06054b50)pos--;
+ if(pos<0||u32(pos)!==0x06054b50)throw Error('Geçerli bir XLSX dosyası seçin.');
+ const files=new Map(),count=u16(pos+10);pos=u32(pos+16);
+ for(let i=0;i<count;i++){
+  if(u32(pos)!==0x02014b50)throw Error('Excel dizini okunamadı.');
+  const len=u16(pos+28),name=dec.decode(new Uint8Array(buf,pos+46,len));
+  files.set(name,{method:u16(pos+10),bytes:u32(pos+20),length:u32(pos+24),off:u32(pos+42)});
+  pos+=46+len+u16(pos+30)+u16(pos+32);
+ }
+ async function xml(name){
+  const d=files.get(name);if(!d||d.length>16000000||![0,8].includes(d.method))throw Error('Excel sayfa biçimi desteklenmiyor.');
+  const start=d.off+30+u16(d.off+26)+u16(d.off+28),blob=new Blob([buf.slice(start,start+d.bytes)]);
+  let stream=blob.stream();if(d.method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'));
+  const reader=stream.getReader(),parts=[];let total=0;
+  while(true){const b=await reader.read();if(b.done)break;total+=b.value.length;if(total>d.length){await reader.cancel();throw Error('Dosya boyutu geçersiz.')}parts.push(b.value)}
+  const str=await new Blob(parts).text();
+  if(total!==d.length||/<!DOCTYPE/i.test(str))throw Error('Geçersiz sayfa verisi.');
+  const doc=new DOMParser().parseFromString(str,'application/xml');
+  if(doc.querySelector('parsererror'))throw Error('Excel sayfası okunamadı.');
+  return doc
+ }
+ const wb=await xml('xl/workbook.xml'),first=wb.querySelector('sheet'),rels=await xml('xl/_rels/workbook.xml.rels');
+ const rel=[...rels.querySelectorAll('Relationship')].find(n=>n.getAttribute('Id')===first?.getAttribute('r:id'));
+ const target=rel?.getAttribute('Target')||'';
+ if(!/^((\/xl\/)?worksheets\/sheet\d+\.xml)$/.test(target))throw Error('İlk çalışma sayfası bulunamadı.');
+ const tab=await xml(target.startsWith('/')?target.slice(1):'xl/'+target);
+ const texts=n=>[...n.querySelectorAll('t')].map(t=>t.textContent).join('');
+ const strings=files.has('xl/sharedStrings.xml')?[...(await xml('xl/sharedStrings.xml')).querySelectorAll('si')].map(texts):[];
+ const rows=[...tab.querySelectorAll('sheetData row')].map(tr=>{
+  const cells=Array(6).fill(null);
+  for(const cell of tr.querySelectorAll('c')){
+   const col=cell.getAttribute('r')?.match(/^([A-F])\d+$/)?.[1];if(!col)continue;
+   const type=cell.getAttribute('t'),raw=cell.querySelector('v')?.textContent;
+   cells[col.charCodeAt(0)-65]=type==='inlineStr'?texts(cell):raw==null||raw===''?null:type==='s'?strings[Number(raw)]||'':type==='str'?raw:Number(raw)
+  }
+  return cells
+ });
+ const clean=s=>String(s??'').trim().replace(/\s+/g,' ');
+ const norm=s=>clean(s).toLocaleLowerCase('tr-TR').replace(/[\s.'’]/g,'').replaceAll('*','x').replaceAll('×','x');
+ const head=rows.findIndex(r=>norm(r[1])==='malzeme'&&norm(r[3])==='adet'&&norm(r[4]).startsWith('birimfiyat')&&norm(r[5])==='toplam');
+ if(head<0)throw Error('İlk sayfada S.No, malzeme, ölçü, adet, birim fiyat ve toplam sütunları bekleniyor.');
+ const items=[],seen=new Set();
+ for(const [no,label,dim,q,rate,amount] of rows.slice(head+1)){
+  if(!Number.isInteger(no)||!label||no<1)continue;
+  if(seen.has(no)||!positive(q)||rate!=null&&!positive(rate)||amount!=null&&!positive(amount))throw Error('Adet, sıra veya bedel okunamadı. Kalem '+no);
+  seen.add(no);
+  const name=clean(label),size=clean(dim),n=norm(name),s=norm(size);
+  let id='',measure='adet',qty=q,note='',family='';
+  if(n==='100lükdolupano'&&s==='100x1250x2800')id='stock100';
+  if(n==='köşedireği'&&s==='98x98x2800')id='corner';
+  if(s==='98x98x2800'&&/^(3lü)?h\(kulaksız(&dübelli)?\)$/.test(n))id=(n.startsWith('3')?'triple':'h')+(n.includes('dübelli')?'-d':'-plain');
+  if(n==='çektirmeusu'&&s==='100x2740')id='pull100';
+  if(n==='duvaromegası'&&/^60x\d+$/.test(s))id='wall60-'+s.slice(3);
+  if(n==='duvaromegası'&&s==='100x2500')id='wall100';
+  if(n==='saçakomegası'&&s==='100x2500')id='eave100';
+  if(n==='aşıkkapamausu'&&s==='l:2500')id='cap';
+  if(n==='altçerçeve'&&s==='100x2500')id='base100';
+  if(n==='başmakaszsacı'&&s==='70x2500')id='z70';
+  if(s==='12x1200x2500'&&['asmatavanalçıpan','yeşilalçıpan'].includes(n)){id=n.startsWith('yeşil')?'green':'white';measure='levha'}
+  if(n==='osb'&&s==='1220x2440'){id='osb';measure='plaka';note='Kalınlık teyit edilmeli.'}
+  if(n==='omegaaşık'&&['l:4200','l:3000'].includes(s)){id='purlin';qty=q*Number(s.slice(2))/1000;measure='m'}
+  if(n==='çatıaşıkları(55x25)'&&s==='adet')id='v25';
+  if(n==='trapezsac-metalkiremit(55x60)'&&s==='adet')id='v60';
+  if(n.startsWith('çelikkapı'))family='steel';
+  if(n.startsWith('melaminkapı'))family='melamine';
+  if(n.startsWith('pvc'))note='PVC bedeli yalnız sipariş tarafında. Toplu fiyat dağıtılmaz.';
+  items.push({no,name,size,originalQty:q,qty,rate,amount:amount==null?null:round(amount),measure,id,note,family})
+ }
+ const total=rows.find(row=>norm(row[3])==='geneltoplam')?.[5];
+ if(!items.length||!positive(total)||Math.abs(sum(items,r=>r.amount||0)-total)>.05)throw Error('Numaralı satırların toplamı genel toplamla uyuşmuyor. Excel’de yeniden hesaplayıp kaydedin.');
+ return {items,source:file.name+' · '+first.getAttribute('name')+' · Genel toplam bazında'}
+}
+
+
+function compare(report,ref=G.opt.factoryOrder){
+ const items=ref?.items||[],groups=new Map();
+ for(const x of items){
+  const k=x.id||'ref-'+x.no;
+  if(!groups.has(k))groups.set(k,{id:k,name:x.name,size:x.size,qty:0,unit:x.measure||'adet',amount:0,numbers:[],pending:false});
+  const g=groups.get(k);
+  if(g.numbers.length)g.size+=' / '+x.size;
+  g.numbers.push(x.no);g.qty+=x.qty;g.amount+=x.amount??0;
+  if(!positive(x.amount))g.pending=true
+ }
+ const out=[];
+ for(const g of groups.values()){
+  const match=report.rows.filter(x=>x.id===g.id);
+  const qty=sum(match,x=>x.qty),cost=round(sum(match,x=>x.total||0)),price=g.qty?g.amount/g.qty:null;
+  const ok=match.length>0&&match.every(x=>x.total!=null&&!x.note.includes('Taslak adet')&&x.unit===g.unit)&&!g.pending&&price!==null;
+  const diff=ok?round(cost-g.amount):null,volume=ok?round((qty-g.qty)*price):null;
+  out.push({...g,qty:round(g.qty),amount:g.pending?null:round(g.amount),ours:match.length?round(qty):null,cost:ok?cost:null,diff,volume,rate:ok?round(diff-volume):null,status:ok?'Ortak':match.length?'Teyit gerekli':'Eşleşmedi'})
+ }
+ out.sort((a,b)=>Number(b.diff!==null)-Number(a.diff!==null)||Math.abs(b.diff||0)-Math.abs(a.diff||0));
+ const known=out.filter(x=>x.diff!=null),total=k=>round(sum(known,x=>x[k]));
+ return {out,known,qtyDiff:total('volume'),priceDiff:total('rate'),cost:total('cost'),amount:total('amount'),diff:total('diff'),full:round(sum(items,x=>x.amount??0))}
+}
+function scenarios(cfg,products,ref){
+ return (cfg.examples||[]).map(x=>{
+  const qty=sum(products.filter(r=>r.kind===x.kind&&r.w===x.w&&r.h===x.h),r=>r.ids.length),options=ref?.items?.filter(r=>r.family===x.kind)||[],sale=options.length===1?options[0]:null;
+  const rate=cfg.rates[x.rate],direct=positive(rate)&&qty?round(qty*rate):null;
+  const cost=direct==null?null:round(direct*(1+(cfg.params.overhead||0)/100)*(1+(cfg.params.reserve||0)/100));
+  const amount=positive(sale?.amount)&&qty===sale.qty?sale.amount:null;
+  return {...x,qty,rate,direct,cost,amount,diff:cost!=null&&amount!=null?round(cost-amount):null}
+ })
+}
+const params={overhead:'İşletme %',reserve:'Görünmez gider %',waste:'Ek malzeme firesi %',weld:'Kaynak %',assembly:'Makas toplama %'};
+function sheets(cfg,report,c,alt,ref){
+ const total=rows=>round(sum(rows,x=>x.total||0)),included=report.rows.filter(r=>r.total!=null);
+ const raw=key=>round(sum(included,r=>r[key]||0));
+ const missing=report.rows.filter(r=>r.missing.length);
+ const summary=[
+ ['Hesaplanabilen satır',included.length,report.rows.length+' satırın '+missing.length+' tanesi eksik. Tahmini satırlar dahil.'],
+ ['Malzeme / alım',raw('net')],['Ek fire',raw('waste')],['Tanımlı işçilik',raw('labor'),'Kaynak, makas toplama ve girilen atölye süreleri. Diğer işçilik ayrıca kontrol edilmeli.'],
+ ['İşletme gideri',raw('support')],['Görünmez gider',raw('other')],['Yuvarlama',round(total(included)-raw('net')-raw('waste')-raw('labor')-raw('support')-raw('other')),'Satır toplamları tam hassasiyetten kuruşa yuvarlanır.'],['Kısmi maliyet',total(included),'Kâr ve KDV hariç. Tam proje maliyeti olarak kullanılmaz.'],
+ ['Yöntem',null,'Plan miktarı ve stok kesiminden çıkan sevk adedi kullanılır. Ek malzeme firesi yalnız reçeteye uygulanır. Hazır takıma eklenmez.'],['Ortak kalem sayısı',c.known.length,'Aynı malzeme tanımı. Miktarlar farklı olabilir.'],
+ ['Ortak kalem maliyeti',c.cost],['Ortak sipariş bedeli',c.amount],['Miktar farkı TL',c.qtyDiff],['Birim bedel farkı TL',c.priceDiff],['Ortak fark TL',c.known.length?c.diff:null,'Sistem − sipariş. Satış fiyatı ile maliyet farkı tek başına tasarruf veya kâr değildir.'],
+ ['Sipariş toplamı',ref?c.full:null,'Sadece bilgi. Kısmi maliyetle çıkarma yapılmaz.'],
+ ['Fiyatlı doğrama parçaları',round(sum(report.parts.filter(p=>p.mode==='Atölye'),p=>p.subtotal||0)),'Fiyatı girilmiş parçalar. Eksik ürünün parçaları kısmi maliyete dahil edilmez.'],
+ ...Object.entries(params).map(([k,n])=>[n,cfg.params[k]??null])];
+ return [
+ ['Özet',['Kalem','Değer','Açıklama'],[34,20,105],summary],
+ ['Karşılaştırma',['Sıra','Orijinal sipariş','Ölçü','Birim','Sistem miktarı','Excel miktarı','Sistem TL','Excel TL','Miktar etkisi','Birim etkisi','Fark TL','Sistem TL/br','Excel TL/br','Durum'],[15,43,26,10,16,16,18,18,18,18,18,16,16,20],
+ c.out.map(x=>[x.numbers.join(', '),x.name,x.size,x.unit,x.ours,x.qty,x.cost,x.amount,x.volume,x.rate,x.diff,x.cost!=null&&x.ours?+(x.cost/x.ours).toFixed(4):null,x.diff!=null&&x.qty?+(x.amount/x.qty).toFixed(4):null,x.status])],
+ ['Maliyet',['Ürün','Ölçü','Miktar','Birim','Yöntem','Malzeme TL','Fire TL','İşçilik TL','İşletme TL','Diğer TL','Maliyet TL','Eksikler','Not'],[42,50,12,10,18,16,15,16,16,15,16,60,65],report.rows.map(r=>[r.label,r.size,r.qty,r.unit,r.mode,r.net,r.waste,r.labor,r.total==null?null:r.support,r.total==null?null:r.other,r.total,r.missing.join(', '),r.note])],
+ ['Reçeteler',['Ürün','Ölçü','Girdi','Tüketim','Birim','Birim TL','Tutar TL','Dayanak'],[36,45,44,14,12,15,16,55],report.parts.map(p=>[p.label,p.size,p.name,p.amount==null?null:+p.amount.toFixed(6),p.unit,p.value,p.subtotal,p.source])],
+ ['Eksikler',['Ürün','Ölçü','Miktar','Eksik maliyet girdileri','Teyit'],[42,42,11,75,60],missing.map(r=>[r.label,r.size,r.qty,r.missing.join(' · '),r.note])],
+ ['Hazır alım senaryosu',['Ürün','Adet','Alış TL','Doğrudan TL','Giderli TL','Sipariş TL','Fark TL','Varsayım'],[36,10,15,16,16,16,16,85],alt.map(x=>[x.label,x.qty,x.rate,x.direct,x.cost,x.amount,x.diff,x.note])],
+ ['Girdi defteri',['Grup','Girdi','Birim','Birim tutarı','Kaynak'],[24,70,15,20,60],report.fields.map(f=>[f.group,f.label,f.unit,f.value,f.source])],
+ ['Sipariş kaydı',['Sıra','Kalem','Ölçü','Adet','Birim TL','Tutar TL','Not'],[10,65,34,14,16,16,60],(ref?.items||[]).map(x=>[x.no,x.name,x.size,x.originalQty??x.qty,x.rate,x.amount,x.note||''])]
+ ].map(([title,head,widths,lines])=>({title,widths,table:[[title],[Studio.state().projectName],[title==='Hazır alım senaryosu'?'Farklı ölçü / şartname. İmalat maliyetine ve ortak farka dahil edilmez.':title==='Sipariş kaydı'||title==='Karşılaştırma'?ref?.source||'Sipariş seçilmedi':cfg.source||'Proje maliyet girdileri'],head,...lines]}))
+}
+function download(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+function open(){
+ document.getElementById('costSheet')?.remove();
+ const dlg=document.createElement('dialog');dlg.id='costSheet';dlg.className='joinery-sheet';dlg.style.cssText='width:min(1320px,96vw);max-width:96vw;height:min(870px,94vh);padding:0';
+ let cfg=JSON.parse(JSON.stringify(G.opt.factory||{rates:{},labels:{},params:{}}));
+ let ref=G.opt.factoryOrder||null;const stock=LoadingList.calculate().rows,products=Joinery.calculate({}).rows;
+ const tabs=['Karşılaştırma','Maliyet','Reçeteler','Eksikler','Hazır alım','Girdiler','Orijinal Excel'];
+ let commonOnly=true,page=ref?0:5,report,c,alt,book,dirty=false;
+ const $=s=>dlg.querySelector(s);
+ dlg.innerHTML='<style>#costSheet .fc{display:flex;flex-direction:column;height:100%;font-size:14px;color:#d8e6eb}#costSheet .bar{display:flex;align-items:center;gap:7px;padding:12px 18px;flex-wrap:wrap}#costSheet .bar b{font-size:17px;margin-right:auto}#costSheet .stats{display:flex;flex-wrap:wrap;gap:12px;padding:4px 18px 10px}#costSheet .stats div{flex:1;min-width:160px;background:#12252e;border-radius:9px;padding:10px 14px;color:#a8c4cd}#costSheet .stats strong{display:block;font-size:20px;color:#79e3c5;font-variant-numeric:tabular-nums;margin-top:4px}#costSheet .fc main{display:block;overflow:auto;min-height:0;flex:1;padding:0 18px 14px}#costSheet .fc table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}#costSheet .fc th{top:0;background:#213943;position:sticky;z-index:1;white-space:nowrap}#costSheet .fc th,#costSheet .fc td{padding:9px 8px;text-align:left;max-width:450px;white-space:normal;overflow-wrap:normal;word-break:normal}#costSheet .fc td.num{text-align:right;white-space:nowrap}#costSheet .fc th{min-width:55px}#costSheet .fc main.compare td:nth-child(3){white-space:nowrap}#costSheet .fc main.compare td:nth-child(2){min-width:165px}#costSheet .fc main.compare td:nth-child(1){white-space:nowrap}#costSheet .fc tr:hover td{background:#1a313a}#costSheet .fc p{margin:6px 18px 12px;color:#b4cdd5;line-height:1.5}#costSheet .fc .warn{color:#ffd18e}#costSheet .fc button.active{border-color:#6ed9b6;color:#a4f6dd;background:#25473f}#costSheet .fc input{width:102px}#costSheet .fc label{display:inline-flex;align-items:center;gap:6px;margin:6px}#costSheet .fc summary{padding:9px;cursor:pointer}#costSheet .fc main p{margin:8px 0}#costSheet .fc .missing{background:#553d2433}</style>'+
+ '<div class="fc"><div class="bar"><b>İmalat maliyeti</b><button data-order>Sipariş Excel’i aç</button><input hidden style="display:none" type="file" accept=".xlsx" data-orderfile><button data-import>Fiyat yükle</button><input hidden style="display:none" type="file" accept=".json"><button data-json>Fiyat dosyası</button><button data-xlsx>Excel indir</button><button class="primary" data-save>Projeye kaydet</button><button data-close>Kapat</button></div><div class="stats"></div><div class="bar tabs"></div><p class="guide"></p><main></main><p class="foot"></p></div>';
+ function refresh(){
+  report=calculate(cfg,stock,products);c=compare(report,ref);alt=scenarios(cfg,products,ref);book=sheets(cfg,report,c,alt,ref);
+  $('.stats').innerHTML=[['Kısmi maliyet · '+(report.rows.length-report.missing)+' / '+report.rows.length,money(report.total)],['Ortak maliyet · '+c.known.length+' satır',c.known.length?money(c.cost):'—'],['Ortak Excel bedeli',c.known.length?money(c.amount):'—'],['Fark · sistem − Excel',c.known.length?money(c.diff):'—']].map(([n,v])=>'<div>'+n+'<strong>'+v+'</strong></div>').join('');
+  $('.foot').textContent=(dirty?'Kaydedilmemiş değişiklikler · ':'')+(cfg.source||'Projeye özel girdiler')+' · Kâr ve KDV hariç. '+report.missing+' satır eksik. İşçilik ve taslak miktarlar teyit edilmeli.';
+ }
+ function render(){
+  refresh();$('.tabs').innerHTML=tabs.map((n,i)=>'<button data-tab="'+i+'" class="'+(i===page?'active':'')+'">'+n+'</button>').join('');
+  $('.guide').textContent=[
+   ref?'Aynı malzeme bazında miktar etkisi '+money(c.qtyDiff)+', birim bedel etkisi '+money(c.priceDiff)+'. Sipariş toplamı '+money(c.full)+'. Eksikler ve farklı ürünler ortak farka katılmaz.':'Bu projeye sipariş karşılaştırması bağlı değil.',
+   'Malzeme + ek fire + tanımlı işçilik üzerinden önce işletme, ardından görünmez gider hesaplanır. Eksik satırlar kısmi toplama girmez. Miktar için sevk adedi, yoksa taslak kullanılır.',
+   'Doğrama parçaları ve stok malzemeleri plan miktarına göre hesaplanır. Eksik fiyatlar boş bırakılır. Doğrama için bilinen malzeme toplamı '+money(round(sum(report.parts.filter(p=>p.mode==='Atölye'),p=>p.subtotal||0)))+'.',
+   'Fiyat ve süreleri Girdiler bölümünde tamamlayın. Mesnet, ölçü ve ürün farklarını plan üzerinden kontrol edin.',
+   'Sadece alternatif hazır alım tahmini. Farklı ölçülerdeki örnekler, atölye hesabına ve ortak karşılaştırmaya eklenmez.',
+   'Maliyet bedellerini girin. Boş tutar eksiktir. Açıkça girilen 0 geçerlidir. Hazır takım fiyatı girerseniz o üründe parça ve süre hesabının yerini alır. Fiyat dosyası sipariş tutarlarını taşımaz.',
+   ref?.source||'Bağlı orijinal sipariş yok.'
+  ][page];
+  const main=$('main');main.classList.toggle('compare',page===0);main.scrollTop=main.scrollLeft=0;
+  const inp=(id,n)=>'<input type="number" min="0" max="999999999" step="any" data-input="'+id+'" value="'+(positive(n)?n:'')+'" placeholder="Eksik">';
+  const table=(headers,lines)=>'<table><thead><tr>'+headers.map(n=>'<th>'+esc(n)+'</th>').join('')+'</tr></thead><tbody>'+lines.map(line=>'<tr>'+line.map(x=>x?.input?'<td>'+x.input+'</td>':typeof x==='number'?'<td class="num">'+fmt(x,5)+'</td>':'<td class="'+(x==null?'missing':'')+'">'+esc(x??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  if(page===5){
+   main.innerHTML=Object.entries(params).map(([k,name])=>'<label>'+name+inp(k,cfg.params[k])+'</label>').join('')+
+    [...new Set(report.fields.map(f=>f.group))].map(group=>{
+     const fields=report.fields.filter(f=>f.group===group);
+     return '<details '+(group==='Girdiler'||group==='İşçilik'?'open':'')+'><summary>'+esc(group)+' · '+fields.length+'</summary>'+table(['Girdi','Birim','Bedel / değer','Kaynak'],fields.map(f=>[f.label,f.unit,{input:inp(report.fields.indexOf(f),f.value)},f.source]))+'</details>'
+    }).join('');
+  }else{
+   const data=book[page+1].table;
+   const lines=page===0&&commonOnly&&c.known.length?data.slice(4).filter(r=>r.at(-1)==='Ortak'):data.slice(4);
+   main.innerHTML=(page===0&&c.known.length?'<button style="margin-bottom:10px" data-view>'+(commonOnly?'Eşleşmeyenleri de göster':'Yalnız ortak kalemler')+'</button>':'')+(lines.length?page===0?table(data[3].filter((_,i)=>i<11||i===13),lines.map(row=>row.filter((_,i)=>i<11||i===13))):table(data[3],lines):'<p>Bu bölümde kayıt yok.</p>');
+   if($('[data-view]'))$('[data-view]').onclick=()=>{commonOnly=!commonOnly;render()}
+  }
+ }
+
+ const valid=()=>[...dlg.querySelectorAll('[data-input]')].every(el=>el.reportValidity());
+ $('main').oninput=e=>{
+  const el=e.target,k=el.dataset.input;if(k==null||!el.validity.valid)return;
+  const isParam=Object.hasOwn(params,k),key=isParam?k:report.fields[Number(k)].key;
+  const obj=isParam?cfg.params:cfg.rates;
+  if(el.value==='')delete obj[key];else obj[key]=el.valueAsNumber;
+  if(!isParam&&cfg.labels?.[key])cfg.labels[key][2]='Elle güncellendi';
+  dirty=true;refresh()
+ };
+ $('.tabs').onclick=e=>{if(e.target.dataset.tab!=null&&valid()){page=Number(e.target.dataset.tab);render()}};
+ $('[data-save]').onclick=()=>{if(valid()&&Studio.edit(()=>{G.opt.factory=JSON.parse(JSON.stringify(cfg));G.opt.factoryOrder=ref})){dirty=false;refresh();$('.foot').textContent='Projeye kaydedildi. '+$('.foot').textContent}};
+ $('[data-xlsx]').onclick=()=>{if(valid())download(new Blob([LoadingXlsx.create([],{},book)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'imalat-karsilastirma.xlsx')};
+ $('[data-json]').onclick=()=>{if(valid())download(new Blob([JSON.stringify({format:'factory-1',rates:cfg.rates,labels:cfg.labels,params:cfg.params,source:cfg.source},null,2)],{type:'application/json'}),'imalat-birimleri.json')};
+ $('[data-order]').onclick=()=>$('[data-orderfile]').click();
+ $('[data-orderfile]').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;e.target.value='';
+  try{ref=await orderFile(file);dirty=true;page=0;render()}
+  catch(err){alert('Sipariş yüklenemedi. '+err.message)}
+ };
+ $('[data-import]').onclick=()=>$('input[accept=".json"]').click();
+ $('input[accept=".json"]').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;e.target.value='';
+  try{
+   const f=JSON.parse(await file.text());
+   if(f.format!=='factory-1'||![f.rates,f.params].every(x=>x&&x.constructor===Object&&Object.values(x).every(v=>positive(v)&&v<=999999999))||!f.labels||f.labels.constructor!==Object||!Object.values(f.labels).every(v=>Array.isArray(v)&&v.every(x=>typeof x==='string')))throw Error();
+   cfg={...cfg,rates:f.rates,params:f.params,labels:f.labels,source:String(f.source||file.name)};dirty=true;page=5;render()
+  }catch{alert('Plan Studio imalat birimleri JSON dosyası seçin.')}
+ };
+ $('[data-close]').onclick=()=>dlg.close();dlg.onkeydown=e=>e.stopPropagation();dlg.onclose=()=>dlg.remove();
+ document.body.appendChild(dlg);render();dlg.showModal();return dlg
+}
+return {calculate,compare,open,sheets,scenarios,orderFile}
+})();
+
 
 // src/windows.js
 /* Opening catalogue, reusable dimensions and schematic elevations. */
