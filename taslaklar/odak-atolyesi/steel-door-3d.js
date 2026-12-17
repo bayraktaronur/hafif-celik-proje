@@ -3,16 +3,29 @@
  'use strict';
  const colors={steelFrame:'#675c53',steelLeaf:'#8a7664',steelInset:'#b19a83',hardware:'#bcc4ca'};
  function clip(poly,bound,above){const out=[];for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length],pin=above?p.x>=bound:p.x<=bound,qin=above?q.x>=bound:q.x<=bound;if(pin)out.push(p);if(pin!==qin){const t=(bound-p.x)/(q.x-p.x);out.push({x:bound,y:p.y+(q.y-p.y)*t,z:p.z+(q.z-p.z)*t});}}return out;}
+// The supplied 90/205 aluminium assembly uses centimetres before doorHeightScale.
+// Reuse the frame, hand set, hinges and glass stops. Extend the upper glazing
+// through the transom to the bottom rebate. These are display coordinates only.
+function fullGlazing(part,zs){
+ if([2,3,10,11,12,15,16].includes(part))return null;
+ if(part===0){
+  if(Math.min(...zs)>97&&Math.max(...zs)<108)return null;
+  return z=>z>97&&z<108?102.65:z
+ }
+ if([4,5,6,7,8,9,13,14].includes(part))return z=>z<153?z-95.5:z;
+ return z=>z
+}
+
  function append({r,holes,models,height,prefab,surfaces,parts,warnings,panelColor}){
   if(!prefab)return;
   for(const o of holes){
    const e=o.e,cat=window.OpeningCatalog?.find(c=>c.id===e.catalogId);
    // Legacy imported exterior doors predate catalogue IDs. Use the supplied
    // steel assembly, subject to the same size/panel/overlap checks below.
-   const style=cat?.style||e.style||(e.kapiTip==='dis'?'steel':e.kapiTip),family=({steel:'steel',sheet:'sheet',al:'al-pvc',pvc:'al-pvc'})[style];
+   const style=cat?.style||e.style||(e.kapiTip==='dis'?'steel':e.kapiTip),family=({steel:'steel',sheet:'sheet',al:'al-pvc','al-full':'al-pvc',pvc:window.Joinery&&isPref()?null:'al-pvc'})[style];
    if(e.tip_!=='kapi'||!family)continue;
    const list=family==='steel'?(window.SteelDoorSTLModels||[]):(window.OtherDoorSTLModels||[]).filter(m=>m.family===family);
-   const mesh=list.find(m=>m.height===height),template=mesh||list[0],reasons=[],label=({steel:'Çelik kapı',sheet:'Sac kapı',al:'Alüminyum kapı',pvc:'PVC kapı'})[style];
+   const mesh=list.find(m=>m.height===height),template=mesh||list[0],reasons=[],label=({steel:'Çelik kapı',sheet:'Sac kapı',al:'Yarım camlı alüminyum kapı','al-full':'Tam camlı alüminyum kapı',pvc:'PVC kapı'})[style];
    if(!mesh)reasons.push('pano yüksekliği 250, 280 veya 300 cm olmalı');
    if(template&&(Number(e.en)!==template.nominalWidth||Number(e.yuk)!==template.nominalHeight))reasons.push('kaynak model '+template.nominalWidth+'/'+template.nominalHeight+' katalog kapısı içindir');
    if(!template){warnings.add(label+': '+reasons.join('; ')+'. Şematik gösteriliyor.');continue;}
@@ -33,11 +46,13 @@
    const frontSide=insideSide==null?-kapiYan(e)*direction*(e.kapiYon==='dis'?-1:1):-insideSide;
    const yFlip=frontSide/mesh.frontSide;
    const meta={kind:family==='steel'?'steelDoorSTL':'doorSTL',doorFamily:family,doorStyle:style,partId:'opening:'+e.id,openingId:e.id,source:mesh.source,modelKey:mesh.key,
-    schematic:false,sourceHeightMm:height*10,extensionMm:0,insideSide,frontSide,hingeSide:hinge};
+    schematic:style==='al-full',sourceHeightMm:height*10,extensionMm:0,insideSide,frontSide,hingeSide:hinge};
    models.push({o,a,b});parts.push({...meta,widthMm:(b-a)*10,sourceWidthMm:mesh.width*10,heightMm:height*10,frameWidthMm:mesh.frameWidth*10,nominalWidthMm:mesh.nominalWidth*10,nominalHeightMm:mesh.nominalHeight*10});
    for(let i=0;i<mesh.vertices.length;i+=9){
     const triangle=i/9,material=mesh.materials[mesh.materialIds[triangle]],component=mesh.partIds?mesh.parts[mesh.partIds[triangle]]:null,scale=mesh.doorHeightScale||1;
-    const doorZ=z=>material==='panel'?z:material==='hardware'?z+(component?.heightAnchor||0)*(scale-1):z*scale;
+    const resize=style==='al-full'?fullGlazing(mesh.partIds[triangle],[mesh.vertices[i+2],mesh.vertices[i+5],mesh.vertices[i+8]]):null;
+    if(style==='al-full'&&!resize)continue;
+    const doorZ=z=>material==='panel'?z:material==='hardware'?z+(component?.heightAnchor||0)*(scale-1):(resize?resize(z):z)*scale;
     // Match the aluminium/PVC board cutout to its own casing (the supplied board uses the steel opening).
     const boardX=x=>material!=='panel'||family!=='al-pvc'?x:Math.abs(x-mesh.panelOpeningX[0])<.001?mesh.frameMinX:Math.abs(x-mesh.panelOpeningX[1])<.001?mesh.frameMaxX:x;
     let local=[];for(let j=0;j<9;j+=3)local.push({x:center+(boardX(mesh.vertices[i+j])-mesh.centerX)*xFlip,y:(mesh.vertices[i+j+1]-mesh.wallCenterY)*yFlip,z:doorZ(mesh.vertices[i+j+2])});

@@ -72,7 +72,7 @@ cv.addEventListener('contextmenu',ev=>{
  for(const p of OpeningCatalog.filter(p=>p.tip_===e.tip_)){
  const a=center-p.en/2,b=a+p.en;
  const btn=item(p.ad+' · '+p.en+' × '+p.yuk,()=>{
- close();Studio.edit(()=>Object.assign(e,{en:p.en,yuk:p.yuk,t:a/L,catalogId:p.id,ad:p.ad},door?{kapiTip:p.kapiTip,hand:p.hand,mentese:p.hand==='sag'?'b':'a'}:{penTip:p.penTip}));updateSidebar();draw()
+ close();Studio.edit(()=>Object.assign(e,{en:p.en,yuk:p.yuk,t:a/L,catalogId:p.id,ad:p.ad},door?{kapiTip:p.kapiTip,hand:p.hand,mentese:(p.hand==='sol')===(kapiYan(e)>0)?'a':'b'}:{penTip:p.penTip}));updateSidebar();draw()
  });
  if(a<ucBosluk(s,s.n1)||b>L-ucBosluk(s,s.n2)||G.elemanlar.some(o=>o!==e&&o.segId===e.segId&&o.t*L<b&&o.t*L+o.en>a)){btn.disabled=true;btn.title='Bu konuma sığmıyor'}
  if(e.catalogId===p.id)btn.style.color='#71e0c2';
