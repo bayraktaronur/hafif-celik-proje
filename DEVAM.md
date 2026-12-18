@@ -1,3 +1,16 @@
+## 5.9.263 · 19 Aralık 2026 · Veranda duvarında üçlü H
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-263.html) · [Dört projede H sayımı](analizler/2026-12-19-h-263.md) · [Kontrol](tests/prefab-h-263.cjs)
+
+| İş | Durum | Karar ve kontrol |
+| --- | --- | --- |
+| DEV-H262-UCLU ve DEV-H263 | Tamamlandı | Kullanıcının işaretlediği 1 kulaklı ve dübelli, 2 kulaksız ve dübelli. Verandaya bakan dış duvarı dik kesen orta makasın altındaki üçlü H kuralı ana programa aktarıldı. Yapı’nın altı H satırı üç Excel sayfasıyla eşleşti. |
+| DEV-H262-DIGER | Kısmen tamamlandı | Çavuşoğulları üçlü H adetleri 2, 3 ve 6 oldu. Excel ile eşleşti. Düz H farkı ve Zey dübel dağılımı açık. |
+| DEV-H263-ZEY | Açık | Zey’de kulaksız üçlü H için program 3 dübelli ve 2 dübelsiz, Excel 2 ve 3. Hangi birleşimin farklı sayıldığını plandan doğrula. |
+| DEV-H263-CAVUS | Açık | Çavuşoğulları düz H grubunda 3 kulaklı ve 3 kulaksız dübelli H eksik. Konum ve üretim farkını kontrol et. |
+
+256–263 testleri ve dört projenin karşılaştırması geçti. Önceki açık işler, DEV-OMEGA258-KONTROL ve DEV-ISKELET3D korunuyor. İskelet incelemesi, müşteri dosyaları ve yükleme çıktısı yerelde. Diğer bilgisayarda çizim açılışı doğrulanmadı.
+
 ## 5.9.262 · 19 Aralık 2026 · Yapı üçlü H ve makas konumları
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-262.html) · [AutoCAD ve Plan Studio aks kontrolü](analizler/2026-12-19-uclu-h-makas.md)
