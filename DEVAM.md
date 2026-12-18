@@ -1,3 +1,17 @@
+## 5.9.265 · 19 Aralık 2026 · 60 mm omega kesimi
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-265.html) · [Kesim kuralı, özgün kaynaklar ve dört proje](analizler/2026-12-19-omega-265.md) · [Denetim](tests/prefab-omega-265.cjs)
+
+| İş | Durum | Karar ve kanıt |
+| --- | --- | --- |
+| DEV-ZEY-OMEGA-KISA | Tamamlandı | 3660 mm stoktan da kesildiği onaylandı. Beş kısa parça iki adet 3660 ve bir adet 2500 boydan çıkıyor. Tam kullanılan altı adet 3660 korunuyor. Zey D24–D26 aynı. |
+| DEV-OMEGA265 | Ana programa aktarıldı | 2500 + 3660 varsayılan, yalnız 2500 ve kesim boyunda sevk projede seçilebilir. Ortak duvar kesimleri korunuyor. Testere payı yok. Dört çizim, Excel, CSV, maliyet miktarları ve 256–265 kontrolleri geçti. |
+| DEV-ZEY-OMEGA-6180 | Sırada | Zey’de 7, Limit’te 2 adet 6175 mm açıklık. Program 6170, iki Excel 6180 mm. 3665 → 3660 korunarak uzun boy sevk kuralı teyit edilecek. |
+| DEV-OMEGA265-LIMIT | Açık | Limit’te 3800 mm seçimi ve 2500 mm miktarı hâlâ farklı. Otomatik ek boy veya yedek tanımlanmadı. |
+| DEV-U264-ZEY | Kullanım nedeni açık | Çektirme U için çizim 0, Excel 4. Ek saha kullanımı olasılığı doğrulanmadı. |
+
+DEV-H262-DIGER, DEV-H263-CAVUS, DEV-OMEGA258-KONTROL, DEV-ISKELET3D ve önceki açık işler korunuyor. Kaynak kod, test ve karar notları ortak sürüme dahil. Müşteri dosyaları, karşılaştırma kopyaları ve çıktılar yerel. Diğer bilgisayarda açılış doğrulanmadı.
+
 ## 5.9.264 · 19 Aralık 2026 · Zey köşe direkleri ve olası saha talebi
 
 [Köşelerdeki pano çiftleri ve kısa omega kesimleri](analizler/2026-12-19-zey-kose-u.md)
