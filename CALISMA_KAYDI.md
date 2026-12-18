@@ -1,3 +1,15 @@
+## 5.9.264 · 19 Aralık 2026 · Zey köşe direkleri ve olası saha talebi
+
+[Köşelerdeki pano çiftleri ve kısa omega kesimleri](analizler/2026-12-19-zey-kose-u.md)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-ZEY-U-KOSE | Kontrol tamamlandı | Montaj paftası ve programda yedi köşe direğinin her birine yalnız iki dik duvar bağlanıyor. Üçüncü duvar yok. Altı T de pano ekinde. |
+| DEV-U264-ZEY | Kullanım nedeni açık | Çizim 0, Excel D23 4 adet. Kullanıcı ustanın başka bir iş için istemiş olabileceğini belirtti. Olası saha talebi, teyit edilmedi. Otomatik metraj ve yedek değişmedi. |
+| DEV-ZEY-OMEGA-KISA | Kesim teyidi bekliyor | Beş kısa parçanın dördünü iki adet 3660 mm boydan, birini 2500 mm boydan kesme denemesi D24 ve D26’yı birlikte karşılıyor. Genel kurala uygulanmadı. |
+
+5.9.264 kaynakları ve müşteri dosyaları değişmedi. Kontrol çıktıları yerel. Diğer bilgisayar doğrulanmadı. DEV-H262-DIGER, DEV-H263-CAVUS, DEV-OMEGA258-KONTROL, DEV-ISKELET3D ve diğer açık işler sürüyor.
+
 ## 5.9.264 · 19 Aralık 2026 · Zey pano ekleri ve çektirme U kontrolü
 
 [Montaj planı ve altı T birleşimi](analizler/2026-12-19-zey-pano-u.md) · [Ana program](taslaklar/odak-atolyesi/prefabrik-264.html)
