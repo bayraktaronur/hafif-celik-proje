@@ -1,3 +1,14 @@
+## 5.9.261 · 19 Aralık 2026 · Yapı 60 mm omega sevk kontrolü
+
+[Program](taslaklar/odak-atolyesi/prefabrik-261.html) · [Excel karşılaştırması ve yerel proje kaydı](analizler/2026-12-19-omega-sevk.md)
+
+| İş | Durum | Kapsam |
+| --- | --- | --- |
+| DEV-OMEGA259-OZEL ve DEV-OMEGA261-VERANDA | Tamamlandı | Kullanıcı veranda sevkinde Excel’e uyulmasını doğruladı. Veranda 1 için 4310 mm proje ayarı kaydedildi. Yapı’da 19 standart ve 11 özel boyun beş satırı Excel’in üç sayfasıyla eşleşti. |
+| DEV-YAPI-H-DESTEK | Açık | Veranda karşısındaki üç H için tip kontrolü. Altı kulaklı ve dübelli H kesin, üçü belirsiz. Excel dokuz adet gösteriyor. Doğrulama gelmeden tipleri değiştirme. |
+
+Programın sürümü değişmedi. Onaylı çalışma kopyası outputs/SP255-Proje-261-sevk.json yerelde. Önceki açık işler, DEV-OMEGA258-KONTROL ve DEV-ISKELET3D korunuyor. Müşteri dosyaları depoya gönderilmedi. Diğer bilgisayarda proje açılışı doğrulanmadı.
+
 ## 5.9.261 · 19 Aralık 2026 · Projeye göre özel omega sevk boyu
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-261.html) · [Yapı karşılaştırması](analizler/2026-12-19-omega-261.md) · [Test](tests/prefab-omega-261.cjs)
