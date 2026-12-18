@@ -1,3 +1,15 @@
+## 5.9.264 · 19 Aralık 2026 · Zey pano ekleri ve çektirme U kontrolü
+
+[Montaj planı ve altı T birleşimi](analizler/2026-12-19-zey-pano-u.md) · [Ana program](taslaklar/odak-atolyesi/prefabrik-264.html)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-ZEY-U-PLAN | Kontrol tamamlandı | Montaj ve elektrik planındaki 41 pano, 5.9.264 çizimindeki 41 parçayla birebir eşleşti. Altı T birleşiminde de eksen ile ek arası 0 mm. Panel ortasında birleşim yok. |
+| DEV-U264-ZEY | Açık | K1-280-10-10 D23 sevkte 4, program 0. 100 × 2740 mm için montaj noktası veya yedek kuralı doğrulanacak. 3 numarada diğer iki paftada 5 cm boşluk var. Montaj planında ek var. |
+| DEV-H264 ve DEV-H263-ZEY | Önceki karar korunuyor | Üçlü H satırlarında 1 / 2 / 3 uyumu sürüyor. Yalnız 4 kulaklı ve dübelli. |
+
+Analiz kaydı dışında 5.9.264, kaynak çizim ve Excel değişmedi. Hesap ve görüntüleme dosyaları yerel. Diğer bilgisayar doğrulanmadı. DEV-H262-DIGER, DEV-H263-CAVUS, DEV-OMEGA258-KONTROL, DEV-ISKELET3D ve önceki açık konular sürüyor.
+
 ## 5.9.264 · 19 Aralık 2026 · Zey üçlü H ve makas oturumu
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-264.html) · [H kontrolü ve sonraki fark](analizler/2026-12-19-h-264.md) · [Denetim](tests/prefab-h-264.cjs)
