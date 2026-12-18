@@ -1,3 +1,15 @@
+## 5.9.263 · 19 Aralık 2026 · Zey üçlü H konum kararı
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-263.html) · [Altı birleşim ve Excel kontrolü](analizler/2026-12-19-zey-uclu-h-karar.md)
+
+| İş | Durum | Karar ve kanıt |
+| --- | --- | --- |
+| DEV-H263-ZEY | Konum kontrolü tamamlandı | Kullanıcı Zey’de 1, 3 ve 4 için kulaklı ve dübelli, 2 için kulaklı ve dübelsiz üçlü H belirtti. Diğer iki iç üçlü H değişmedi. Yerel iskelet kontrolünde toplam 6, dübelli 3. Excel ile ikisi de tutuyor. |
+| DEV-ZEY-H3-KULAK | Açık | Tarif edilen 4 kulaklı üçlü H’ye karşılık Excel’de 1 var. Kulaklı ve dübelsiz için ayrı satır bulunmuyor. Bu farkın nedeni ve diğer projelerde hangi koşulda kulak kullanılacağı açık. Karar Zey kontrolüyle sınırlı. Ana program değişmedi. |
+| DEV-H262-DIGER ve DEV-H263-CAVUS | Açık | Çavuşoğulları düz H grubunda kulaklı ve kulaksız dübelli tiplerin her birinde 3 eksik var. |
+
+Kontrol tablosu, 3D, üstten görünüm, makaslar ve proje geçişleri sınandı. DEV-OMEGA258-KONTROL, DEV-ISKELET3D ve diğer açık işler korunuyor. Karar kayıtları paylaşılacak. Müşteri çizimleri ve iskelet yerelde. Diğer bilgisayarda açılış doğrulanmadı.
+
 ## 5.9.263 · 19 Aralık 2026 · Zey dübelli üçlü H kontrolü
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-263.html) · [Zey konumları ve Excel satırları](analizler/2026-12-19-zey-uclu-h.md)
