@@ -1,3 +1,14 @@
+## 5.9.261 · 19 Aralık 2026 · Projeye göre özel omega sevk boyu
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-261.html) · [Yapı karşılaştırması](analizler/2026-12-19-omega-261.md) · [Test](tests/prefab-omega-261.cjs)
+
+| İş | Durum | Kapsam |
+| --- | --- | --- |
+| DEV-OMEGA261-SEVK | Tamamlandı | Kullanıcı Yapı 108 m² Oda 1’in iki özel boyunda Excel’e uyulmasını onayladı. Net 3685 mm ve hesaplanan 3680 mm korundu. Hol ile toplam üç adet 3700 mm sevk edilecek. Açıklık ve mekân bazında proje kaydına işlendi. |
+| DEV-OMEGA259-OZEL | Açık | Son özel boy farkı verandada. Hesap 4290 mm bir adet ve 4310 mm iki adet. Excel 4310 mm üç adet. Sıradaki karar verandanın sevk boyu. |
+
+Önceki açık kayıtlar, DEV-OMEGA258-KONTROL ve DEV-ISKELET3D korunuyor. Yeni proje kopyası outputs/SP255-Proje-261.json ile yükleme dosyası yerelde. Müşteri çizimleri ve özgün belgeler depoya eklenmedi. Diğer bilgisayarda açılış doğrulanmadı.
+
 ## 5.9.260 · 19 Aralık 2026 · 60 mm omega ortak kesimi
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-260.html) · [Kesim ve karşılaştırma](analizler/2026-12-19-omega-260.md) · [Test](tests/prefab-omega-260.cjs)
