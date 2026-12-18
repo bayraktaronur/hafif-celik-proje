@@ -1,3 +1,15 @@
+## 5.9.257 · 18 Aralık 2026 · Veranda ve metal sevki
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-257.html) · [Kurallar ve karşılaştırma](analizler/2026-12-18-metal-257.md) · [Test](tests/prefab-metal-257.cjs)
+
+| İş | Durum | Kapsam |
+| --- | --- | --- |
+| DEV-METAL257 | Tamamlandı | Kirişte saçak ve alın çatı geometrisinden ayrılıyor. Saçak sacı seçimi proje bazında 200 veya 300 mm. 60 mm U için boy başına bir yedek. Metal, maliyet ve doğrama testleri geçti. |
+| DEV-KIRIS257 | Açık | Ön ve yan veranda kirişlerinin 100 mm kesim payını ve sevk boyu yuvarlamasını doğrula. |
+| DEV-ISKELET3D | Sırada | Kural incelemesi bittikten sonra proje çiziminden renkli 3D metal iskelet kontrolü, üst görünüş, açılıp kapanan çatı, parça ve eksik hat kontrolü. |
+
+Önceki açık işler korunuyor. Müşteri çizimi ve sipariş dosyası yerelde kaldı. İkinci bilgisayarda açılış doğrulanmadı.
+
 ## 5.9.256 · 17 Aralık 2026 · İmalat maliyeti
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-256.html) · [Analiz ve kaynaklar](analizler/2026-12-17-imalat-maliyeti.md) · [Kontrol](tests/prefab-cost-256.cjs)
