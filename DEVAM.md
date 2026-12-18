@@ -1,3 +1,15 @@
+## 5.9.260 · 19 Aralık 2026 · 60 mm omega ortak kesimi
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-260.html) · [Kesim ve karşılaştırma](analizler/2026-12-19-omega-260.md) · [Test](tests/prefab-omega-260.cjs)
+
+| İş | Durum | Kapsam |
+| --- | --- | --- |
+| DEV-OMEGA259-STOK | Tamamlandı | Kullanıcı 119 cm tavan ve 125,5 cm duvar üstü parçalarının aynı 250 cm stoktan kesildiğini doğruladı. Yapı’da 14 duvar üstü boyu ve 5 tavan kesimli boyla toplam 19. |
+| DEV-OMEGA260-ORTAK | Tamamlandı | Aynı 60 mm ürün içinde tam sığan duvar hatları bir kez sayılıyor. Yükleme, metraj, maliyet miktarı ve kesim dökümü kontrol edildi. |
+| DEV-OMEGA259-OZEL | Açık | İlk kontrol Oda 1’in 3680 mm olarak hesaplanan iki hattının 3700 mm sevk edilip edilmediği. Ardından 4290 ve 4310 mm grubu incelenecek. |
+
+Önceki açık işler, DEV-OMEGA258-KONTROL ve DEV-ISKELET3D korunuyor. Kaynak çizimler ve sipariş dosyaları yerelde kaldı. Diğer bilgisayarda açılış doğrulanmadı.
+
 ## 5.9.259 · 18 Aralık 2026 · Omega yerleşiminde iç duvar aksı
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-259.html) · [Ölçü kontrolü](analizler/2026-12-18-omega-259.md) · [Test](tests/prefab-omega-259.cjs)
