@@ -1,3 +1,15 @@
+## 5.9.262 · 19 Aralık 2026 · Saçak hattındaki dış H direkleri
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-262.html) · [Dört proje karşılaştırması](analizler/2026-12-19-h-262.md) · [Test](tests/prefab-h-262.cjs)
+
+| İş | Durum | Kapsam |
+| --- | --- | --- |
+| DEV-YAPI-H-DESTEK ve DEV-H262 | Tamamlandı | Saçak omegalı dış duvarda makas aksındaki H kulaklı ve dübelli. Karşı uçtaki veranda kirişi bu koşulu değiştirmiyor. Pencere yanlarında aks dışındaki H’ler kulaksız ve dübelli. Yapı’da düz H adetleri 9, 15, 14. |
+| DEV-H262-UCLU | Açık | Yapı’da dübelli üçlü H için program 4 kulaklı ve 2 kulaksız sayıyor. Excel 5 ve 1. İskelette 1 veranda, 2 baş makas duvarı. Kullanıcıdan konum teyidi bekleniyor. |
+| DEV-H262-DIGER | Açık | Zey üçlü H dübel dağılımı ve Çavuşoğulları düz ve üçlü H satırları bildirildi. Ayrı kontrol bekliyor. |
+
+Önceki açık kayıtlar, DEV-OMEGA258-KONTROL ve DEV-ISKELET3D korunuyor. Onaylı omega ayarlarını içeren outputs/SP255-Proje-262.json ve yükleme listesi yerelde. Diğer bilgisayarda açılış doğrulanmadı.
+
 ## 5.9.261 · 19 Aralık 2026 · Yapı 60 mm omega sevk kontrolü
 
 [Program](taslaklar/odak-atolyesi/prefabrik-261.html) · [Excel karşılaştırması ve yerel proje kaydı](analizler/2026-12-19-omega-sevk.md)
