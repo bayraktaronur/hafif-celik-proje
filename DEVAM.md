@@ -1,3 +1,15 @@
+## 5.9.262 · 19 Aralık 2026 · Yapı üçlü H ve makas konumları
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-262.html) · [AutoCAD ve Plan Studio aks kontrolü](analizler/2026-12-19-uclu-h-makas.md)
+
+| İş | Durum | Kapsam |
+| --- | --- | --- |
+| DEV-UCLU-H-KONUM | Tamamlandı | Makas yerleşim planındaki 11 aks kontrol edildi. 1 numaralı üçlü H orta makasın, 2 numaralı üçlü H baş makasın aksında. İki noktada da yanal fark 0 cm. Yerel iskelette makas görünümü ve üstten kontrol denendi. |
+| DEV-H262-UCLU | Açık | 1’den veranda ön kiriş aksına 193,25 cm var. 2 alın duvarında. İkisi de makasın ara noktasında. Program dış üçlü H için 4 kulaklı, 2 kulaksız sayıyor. Excel 5 ve 1. Hangi noktaya kulak takıldığı kullanıcıdan öğrenilecek. |
+| DEV-H262-DIGER | Açık | Zey üçlü H dübel dağılımı ve Çavuşoğulları düz ve üçlü H farkları ayrıca kontrol edilecek. |
+
+H kuralı ve sürüm değişmedi. DEV-OMEGA258-KONTROL, DEV-ISKELET3D ve daha önce açık kalan işler korunuyor. Bu kontrolün çizimleri ve Metal-Iskelet-Atolyesi.html yerelde tutuldu. Diğer bilgisayarda çizim açılışı doğrulanmadı.
+
 ## 5.9.262 · 19 Aralık 2026 · Saçak hattındaki dış H direkleri
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-262.html) · [Dört proje karşılaştırması](analizler/2026-12-19-h-262.md) · [Test](tests/prefab-h-262.cjs)
