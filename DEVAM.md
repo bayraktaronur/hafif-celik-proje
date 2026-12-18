@@ -1,3 +1,16 @@
+## 5.9.258 · 18 Aralık 2026 · Standart boydan 60 mm omega kesimi
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-258.html) · [Hesap ve kontrol kayıtları](analizler/2026-12-18-omega-258.md) · [Test](tests/prefab-omega-258.cjs)
+
+| İş | Durum | Kapsam |
+| --- | --- | --- |
+| DEV-OMEGA258 | Tamamlandı | Kullanıcı 250 cm ve altındaki 60 mm duvar omegalarının standart boydan kesildiğini doğruladı. Yükleme, maliyet ve kesim listesi birlikte kontrol edildi. SP255 duvar üstü 15 boy, beş parça için 4 boy, toplam 19. |
+| DEV-KIRIS257 | Proje bazında kapandı | SP255 için revize sevk boyları 4390 ve 1880 mm kabul edildi. Kirişler direğin yan yüzünde bitiyor. Genel kesim payı ve yuvarlama kuralı değişmedi. |
+| DEV-OMEGA258-HOL | Açık | SP255 holünde 125,5 cm aralığın hangi duvar aksından başladığını doğrula. 2500 mm üzerindeki özel kesimler toplamı 12, Excel 11. |
+| DEV-OMEGA258-KONTROL | Açık | SP251 ve SP263 standart boy farkı sırasıyla +3 ve +4. Yerleşim, kısa parça kesimi ve artık kullanımı ayrı kontrol edilecek. |
+
+Önceki açık işler ve DEV-ISKELET3D korunuyor. Siparişler ve müşteri çizimleri yerelde kaldı. İkinci bilgisayarda açılış doğrulanmadı.
+
 ## 5.9.257 · 18 Aralık 2026 · Veranda ve metal sevki
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-257.html) · [Kurallar ve karşılaştırma](analizler/2026-12-18-metal-257.md) · [Test](tests/prefab-metal-257.cjs)
