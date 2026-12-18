@@ -5815,7 +5815,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.258',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.259',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -7064,7 +7064,7 @@ window.Prefab={panelRef:ref,moveNeighbor,quick,resolve,linked,swap,swapLocal,spl
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.258';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.259';syncUI();draw();
 })();
 
 
@@ -11743,6 +11743,23 @@ function settings(o={}){
   limit:Number.isFinite(o.omega60Limit)&&o.omega60Limit>=500&&o.omega60Limit<=30000?o.omega60Limit:5000,
   exact:o.omega60Exact===true};
 }
+// A pair of parallel partition returns one pitch apart fixes the grid.
+// Work in the local section frame so the choice survives rotations and mirroring.
+function returnGrid(es,lo,hi,step){
+ const axes=es.filter(e=>e.inner&&Math.abs(e.a.u-e.b.u)<eps&&e.a.u>lo+eps&&e.a.u<hi-eps)
+  .map(e=>e.a.u).sort((a,b)=>a-b);
+ let anchor=null;
+ for(let i=0,j=1;i<axes.length;i++){
+  while(j<axes.length&&axes[j]-axes[i]<step-eps)j++;
+  if(j===axes.length)break;
+  if(Math.abs(axes[j]-axes[i]-step)>eps)continue;
+  if(anchor===null)anchor=axes[i];
+  const delta=axes[i]-anchor;
+  // Competing grids cannot be resolved by the order of the room vertices.
+  if(Math.abs(delta-Math.round(delta/step)*step)>eps)return null;
+ }
+ return anchor;
+}
 function layout(edges,angle,opt){
  const rad=angle*Math.PI/180,dx=Math.cos(rad),dy=Math.sin(rad),sign=Math.abs(dy)>Math.abs(dx)?1:-1;
  const local=p=>({t:p.x*dx+p.y*dy,u:sign*(p.x*dy-p.y*dx)}),point=(u,t)=>({x:rnd(t*dx+u*sign*dy),y:rnd(t*dy-u*sign*dx)});
@@ -11774,8 +11791,13 @@ function layout(edges,angle,opt){
   if(aligned.length)origin=aligned[0]+opt.step;
  }
  const joints=[...new Set(es.filter(e=>e.cross).map(e=>rnd(e.a.t)))].sort((a,b)=>a-b);
+ const anchor=returnGrid(es,lo,hi,opt.step);
+ // Clip the entire pitch grid through the inset polygon, including the anchor.
+ // A return may sit anywhere inside the room. Continue on both sides of it.
+ if(anchor!==null)origin=anchor+Math.ceil((hi-eps-anchor)/opt.step)*opt.step;
+ const extent=anchor===null?hi-lo:origin-lo;
  const parts=[];
- for(let i=1;i*opt.step<hi-lo-eps;i++){
+ for(let i=1;i*opt.step<extent-eps;i++){
   const u=origin-i*opt.step;
   if(u<=lo+eps||u>=hi-eps)continue;
   const hits=[];
@@ -11802,7 +11824,7 @@ function layout(edges,angle,opt){
    }
   }
  }
- return {parts};
+ return {parts,aligned:anchor!==null};
 }
 function build(options=G.opt){
  const cfg=settings(options),parts=[],notes=[],groups=new Map(),seen=new Set();
@@ -11834,7 +11856,7 @@ function build(options=G.opt){
   if(geo.spikes.length)notes.push(name+' · Serbest duvarı kontrol edin.');
   if(result.parts.some(p=>p.over))notes.push(name+' · Uzun parça için uygun ara aks bulunamadı.');
   for(const p of result.parts){
-   const part={...p,name,roomId:r.id,angle,review:p.over||ambiguous||!!geo.spikes.length};
+   const part={...p,name,roomId:r.id,angle,aligned:result.aligned,review:p.over||ambiguous||!!geo.spikes.length};
    parts.push(part);
    if(!groups.has(p.mm))groups.set(p.mm,{mm:p.mm,parts:[]});
    groups.get(p.mm).parts.push(part);
@@ -11891,7 +11913,7 @@ window.PrefabOmega60={build,layout,settings};
  <div class="oBody"><svg id="omegaPlot" role="img" aria-label="Omega hatlarının kat planı üzerindeki yerleşimi"></svg>
  <aside><div id="omegaTotal"></div><small id="omegaNet"></small><div class="oRow oTitle"><i></i><span>Kesim boyu</span><span>Adet</span><span>Toplam</span></div><div id="omegaRows"></div></aside></div>
  <footer><small id="omegaInfo"></small><button id="omegaCsv">Parça listesini indir (CSV)</button></footer><div id="omegaNotice" role="status"></div>
- <details id="omegaHelp"><summary>Hesap kuralları ve imalat kontrolü</summary><p>Hatlar mahya doğrultusunu izler. Çatı yoksa plan yönü kullanılır. Dış duvarda iç yüzden, bölmede akstan başlayıp seçilen aralıkla ilerler. Veranda kirişleri 10 cm alınır. Net boy karşılıklı yüzlerden ölçülür. Uzun hatlarda yan duvar birleşim aksları bölme adayıdır.</p>
+ <details id="omegaHelp"><summary>Hesap kuralları ve imalat kontrolü</summary><p>Hatlar mahya doğrultusunu izler. Çatı yoksa plan yönü kullanılır. Kademeli mekânda iki iç duvar dönüşü seçilen aralıkla aynı doğrultuda devam ediyorsa omega hatları bu akslara oturur. Diğer durumlarda dış duvarın iç yüzü veya bölme aksı esas alınır. Veranda kirişleri 10 cm alınır. Net boy karşılıklı yüzlerden ölçülür. Uzun hatlarda yan duvar birleşim aksları bölme adayıdır.</p>
  <p>Varsayılan 5000 mm sınırı ve 10 mm yuvarlama örnek imalata dayanır. Tam 5 mm farkta kısa boy seçilir. Bölme ve oturma yerlerini üretim öncesinde doğrulayın. 2500 mm ve altı kesimler aynı standart boya sığdıkça birlikte kesilir. Duvar üstü ve kesim için gereken boylar yüklemede tek satırda toplanır. Daha uzun kesimler özel boy olarak kalır.</p></details>`;
  document.body.append(dialog);
  let plan,chosen=null;
@@ -11935,7 +11957,7 @@ window.PrefabOmega60={build,layout,settings};
   let html=lines.map(([a,b,s])=>L(a,b,s.tip==='veranda'?'#678291':'#b0c4d0',s.tip==='veranda'?10:s.k,.75)).join('');
   rows.forEach(({mm,parts},i)=>{const active=chosen===null||chosen===mm||chosen==='stock'&&LoadingCore.isOmegaStockCut({mm});
    for(const p of parts){
-    const t=p.name+' · '+fmt(p.netMm)+' mm → '+fmt(mm)+' mm'+(p.split?' · bölünmüş':'');
+    const t=p.name+' · '+fmt(p.netMm)+' mm → '+fmt(mm)+' mm'+(p.aligned?' · İç duvar aksı':'')+(p.split?' · bölünmüş':'');
     html+=L(p.a,p.b,palette[i%palette.length],chosen===mm?8:5,active?1:.1,t);
     if(active&&p.split)for(const q of [p.a,p.b])html+='<circle cx="'+q.x+'" cy="'+q.y+'" r="4" fill="#0b1721" stroke="#ffd383" stroke-width="1.7"/>';
    }
@@ -11947,7 +11969,8 @@ window.PrefabOmega60={build,layout,settings};
    return
   }
   const shown=parts.filter(p=>chosen==null||p.mm===chosen);
-  by('omegaInfo').textContent=chosen==null?'Bir boya tıklayarak hatları vurgulayın. Halkalar bölünmüş parçaların uçlarını gösterir.':fmt(chosen)+' mm · '+shown.length+' adet · '+[...new Set(shown.map(p=>p.name))].join(', ');
+  const aligned=[...new Set(shown.filter(p=>p.aligned).map(p=>p.name))];
+  by('omegaInfo').textContent=chosen==null?(aligned.length?'İç duvar aksına hizalı · '+aligned.join(', ')+' · '+fmt(plan.cfg.step)+' cm ara':'Bir boya tıklayarak hatları vurgulayın. Halkalar bölünmüş parçaların uçlarını gösterir.'):fmt(chosen)+' mm · '+shown.length+' adet · '+[...new Set(shown.map(p=>p.name))].join(', ');
  }
  function show(){
   plan=core.build();chosen=null;

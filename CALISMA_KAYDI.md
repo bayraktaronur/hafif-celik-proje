@@ -1,3 +1,15 @@
+## 5.9.259 · 18 Aralık 2026 · Omega yerleşiminde iç duvar aksı
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-259.html) · [Ölçü kontrolü](analizler/2026-12-18-omega-259.md) · [Test](tests/prefab-omega-259.cjs)
+
+| İş | Durum | Kapsam |
+| --- | --- | --- |
+| DEV-OMEGA258-HOL | Tamamlandı | Kullanıcı AutoCAD yerleşimini imalat için doğruladı. Yapı holü 381,5 / 507 / 632,5 cm akslarında bir uzun ve iki kısa hat. Üç hat DWG ile aynı. |
+| DEV-OMEGA259-STOK | Açık | Yeni yerleşimde standart boy ihtiyacı 15 + 5 = 20, Excel 19. 119 cm kesimin 125,5 cm duvar üstü ile tek boydan çıkması için teyit bekleniyor. |
+| DEV-OMEGA259-OZEL | Açık | Özel boy adedi 11 ile eşleşti. 3680 ile 3700, 4290 ile 4310 mm sevk boylarının bir arada yazılması teyit edilmedi. |
+
+Önceki açık işler, DEV-OMEGA258-KONTROL ve DEV-ISKELET3D korunuyor. Müşteri çizimleri ve kaynak siparişler yerelde kaldı. Diğer bilgisayarda açılış doğrulanmadı.
+
 ## 5.9.258 · 18 Aralık 2026 · Standart boydan 60 mm omega kesimi
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-258.html) · [Hesap ve kontrol kayıtları](analizler/2026-12-18-omega-258.md) · [Test](tests/prefab-omega-258.cjs)
