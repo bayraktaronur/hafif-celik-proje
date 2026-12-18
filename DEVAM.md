@@ -1,3 +1,16 @@
+## 5.9.264 · 19 Aralık 2026 · Zey üçlü H ve makas oturumu
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-264.html) · [H kontrolü ve sonraki fark](analizler/2026-12-19-h-264.md) · [Denetim](tests/prefab-h-264.cjs)
+
+| İş | Durum | Karar ve kanıt |
+| --- | --- | --- |
+| DEV-ZEY-H3-KULAK | Tamamlandı | Kullanıcı kulak görevini makas sabitleme olarak teyit etti. Önceki dört kulaklı seçimin yerine yalnız 4 kulaklı ve dübelli. 1 ve 3 kulaksız ve dübelli, 2 ve iki iç birleşim kulaksız ve dübelsiz. |
+| DEV-H263-ZEY ve DEV-H264 | Ana programa aktarıldı | Girişteki iç köşenin üzerinden geçen makasın ara noktası ayrıldı. Zey D16–D22 ve yeni yükleme dosyası eşleşiyor. Dört projenin üçlü H satırları kontrol edildi. |
+| DEV-U264-ZEY | Sırada | Zey’de 100 × 2740 mm çektirme U için Excel D23’te 4 adet var. Programda satır yok. Montaj noktaları ve yedek sayısı doğrulanacak. |
+| DEV-H262-DIGER ve DEV-H263-CAVUS | Açık | Çavuşoğulları düz H grubunda iki dübelli tipte üçer eksik sürüyor. |
+
+DEV-OMEGA258-KONTROL, DEV-ISKELET3D ve önceki diğer açık işler korunuyor. Kaynaklar, denetim ve karar notları ortak sürüme dahil. Müşteri kaynakları, iskelet incelemesi ve üretilen Zey dosyaları yerel. Diğer bilgisayarda açılış doğrulanmadı.
+
 ## 5.9.263 · 19 Aralık 2026 · Zey’de kulak seçimini yeniden inceleme
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-263.html) · [Makas aksları ve dört proje kontrolü](analizler/2026-12-19-zey-kulak-kontrol.md)
