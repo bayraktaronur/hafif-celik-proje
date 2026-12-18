@@ -1,3 +1,15 @@
+## 5.9.263 · 19 Aralık 2026 · Zey’de kulak seçimini yeniden inceleme
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-263.html) · [Makas aksları ve dört proje kontrolü](analizler/2026-12-19-zey-kulak-kontrol.md)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-ZEY-H3-TEST | Tamamlandı | 16 seçeneğin üçü Excel adetlerini sağlıyor. Önceki dübel kararı korununca yalnız 4’te kulak bulunan deneme, makas yerleşimi ve programın kulak seçimiyle de uyumlu. |
+| DEV-ZEY-H3-KULAK | Yeniden incelemede | 1, 2, 3 ve 4 için önceki kulak kararının yerini henüz bir deneme almadı. Özellikle 4 dışındaki üç konumda kulak kullanılıp kullanılmadığını kullanıcıyla netleştir. Genel kural değişmedi. |
+| DEV-H263-ZEY | Dübel kararı korunuyor | 1, 3, 4 dübelli ve 2 dübelsiz. Denemede sabit tutuldu. Ana programda 2 hâlâ dübelli sayılıyor. |
+
+DEV-H262-DIGER ve DEV-H263-CAVUS kapsamında Çavuşoğulları düz H farkı, DEV-OMEGA258-KONTROL, DEV-ISKELET3D ve önceki açık işler sürüyor. Proje dosyaları ve iskelet bu bilgisayarda. Diğer bilgisayarda açılış doğrulanmadı.
+
 ## 5.9.263 · 19 Aralık 2026 · Zey üçlü H konum kararı
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-263.html) · [Altı birleşim ve Excel kontrolü](analizler/2026-12-19-zey-uclu-h-karar.md)
