@@ -1,3 +1,15 @@
+## 5.9.263 · 19 Aralık 2026 · Zey dübelli üçlü H kontrolü
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-263.html) · [Zey konumları ve Excel satırları](analizler/2026-12-19-zey-uclu-h.md)
+
+| İş | Durum | Kapsam |
+| --- | --- | --- |
+| DEV-ZEY-H3-KONUM | Tamamlandı | Programın dübelli saydığı dört üçlü H, Zey iskeletinde numaralandırıldı. 1–3 kulaksız, 4 kulaklı. Üstten ve 3D görünümler ile makaslar kontrol edildi. |
+| DEV-H263-ZEY | Açık | Excel’de dübelli toplamı 3, programda 4. 2 numara girişteki iç köşede. Dübelsiz olması gereken birleşimi kullanıcıyla doğrula. Henüz hesap değişmedi. |
+| DEV-H262-DIGER ve DEV-H263-CAVUS | Açık | Çavuşoğulları düz H grubunda kulaklı ve kulaksız dübelli tiplerin her birinde 3 eksik var. |
+
+DEV-OMEGA258-KONTROL, DEV-ISKELET3D ve önceki açık işler korunuyor. Bu adımda sadece inceleme notları paylaşılacak. Çizimler ve iskelet yerelde. Diğer bilgisayarda açılış doğrulanmadı.
+
 ## 5.9.263 · 19 Aralık 2026 · Veranda duvarında üçlü H
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-263.html) · [Dört projede H sayımı](analizler/2026-12-19-h-263.md) · [Kontrol](tests/prefab-h-263.cjs)
