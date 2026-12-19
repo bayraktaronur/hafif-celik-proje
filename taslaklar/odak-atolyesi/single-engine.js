@@ -5959,7 +5959,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.265',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.266',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -7208,7 +7208,7 @@ window.Prefab={panelRef:ref,moveNeighbor,quick,resolve,linked,swap,swapLocal,spl
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.265';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.266';syncUI();draw();
 })();
 
 
@@ -11913,6 +11913,13 @@ function returnGrid(es,lo,hi,step){
  }
  return anchor;
 }
+// 60 mm ceiling omega. Keep the measured opening separate from the cut.
+function omegaCutMm(netMm,exact){
+ if(exact||netMm<10)return netMm;
+ // Confirmed workshop size. Other midpoints (including 3665) still round down.
+ if(netMm===6175)return 6180;
+ return Math.ceil((netMm-5)/10)*10;
+}
 function layout(edges,angle,opt){
  const rad=angle*Math.PI/180,dx=Math.cos(rad),dy=Math.sin(rad),sign=Math.abs(dy)>Math.abs(dx)?1:-1;
  const local=p=>({t:p.x*dx+p.y*dy,u:sign*(p.x*dy-p.y*dx)}),point=(u,t)=>({x:rnd(t*dx+u*sign*dy),y:rnd(t*dy-u*sign*dx)});
@@ -11970,10 +11977,9 @@ function layout(edges,angle,opt){
    cuts.push(start);cuts.reverse();
    for(let k=1;k<cuts.length;k++){
     const netMm=rnd((cuts[k]-cuts[k-1])*10);
-    // Nearest centimetre, exact midpoint resolves to the shorter length.
-    const mm=opt.exact||netMm<10?netMm:Math.ceil((netMm-5)/10)*10;
+    const mm=omegaCutMm(netMm,opt.exact);
     const a=point(u,cuts[k-1]),b=point(u,cuts[k]);
-    parts.push({a,b,netMm,mm,split:cuts.length>2,over:netMm>opt.limit+eps});
+    parts.push({a,b,netMm,mm,split:cuts.length>2,over:Math.max(netMm,mm)>opt.limit+eps});
    }
   }
  }
@@ -12036,7 +12042,7 @@ function build(options=G.opt){
   if(result.error){notes.push(name+' · '+result.error);continue}
   if(ambiguous)notes.push(name+' · Çatı yönlerini kontrol edin.');
   if(geo.spikes.length)notes.push(name+' · Serbest duvarı kontrol edin.');
-  if(result.parts.some(p=>p.over))notes.push(name+' · Uzun parça için uygun ara aks bulunamadı.');
+  if(result.parts.some(p=>p.over))notes.push(name+' · Net açıklık veya kesim boyu tek parça sınırını aşıyor. Ara aks ve sevk boyunu kontrol edin.');
   for(const p of result.parts){
    const part={...p,name,roomId:r.id,angle,aligned:result.aligned,review:p.over||ambiguous||!!geo.spikes.length};
    parts.push(part);
@@ -12114,7 +12120,7 @@ window.PrefabOmega60={build,layout,settings,dispatchPlan};
   </details><div class="oRow oTitle"><i></i><span>Kesim / sevk</span><span>Adet</span><span>Toplam</span></div><div id="omegaRows"></div></aside></div>
  <footer><small id="omegaInfo"></small><button id="omegaCsv">Parça listesini indir (CSV)</button></footer><div id="omegaNotice" role="status"></div>
  <details id="omegaHelp"><summary>Hesap kuralları ve imalat kontrolü</summary><p>Hatlar mahya doğrultusunu izler. Çatı yoksa plan yönü kullanılır. Kademeli mekânda iki iç duvar dönüşü seçilen aralıkla aynı doğrultuda devam ediyorsa omega hatları bu akslara oturur. Diğer durumlarda dış duvarın iç yüzü veya bölme aksı esas alınır. Veranda kirişleri 10 cm alınır. Net boy karşılıklı yüzlerden ölçülür. Uzun hatlarda yan duvar birleşim aksları bölme adayıdır.</p>
- <p>Varsayılan 5000 mm sınırı ve 10 mm yuvarlama örnek imalata dayanır. Tam 5 mm farkta kısa boy seçilir. Bölme ve oturma yerlerini üretim öncesinde doğrulayın. 2500 mm ve altı parçalar önce 2500 mm stokta gruplandırılır. Karma seçimde duvarla paylaşılmayan ve kontrol beklemeyen iki grup 3660 mm’ye sığıyorsa ikisi için bir yeni 3660 mm boy ayrılır. Tam kullanılan uzun boylar kesime ayrılmaz. Testere payı dahil değildir. Kesim boyunda sevk, kısa parçaları kendi ölçüsüyle listeler. Sığan 60 mm duvar üstü hatları aynı stoktan tam parça kesilir ve kalan duvar metrajından düşülür. Yüklemede ortak boy bir kez sayılır. Daha uzun kesimler özel boy olarak kalır.</p></details>`;
+ <p>Varsayılan 5000 mm sınırı ve 10 mm yuvarlama örnek imalata dayanır. En yakın 10 mm seçiminde 6175 mm açıklık 6180 mm alınır. Diğer tam 5 mm farklarda kısa boy seçilir (3665 → 3660 mm). Net ölçü seçimi açıklığı aynen korur. Bölme ve oturma yerlerini üretim öncesinde doğrulayın. 2500 mm ve altı parçalar önce 2500 mm stokta gruplandırılır. Karma seçimde duvarla paylaşılmayan ve kontrol beklemeyen iki grup 3660 mm’ye sığıyorsa ikisi için bir yeni 3660 mm boy ayrılır. Tam kullanılan uzun boylar kesime ayrılmaz. Testere payı dahil değildir. Kesim boyunda sevk, kısa parçaları kendi ölçüsüyle listeler. Sığan 60 mm duvar üstü hatları aynı stoktan tam parça kesilir ve kalan duvar metrajından düşülür. Yüklemede ortak boy bir kez sayılır. Daha uzun kesimler özel boy olarak kalır.</p></details>`;
  document.body.append(dialog);
  let plan,chosen=null,stock;
  const plot=by('omegaPlot');

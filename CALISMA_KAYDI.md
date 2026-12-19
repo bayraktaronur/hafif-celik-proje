@@ -1,3 +1,15 @@
+## 5.9.266 · 19 Aralık 2026 · 6175 mm net açıklık
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-266.html) · [Ölçü karşılaştırması ve sonraki fark](analizler/2026-12-19-omega-266.md) · [Denetim](tests/prefab-omega-266.cjs)
+
+| İş | Durum | Karar ve kanıt |
+| --- | --- | --- |
+| DEV-ZEY-OMEGA-6180 ve DEV-OMEGA266 | Tamamlandı | Kullanıcı 6175 → 6180 mm seçti. Tüm prefabrik projelerde 60 mm omega yuvarlamasına uygulandı. 3665 → 3660 ve net ölçü korunuyor. Zey D24–D27 ve Limit D32 eşleşti. 256–266 testleri ve dört çizim kontrolü geçti. |
+| DEV-ZEY-OMEGA100 | Sırada | D28 Excel 5 boy, program 6. Aks toplamı 1265 cm. On iki özgün pano toplamı 1230 cm. Pano bitişleriyle sayım teyit bekliyor. 100 mm hesabı değişmedi. |
+| DEV-OMEGA265-LIMIT ve DEV-U264-ZEY | Açık | Limit 3800 ve 2500 satırları, Zey’de 4 çektirme U olası saha ihtiyacı açık kaldı. |
+
+DEV-H262-DIGER, DEV-H263-CAVUS, DEV-OMEGA258-KONTROL, DEV-ISKELET3D ve önceki açık işler korunuyor. Kaynaklar, test ve karar kaydı ortak sürüme dahil. Müşteri belgeleri, karşılaştırma ve yükleme dosyaları yerel. Diğer bilgisayarda açılış doğrulanmadı.
+
 ## 5.9.265 · 19 Aralık 2026 · 60 mm omega kesimi
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-265.html) · [Kesim kuralı, özgün kaynaklar ve dört proje](analizler/2026-12-19-omega-265.md) · [Denetim](tests/prefab-omega-265.cjs)
