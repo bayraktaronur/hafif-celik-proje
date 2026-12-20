@@ -1,3 +1,16 @@
+## 5.9.279 · 20 Aralık 2026 · OSB yüzeyinden membran
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-279.html) · [Teknik notlar](analizler/2026-12-20-membrane-279.md) · [Rulo testi](tests/prefab-membrane-279.cjs)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-MEMBRAN-RULO | Tamamlandı | OSB ve membran seçili bölümlerde net OSB alanı %5 fireyle hesaplanıyor. Aynı ölçüdeki rulo ihtiyacı bir kez yuvarlanıyor. Sipariş alanı ve rulo sayısı birlikte görülebilir. |
+| DEV-OZEL-MAHYA | Açık | Kot farkındaki üst ve alt kenarların hangisine özel mahya takıldığı teyit edilecek. Siparişe otomatik adet eklenmedi. |
+| DEV-OSB-MAHYA-KONTROL | Bekliyor | Önceki bir projedeki bir boy fark için çatı sınırları ve kapsamı ayrıca incelenecek. |
+| DEV-ASIK-UC ve DEV-ASIK-STOK | Bekliyor | Aşık hesabı ve diğer açık işler korundu. |
+
+İş bilgisayarında ana program ve teknik kayıt güncellendi. Müşteri projeleri, siparişler ve karşılaştırma kopyaları yerel tutuluyor. Ev bilgisayarındaki kurulum doğrulanmadı.
+
 ## 5.9.278 · 20 Aralık 2026 · OSB mahyası
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-278.html) · [Teknik notlar](analizler/2026-12-20-osb-ridge-278.md) · [Mahya testi](tests/prefab-ridge-278.cjs)

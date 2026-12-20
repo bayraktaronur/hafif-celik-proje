@@ -62,6 +62,13 @@
    (r.shortMm?' ('+mm(r.shortMm)+' mm kısa)':'')).join(' / ')+
    '. Her sürekli hatta en fazla '+stock.shortLimitMm+' mm kısalık. Bindirme ve yedek eklenmedi.';
  }
+ function membraneText(order){
+  const fmt=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:3});
+  return (order.basis==='osb'?'Net OSB ':'Net çatı ')+fmt(order.netArea)+' m² + %'+fmt(order.fire)+
+   ' fire → '+fmt(order.requiredArea)+' m² · '+order.quantity+' rulo × '+fmt(order.rollArea)+' m² = '+
+   fmt(order.purchaseArea)+' m².'+(order.zones.length>1?' Aynı ölçüdeki rulolar bölümler arasında ortak kullanılır.':'')+
+   (order.review?' Sevk için teyit gerekli.':'');
+ }
  function append(base,data,config,core){
   const groups=new Map(),cfg=core.validate(config),zones=new Map(data.zones.map(z=>[z.id,z]));
   function add(name,size,unit,amount,source,reason){
@@ -104,7 +111,14 @@
     source('roof-edge:'+kind,{roofTransfer:'edge',kind,edges,length:data.model.lengths[kind]||0}),
     'Mevcut çatı kenar hesabındaki net uzunluk aktarıldı. Stok boyu, bindirme ve yedek kuralı tanımlanmadan sevk adedine çevrilmedi.');
   }
+  for(const order of data.model.membraneOrders||[]){
+   const size=number(order.width*10)+' × '+number(order.length*10)+' mm · '+number(order.rollArea)+' m²/rulo';
+   const scope=order.review?(order.basis==='osb'?' · yüzeyi kontrol edin':' · OSB yok · %'+number(order.fire)):'';
+   add('Membran',size+scope,'rulo',order.quantity,
+    source('roof-membrane:'+order.zones.map(z=>z.id).join('/'),{roofTransfer:'membrane',order}),membraneText(order));
+  }
   for(const l of data.model.layerTotals||[]){
+   if(l.rule==='membrane-area-v1'&&data.model.membraneOrders)continue;
    if(l.rule==='osb-cut-v1'&&!l.review){
     const info=l.pieces+' parça · '+l.stockSheets+' net levha + '+l.spare+' yedek. Aynı boyda ortak kesim, 3 mm kesim arası.'+l.returns.map(t=>' Cumba '+number(t.to)+' cm, '+number(t.returnCm)+' cm dönüş dahil.').join('');
     add(l.name+' — alt katman',l.zoneName+' · '+number(l.width*10)+' × '+number(l.length*10)+' mm',l.unit,l.quantity,
@@ -132,6 +146,11 @@
     return {...r,qty:a?(r.stale?null:a.qty):r.calculated,spare:0,referenceId:a?.referenceId||'',
      status:r.stale?'Çizim değişti':a?'Manuel doğrulandı':'Metal kiremit stok kesimi',warning:info,reason:a?.reason||info};
    }
+   if(r.sources.every(s=>s.roofTransfer==='membrane')){
+    const review=r.sources.some(s=>s.order.review);
+    return {...r,qty:a?(r.stale?null:a.qty):review?null:r.calculated,spare:0,referenceId:a?.referenceId||'',
+     status:r.stale?'Çizim değişti':a?'Manuel doğrulandı':review?'Çatı hesabı · sevk kuralı bekliyor':'OSB yüzeyinden membran',reason:a?.reason||r.reason};
+   }
    if(r.sources.every(s=>s.roofTransfer==='osb-ridge')){
     return {...r,qty:a?(r.stale?null:a.qty):r.calculated,spare:0,referenceId:a?.referenceId||'',
      status:r.stale?'Çizim değişti':a?'Manuel doğrulandı':'Otomatik OSB mahyası',reason:a?.reason||r.reason};
@@ -146,5 +165,5 @@
   });
   return {...base,rows:[...base.rows,...extra],orphan:base.orphan.filter(a=>!groups.has(a.key))};
  }
- return {append,ridgeStock,osbRidgeStock,osbRidgeText};
+ return {append,ridgeStock,osbRidgeStock,osbRidgeText,membraneText};
 });
