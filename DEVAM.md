@@ -1,3 +1,14 @@
+## 5.9.272 · 20 Aralık 2026 · Siparişe bağlı köşebent
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-272.html) · [Kullanım notu](analizler/2026-12-20-kosebent-272.md) · [Test](tests/prefab-angle-272.cjs)
+
+| İş | Durum | Karar ve kontrol |
+| --- | --- | --- |
+| DEV-KOSEBENT-30 ve DEV-KOSEBENT-272 | Tamamlandı | Köşebent tamamen müşteri talebine bağlı. Metraj → Yükleme listesi üzerinden talep yok seçilir veya elle ürün, ölçü ve boy adedi girilir. Otomatik boy ve yedek eklenmez. |
+| DEV-ZEY-BOARDEX, DEV-ZEY-ALIN-V ve DEV-L-CATI-Z | Açık | Önceki kesim ve eşleme kontrolleri sürüyor. Sıradaki adım diğer açık malzeme farklarını incelemek. |
+
+Yerel Windows çalışma alanında dört proje, kayıt, yeniden açma, Excel, CSV ve 256–272 kontrolleri geçti. Müşteri dosyaları ve sipariş karşılaştırması yerelde kaldı. Diğer bilgisayar doğrulanmadı.
+
 ## 5.9.271 · 20 Aralık 2026 · Cumba saçağı
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-271.html) · [Ölçü, sipariş ve kaynaklar](analizler/2026-12-20-omega-271.md) · [Test](tests/prefab-omega-271.cjs)
