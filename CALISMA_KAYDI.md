@@ -1,3 +1,16 @@
+## 5.9.278 · 20 Aralık 2026 · OSB mahyası
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-278.html) · [Teknik notlar](analizler/2026-12-20-osb-ridge-278.md) · [Mahya testi](tests/prefab-ridge-278.cjs)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-OSB-MAHYA | Tamamlandı | OSB katmanlı düz mahya hatları için 2500 mm stok ayrı hesaplanıyor. Her kesintisiz hatta bir kez en fazla 75 mm kısalık kabul edildi. Hat boyu ve kısalık raporda, CSV'de ve yüklemede görülebilir. |
+| DEV-OSB-MAHYA-KONTROL | Bekliyor | Önceki bir çizim kopyasında yükleme listesine göre bir boy fark var. Bu dosyada çatı sınırları ile malzeme kapsamı incelenmeden genel kural değiştirilmedi. |
+| DEV-MEMBRAN-RULO | Açık | Siparişteki miktar birimi, OSB üzerinde membran seçimi, artan rulo ve bindirme kuralı netleşecek. |
+| DEV-ASIK-UC ve DEV-ASIK-STOK | Bekliyor | Aşık hesabı ve diğer açık işler korundu. |
+
+İş bilgisayarındaki sürüm ve teknik kayıt güncellendi. Çizim ve siparişler yerel kontrol kopyasındadır. Ev kurulumu doğrulanmadı.
+
 ## 5.9.277 · 20 Aralık 2026 · Metal kiremit ve bindirme
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-277.html) · [Teknik notlar](analizler/2026-12-20-tile-277.md) · [Kesim testi](tests/prefab-tile-277.cjs)

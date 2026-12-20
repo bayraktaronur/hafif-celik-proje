@@ -29,6 +29,39 @@
   }
   return {rule:'ridge2800-lap200-v1',stockMm,lapMm,spare:0,runs,qty:runs.reduce((s,r)=>s+r.qty,0),netMm:runs.reduce((s,r)=>s+r.lengthMm,0)};
  }
+ // Use the physical straight ridge. The extra eave length in the unfolded
+ // sheet layout does not extend it. Allow a small shortfall once per run.
+ function osbRidgeStock(model){
+  const zones=new Set((model.layerTotals||[]).filter(l=>l.layer==='osb'&&l.pieces>0).map(l=>l.zoneId));
+  if(!zones.size)return null;
+  const stockMm=2500,shortLimitMm=75,groups=new Map(),runs=[];
+  for(const e of model.edges||[]){
+   if(e.type!=='ridge'||!zones.has(e.zoneId))continue;
+   const key=e.group??'';
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(e);
+  }
+  for(const edges of groups.values()){
+   const geometry=ridgeStock(edges,stockMm,0);
+   if(!geometry)return null;
+   for(const r of geometry.runs){
+    const lengthMm=number(r.lengthMm);
+    const qty=Math.max(1,Math.ceil((lengthMm-shortLimitMm)/stockMm));
+    runs.push({...r,lengthMm,qty,shortMm:number(Math.max(0,lengthMm-qty*stockMm))});
+   }
+  }
+  if(!runs.length)return null;
+  runs.sort((a,b)=>b.lengthMm-a.lengthMm);
+  runs.forEach((r,i)=>{r.label=i<26?String.fromCharCode(65+i):String(i+1)});
+  return {rule:'osb-ridge-v1',stockMm,shortLimitMm,lapMm:0,spare:0,runs,
+   qty:runs.reduce((n,r)=>n+r.qty,0),netMm:number(runs.reduce((n,r)=>n+r.lengthMm,0))};
+ }
+ function osbRidgeText(stock){
+  const mm=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:3});
+  return stock.runs.map(r=>r.label+' · '+mm(r.lengthMm)+' mm → '+r.qty+' boy'+
+   (r.shortMm?' ('+mm(r.shortMm)+' mm kısa)':'')).join(' / ')+
+   '. Her sürekli hatta en fazla '+stock.shortLimitMm+' mm kısalık. Bindirme ve yedek eklenmedi.';
+ }
  function append(base,data,config,core){
   const groups=new Map(),cfg=core.validate(config),zones=new Map(data.zones.map(z=>[z.id,z]));
   function add(name,size,unit,amount,source,reason){
@@ -82,6 +115,9 @@
    source('roof-layer:'+l.zoneId+':'+l.layer,{roofTransfer:'layer',layer:l}),
    l.review?'OSB kademesi için dönüş ölçüsü teyidi gerekli.':'Mevcut alt katman metrajı fire dahil aynen aktarıldı; ikinci kez fire veya yedek eklenmedi. Sipariş teyidi bekliyor.');
   }
+  const osbCap=osbRidgeStock(data.model);
+  if(osbCap)add('OSB mahyası',osbCap.stockMm+' mm','adet',osbCap.qty,
+   source('roof-osb-ridge',{roofTransfer:'osb-ridge',ridgeStock:osbCap}),osbRidgeText(osbCap));
   const extra=[...groups.values()].map(r=>{
    r.calculated=number(r.calculated);r.basis=core.fingerprint(JSON.stringify(r.sources));
    const a=cfg.adjustments.find(a=>a.key===r.key);r.stale=!!a&&a.basis!==r.basis;
@@ -96,6 +132,10 @@
     return {...r,qty:a?(r.stale?null:a.qty):r.calculated,spare:0,referenceId:a?.referenceId||'',
      status:r.stale?'Çizim değişti':a?'Manuel doğrulandı':'Metal kiremit stok kesimi',warning:info,reason:a?.reason||info};
    }
+   if(r.sources.every(s=>s.roofTransfer==='osb-ridge')){
+    return {...r,qty:a?(r.stale?null:a.qty):r.calculated,spare:0,referenceId:a?.referenceId||'',
+     status:r.stale?'Çizim değişti':a?'Manuel doğrulandı':'Otomatik OSB mahyası',reason:a?.reason||r.reason};
+   }
    if(r.sources.every(s=>s.roofTransfer==='osb')){
     const spare=r.sources.reduce((n,s)=>n+s.layer.spare,0);
     return {...r,calculated:r.calculated-spare,spare,qty:a?(r.stale?null:a.qty):r.calculated,referenceId:a?.referenceId||'',
@@ -106,5 +146,5 @@
   });
   return {...base,rows:[...base.rows,...extra],orphan:base.orphan.filter(a=>!groups.has(a.key))};
  }
- return {append,ridgeStock};
+ return {append,ridgeStock,osbRidgeStock,osbRidgeText};
 });
