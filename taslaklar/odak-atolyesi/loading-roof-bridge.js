@@ -106,10 +106,112 @@
    (r.review?'en az '+r.qty+' boy, ek payını doğrulayın':r.qty+' boy')).join(' / ');
  }
 
+ // Work from closed plan contours in cm. A shared partition or a wall
+ // traversed out and back is internal. Veranda beams count at their outer face.
+ function grossPlanArea({nodes,segs,rooms}){
+  const at=new Map(nodes.map(p=>[p.id,p])),key=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+  const walls=new Map(segs.map(s=>[key(s.n1,s.n2),s])),usage=new Map();
+  for(const room of rooms){
+   const ids=room.nodeIds;
+   if(!Array.isArray(ids)||ids.length<3)return null;
+   for(let i=0;i<ids.length;i++){
+    const k=key(ids[i],ids[(i+1)%ids.length]);
+    if(!walls.has(k))return null;
+    usage.set(k,(usage.get(k)||0)+1);
+   }
+  }
+  const adjacent=new Map();
+  for(const [k,n] of usage){
+   if(n===2)continue;
+   if(n!==1)return null;
+   const {n1,n2}=walls.get(k);
+   for(const [a,b] of [[n1,n2],[n2,n1]]){
+    if(!at.has(a))return null;
+    if(!adjacent.has(a))adjacent.set(a,[]);
+    adjacent.get(a).push(b);
+   }
+  }
+  const signed=poly=>poly.reduce((sum,p,i)=>{
+   const q=poly[(i+1)%poly.length],o=poly[0];
+   return sum+(p.x-o.x)*(q.y-o.y)-(p.y-o.y)*(q.x-o.x);
+  },0)/2;
+  const seen=new Set(),loops=[];
+  for(const start of adjacent.keys()){
+   if(seen.has(start))continue;
+   const ids=[];let a=start,prev;
+   do{
+    const ns=adjacent.get(a);
+    if(ns.length!==2||seen.has(a))return null;
+    seen.add(a);ids.push(a);
+    [prev,a]=[a,ns[0]===prev?ns[1]:ns[0]];
+   }while(a!==start);
+   if(ids.length<3)return null;
+   if(signed(ids.map(id=>at.get(id)))<0)ids.reverse();
+   loops.push(ids);
+  }
+  // A closed room island inside an existing envelope adds no extra floor.
+  function contains(ids,p){
+   let hit=false;
+   for(let i=0;i<ids.length;i++){
+    const a=at.get(ids[i]),b=at.get(ids[(i+1)%ids.length]);
+    if((a.y>p.y)!==(b.y>p.y)&&p.x<a.x+(p.y-a.y)*(b.x-a.x)/(b.y-a.y))hit=!hit;
+   }
+   return hit;
+  }
+  let cm2=0;
+  for(const ids of loops){
+   if(loops.some(other=>other!==ids&&contains(other,at.get(ids[0]))))continue;
+   const lines=[];
+   for(let i=0;i<ids.length;i++){
+    const a=at.get(ids[i]),b=at.get(ids[(i+1)%ids.length]),half=walls.get(key(a.id,b.id)).k/2;
+    const length=Math.hypot(b.x-a.x,b.y-a.y);
+    if(!(length>0&&half>0))return null;
+    const x=(b.x-a.x)/length,y=(b.y-a.y)/length;
+    lines.push({x,y,a:{x:a.x+y*half,y:a.y-x*half},b:{x:b.x+y*half,y:b.y-x*half}});
+   }
+   const poly=[];
+   for(let i=0;i<lines.length;i++){
+    const u=lines[(i+lines.length-1)%lines.length],v=lines[i],det=u.x*v.y-u.y*v.x;
+    if(Math.abs(det)<1e-8){
+     if(u.x*v.x+u.y*v.y<0)return null;
+     poly.push(u.b,v.a);
+    }else{
+     const t=((v.a.x-u.b.x)*v.y-(v.a.y-u.b.y)*v.x)/det;
+     poly.push({x:u.b.x+t*u.x,y:u.b.y+t*u.y});
+    }
+   }
+   const area=signed(poly);
+   if(!(area>0&&Number.isFinite(area)))return null;
+   cm2+=area;
+  }
+  return cm2>0?cm2/10000:null;
+ }
+ function blanketOrder(plan){
+  if(plan?.sistem!=='prefabrik'||!plan.roofs?.length||!plan.rooms?.length)return null;
+  const layers=plan.opt?.roofBlanketLayers??1;
+  if(layers===0)return null;
+  const gross=grossPlanArea(plan),packArea=9.6,thicknessMm=100;
+  if(gross==null||![1,2].includes(layers))return {review:true,thicknessMm,packArea,layers,qty:null};
+  const required=gross*layers;
+  // No per-room or per-layer rounding. Absorb only coordinate noise at half a pack.
+  const qty=Math.round(required/packArea+1e-10);
+  return {rule:'blanket-gross-nearest-v1',layers,thicknessMm,packArea,qty,
+   grossArea:number(gross),requiredArea:number(required),suppliedArea:number(qty*packArea),
+   difference:number(qty*packArea-required),spare:0};
+ }
+ function blanketText(order){
+  if(order.review)return 'Dış sınır doğrulanamadı. Veranda ve duvar birleşimlerini kontrol edin.';
+  const fmt=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:3});
+  const diff=order.difference;
+  return 'Veranda dahil brüt '+fmt(order.grossArea)+' m² × '+order.layers+' kat = '+fmt(order.requiredArea)+
+   ' m². Paket başına '+fmt(order.packArea)+' m² → '+order.qty+' paket ('+fmt(order.suppliedArea)+' m²). '+
+   (diff?'Brüt ihtiyacın '+fmt(Math.abs(diff))+' m² '+(diff<0?'altında.':'üzerinde.'):'Brüt ihtiyaca eşit.');
+ }
+
  function append(base,data,config,core){
   const groups=new Map(),cfg=core.validate(config),zones=new Map(data.zones.map(z=>[z.id,z]));
   function add(name,size,unit,amount,source,reason){
-   if(!Number.isFinite(amount)||amount<=0)return;
+   if(!Number.isFinite(amount)||amount<0||(amount===0&&source.roofTransfer!=='blanket'))return;
    const key=JSON.stringify(['Çatı',name,size]);
    if(!groups.has(key))groups.set(key,{key,group:'Çatı',name,size,unit,calculated:0,sources:[],warning:reason,reason});
    const row=groups.get(key);row.calculated+=amount;row.sources.push(source);
@@ -172,6 +274,9 @@
   const special=specialRidgeStock(data.model);
   if(special)add('Özel mahya',special.stockMm+' mm','adet',special.qty,
    source('roof-special-ridge',{roofTransfer:'special-ridge',ridgeStock:special}),specialRidgeText(special));
+  const blanket=data.blanket;
+  if(blanket)add('Çatı şiltesi','100 mm · 9,6 m²/paket','paket',blanket.qty??0,
+   source('roof-blanket',{roofTransfer:'blanket',order:blanket}),blanketText(blanket));
   const extra=[...groups.values()].map(r=>{
    r.calculated=number(r.calculated);r.basis=core.fingerprint(JSON.stringify(r.sources));
    const a=cfg.adjustments.find(a=>a.key===r.key);r.stale=!!a&&a.basis!==r.basis;
@@ -190,6 +295,11 @@
     const review=r.sources.some(s=>s.order.review);
     return {...r,qty:a?(r.stale?null:a.qty):review?null:r.calculated,spare:0,referenceId:a?.referenceId||'',
      status:r.stale?'Çizim değişti':a?'Manuel doğrulandı':review?'Çatı hesabı · sevk kuralı bekliyor':'OSB yüzeyinden membran',reason:a?.reason||r.reason};
+   }
+   if(r.sources.every(s=>s.roofTransfer==='blanket')){
+    const order=r.sources[0].order;
+    return {...r,calculated:order.qty,qty:a?(r.stale?null:a.qty):order.qty,spare:0,referenceId:a?.referenceId||'',
+     status:r.stale?'Çizim değişti':a?'Manuel doğrulandı':order.review?'Çatı hesabı · sevk kuralı bekliyor':'Brüt alandan şilte',reason:a?.reason||r.reason};
    }
    if(r.sources.every(s=>s.roofTransfer==='special-ridge')){
     const review=r.sources.some(s=>s.ridgeStock.review);
@@ -210,5 +320,5 @@
   });
   return {...base,rows:[...base.rows,...extra],orphan:base.orphan.filter(a=>!groups.has(a.key))};
  }
- return {append,ridgeStock,osbRidgeStock,osbRidgeText,membraneText,specialRidgeEdges,specialRidgeStock,specialRidgeText};
+ return {append,ridgeStock,osbRidgeStock,osbRidgeText,membraneText,specialRidgeEdges,specialRidgeStock,specialRidgeText,grossPlanArea,blanketOrder,blanketText};
 });

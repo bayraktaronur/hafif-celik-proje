@@ -1,3 +1,18 @@
+## 5.9.281 · 21 Aralık 2026 · Veranda dahil brüt alandan çatı şiltesi
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-281.html) · [Teknik notlar](analizler/2026-12-21-blanket-281.md) · [Şilte testi](tests/prefab-blanket-281.cjs)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-CATI-SILTESI | Tamamlandı | Brüt plan alanı, verandalar dahil dış yüzlerden ölçülüyor. Tek veya çift kat toplamı 9,6 m²’ye bölünüp en yakın tam pakete yuvarlanıyor. Paketlerin karşıladığı alan ve fark yükleme listesinde görünüyor. |
+| DEV-SILTE-KONTROL | Açık | Dört kontrol projesinden birinde Excel bir paket düşük. Otomatik adede proje özelinde müdahale edilmedi. |
+| DEV-ELEKTRIK-AYDINLATMA | Açık | Aydınlatma sembolleri ve ampul adetlerinin hesabı işletmeden teyit edilecek. |
+| DEV-OZEL-MAHYA-EK | Açık | Ekli özel mahya hatları için bindirme kararı bekleniyor. |
+| DEV-OSB-MAHYA-KONTROL | Bekliyor | Önceki bir projedeki bir boy farkın kapsamı incelenecek. |
+| DEV-ASIK-UC ve DEV-ASIK-STOK | Bekliyor | Aşık hesabı ve diğer açık işler korundu. |
+
+İş bilgisayarında ana program, test ve teknik kayıt güncellendi. Siparişler, çizimler ve karşılaştırma çıktıları yerelde kaldı. Ev bilgisayarındaki kurulum doğrulanmadı.
+
 ## 5.9.280 · 21 Aralık 2026 · Cumba alt birleşiminde özel mahya
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-280.html) · [Teknik notlar](analizler/2026-12-21-special-280.md) · [Özel mahya testi](tests/prefab-special-280.cjs)
