@@ -1,3 +1,15 @@
+## 20 Aralık 2026 · Yükleme karşılaştırması
+
+[Kontrol yöntemi ve karar bekleyen konular](analizler/2026-12-20-yukleme-kontrol-272.md) · Sürüm 5.9.272 korundu.
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-YUKLEME-KONTROL272 | İncelendi | Yerel sipariş, imalat paftası ve çalışan uygulama kontrol edildi. Ayrıntılı rapor ve kaynak dosyalar yerelde tutuldu. |
+| DEV-L-CATI-Z | Açık | Baş makas Z sayısı geçici olarak omega adedine bağlı. Önce eğimli üst hatlarda ek sayısı ve ortak kesim teyit edilecek. |
+| DEV-YUKLEME-KAPSAM | Açık | Özel baş makas ayrımı, cumba makas adedi, baş makas menfezi ve alıcıya ait kapıların sevk kapsamı incelenecek. Önceki açık işler korunuyor. |
+
+Windows çalışma alanında proje dosyası yeniden açıldı. Malzeme listesi, kaynak kimlikleri ve yerel raporun filtreleri kontrol edildi. Kod ve kullanıcı dosyaları değişmedi.
+
 ## 5.9.272 · 20 Aralık 2026 · Siparişe bağlı köşebent
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-272.html) · [Kullanım notu](analizler/2026-12-20-kosebent-272.md) · [Test](tests/prefab-angle-272.cjs)
