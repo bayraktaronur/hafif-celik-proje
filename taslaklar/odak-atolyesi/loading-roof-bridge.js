@@ -66,12 +66,25 @@
     source('roof-edge:'+kind,{roofTransfer:'edge',kind,edges,length:data.model.lengths[kind]||0}),
     'Mevcut çatı kenar hesabındaki net uzunluk aktarıldı. Stok boyu, bindirme ve yedek kuralı tanımlanmadan sevk adedine çevrilmedi.');
   }
-  for(const l of data.model.layerTotals||[])add(l.name+' — alt katman',`${l.zoneName} · ${number(l.width*10)} × ${number(l.length*10)} mm`,l.unit,l.quantity,
+  for(const l of data.model.layerTotals||[]){
+   if(l.rule==='osb-cut-v1'&&!l.review){
+    const info=l.pieces+' parça · '+l.stockSheets+' net levha + '+l.spare+' yedek. Aynı boyda ortak kesim, 3 mm kesim arası.'+l.returns.map(t=>' Cumba '+number(t.to)+' cm, '+number(t.returnCm)+' cm dönüş dahil.').join('');
+    add(l.name+' — alt katman',l.zoneName+' · '+number(l.width*10)+' × '+number(l.length*10)+' mm',l.unit,l.quantity,
+     source('roof-layer:'+l.zoneId+':'+l.layer,{roofTransfer:'osb',layer:l}),info);
+    continue;
+   }
+   add(l.name+' — alt katman',`${l.zoneName} · ${number(l.width*10)} × ${number(l.length*10)} mm`,l.unit,l.quantity,
    source('roof-layer:'+l.zoneId+':'+l.layer,{roofTransfer:'layer',layer:l}),
-   'Mevcut alt katman metrajı fire dahil aynen aktarıldı; ikinci kez fire veya yedek eklenmedi. Sipariş teyidi bekliyor.');
+   l.review?'OSB kademesi için dönüş ölçüsü teyidi gerekli.':'Mevcut alt katman metrajı fire dahil aynen aktarıldı; ikinci kez fire veya yedek eklenmedi. Sipariş teyidi bekliyor.');
+  }
   const extra=[...groups.values()].map(r=>{
    r.calculated=number(r.calculated);r.basis=core.fingerprint(JSON.stringify(r.sources));
    const a=cfg.adjustments.find(a=>a.key===r.key);r.stale=!!a&&a.basis!==r.basis;
+   if(r.sources.every(s=>s.roofTransfer==='osb')){
+    const spare=r.sources.reduce((n,s)=>n+s.layer.spare,0);
+    return {...r,calculated:r.calculated-spare,spare,qty:a?(r.stale?null:a.qty):r.calculated,referenceId:a?.referenceId||'',
+     status:r.stale?'Çizim değişti':a?'Manuel doğrulandı':'OSB ortak kesim',reason:a?.reason||r.reason};
+   }
    const automatic=r.sources.every(s=>s.roofTransfer==='ridge-stock');
    return {...r,qty:a?(r.stale?null:a.qty):automatic?r.calculated:null,spare:0,referenceId:a?.referenceId||'',status:r.stale?'Çizim değişti':a?'Manuel doğrulandı':automatic?'Otomatik düz mahya':'Çatı hesabı · sevk kuralı bekliyor',reason:a?.reason||r.reason};
   });

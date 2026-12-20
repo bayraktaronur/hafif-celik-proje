@@ -1,3 +1,15 @@
+## 5.9.276 · 20 Aralık 2026 · OSB yerleşimi ve ortak kesim
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-276.html) · [Teknik notlar](analizler/2026-12-20-osb-276.md) · [Kesim testi](tests/prefab-osb-276.cjs)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-OSB-ORTAK-KESIM | Tamamlandı | OSB’de saçak dönüşü, yatay ara sıra, L kesim ve artanlardan kesim devrede. Aynı stok ölçüsüne proje başına bir yedek ekleniyor. Kesim açınımı, rapor, CSV ve yükleme Excel’i kontrol edildi. |
+| DEV-KIREMIT-PARCA | Açık | Metal kiremitte sipariş ve montaj çizimindeki iki boyun kesim taslağına nasıl dağıtılacağı teyit edilecek. |
+| DEV-ASIK-UC ve DEV-ASIK-STOK | Bekliyor | Kullanıcı aşık hesabını bu haliyle bıraktı. Önceki diğer açık işler korundu. |
+
+İş bilgisayarında program ve teknik kayıt güncellendi. Çizim ve sipariş dosyaları yerel kontrol kopyasında tutuluyor. Ev bilgisayarındaki kurulum doğrulanmadı.
+
 ## 5.9.275 · 20 Aralık 2026 · Aşık aksları ve montaj paftası
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-275.html) · [Teknik notlar](analizler/2026-12-20-asik-275.md) · [Geometri ve yükleme testi](tests/prefab-purlin-275.cjs)
