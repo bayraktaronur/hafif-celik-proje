@@ -69,6 +69,43 @@
    fmt(order.purchaseArea)+' m².'+(order.zones.length>1?' Aynı ölçüdeki rulolar bölümler arasında ortak kullanılır.':'')+
    (order.review?' Sevk için teyit gerekli.':'');
  }
+ // The visible upper crease can change pitch at the main ridge. B follows
+ // the lower roof at the foot of the riser. Never substitute the upper edge.
+ function specialRidgeEdges(model,zoneId){
+  const result=[];
+  for(const e of model.edges||[]){
+   if(e.type!=='step'||(zoneId!=null&&e.zoneId!==zoneId))continue;
+   const h=e.stepBase;
+   if(!Array.isArray(h)||h.length!==2||![...h,e.p?.x,e.p?.y,e.p?.z,e.q?.x,e.q?.y,e.q?.z].every(Number.isFinite))continue;
+   const a=e.p.z-h[0],b=e.q.z-h[1];
+   if(Math.min(a,b)<-1e-6||Math.max(a,b)<=1e-6||Math.hypot(e.p.x-e.q.x,e.p.y-e.q.y)<1e-6)continue;
+   result.push({zoneId:e.zoneId,group:e.group,p:{...e.p,z:h[0]},q:{...e.q,z:h[1]},top:[e.p,e.q]});
+  }
+  return result;
+ }
+ function specialRidgeStock(model,zoneId){
+  const stockMm=2500,groups=new Map(),runs=[];
+  for(const edge of specialRidgeEdges(model,zoneId)){
+   const key=JSON.stringify([edge.group,edge.zoneId]);
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(edge);
+  }
+  for(const edges of groups.values()){
+   for(const run of ridgeStock(edges,stockMm,0).runs){
+    runs.push({...run,lengthMm:number(run.lengthMm),review:run.qty>1});
+   }
+  }
+  if(!runs.length)return null;
+  return {rule:'special-ridge-B-v1',stockMm,runs,review:runs.some(r=>r.review),spare:0,
+   netMm:number(runs.reduce((n,r)=>n+r.lengthMm,0)),qty:runs.reduce((n,r)=>n+r.qty,0)};
+ }
+ function specialRidgeText(stock){
+  const cm=mm=>(mm/10).toLocaleString('tr-TR',{maximumFractionDigits:2});
+  return 'B · Cumba ile duvarın alt birleşimi · '+stock.runs.map((r,i)=>
+   (stock.runs.length>1?'B'+(i+1)+' · ':'')+cm(r.lengthMm)+' cm → '+
+   (r.review?'en az '+r.qty+' boy, ek payını doğrulayın':r.qty+' boy')).join(' / ');
+ }
+
  function append(base,data,config,core){
   const groups=new Map(),cfg=core.validate(config),zones=new Map(data.zones.map(z=>[z.id,z]));
   function add(name,size,unit,amount,source,reason){
@@ -132,6 +169,9 @@
   const osbCap=osbRidgeStock(data.model);
   if(osbCap)add('OSB mahyası',osbCap.stockMm+' mm','adet',osbCap.qty,
    source('roof-osb-ridge',{roofTransfer:'osb-ridge',ridgeStock:osbCap}),osbRidgeText(osbCap));
+  const special=specialRidgeStock(data.model);
+  if(special)add('Özel mahya',special.stockMm+' mm','adet',special.qty,
+   source('roof-special-ridge',{roofTransfer:'special-ridge',ridgeStock:special}),specialRidgeText(special));
   const extra=[...groups.values()].map(r=>{
    r.calculated=number(r.calculated);r.basis=core.fingerprint(JSON.stringify(r.sources));
    const a=cfg.adjustments.find(a=>a.key===r.key);r.stale=!!a&&a.basis!==r.basis;
@@ -151,6 +191,11 @@
     return {...r,qty:a?(r.stale?null:a.qty):review?null:r.calculated,spare:0,referenceId:a?.referenceId||'',
      status:r.stale?'Çizim değişti':a?'Manuel doğrulandı':review?'Çatı hesabı · sevk kuralı bekliyor':'OSB yüzeyinden membran',reason:a?.reason||r.reason};
    }
+   if(r.sources.every(s=>s.roofTransfer==='special-ridge')){
+    const review=r.sources.some(s=>s.ridgeStock.review);
+    return {...r,qty:a?(r.stale?null:a.qty):review?null:r.calculated,spare:0,referenceId:a?.referenceId||'',
+     status:r.stale?'Çizim değişti':a?'Manuel doğrulandı':review?'Çatı hesabı · sevk kuralı bekliyor':'Otomatik özel mahya',reason:a?.reason||r.reason};
+   }
    if(r.sources.every(s=>s.roofTransfer==='osb-ridge')){
     return {...r,qty:a?(r.stale?null:a.qty):r.calculated,spare:0,referenceId:a?.referenceId||'',
      status:r.stale?'Çizim değişti':a?'Manuel doğrulandı':'Otomatik OSB mahyası',reason:a?.reason||r.reason};
@@ -165,5 +210,5 @@
   });
   return {...base,rows:[...base.rows,...extra],orphan:base.orphan.filter(a=>!groups.has(a.key))};
  }
- return {append,ridgeStock,osbRidgeStock,osbRidgeText,membraneText};
+ return {append,ridgeStock,osbRidgeStock,osbRidgeText,membraneText,specialRidgeEdges,specialRidgeStock,specialRidgeText};
 });

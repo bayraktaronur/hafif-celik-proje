@@ -1,3 +1,17 @@
+## 5.9.280 · 21 Aralık 2026 · Cumba alt birleşiminde özel mahya
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-280.html) · [Teknik notlar](analizler/2026-12-21-special-280.md) · [Özel mahya testi](tests/prefab-special-280.cjs)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-OZEL-MAHYA | Tamamlandı | Özel mahya cumbanın duvarla birleştiği alt B hattına takılıyor. Plan ve 3D’de turuncu işaret, metrajda eğimli uzunluk, yüklemede 2500 mm stok gösteriliyor. |
+| DEV-OZEL-MAHYA-EK | Açık | Tek boyu aşan kesintisiz hatlarda ek payı teyit edilene kadar asgari adedi göster ve sevki manuel onaya bırak. |
+| DEV-CATI-SILTESI | Açık | Projedeki tek veya çift kat seçimi, tavan alanı, fire ve paket yuvarlaması doğrulanacak. Yüklemeye yeni bir şilte kuralı eklenmedi. |
+| DEV-OSB-MAHYA-KONTROL | Bekliyor | Önceki bir projedeki bir boy fark için çatı sınırları ve kapsamı ayrıca incelenecek. |
+| DEV-ASIK-UC ve DEV-ASIK-STOK | Bekliyor | Aşık hesabı ve diğer açık işler korundu. |
+
+İş bilgisayarında ana program, test ve teknik kayıt güncellendi. Sipariş ve çizim kopyaları yerel tutuluyor. Ev bilgisayarındaki kurulum doğrulanmadı.
+
 ## 5.9.279 · 20 Aralık 2026 · OSB yüzeyinden membran
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-279.html) · [Teknik notlar](analizler/2026-12-20-membrane-279.md) · [Rulo testi](tests/prefab-membrane-279.cjs)
