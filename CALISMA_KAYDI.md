@@ -1,3 +1,15 @@
+## 20 Aralık 2026 · 3B malzeme karşılaştırması
+
+[Ölçüleri ve kesim adetlerini sınama yöntemi](analizler/2026-12-20-geometri-kontrol-272.md) · Plan Studio 5.9.272 değişmedi.
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-GEOMETRI-KONTROL272 | İncelendi | İmalat detayları, programın hesapladığı hatlar ve deneme yerleşimleri ayrıldı. Etkileşimli karşılaştırmanın açıları ve katmanları yerelde sınandı. |
+| DEV-ASIK-KADEME | Açık | Özel konturda sıra üretimi duruyor. Ara adımın malzemeyle ilişkisi, uç sınırı ve ek yeri için imalat teyidi bekleniyor. |
+| DEV-OSB-ORTAK-KESIM | Açık | Dar parçaların tek levhaya sığması sınandı. İlave fire ve ortak kesim kararı bekleniyor. |
+
+Windows üzerinde yalnız inceleme yapıldı. Önceki açık konular devam ediyor. Kaynak dosyalar, yerel doğrulama kayıtları ve müşteri görselleri bu aktarıma dahil edilmedi.
+
 ## 20 Aralık 2026 · Yükleme karşılaştırması
 
 [Kontrol yöntemi ve karar bekleyen konular](analizler/2026-12-20-yukleme-kontrol-272.md) · Sürüm 5.9.272 korundu.
