@@ -1,3 +1,15 @@
+## 5.9.269 · 20 Aralık 2026 · Özel saçak sacı
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-269.html) · [Kesim, kaynaklar ve sıradaki fark](analizler/2026-12-20-omega-269.md) · [Test](tests/prefab-omega-269.cjs)
+
+| İş | Durum | Karar ve kontrol |
+| --- | --- | --- |
+| DEV-ZEY-SAC-2800 ve DEV-OMEGA269 | Uygulandı | Özel 2800 mm saçak sacında yalnız eklerde kalan boya göre esnek bindirme. Zey 5 ek, 7 boy, 530 mm artık. Excel D24–D30 eşleşti. |
+| DEV-ZEY-ALIN-V | Sıradaki fark | D31 galvaniz 600 × 2800 mm 9 boy. Program 220 × 2800 mm 8 boy. Altı eğimde az ekle 9 boy çıkıyor. Uygulama şekli ve en teyit bekliyor. |
+| DEV-L-CATI-Z | Açık | Zey ve Limit baş makas omegası 6 boy. Geçici Z eşlemesi 6, kaynak Z adedi 9. Önceki açık işler korunuyor. |
+
+DESKTOP-C19QNV8. Dört proje ve 256–269 testleri geçti. Yükleme listesinde Saçak sacı için özel ürün seçilir. Standart ayarlar korunur. Özel kesit fiyatı boş. Yeni Zey kopyası ve yükleme çıktısı yerel. Diğer bilgisayar doğrulanmadı.
+
 ## 5.9.268 · 20 Aralık 2026 · Özel saçak omegası
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-268.html) · [Kesim kontrolü ve sıradaki fark](analizler/2026-12-20-omega-268.md) · [Test](tests/prefab-omega-268.cjs)
