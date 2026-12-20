@@ -1,3 +1,15 @@
+## 5.9.273 · 20 Aralık 2026 · Metal kiremit ve OSB aşıkları
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-273.html) · [Ölçü ve sınırlar](analizler/2026-12-20-asik-273.md) · [Test](tests/prefab-purlin-273.cjs)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-ASIK-KADEME ve DEV-ASIK-273 | Uygulandı | Metal kiremit ile OSB birlikteyse eğim boyunca 35 cm ara adımı kullanılır. Dikdörtgen ve desteklenen kademeli beşik çatıda her serbest uç, seçilen alın payıyla alın V’ye uzanır. Çatı planı, kesit ve yükleme aynı yerleşimi kullanır. |
+| DEV-ASIK-STOK | Açık | Siparişin toplam stok boyu ile dış sınırlardan hesaplanan net aşık boyu farklı. Kısa sıraların kesimi, uzun bindirme ve kademedeki dönüşler teyit edilecek. Stok miktarı siparişe zorlanmadı. |
+| DEV-OSB-ORTAK-KESIM | Açık | Dar şeritlerde ortak levha ve ilave fire kararı bekleniyor. Diğer açık işler korunuyor. |
+
+Yerel Windows ortamında dört proje, yeniden açma, Excel ve CSV çıktıları, çatı planı ve kesit ile 256–273 kontrolleri geçti. Diğer bilgisayar doğrulanmadı. Müşteri dosyaları ve ayrıntılı karşılaştırma yerelde tutuldu.
+
 ## 20 Aralık 2026 · 3B malzeme karşılaştırması
 
 [Ölçüleri ve kesim adetlerini sınama yöntemi](analizler/2026-12-20-geometri-kontrol-272.md) · Plan Studio 5.9.272 değişmedi.
