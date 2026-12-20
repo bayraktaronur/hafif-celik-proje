@@ -164,6 +164,7 @@
    <label id="oaBoardBox"><input type="checkbox" id="oaBoard"> OSB</label>
    <label id="oaFixBox"><input type="checkbox" id="oaFix"> Vida örneği</label>
   </div>
+  <div id="oaDrawing" aria-live="polite" hidden></div>
   <div id="oaLine" aria-live="polite"></div>
   <div id="oaTotals"></div>
   <small id="oaScope"></small>
@@ -192,6 +193,10 @@
  #omegaAssembly .oa-legend span:before{content:'';display:inline-block;width:14px;height:3px;background:#5db4fe;margin:0 5px 3px 0}
  #omegaAssembly .oa-legend span+span:before{background:#f49042}
  #omegaAssembly .oa-legend span.frame:before{background:#a7bac3}
+ #omegaAssembly #oaDrawing{padding:9px 10px;background:#122531;border-radius:8px;display:grid;gap:5px;color:#c1d6e5}
+ #omegaAssembly #oaDrawing strong{font-size:12px;color:#eef6ff}
+ #omegaAssembly .oa-distance{color:#91dfc8}
+ #omegaAssembly .oa-check{color:#ffd090;line-height:1.45}
  #omegaAssembly #oaLine{color:#e3eef5;line-height:1.6;overflow-wrap:anywhere}
  #omegaAssembly #oaTotals{display:grid;grid-template-columns:1fr auto;gap:5px;padding:9px 0;border-top:1px solid #334756;border-bottom:1px solid #334756}
  #omegaAssembly #oaTotals b{text-align:right;color:#91dfc8}
@@ -219,6 +224,47 @@
   R.assemblyCamera(kind==='roof'?planCamera():{yaw:kind==='seat'?303:322,pitch:19,projection:'parallel',panX:0,panY:0,zoom:1});
   R.render();
  }
+ // Local station numbers differ from project-wide run numbers. Shared
+ // runs keep both station references; an unmeasured slope is labelled.
+ function renderDrawing(run){
+  const host=$('oaDrawing');
+  host.replaceChildren();host.hidden=!run?.drawingRefs?.length;
+  if(host.hidden)return;
+  const z=G.roofs.find(t=>t.id===run.zoneId),spans=z.purlinDrawing.spans;
+  const add=(tag,text,cls='')=>{
+   const el=document.createElement(tag);el.className=cls;el.textContent=text;host.append(el);return el;
+  };
+  const mm=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2})+' mm';
+  add('strong','Makas üzerinde aşık aksları');
+  for(const {band,index,side} of run.drawingRefs){
+   const s=spans[band],a=s.stationsMm,mirror=s.measured!=='both'&&s.measured!==side;
+   const span=(s.hi-s.lo)*5*Math.hypot(1,z.pitch/100);
+   const x=d=>13+210*d/span,y=d=>49-36*d/span;
+   add('div',(s.label||'Kesit '+(band+1))+' · '+(mirror?'Karşı eğimden simetri':'AutoCAD ölçüsü')+' · '+(index+1)+' / '+a.length);
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.setAttribute('viewBox','0 0 236 70');svg.setAttribute('role','img');
+   svg.setAttribute('aria-label','Saçaktan '+mm(a[index])+' uzaklıktaki aşık aksı');
+   const draw=(type,attr,label)=>{
+    const el=document.createElementNS(svg.namespaceURI,type);
+    for(const [k,v] of Object.entries(attr))el.setAttribute(k,v);
+    if(label)el.textContent=label;svg.append(el);
+   };
+   draw('path',{d:'M10 49 L223 13 L230 15',stroke:'#95aebf','stroke-width':3,fill:'none'});
+   for(const [i,d] of a.entries())if(i!==index)draw('circle',{cx:x(d),cy:y(d)-3,r:2.5,fill:'#bed2e1',stroke:'#1b3545'});
+   const u=x(a[index]),h=y(a[index])-3;
+   draw('circle',{cx:u,cy:h,r:5,fill:'#67d5ff',stroke:'#102732','stroke-width':1.4});
+   draw('path',{d:'M'+u+' '+(h+5)+'V55 H13',fill:'none',stroke:'#67d5ff','stroke-dasharray':'3 2'});
+   const style={fill:'#c9dae7','font-size':10};
+   draw('text',{...style,x:3,y:67},'Saçak');
+   draw('text',{...style,x:229,y:8,'text-anchor':'end'},'Mahya');
+   draw('text',{...style,x:119,y:67,'text-anchor':'middle',fill:'#91dfc8'},mm(a[index]));
+   host.append(svg);
+   add('div',index?'Önceki akstan '+mm(a[index]-a[index-1]):'İlk aks · saçaktan '+mm(a[0]),'oa-distance');
+  }
+  if(run.returnMm>0)add('div','Duvara dönüş '+mm(run.returnMm)+' net boya dahil. Aşık ucu ayrıca ölçülmemiş, montaj öncesi teyit edin.','oa-check');
+  if(run.continuous)add('small','Ortak aks · metrajda tek hat');
+ }
+
  function sync(mode,m,prefab){
   const eligible=mode==='3d'&&prefab&&G.roofs.length>0;
   wrap.hidden=!eligible;
@@ -235,6 +281,7 @@
    }
   }
   const r=layout.runs.find(t=>t.id===currentRun);
+  renderDrawing(r);
   $('oaRun').value=currentRun;$('oaRun').disabled=!r;
   $('omegaInspect').setAttribute('aria-pressed','true');$('omegaInspect').setAttribute('aria-expanded','true');
   $('omegaInspect').textContent='Yapı modeline dön';$('omegaBody').hidden=false;
@@ -263,7 +310,7 @@
   const missing=layout.pending.length+sums.invalid;
   $('oaTotals').hidden=false;
   $('oaTotals').innerHTML=[[(missing?'Kısmi · ':'')+sums.lines+' hat',fmt(sums.lengthMm/1000)+' m'],[sums.joints+' ek','+ '+fmt(sums.overlapMm/1000)+' m'],['Bindirmeli',fmt(sums.requiredMm/1000)+' m'],['Ayrı stok',fmt(sums.totalMm/1000)+' m'],['420 / 300 cm',sums.n4200+' / '+sums.n3000+' boy']].map(([k,v])=>'<span>'+k+'</span><b>'+v+'</b>').join('');
-  $('oaScope').textContent=(missing?'Kontrol bekleyen bölüm var. ':'')+(scene.missing?scene.missing+' hat görüntülenemedi. ':'')+(G.opt.purlinLap20?'20 cm yükleme hesabı açık. ':'20 cm deneme · Yükleme listesinde açılabilir. ')+'Artanlar başka hatlarda kullanılmadı.'+(seat&&$('oaFix').checked?' 5,5 × 25 mm vida temsili.':'');
+  $('oaScope').textContent=(layout.pending.find(p=>p.zoneId===r.zoneId)?.reason||'')+' '+(missing?'Kontrol bekleyen bölüm var. ':'')+(scene.missing?scene.missing+' hat görüntülenemedi. ':'')+(G.opt.purlinLap20?'20 cm yükleme hesabı açık. ':'20 cm deneme · Yükleme listesinde açılabilir. ')+'Artanlar başka hatlarda kullanılmadı.'+(seat&&$('oaFix').checked?' 5,5 × 25 mm vida temsili.':'');
  }
  $('omegaInspect').onclick=()=>show(active?'':'roof');
  for(const b of buttons)b.onclick=()=>show(b.dataset.oa);

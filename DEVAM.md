@@ -1,3 +1,16 @@
+## 5.9.275 · 20 Aralık 2026 · Aşık aksları ve montaj paftası
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-275.html) · [Teknik notlar](analizler/2026-12-20-asik-275.md) · [Geometri ve yükleme testi](tests/prefab-purlin-275.cjs)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-ASIK-275 | Tamamlandı | Makas paftasının ölçüleri proje bazında öncelikli. 3D’de seçili hat, ölçü kaynağı, simetri ve önceki aks aralığı gösteriliyor. Yerel kontrol kopyası ile pafta yeniden üretildi. |
+| DEV-ASIK-UC | Açık | Plan ölçüsünden gelen duvar dönüşü korunuyor. Kaynakta her aşık için ayrı kesim ucu bulunmadığından montaj teyidi gerekli. |
+| DEV-ASIK-STOK | Açık | Birleşimde fazla sıra doğrulanmadı. Eldeki stoklara göre esnek bindirme ve artan boyların ortak kullanımı ayrıca incelenecek. |
+| DEV-OSB-ORTAK-KESIM | Açık | Levhaların ortak kesimi bekliyor. Diğer açık işler önceki kayıtlarda. |
+
+Sipariş verileri ve kontrol paftası yalnızca yerel teslimde. Kaynak kod, teknik notlar ve sentetik testler ortak çalışma kapsamındadır.
+
 ## 5.9.274 · 20 Aralık 2026 · Omega aşık montajı ve bindirme denemesi
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-274.html) · [Teknik notlar](analizler/2026-12-20-asik-274.md) · [Kesim ve geometri testi](tests/prefab-purlin-274.cjs)
