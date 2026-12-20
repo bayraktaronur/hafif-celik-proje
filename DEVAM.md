@@ -1,3 +1,15 @@
+## 5.9.268 · 20 Aralık 2026 · Özel saçak omegası
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-268.html) · [Kesim kontrolü ve sıradaki fark](analizler/2026-12-20-omega-268.md) · [Test](tests/prefab-omega-268.cjs)
+
+| İş | Durum | Karar ve kontrol |
+| --- | --- | --- |
+| DEV-ZEY-OZEL-SACAK ve DEV-OMEGA268 | Uygulandı | 100 × 2800 mm özel omega seçimi, L çatı yön kontrolü ve ortak kesim. Zey A, C, D toplamı 1757 cm. 7. boydan 675 ve 385 mm kesiliyor. Excel D24–D29 eşleşti. Limit saçak omegası ve sacı 7 boy. |
+| DEV-ZEY-SAC-2800 | Sıradaki fark | D30 özel saçak sacı 7 × 2800 mm. Standart saçak sacı 300 mm bindirmeyle 8 boy veriyor. Özel sacın bindirme ve seçim kuralı açık. |
+| DEV-L-CATI-Z | Açık | Limit ve Zey’de yön düzeltmesi baş makas omegası ve geçici Z sayısını 2’den 6’ya çıkardı. Excel Z adedi 9. Z bağlantısı ayrıca ele alınacak. |
+
+DESKTOP-C19QNV8. Dört proje ve 256–268 testleri geçti. Yükleme listesinde 2800 mm özel omega seçilir. Önceki projeler 2500 mm standartla açılır. Önceki açık işler korunuyor. Proje, kaynak çizimler ve yükleme çıktısı yerel. Diğer bilgisayar doğrulanmadı.
+
 ## Zey · Saçak omegasının konumu · 20 Aralık 2026
 
 | İş | Durum | Karar ve kontrol |
