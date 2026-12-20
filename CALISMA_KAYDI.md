@@ -1,3 +1,11 @@
+## Zey · Saçak omegasının konumu · 20 Aralık 2026
+
+| İş | Durum | Karar ve kontrol |
+| --- | --- | --- |
+| DEV-ZEY-OZEL-SACAK | Hatlar doğrulandı, kesim açık | [Zey ölçü ve kesim kontrolü](analizler/2026-12-20-omega-267.md#zeyde-üç-saçak-hattı). Kullanıcı arka duvarın tek A hattı olduğunu ve A, C, D'nin saçak omegası aldığını onayladı. Kontrol kopyasında 1757 cm. 280 cm’lik boyları ortak kullanma ve etkin boy teyidi bekleniyor. |
+
+DESKTOP-C19QNV8 üzerinde yalnız kontrol yapıldı. [5.9.267](taslaklar/odak-atolyesi/prefabrik-267.html) 502 cm görüyor. L çatı yönü, özel profil seçimi ve D30 saçak sacı için ana program değişikliği açık. Diğer açık işler korunuyor. Çizim ve yükleme dosyaları yerel, diğer bilgisayar doğrulanmadı.
+
 ## 5.9.267 · 20 Aralık 2026 · İç duvar omegasında pano ölçüsü
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-267.html) · [Ölçüler, kontroller ve sonraki fark](analizler/2026-12-20-omega-267.md) · [Test](tests/prefab-omega-267.cjs)
