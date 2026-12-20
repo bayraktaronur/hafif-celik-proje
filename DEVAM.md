@@ -1,3 +1,16 @@
+## 5.9.270 · 20 Aralık 2026 · Boardex ve galvaniz Alın V
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-270.html) · [Ölçüler ve kesim kontrolü](analizler/2026-12-20-omega-270.md) · [Test](tests/prefab-omega-270.cjs)
+
+| İş | Durum | Karar ve kontrol |
+| --- | --- | --- |
+| DEV-OMEGA270 ve DEV-ZEY-BOARDEX | Uygulandı | Saçak ve alın metalinin üstüne isteğe bağlı Boardex. Galvaniz seçimi ve enler bağımsız. Zey D46–49 siparişten 7, 7, 9, 9. Yeni projede sipariş girilmeden adet atanmaz. |
+| DEV-ZEY-ALIN-V | Adet kuralı beklemede | Kullanıcı adet kuralının şimdilik değişmemesini istedi. Zey 600 × 2800 galvaniz tanımlandı. D31 ve D32 programda 8, Excel'de 9. |
+| DEV-ZEY-CUMBA | Açık | DWG cumba saçak kenarı 311 cm, model 251 cm. Aynı enli artıkları paylaşma olasılığı kontrol edildi. Sahada hangi ölçü ve eklerin kullanıldığı teyit edilmeli. |
+| DEV-L-CATI-Z | Açık | Limit ve Zey geçici Z hesabı 6, kaynak 9. Önceki açık işler korunuyor. |
+
+DESKTOP-C19QNV8. Dört proje ve 256–270 testleri geçti. Kaynaklar ve Zey kopyası yerel. Diğer bilgisayar doğrulanmadı.
+
 ## 5.9.269 · 20 Aralık 2026 · Özel saçak sacı
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-269.html) · [Kesim, kaynaklar ve sıradaki fark](analizler/2026-12-20-omega-269.md) · [Test](tests/prefab-omega-269.cjs)
