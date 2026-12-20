@@ -1,3 +1,28 @@
+## 5.9.274 · 20 Aralık 2026 · Omega aşık montajı ve bindirme denemesi
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-274.html) · [Teknik notlar](analizler/2026-12-20-asik-274.md) · [Kesim ve geometri testi](tests/prefab-purlin-274.cjs)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-ASIK-KESIT273 | Teyit edildi | İmalat için mavi 96 × 35 × 0,8 mm ürün seçildi. Makas paftasındaki blok temsilidir. |
+| DEV-ASIK-274 | Uygulandı | 3D → Model → Omega aşık üzerinden hat, montaj ve 20 cm ek incelenir. Yükleme listesinde proje bazında açılan deneme, stok ve artan boyları ayrı hesaplar. |
+| DEV-ASIK-STOK | Açık | Bindirme tek başına farkı açıklamıyor. Sonraki adım, hatların uçlarını ve stokların kesimden sonra başka hatlarda kullanımını kontrol etmek. Ek konumu ve bağlantı örnektir. |
+| DEV-OSB-ORTAK-KESIM | Açık | Levhada ortak kesim ve fire kararı bekleniyor. Diğer açık işler önceki kayıtlarda korunuyor. |
+
+Yerel Windows kontrolleri tamamlandı. Diğer bilgisayardaki çalışma kopyası doğrulanmadı. Müşteri dosyaları, karşılaştırma miktarları ve ekran görüntüleri yerelde kaldı.
+
+## 20 Aralık 2026 · Omega aşık montajı ve kesit kontrolü
+
+[Ürün kesitini makas çizimiyle karşılaştırma](analizler/2026-12-20-asik-kesit-273.md) · Plan Studio 5.9.273 değişmedi.
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-ASIK-KESIT273 | İncelendi | Montaj incelemelerinde ürünün kendi kesitini kullan. Ürün detayıyla makas çizimindeki omega bloğunun şekli ve ölçüleri farklı çıktı. Hangi kesitin üretildiği açık. |
+| DEV-ASIK-STOK | Açık | Her ek için 20 cm bindirme bir deneme. Sabit kural, asgari pay ve stok kesimi teyit edilmedi. |
+| DEV-OSB-ORTAK-KESIM | Açık | Ortak kesim ve fire kararı bekleniyor. |
+
+Yerel Windows denemesinde montaj, kesit, ek ve çatı konumu kontrol edildi. Diğer açık işler korunuyor. Müşteri çizimi, yükleme listesi ve etkileşimli görünüm paylaşılmadı.
+
 ## 5.9.273 · 20 Aralık 2026 · Metal kiremit ve OSB aşıkları
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-273.html) · [Ölçü ve sınırlar](analizler/2026-12-20-asik-273.md) · [Test](tests/prefab-purlin-273.cjs)
