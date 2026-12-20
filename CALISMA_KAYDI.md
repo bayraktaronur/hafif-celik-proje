@@ -1,3 +1,15 @@
+## 5.9.267 · 20 Aralık 2026 · İç duvar omegasında pano ölçüsü
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-267.html) · [Ölçüler, kontroller ve sonraki fark](analizler/2026-12-20-omega-267.md) · [Test](tests/prefab-omega-267.cjs)
+
+| İş | Durum | Karar ve kanıt |
+| --- | --- | --- |
+| DEV-ZEY-OMEGA100 ve DEV-OMEGA267 | Ana programa aktarıldı | Kullanıcı B seçeneğini onayladı. 100 mm iç duvar omegası yerleşen pano boyundan hesaplanıyor. Zey 1230 cm, 5 boy. D24–D28 eşleşti. Dört proje ve 256–267 testleri geçti. |
+| DEV-ZEY-OZEL-SACAK | Sıradaki kontrol | D29 özel 100 × 2800 mm 7 boy. Program 3 standart boy görüyor. L çatı yön kontrolü ve Boardex özel profil kararı açık. D30 saçak sacı ayrıca bağlı. |
+| DEV-OMEGA267-CAVUS | Açık | Çavuşoğulları 100 mm duvar omegası 20, özgün Excel 22. Sevk farkı devam ediyor. |
+
+DEV-OMEGA265-LIMIT, DEV-U264-ZEY, DEV-H262-DIGER, DEV-H263-CAVUS, DEV-OMEGA258-KONTROL, DEV-ISKELET3D ve önceki açık işler korunuyor. Program, test ve karar notları ortak sürüme dahil. Müşteri dosyaları, proje ve Excel çıktıları yerel. Diğer bilgisayar doğrulanmadı.
+
 ## 5.9.266 · 19 Aralık 2026 · 6175 mm net açıklık
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-266.html) · [Ölçü karşılaştırması ve sonraki fark](analizler/2026-12-19-omega-266.md) · [Denetim](tests/prefab-omega-266.cjs)

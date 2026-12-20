@@ -672,7 +672,32 @@ PlanLibraryCore.install(FurnitureCatalog);
   return end>=L-trimB-eps?spans[0].kind:'review';
  };
 }
- function topProfiles(nodes,segs,rooms,direction,beamEdge){
+ // Project the placed panels onto each interior segment in the run's
+ // coordinate system. A slot crossing a segment boundary contributes only
+ // its share to either side. Door and window panels carry a top profile too.
+ function interiorPanelLengths(runs){
+  const lengths=new Map();
+  for(const run of runs){
+   const slots=run.slots.slice().sort((a,b)=>a.a-b.a);
+   for(const {seg,off,L} of run.items){
+    if(seg.dis||seg.tip==='veranda'||seg.k!==10)continue;
+    let end=off,covered=0;
+    for(const p of slots){
+     if(p.a>=off+L)break;
+     const a=Math.max(end,p.a),b=Math.min(off+L,p.b);
+     if(b>a){covered+=b-a;end=b}
+    }
+    lengths.set(seg.id,covered);
+   }
+  }
+  return lengths;
+ }
+ function omegaStockTotal(parts){
+  const lengthCm=Math.round(parts.reduce((n,p)=>n+p.lengthCm,0)*1e6)/1e6;
+  return {lengthCm,count:Math.ceil(lengthCm/250)};
+ }
+ function topProfiles(nodes,segs,rooms,direction,beamEdge,runs=[]){
+  const panels=interiorPanelLengths(runs);
   const byId=new Map(nodes.map(n=>[n.id,n])),adj=id=>segs.filter(s=>s.n1===id||s.n2===id);
   const verandaEdges=new Set();for(const r of rooms.filter(r=>r.tip==='veranda')){const ids=r.nodeIds||[];for(let i=0;i<ids.length;i++){const a=byId.get(ids[i]),b=byId.get(ids[(i+1)%ids.length]);if(!a||!b)continue;
    const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(!L)continue;
@@ -689,7 +714,10 @@ PlanLibraryCore.install(FurnitureCatalog);
     else if((contact==='high'||contact==='inside')&&axis===trussAxis)name='Duvar omegası';
     else name='Omega — yön kontrolü';
    }
-   result.push({id:s.id,point,name,widthMm:veranda?100:s.k*10,lengthCm:veranda?netMm===null?null:netMm/10:L,netMm,veranda,axis,trussAxis,contact});
+   const fromPanels=!veranda&&!s.dis&&s.k===10;
+   const lengthCm=fromPanels?(panels.get(s.id)||null):veranda?(netMm===null?null:netMm/10):L;
+   result.push({id:s.id,point,name,widthMm:veranda?100:s.k*10,lengthCm,netMm,veranda,axis,trussAxis,contact,
+    ...(fromPanels?{axisLengthCm:L}:{})});
   }return result;
  }
 
@@ -751,9 +779,21 @@ PlanLibraryCore.install(FurnitureCatalog);
     'Boy '+bin.no+' · 3660 mm · '+bin.parts.map(({span:p})=>p.name+' ('+p.netMm+' → '+p.mm+' mm)').join(' + ')+' · artık '+bin.leftoverMm+' mm')).join(' | ');
   }
   for(const r of rows){if(!r.sources.length||!r.sources.every(s=>s.omegaRule))continue;
-   const lengthCm=r.sources.reduce((n,s)=>n+s.omegaRule.lengthCm,0),base=Math.ceil(Math.round(lengthCm*1000000)/1000000/250),a=c.adjustments.find(a=>a.key===r.key);
+   const parts=r.sources.map(s=>s.omegaRule),a=c.adjustments.find(a=>a.key===r.key);
+   const {lengthCm,count:base}=omegaStockTotal(parts);
+   const interior=parts.filter(p=>p.rule==='panel-omega100-v1');
    r.lengthCm=lengthCm;r.calculated=base;r.spare=0;r.qty=a?(r.stale?null:a.qty):base;
-   r.reason=a?.reason||`${r.name} hat toplamı ${Math.round(lengthCm*1000)/1000} cm / 250 cm, yukarı yuvarla: ${base} adet. Ürün ve kalınlık bazında; duvarlarda kapı/pencere dahil aks boyu, veranda kirişlerinde net boy. Standart 2500 mm; yedek kuralı verilmedi, yedek eklenmedi.`;
+   if(interior.length){
+    const panels=omegaStockTotal(interior).lengthCm;
+    const cm=n=>(Math.round(n*1000)/1000).toLocaleString('tr-TR',{useGrouping:false,maximumFractionDigits:3});
+    const extra=lengthCm-panels;
+    r.warning='100 mm iç duvar omegası kapı ve pencere üstleri dahil pano boylarına göre hesaplanır. Yedek eklenmez.';
+    r.reason=a?.reason||('İç pano toplamı '+cm(panels)+' cm'+(extra>1e-6?' + diğer duvar ve kiriş hatları '+cm(extra)+' cm = '+cm(lengthCm)+' cm':'')+'. 250 cm stoktan yukarı yuvarlayarak '+base+' boy.');
+    r.cutting=r.sources.map(s=>{
+     const p=s.omegaRule;
+     return s.id.slice(6)+' · '+(p.axisLengthCm!=null?'aks '+cm(p.axisLengthCm)+' → pano ':p.roofContact?'kiriş ':'dış duvar ')+cm(p.lengthCm)+' cm';
+    }).join(' | ');
+   }else r.reason=a?.reason||`${r.name} hat toplamı ${Math.round(lengthCm*1000)/1000} cm / 250 cm, yukarı yuvarla: ${base} adet. Ürün ve kalınlık bazında; duvarlarda kapı/pencere dahil aks boyu, veranda kirişlerinde net boy. Standart 2500 mm; yedek kuralı verilmedi, yedek eklenmedi.`;
    r.status=r.stale?'Çizim değişti':a?'Manuel doğrulandı':r.name==='Duvar omegası'?'Otomatik duvar omegası':'Otomatik omega';
   }
   for(const r of rows){if(!r.sources.length||!r.sources.every(s=>s.postRule))continue;const a=c.adjustments.find(a=>a.key===r.key);r.postLengthMm=!r.stale&&a?.postLengthMm!==undefined?a.postLengthMm:r.sources[0].postRule.lengthMm;r.size=`100 × 100 × ${r.postLengthMm} mm`;if(r.postLengthMm!==2500)r.referenceId='';}
@@ -853,7 +893,7 @@ PlanLibraryCore.install(FurnitureCatalog);
   const length=Math.round(height*1000)/100-60;
   return {rule:width===60?'u-height-minus60-spare-one-v2':'u-height-minus60-spare-ceil5-v1',widthMm:width,heightMm:length,size:`${width} × ${length} mm`,referenceId:width===60&&height===250?'tuna-29':''};
  }
- return {validate,build,csv,fingerprint,classifyH,cornerProduct,uProduct,packPanels,omegaCutPlan,omegaStockPlan,isOmegaStockCut,stockWidth,shipment,topProfiles,omegaBeamRule,purlinStock};
+ return {validate,build,csv,fingerprint,classifyH,cornerProduct,uProduct,packPanels,omegaCutPlan,omegaStockPlan,isOmegaStockCut,stockWidth,shipment,topProfiles,omegaStockTotal,omegaBeamRule,purlinStock};
 });
 
 // src/project.js
@@ -2231,6 +2271,14 @@ function alcipanHesap(){
   return R;
 }
 function levhaAdet(m2){return Math.ceil(m2*(1+ALCI.FIRE/100)/ALCI.LEVHA_M2-1e-9);}
+function omegaProfilesForPlan(runs){
+ const direction=(seg,a,b)=>{if(!G.roofs.length)return G.catiYon==='yatay'?'x':'y';
+  const axes=new Set();for(const t of [.01,.5,.99]){const p={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};const hits=G.roofs.filter(z=>RoofCore.contains(RoofCore.basePolygon(z),RoofCore.untransform(z,p)));if(!hits.length)return null;for(const z of hits){const angle=((z.angle%180)+180)%180;if(Math.abs(angle)<.001)axes.add('x');else if(Math.abs(angle-90)<.001)axes.add('y');else return null;}}return axes.size===1?[...axes][0]:null;};
+ const beamEdge=G.segs.some(s=>s.tip==='veranda')&&G.roofs.length
+  ?LoadingCore.omegaBeamRule(RoofCore,G.roofs,RoofStudio.model().edges):null;
+ // Use the exact same wall profiles for H selection and the shipping list.
+ return LoadingCore.topProfiles(G.nodes,G.segs,G.rooms,direction,beamEdge,runs);
+}
 function omega60StockForPlan(parts){
  // Only non-beam wall profiles qualify, independent of truss direction.
  const walls=G.segs.some(s=>s.k===6)?LoadingCore.topProfiles(G.nodes,G.segs,G.rooms,()=>null)
@@ -2290,6 +2338,11 @@ function metrajKalemleri(){
   });
   Object.keys(grp).sort().forEach(function(k){var p=k.split('|');ekle(p[0],p[1],p[2],'adet',grp[k]);});
   if(isPref()&&window.PrefabOmega60){
+    const wall100=omegaProfilesForPlan(M.A.runs).filter(t=>t.name==='Duvar omegası'&&t.widthMm===100);
+    if(wall100.length&&wall100.every(t=>t.lengthCm>0)){
+      const total=LoadingCore.omegaStockTotal(wall100);
+      ekle('Duvar montajı','Duvar omegası','100 × 2500 mm · '+total.lengthCm.toLocaleString('tr-TR',{useGrouping:false,maximumFractionDigits:3})+' cm toplam','adet',total.count);
+    }
     const spanReport=PrefabOmega60.build();
     const stock=omega60StockForPlan(spanReport.parts);
     const ready=G.opt.omega60Stock==='ready';
@@ -5959,7 +6012,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.266',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.267',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -7208,7 +7261,7 @@ window.Prefab={panelRef:ref,moveNeighbor,quick,resolve,linked,swap,swapLocal,spl
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.266';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.267';syncUI();draw();
 })();
 
 
@@ -11784,19 +11837,14 @@ LoadingReference.rows.push({id:"tuna-92",row:92,group:"Metal",name:"Yeşil alç�
  'use strict';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const dlg=document.createElement('dialog');dlg.id='loadingDialog';dlg.style.cssText='margin:auto;box-sizing:border-box;width:1200px;max-width:94vw;max-height:90vh;overflow:auto;background:#152131;color:#deebf5;border:1px solid #40576b;border-radius:12px;padding:24px';
- dlg.innerHTML='<h2>Malzeme yükleme listesi <small>· Taslak</small></h2><p>Çizim adedi parçaları, sevk miktarı stok panoları gösterir. Net kesimi bilinen dolu parçalar aynı kalınlık ve yükseklikteki1250mm stoklara sığdırılır. Kesim/artık ayrıntısı listede ve Excel’dedir. Testere payı henüz tanımlanmadı. Kulak makası sabitlemek için kullanılır. Saçak duvarında makasın oturduğu H kulaklı ve dübellidir. Dış duvarın döndüğü iç köşede iç duvar dış hattı devam ettiriyor ve makas diğer kol boyunca oturum yapmadan geçiyorsa üçlü H kulaksız ve dübelsizdir. Diğer dış H’ler dübellidir. Verandaya bakan dış duvarı orta makas dik kesiyorsa o akstaki üçlü H de kulaklıdır. Baş makas boyunca ara noktadaki üçlü H kulaksızdır. İç duvar H’leri makas konumundan bağımsız kulaksız ve dübelsizdir. H ve 10’luk/6’lık köşe direği adetleri otomatik hesaplanır. Köşe direği Excel ölçüsü 98×98 veya 58×58 ve bina yüksekliğidir. Çektirme U boyu bina yüksekliğinden 60 mm kısadır. 60 mm U için ölçü başına bir, 100 mm U için başlayan her beş adede bir yedek eklenir. Alt çerçevede kapı ve pencereler dahil duvar aksları aynı kalınlıkta toplanır. Her 250 cm bir boydur. Her kalınlığa bir yedek eklenir. Açık veranda kirişleri bu toplama girmez. Verandaya bakan duvarlarda duvar omegası kullanılır. Açık kirişlerde saçak ve alın kenarları çatıdan kontrol edilir. Baş makas Z ayrı satırda omega adedine geçici bağlıdır. Veranda kirişinde net boy+100mm kesim payı listelenir. Bu liste imalat veya sevkiyat onayı değildir.</p><p id="loadSummary"></p><p>Omega ve veranda profilleri hesaplanır; Tek dikdörtgen beşik trapez çatıda iki vida kalemi Tuna oranıyla geçici hesaplanır. Çatı kesimleri, makas yerleşimleri ve alt katman hesabı Çatı grubuna aktarılır. Düz mahya 2800 mm stok ve en az 200 mm bindirmeyle otomatik sayılır; yedek eklenmez. Diğer çatı kalemlerinde kesin sevk kuralları ayrıca doğrulanır. Tesisat, elektrik ve sarf kalemleri için gerekçeli manuel ek yapılabilir.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><label id="loadEaveControl">Saçak sacı <select id="loadEaveWidth"><option value="200">Eski makas · 200 × 2800 mm</option><option value="300">Yeni makas · 300 × 2800 mm</option></select></label><input id="loadSearch" placeholder="Malzeme / ölçü ara"><select id="loadGroup"><option value="">Tüm gruplar</option><option>Panel</option><option>Metal</option><option>Kaplama</option><option>Çatı</option><option>Kapı / PVC</option><option>Manuel</option></select><select id="loadStatus"><option value="">Tüm durumlar</option><option>Kural bekliyor</option><option>Çatı hesabı · sevk kuralı bekliyor</option><option>Otomatik düz mahya</option><option>Otomatik H adedi</option><option>Otomatik köşe direği</option><option>Otomatik U + yedek</option><option>Otomatik stok pano</option><option>Otomatik alt çerçeve</option><option>Otomatik duvar omegası</option><option>Otomatik 60 mm omega</option><option>Otomatik omega</option><option>Otomatik saçak sacı</option><option>Otomatik alın V</option><option>Otomatik aşık kapama U</option><option>Otomatik omega aşık</option><option>Geçici vida oranı</option><option>Otomatik alçıpan</option><option>Otomatik Z eşlemesi</option><option>Otomatik veranda kirişi</option><option>Otomatik veranda direği</option><option>Manuel doğrulandı</option><option>Çizim değişti</option><option>Otomatik doğrama</option><option>Manuel ek</option></select><button id="loadJoinery">Doğrama · İmalat ve fiyat</button><button id="loadRefresh">Yeniden hesapla</button><button id="loadAdd">Manuel malzeme ekle</button><button id="loadExcel">Excel indir (.xlsx)</button><label><input type="checkbox" id="loadHLabels"> Planda H etiketleri (K: kulaklı · KS: kulaksız · D: dübelli · DS: dübelsiz)</label><button id="loadCsv">Tüm taslağı indir (CSV)</button><button id="loadClose">Kapat</button></div><p id="loadAlert" role="status"></p><div style="overflow:auto;max-height:42vh"><table style="width:100%;border-collapse:collapse" id="loadTable"></table></div><section id="loadEditor"></section><details id="loadOrphans" hidden><summary>Çizimde karşılığı kalmayan düzeltmeler</summary><div id="loadOrphanRows"></div></details><details><summary>Tuna Excel ile karşılaştır · referans, güncel projenin hedef miktarı değildir</summary><p id="loadRefTitle"></p><table style="width:100%" id="loadRefTable"></table></details>';
+ dlg.innerHTML='<h2>Malzeme yükleme listesi <small>· Taslak</small></h2><p>Çizim adedi parçaları, sevk miktarı stok panoları gösterir. Net kesimi bilinen dolu parçalar aynı kalınlık ve yükseklikteki1250mm stoklara sığdırılır. Kesim/artık ayrıntısı listede ve Excel’dedir. Testere payı henüz tanımlanmadı. Kulak makası sabitlemek için kullanılır. Saçak duvarında makasın oturduğu H kulaklı ve dübellidir. Dış duvarın döndüğü iç köşede iç duvar dış hattı devam ettiriyor ve makas diğer kol boyunca oturum yapmadan geçiyorsa üçlü H kulaksız ve dübelsizdir. Diğer dış H’ler dübellidir. Verandaya bakan dış duvarı orta makas dik kesiyorsa o akstaki üçlü H de kulaklıdır. Baş makas boyunca ara noktadaki üçlü H kulaksızdır. İç duvar H’leri makas konumundan bağımsız kulaksız ve dübelsizdir. H ve 10’luk/6’lık köşe direği adetleri otomatik hesaplanır. Köşe direği Excel ölçüsü 98×98 veya 58×58 ve bina yüksekliğidir. Çektirme U boyu bina yüksekliğinden 60 mm kısadır. 60 mm U için ölçü başına bir, 100 mm U için başlayan her beş adede bir yedek eklenir. Alt çerçevede kapı ve pencereler dahil duvar aksları aynı kalınlıkta toplanır. Her 250 cm bir boydur. Her kalınlığa bir yedek eklenir. Açık veranda kirişleri bu toplama girmez. 100 mm iç duvar omegasında pano boyları kapı ve pencere üstleri dahil toplanır. Toplam her 250 cm için yukarı yuvarlanır. Verandaya bakan duvarlarda duvar omegası kullanılır. Açık kirişlerde saçak ve alın kenarları çatıdan kontrol edilir. Baş makas Z ayrı satırda omega adedine geçici bağlıdır. Veranda kirişinde net boy+100mm kesim payı listelenir. Bu liste imalat veya sevkiyat onayı değildir.</p><p id="loadSummary"></p><p>Omega ve veranda profilleri hesaplanır; Tek dikdörtgen beşik trapez çatıda iki vida kalemi Tuna oranıyla geçici hesaplanır. Çatı kesimleri, makas yerleşimleri ve alt katman hesabı Çatı grubuna aktarılır. Düz mahya 2800 mm stok ve en az 200 mm bindirmeyle otomatik sayılır; yedek eklenmez. Diğer çatı kalemlerinde kesin sevk kuralları ayrıca doğrulanır. Tesisat, elektrik ve sarf kalemleri için gerekçeli manuel ek yapılabilir.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><label id="loadEaveControl">Saçak sacı <select id="loadEaveWidth"><option value="200">Eski makas · 200 × 2800 mm</option><option value="300">Yeni makas · 300 × 2800 mm</option></select></label><input id="loadSearch" placeholder="Malzeme / ölçü ara"><select id="loadGroup"><option value="">Tüm gruplar</option><option>Panel</option><option>Metal</option><option>Kaplama</option><option>Çatı</option><option>Kapı / PVC</option><option>Manuel</option></select><select id="loadStatus"><option value="">Tüm durumlar</option><option>Kural bekliyor</option><option>Çatı hesabı · sevk kuralı bekliyor</option><option>Otomatik düz mahya</option><option>Otomatik H adedi</option><option>Otomatik köşe direği</option><option>Otomatik U + yedek</option><option>Otomatik stok pano</option><option>Otomatik alt çerçeve</option><option>Otomatik duvar omegası</option><option>Otomatik 60 mm omega</option><option>Otomatik omega</option><option>Otomatik saçak sacı</option><option>Otomatik alın V</option><option>Otomatik aşık kapama U</option><option>Otomatik omega aşık</option><option>Geçici vida oranı</option><option>Otomatik alçıpan</option><option>Otomatik Z eşlemesi</option><option>Otomatik veranda kirişi</option><option>Otomatik veranda direği</option><option>Manuel doğrulandı</option><option>Çizim değişti</option><option>Otomatik doğrama</option><option>Manuel ek</option></select><button id="loadJoinery">Doğrama · İmalat ve fiyat</button><button id="loadRefresh">Yeniden hesapla</button><button id="loadAdd">Manuel malzeme ekle</button><button id="loadExcel">Excel indir (.xlsx)</button><label><input type="checkbox" id="loadHLabels"> Planda H etiketleri (K: kulaklı · KS: kulaksız · D: dübelli · DS: dübelsiz)</label><button id="loadCsv">Tüm taslağı indir (CSV)</button><button id="loadClose">Kapat</button></div><p id="loadAlert" role="status"></p><div style="overflow:auto;max-height:42vh"><table style="width:100%;border-collapse:collapse" id="loadTable"></table></div><section id="loadEditor"></section><details id="loadOrphans" hidden><summary>Çizimde karşılığı kalmayan düzeltmeler</summary><div id="loadOrphanRows"></div></details><details><summary>Tuna Excel ile karşılaştır · referans, güncel projenin hedef miktarı değildir</summary><p id="loadRefTitle"></p><table style="width:100%" id="loadRefTable"></table></details>';
  document.body.append(dlg);const $=id=>document.getElementById(id);let current=[],selected=null;
  const style=document.createElement('style');style.textContent='#loadingDialog h2{font-size:23px;margin:0 0 14px}#loadingDialog h2 small{color:#e4bc75}#loadingDialog p{font-size:13px;line-height:1.6;margin:10px 0 16px}#loadingDialog details{margin-top:20px}#loadingDialog summary{cursor:pointer;padding:10px 0;color:#7dd9c1}#loadingDialog th{position:sticky;top:0;background:#1c3043}#loadSummary{color:#7dd9c1;font-weight:600}#loadAlert{color:#e4bc75}#loadingDialog::backdrop{background:#0008}#loadingDialog th,#loadingDialog td{padding:9px;border-bottom:1px solid #304357;text-align:left;font-size:13px}#loadingDialog input,#loadingDialog select,#loadingDialog textarea,#loadingDialog button{background:#0e1927;color:#deebf5;border:1px solid #496178;border-radius:5px;padding:8px}#loadingDialog button{cursor:pointer}#loadEditor{margin-top:18px}#loadEditor form{display:flex;gap:12px;flex-wrap:wrap;align-items:end}#loadEditor label{display:flex;flex-direction:column;gap:5px}#loadEditor textarea{width:300px}';document.head.append(style);
  const button=document.createElement('button');button.id='loadingOpen';button.className='tb';button.textContent='Yükleme listesi';button.onclick=open;document.querySelector('.header-actions').append(button);
  function items(skipSpans=false){
   const out=[],height=+$('katYuk').value,source=(id,segIds,point,extra={})=>({id,segIds,point,...extra});
   if(isPref()){const A=pfAnaliz(),M=makasAnaliz(),components=_bilesenler();for(const r of A.runs)for(const p of r.slots){const stockWidth=LoadingCore.stockWidth(p.w,Modular.cutMm(p.w)),cut=stockWidth?.cutMm??null,name=p.acik==='kapi'?'Kapılı panel':p.acik==='pencere'?'Pencereli panel':p.tip==='ozel'?'Özel dolu panel':p.tip==='yarim'?'Yarım dolu panel':'Dolu panel';out.push({group:'Panel',name,size:`${p.k*10} × ${cut??'?'} × ${height*10} mm · yerleşim ${fmtCm(p.w)} cm`+(p.el?` · açıklık ${p.el.en}/${p.el.yuk}`:''),warning:cut==null?'Net kesim katalogda tanımsız.':'Yerleştirilen parça sayısıdır. Stok pano ve kesim planı doğrulanmalı.',source:source('panel:'+r.owner.id+':'+p.a+':'+p.b,r.items.filter(it=>it.off<p.b&&it.off+it.L>p.a).map(it=>it.seg.id),{x:r.ax+r.ux*(p.a+p.b)/2,y:r.ay+r.uy*(p.a+p.b)/2},{a:p.a,b:p.b,ux:r.ux,uy:r.uy,panelLabel:p.no||'',cutBasis:stockWidth?.basis||null,stockRule:!p.acik&&cut!=null&&cut>0&&cut<=1250?{rule:'solid-stock1250-ffd-v1',cutMm:cut,thicknessMm:p.k*10,heightMm:height*10}:null,referenceId:!p.acik&&cut!=null&&cut>0&&cut<=1250&&height===250?(p.k===10?'tuna-9':p.k===6?'tuna-10':''):'',opening:p.el?{id:p.el.id,en:p.el.en,yuk:p.el.yuk,t:p.el.t}:null})});}
-   const direction=(seg,a,b)=>{if(!G.roofs.length)return G.catiYon==='yatay'?'x':'y';
-    const axes=new Set();for(const t of [.01,.5,.99]){const p={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};const hits=G.roofs.filter(z=>RoofCore.contains(RoofCore.basePolygon(z),RoofCore.untransform(z,p)));if(!hits.length)return null;for(const z of hits){const angle=((z.angle%180)+180)%180;if(Math.abs(angle)<.001)axes.add('x');else if(Math.abs(angle-90)<.001)axes.add('y');else return null;}}return axes.size===1?[...axes][0]:null;};
-   const beamEdge=G.segs.some(s=>s.tip==='veranda')&&G.roofs.length
-    ?LoadingCore.omegaBeamRule(RoofCore,G.roofs,RoofStudio.model().edges):null;
-   // Use the exact same wall profiles for H selection and the shipping list.
-   const profiles=LoadingCore.topProfiles(G.nodes,G.segs,G.rooms,direction,beamEdge);
+   const profiles=omegaProfilesForPlan(A.runs);
    const wallTops=new Map(profiles.filter(t=>!t.veranda).map(t=>[t.id,t]));
    for(const b of A.bag){const uRule=b.tip==='U'?LoadingCore.uProduct(b.k,height):null;const cornerRule=b.tip==='kose'?LoadingCore.cornerProduct(b.k,height):null;const n=b.nid?getNode(b.nid):{x:b.run.ax+b.run.ux*b.pos,y:b.run.ay+b.run.uy*b.pos},segs=b.nid?G.segs.filter(s=>s.n1===b.nid||s.n2===b.nid).map(s=>s.id):b.run.items.map(it=>it.seg.id);const point={x:n.x,y:n.y},localSegs=segs.map(getSeg).filter(s=>{if(!s||s.tip==='veranda')return false;const a=getNode(s.n1),b=getNode(s.n2);return point.x>=Math.min(a.x,b.x)-.6&&point.x<=Math.max(a.x,b.x)+.6&&point.y>=Math.min(a.y,b.y)-.6&&point.y<=Math.max(a.y,b.y)+.6;}),exterior=localSegs.some(s=>s.dis);
     const outerTops=localSegs.filter(s=>s.dis).map(s=>wallTops.get(s.id)).filter(Boolean);
@@ -11814,7 +11862,7 @@ LoadingReference.rows.push({id:"tuna-92",row:92,group:"Metal",name:"Yeşil alç�
    }
    for(const t of profiles){
     const valid=t.lengthCm>0&&t.widthMm>0&&t.name!=='Omega — yön kontrolü',warning=valid?'Standart 2500 mm; toplam boy /250 cm yukarı yuvarlanır. Yedek eklenmez. Verandaya bakan duvarlar duvar omegası alır. Kirişte saçak kenarına saçak omegası, alın kenarına baş makas omegası takılır.':'Çatı kenarı, hat yönü veya net boy belirsiz. Otomatik sevk adedi verilmez.';
-    out.push({group:'Metal',name:t.name,size:t.widthMm+' × 2500 mm',warning,source:source('omega:'+t.id,[t.id],t.point,{omegaRule:valid?{rule:'top-omega250-v2',lengthCm:t.lengthCm,widthMm:t.widthMm,kind:t.name,trussAxis:t.trussAxis,...(t.veranda?{roofContact:t.contact}:{})}:null,referenceId:t.name==='Saçak omegası'&&t.widthMm===100?'tuna-34':''})});
+    out.push({group:'Metal',name:t.name,size:t.widthMm+' × 2500 mm',warning,source:source('omega:'+t.id,[t.id],t.point,{omegaRule:valid?{...(t.axisLengthCm!=null?{rule:'panel-omega100-v1',axisLengthCm:t.axisLengthCm}:{rule:'top-omega250-v2'}),lengthCm:t.lengthCm,widthMm:t.widthMm,kind:t.name,trussAxis:t.trussAxis,...(t.veranda?{roofContact:t.contact}:{})}:null,referenceId:t.name==='Saçak omegası'&&t.widthMm===100?'tuna-34':''})});
     if(t.veranda)out.push({group:'Metal',name:'Veranda kirişi',size:t.netMm!==null?'100 × 100 × '+(t.netMm+100)+' mm':'100 × 100 mm · net boy kontrolü',warning:t.netMm!==null?'Net boy uçtaki duvar/direk yüzlerinden hesaplanır. Sevk boyuna yalnız bir kez 100 mm kesim payı eklenir.':'Eğik veya geçersiz net boy; elle kontrol gerekli.',source:source('beam:'+t.id,[t.id],t.point,{beamRule:t.netMm!==null?{rule:'beam-net-plus100-v1',netMm:t.netMm}:null})});
    }
    if(G.roofs.length){const edges=RoofStudio.vergeEdges(RoofStudio.model());for(const e of edges)out.push({group:'Metal',name:'Alın V',size:(G.roofs.find(z=>z.id===e.zoneId)?.vergeWidth??220)+' × 2800 mm',warning:'0,50 mm sac. Çatının alın kenarları ve kot farkı üst kenarları toplamı/2500mm etkin boy yukarı yuvarlanır. 2800mm stok,300mm bindirme; yedek eklenmez.',source:source('verge:'+e.zoneId+':'+JSON.stringify([e.p,e.q]),[],{x:(e.p.x+e.q.x)/2,y:(e.p.y+e.q.y)/2},{vergeRule:{rule:'verge2500-overlap300-v3',lengthMm:e.length*1000,zoneId:e.zoneId,p:e.p,q:e.q},referenceId:'tuna-36'})});}
