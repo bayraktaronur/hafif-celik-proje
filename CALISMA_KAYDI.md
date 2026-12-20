@@ -1,3 +1,15 @@
+## 5.9.277 · 20 Aralık 2026 · Metal kiremit ve bindirme
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-277.html) · [Teknik notlar](analizler/2026-12-20-tile-277.md) · [Kesim testi](tests/prefab-tile-277.cjs)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-KIREMIT-PARCA | Tamamlandı | Onaylanan iki sıra için stok boyları ile net eğim arasındaki fark bindirme sayılıyor. Kaplama yerleşimi ve kesim listesinde aynı stok numaraları kullanılıyor. Yükleme boylara göre toplanıyor. SketchUp yerleşimi ve Excel stok adetleri yerel çalışma kopyasında karşılaştırıldı. |
+| DEV-OSB-MAHYA | Açık | OSB mahyasının iki uçtaki payları, cumbadaki bitişi ve adet kuralı netleşecek. Düz mahya ile özel mahya ayrı tutuluyor. |
+| DEV-ASIK-UC ve DEV-ASIK-STOK | Bekliyor | Aşık hesabı kullanıcının bıraktığı haliyle korundu. Önceki diğer açık işler devam ediyor. |
+
+İş bilgisayarında kaynak ve teknik kayıt güncellendi. Özel proje, sipariş ve karşılaştırma dosyaları iş bilgisayarında tutuluyor. Ev bilgisayarındaki kurulum doğrulanmadı.
+
 ## 5.9.276 · 20 Aralık 2026 · OSB yerleşimi ve ortak kesim
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-276.html) · [Teknik notlar](analizler/2026-12-20-osb-276.md) · [Kesim testi](tests/prefab-osb-276.cjs)

@@ -40,6 +40,11 @@
   const source=(id,extra)=>({id,segIds:[],point:null,...extra});
   for(const c of data.model.cutList||[]){
    const material=data.model.materials.find(m=>m.id===c.material),zone=zones.get(c.zoneId);
+   if(c.tile?.rule==='metal-course-v1'){
+    add('Metal kiremit', (zone?.name||c.name)+' · '+number(c.width*10)+' × '+number(c.length*10)+' mm','adet',1,
+     source('roof-cut:'+c.zoneId+':'+c.face+':'+c.strip+':'+c.part,{roofTransfer:'tile',cut:c}),'Metal kiremit stok kesimi');
+    continue;
+   }
    add((material?.name||c.material)+' — kesim taslağı',`${zone?.name||c.name} · ${number(c.width*10)} × ${number(c.length*10)} mm`,'adet',c.quantity??1,
     source('roof-cut:'+c.zoneId+':'+c.face+':'+c.strip+':'+c.part,{roofTransfer:'cut',cut:c}),
     'Mevcut çatı kesim listesinden aynen aktarıldı. Kesim parçası sipariş/stok levhası değildir. Stok boyuna dönüşüm ve imalat kontrolü bekliyor; sevk adedi otomatik verilmedi.');
@@ -80,6 +85,17 @@
   const extra=[...groups.values()].map(r=>{
    r.calculated=number(r.calculated);r.basis=core.fingerprint(JSON.stringify(r.sources));
    const a=cfg.adjustments.find(a=>a.key===r.key);r.stale=!!a&&a.basis!==r.basis;
+   if(r.sources.every(s=>s.roofTransfer==='tile')){
+    const parts=r.sources.flatMap(s=>s.cut.tile.parts),notes=[];
+    for(const p of parts){
+     if(p.lapMm)notes.push('Mahya yanında '+p.lapMm+' mm bindirme');
+     if(p.trimMm)notes.push('Kısa eğimde '+p.trimMm+' mm boy kesimi');
+     if(p.offset)notes.push('Artandan '+number(p.width*10)+' mm eninde şerit');
+    }
+    const info=r.calculated+' stok levha · '+parts.length+' parça. '+[...new Set(notes)].join(' · ');
+    return {...r,qty:a?(r.stale?null:a.qty):r.calculated,spare:0,referenceId:a?.referenceId||'',
+     status:r.stale?'Çizim değişti':a?'Manuel doğrulandı':'Metal kiremit stok kesimi',warning:info,reason:a?.reason||info};
+   }
    if(r.sources.every(s=>s.roofTransfer==='osb')){
     const spare=r.sources.reduce((n,s)=>n+s.layer.spare,0);
     return {...r,calculated:r.calculated-spare,spare,qty:a?(r.stale?null:a.qty):r.calculated,referenceId:a?.referenceId||'',
