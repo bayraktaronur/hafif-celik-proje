@@ -1,3 +1,17 @@
+## 5.9.271 · 20 Aralık 2026 · Cumba saçağı
+
+[Başlat](taslaklar/odak-atolyesi/prefabrik-271.html) · [Ölçü, sipariş ve kaynaklar](analizler/2026-12-20-omega-271.md) · [Test](tests/prefab-omega-271.cjs)
+
+| İş | Durum | Karar ve kontrol |
+| --- | --- | --- |
+| DEV-ZEY-CUMBA ve DEV-OMEGA271 | Uygulandı | Alt saçak A noktasındaki duvar yüzüne kadar devam eder. İlgili taşma iç köşede bir kez eklenir. Zey 311 cm ve toplam 2077 cm AutoCAD ile eşleşti. |
+| DEV-ZEY-BOARDEX | Kesim teyidi açık | Saçak ön ve alt şeritleri 20770 mm. Sipariş 7'şer boy. Her en için 1170 mm ek parça kaynağı teyit bekliyor. |
+| DEV-ZEY-ALT-CERCEVE | Kontrol edildi | Excel 18, program 18 ve bir yedek. Diğer üç siparişte de yedeksiz adetler eşleşiyor. |
+| DEV-KOSEBENT-30 | Sıradaki fark | Zey D34 30 × 30 × 2500 mm 4 adet. Yükleme listesinde hesap yok. Uygulama yeri ve adet kuralı gerekli. Limit'te ayrıca 50 × 50 var. |
+| DEV-ZEY-ALIN-V ve DEV-L-CATI-Z | Açık | Alın V ile kapama U adedi kullanıcı isteğiyle korundu. Baş makas Z eşlemesi ve önceki açık işler sürüyor. |
+
+DESKTOP-C19QNV8. Dört proje, 256–271 kontrolleri ve kademeli çatı testi geçti. SP263-Proje-271.json ve SP263-Yukleme-271.xlsx yerel. Diğer bilgisayar doğrulanmadı.
+
 ## 5.9.270 · 20 Aralık 2026 · Boardex ve galvaniz Alın V
 
 [Başlat](taslaklar/odak-atolyesi/prefabrik-270.html) · [Ölçüler ve kesim kontrolü](analizler/2026-12-20-omega-270.md) · [Test](tests/prefab-omega-270.cjs)

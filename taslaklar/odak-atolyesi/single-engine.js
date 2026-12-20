@@ -297,6 +297,43 @@ function draftStorageKey(key) { return draftSystem ? key + '.' + draftSystem : k
       edges.push({p:p3,q:q3,...(stepBase?{stepBase}:{}),type,zoneId:measure.zoneId,group:measure.group,length:Math.hypot(q.x-p.x,q.y-p.y,q3.z-p3.z)/100});
     }return edges;
   }
+  // The low fascia continues under a stepped gable to the wall face.
+  // Extend only the buried end. The free end already includes its own overhang.
+  function finishSteppedEaves(edges,zones){
+    const steps=new Map(),tol=.001;
+    for(const e of edges)if(e.stepBase){
+      if(!steps.has(e.zoneId))steps.set(e.zoneId,[]);
+      [e.p,e.q].forEach((p,i)=>{
+        if(p.z>e.stepBase[i]+tol)steps.get(e.zoneId).push({...p,z:e.stepBase[i]});
+      });
+    }
+    for(const z of zones){
+      const lower=steps.get(z.id);
+      if(!lower?.length||!z.outline)continue;
+      const poly=footprint(z),n=poly.length,returns=[];
+      poly.forEach((corner,i)=>{
+        if(cross(poly[(i+n-1)%n],corner,poly[(i+1)%n])>=0)return;
+        const p=transform(z,corner),dx=z.outline[i].x-corner.x;
+        if(Math.abs(dx)<tol)return;
+        const low=lower.find(t=>Math.hypot(p.x-t.x,p.y-t.y)<tol);
+        if(low)returns.push({corner,dx,level:low.z});
+      });
+      for(const e of edges){
+        if(e.zoneId!==z.id||e.type!=='eave')continue;
+        const p=untransform(z,e.p),q=untransform(z,e.q);
+        if(Math.abs(p.y-q.y)>tol)continue;
+        for(const [key,a,b] of [['p',p,q],['q',q,p]]){
+          const hit=returns.find(({corner,dx,level})=>Math.hypot(corner.x-a.x,corner.y-a.y,e[key].z-level)<tol&&dx*(b.x-a.x)<0);
+          if(!hit)continue;
+          // Keep a point on the exposed slope for the gutter's face lookup.
+          e.exposedMid??={x:(e.p.x+e.q.x)/2,y:(e.p.y+e.q.y)/2};
+          e[key]={...transform(z,{x:hit.corner.x+hit.dx,y:a.y}),z:e[key].z};
+          e.returnCm=(e.returnCm||0)+Math.abs(hit.dx);
+          e.length=Math.hypot(e.q.x-e.p.x,e.q.y-e.p.y,e.q.z-e.p.z)/100;
+        }
+      }
+    }
+  }
   function cuts(fs,zones,materials){
     const grouped=new Map();fs.forEach(f=>{if(!grouped.has(f.key))grouped.set(f.key,[]);grouped.get(f.key).push(f);});const rows=[];
     for(const patches of grouped.values()){
@@ -422,6 +459,7 @@ function draftStorageKey(key) { return draftSystem ? key + '.' + draftSystem : k
     validate(zones,custom);const materials=[...clone(MATERIALS),...clone(custom)],structureFaces=faces(zones),
       parapetLayout=zones.some(z=>z.parapet)?ParapetOptions.shellLayout(zones,{footprint,transform}):null,
       fs=parapetLayout?ParapetOptions.coverFaces(structureFaces,parapetLayout,subtract):structureFaces,edges=topology(fs),cutList=cuts(fs,zones,materials),warnings=[];
+    finishSteppedEaves(edges,zones);
     const byZone=zones.map(z=>{const visible=fs.filter(f=>f.zoneId===z.id),net=visible.reduce((s,f)=>s+area(f.poly)*Math.sqrt(1+f.a*f.a+f.b*f.b)/10000,0),plan=visible.reduce((s,f)=>s+area(f.poly)/10000,0),m=materials.find(m=>m.id===z.material);
       if(!visible.length)warnings.push(z.name+': aynı gruptaki diğer çatının altında kaldı.');
       if(m.minPitch&&visible.some(f=>Math.hypot(f.a,f.b)*100<m.minPitch-EPS))warnings.push(z.name+': seçili shingle ürününde üretici en az %'+m.minPitch+' eğim öneriyor.');
@@ -885,6 +923,7 @@ PlanLibraryCore.install(FurnitureCatalog);
     if(!Number.isFinite(width)||width<=0)throw Error('Boardex şerit eni girilmeli.');
     const name='Boardex · '+title+(face==='front'?' alnı':' altı');
     const rule={side,face,width,stockMm:2800,zoneId:e.zoneId,type:e.type,p:e.p,q:e.q,lengthMm:e.length*1000};
+    if(e.returnCm)rule.returnMm=e.returnCm*10;
     out.push({group:'Kaplama',name,size:width+' × 2800 mm',warning:'Ön ve alt şeritler ayrı sevk edilir. Adedi sipariş listesinden girin.',
      source:{id:'boardex:'+side+':'+face+':'+e.zoneId+':'+JSON.stringify([e.p,e.q]),segIds:[],point:{x:(e.p.x+e.q.x)/2,y:(e.p.y+e.q.y)/2},boardexRule:rule}});
    }
@@ -898,6 +937,9 @@ PlanLibraryCore.install(FurnitureCatalog);
   r.status=r.stale?'Çizim değişti':a?'Sipariş adedi':'Sipariş adedi bekliyor';
   r.reason=r.stale?'Kenarlar değişti. Sipariş adedini yeniden kontrol edin.':a?.reason||r.warning;
   r.cutting='Model kenarı '+r.boardexMm+' mm'+(r.qty==null?'':' · sipariş '+r.qty+' × 2800 mm')+' · kesim planı ayrıca kontrol edilir.';
+   for(const {boardexRule:t} of r.sources)if(t.returnMm){
+    r.cutting+=' Cumba saçağı '+Math.round((t.lengthMm-t.returnMm)*1000)/1000+' + '+Math.round(t.returnMm*1000)/1000+' mm (duvar yüzüne kadar) = '+Math.round(t.lengthMm*1000)/1000+' mm.';
+   }
   if(r.qty!=null&&r.qty*2800<r.boardexMm){
    r.cutting+=' Tek başına '+Math.round((r.boardexMm-2800*r.qty)*1000)/1000+' mm eksik. Ortak kesimi kontrol edin.';
   }
@@ -6238,7 +6280,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.270',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.271',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -7487,7 +7529,7 @@ window.Prefab={panelRef:ref,moveNeighbor,quick,resolve,linked,swap,swapLocal,spl
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.270';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.271';syncUI();draw();
 })();
 
 
@@ -10450,6 +10492,9 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
     m.totals.forEach(t=>html+=`<tr><td>${escape(t.name)}</td><td>${number(t.area)}</td><td>${t.unit==='sheet'?t.pieces+' levha':t.unit==='package'?t.packages+' paket ('+number(t.coverage)+' m²/paket)':'m²'}</td><td>${number(t.unit==='sheet'?t.blankArea:t.unit==='package'?t.packages*t.coverage:t.purchaseArea)} m²</td></tr>`);
     html+='</tbody></table>'+layerReport(m)+'<h3>Birleşimler ve kenarlar</h3><table><tr><th>Tür</th><th>Gerçek 3B uzunluk</th></tr>';
     Object.entries(m.lengths).forEach(([k,v])=>html+=`<tr><td>${EDGE[k]}</td><td>${number(v)} m</td></tr>`);html+='</table>';
+    for(const e of m.edges)if(e.returnCm){
+      html+='<p>Cumba saçağı · '+number(e.length*100-e.returnCm)+' + '+number(e.returnCm)+' cm (duvar yüzüne kadar) = <b>'+number(e.length*100)+' cm</b>. Saçak toplamına dahildir.</p>';
+    }
     html+='<h3>Yağmur deresi ve inişler</h3><table><tr><th>Parça</th><th>Ölçü / yerleşim</th><th>Miktar</th></tr>'+RainDrainage.billRows(m,G.roofs,C,G.rainDrainage).map(r=>'<tr><td>'+escape(r.kalem)+'</td><td>'+escape(r.olcu)+'</td><td>'+number(r.miktar)+' '+r.birim+'</td></tr>').join('')+'</table>';
     const finishes=ParapetOptions.schedule(G.roofs,C);
     if(finishes.length)html+='<h3>Parapet imalatı</h3><table><tr><th>Malzeme</th><th>Bölüm ve kenar</th><th>Net alan</th></tr>'+finishes.map(r=>'<tr><td>'+escape(r.kalem)+'</td><td>'+escape(r.olcu)+'</td><td>'+number(r.miktar,2)+' m²</td></tr>').join('')+'</table>';
