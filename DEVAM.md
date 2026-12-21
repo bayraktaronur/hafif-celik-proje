@@ -1,3 +1,14 @@
+## 22 Aralık 2026 · Pano eki ve makas karşılaştırması
+
+[Kontrol yöntemi](analizler/2026-12-22-pano-ek-kontrolu-285.md) · Plan Studio 5.9.285 değişmedi.
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-PANO-EK-TEST | Tamamlandı | İki ek çizimde otomatik ve çizime bağlı dizilim ayrı sınandı. Çizim ekleriyle üçlü H ve U konumları örtüştü. |
+| DEV-U-DORT-YOL | Açık | Dış duvar U kullanım yerini ve sevk farkını teyit et. |
+| DEV-CUMBA-OZEL-H | Açık | Açılı cumba uçlarında standart ve özel profillerin ayrımını teyit et. |
+| DEV-CAPRAZ-KONTROL | Sürekli | Makas ve pano değişikliklerini önceki projelerde konum bazında karşılaştır. |
+
 ## 5.9.285 · 22 Aralık 2026 · H yedeklerini projede ayrı gösterme
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-285.html) · [H yedeği kararı](analizler/2026-12-22-h-yedek-285.md) · [Test](tests/prefab-h-spare-285.cjs)

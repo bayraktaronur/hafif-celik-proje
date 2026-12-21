@@ -1,3 +1,9 @@
+## 22 Aralık 2026 · Pano eki ve makas karşılaştırması
+
+[Kontrol yöntemi](analizler/2026-12-22-pano-ek-kontrolu-285.md) · Plan Studio 5.9.285 değişmedi.
+
+DEV-PANO-EK-TEST tamamlandı. Pano başlangıcı ile makas yerleşiminin etkileri ayrı denendi. Sabit yedek eklenmedi. Sırada dış duvar U ve özel cumba H kontrolü var. Çizimler ve müşteri raporu yerel kaldı. Diğer bilgisayar doğrulanmadı.
+
 ## 5.9.285 · 22 Aralık 2026 · H yedeklerini projede ayrı gösterme
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-285.html) · [H yedeği kararı](analizler/2026-12-22-h-yedek-285.md) · [Test](tests/prefab-h-spare-285.cjs)
