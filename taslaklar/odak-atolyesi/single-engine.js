@@ -1671,6 +1671,7 @@ PlanLibraryCore.install(FurnitureCatalog);
  }
  function csv(rows,meta={}){const cell=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';return '\ufeff'+[['TASLAK YÜKLEME LİSTESİ — imalat/sevkiyat onayı değildir'],['Proje',meta.project||'','Sürüm',meta.version||'','Tarih',meta.date||''],['Kapsam','Panel, bağlantı ve açıklık sayımları; desteklenen çatı kalemleri ve geçici vida oranları dahildir; diğer sarf kalemleri manuel.'],['Çizimde karşılığı kalmayan düzeltme',meta.orphan||0],['Grup','Malzeme','Ölçü','Birim','Çizim adedi','Toplam sevk (yedek dahil)' ,'Durum','Gerekçe','Excel referans satırı','Kaynak kimlikler','Yedek','Kesim dağılımı (mm)','Artık toplamı (mm)','Adet','Yedek açıklaması','Net boy (mm)','Kesim payı (mm)','Sevk boyu (mm)','Aşık sıra / kombinasyon / bindirme'],...rows.map(r=>[r.group,r.name,r.size,r.unit,r.calculated,r.qty,r.status,r.reason,r.referenceId,(r.sources||[]).map(s=>s.id).join(', '),shipment(r).spare,r.cutting||'',r.leftoverMm??'',shipment(r).base,shipment(r).label,r.netMm??'',r.cutAllowanceMm??'',r.shipLengthMm??'',r.purlinPlan||''])].map(r=>r.map(cell).join(';')).join('\r\n');}
  function classifyH(point,trusses,exterior,eaveAxes=[],joint={}){
+  if(joint.tip==='X'&&joint.returnCross===true)return {rule:'h4-return-100-v1',ear:false,dowel:false,label:'Kulaksız',matches:[]};
   // Current manufacturing rule: every interior H is earless and without dowels.
   // Keep this separate from exterior support detection for a future explicit revision.
   if(!exterior)return {rule:'h-interior-earless-no-dowel-v2',ear:false,dowel:false,label:'Kulaksız · dübelsiz',matches:[]};
@@ -2257,6 +2258,44 @@ function pfAnaliz(){
     if(Math.abs(exterior[0].ux*exterior[1].ux+exterior[0].uy*exterior[1].uy)>.99)return null;
     return {exterior:exterior,interior:o.ends.filter(function(r){return exterior.indexOf(r)<0;})};
   }
+  // At a re-entrant 100 mm corner the two inside continuations make one
+  // four-way H. Runs remain separate to preserve panel order and openings.
+  function returnCross(o,nid,post){
+    if(!post||o.ends.length!==4||post.interior.length!==2)return null;
+    function arm(r){var sign=r.nodes[0].nid===nid?1:-1;return {x:sign*r.ux,y:sign*r.uy};}
+    function dot(a,b){return a.x*b.x+a.y*b.y;}
+    var outside=post.exterior.map(arm),inside=post.interior.map(arm);
+    if(!o.ends.every(function(r){return kUc(r,nid)===10;}))return null;
+    if(Math.abs(dot(outside[0],outside[1]))>.001)return null;
+    if(!outside.every(function(a){return inside.some(function(b){return dot(a,b)<-.999999;});}))return null;
+    // The pair running along the truss meets at the axis. Both perpendicular
+    // arms end at its faces. Reversing segment or drawing order has no effect.
+    var main=post.exterior.find(function(r){return Math.abs(catiYatay()?r.uy:r.ux)>.999;});
+    if(!main)return null;
+    return {main:main,along:function(r){return Math.abs(r.ux*main.ux+r.uy*main.uy)>.999;}};
+  }
+  // Keep the old layout's interior seams when an existing job used corner
+  // allowances. Only rebase a layout that exactly filled the old span.
+  function crossLayout(r){
+    if(!r.crossEnds)return;
+    var oldStart=r.s0,oldEnd=r.s1;
+    for(var end of r.crossEnds){
+      if(end.key==='s0')oldStart=end.old;else oldEnd=end.old;
+      r[end.key]=end.offset;r[end.face]=0;
+    }
+    var cfg=r.cfg;
+    if(!cfg?.dizi?.length)return;
+    var widths=cfg.dizi.slice(),sum=widths.reduce(function(n,w){return n+w;},0);
+    if(Math.abs(sum+oldStart+oldEnd-r.L)>.001||Math.abs(sum+r.s0+r.s1-r.L)<.001)return;
+    var anchor=cfg.anchor&&getNode(cfg.anchor.nid);
+    if(anchor&&Math.abs((anchor.x-r.ax)*r.ux+(anchor.y-r.ay)*r.uy+cfg.anchor.offset-oldStart)>.001)return;
+    widths[0]+=oldStart-r.s0;
+    widths[widths.length-1]+=oldEnd-r.s1;
+    if(widths.some(function(w,i){return w<=0||(w>PF.PANEL+.001&&w>cfg.dizi[i]+.001);}))return;
+    r.cfg={...cfg,dizi:widths,anchor:{nid:r.nodes[0].nid,offset:r.s0}};
+  }
+
+
   function splitT(o,nid,post){
     if(!post||o.ends.length!==3)return null;
     // Already supported outside-corner extensions retain their established layout.
@@ -2279,11 +2318,13 @@ function pfAnaliz(){
       var post=cornerPost(o,e[0]),tee=splitT(o,e[0],post);
       if(tee){r[e[1]]=r===tee.branch?tee.k/2:0;r[e[2]]=0;return;}
       if(post){
+        var cross=returnCross(o,e[0],post);
         if(post.exterior.indexOf(r)>=0){
           var other=post.exterior[0]===r?post.exterior[1]:post.exterior[0];
           if(_koseAna(r,other,e[0])!==r)r[e[1]]=kUc(other,e[0])/2;
           r[e[2]]=-kUc(other,e[0])/2;
         }else{r[e[1]]=Math.max.apply(null,post.exterior.map(function(q){return kUc(q,e[0]);}))/2;r[e[2]]=r[e[1]];if(r.items.every(function(it){return it.seg.dis;})||r.items.some(function(it){return it.seg.pfCornerRoot===e[0];}))r.cornerExtension=true;}
+        if(cross)(r.crossEnds=r.crossEnds||[]).push({key:e[1],face:e[2],old:r[e[1]],offset:cross.along(r)?0:5});
         return;
       }
       if(o.thru.length){r[e[1]]=kAt(o.thru[0].run,o.thru[0].pos)/2;r[e[2]]=r[e[1]];return;} // T/X: ana duvarın yüzü
@@ -2296,6 +2337,7 @@ function pfAnaliz(){
       if(o.ends.length>=3){var m=0;o.ends.forEach(function(x){if(x!==r)m=Math.max(m,kUc(x,e[0]));});r[e[1]]=m/2;}
     });
   });
+  runs.forEach(crossLayout);
   // 3) makas ızgarası başlangıcı (makas yönündeki ilk dış duvar aksı) + paralellik
   var Yc=catiYatay(),lo=Infinity,comp=_bilesenler(),cLo={};
   G.segs.forEach(function(sg){if(!sg.dis||sg.tip==='veranda')return;[getNode(sg.n1),getNode(sg.n2)].forEach(function(n){if(!n)return;var v=Yc?n.x:n.y;lo=Math.min(lo,v);var c=comp[n.id];cLo[c]=Math.min(cLo[c]===undefined?Infinity:cLo[c],v);});});
@@ -2354,6 +2396,14 @@ function pfAnaliz(){
   Object.keys(ni).forEach(function(nid){
     var o=ni[nid];
     var post=cornerPost(o,nid);
+
+    var cross=returnCross(o,nid,post);
+    if(cross){
+      var spine=cross.main;
+      bag.push({nid:nid,tip:'X',run:spine,pos:spine.nodes[0].nid===nid?0:spine.L,k:'10/10',
+        olcu:'10 / 10 cm · Kulaksız',uyari:false,returnCross:true});
+      return;
+    }
     var tee=splitT(o,nid,post);
     if(tee){
       var main=tee.main[0];
@@ -6872,7 +6922,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:'5',revision:'5.9.282',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:'5',revision:'5.9.283',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -8121,7 +8171,7 @@ window.Prefab={panelRef:ref,moveNeighbor,quick,resolve,linked,swap,swapLocal,spl
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.282';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent='v5.9.283';syncUI();draw();
 })();
 
 
@@ -13349,8 +13399,8 @@ LoadingReference.rows.push({id:"tuna-92",row:92,group:"Metal",name:"Yeşil alç�
     const eaveAxes=outerTops.filter(t=>t.name==='Saçak omegası').map(t=>t.axis);
     // Only exterior walls bordering a veranda get a wall omega here.
     const verandaAxes=outerTops.filter(t=>t.name==='Duvar omegası'&&t.axis&&t.axis===t.trussAxis).map(t=>t.axis);
-    const hRule=['H','H3','X'].includes(b.tip)?LoadingCore.classifyH(point,(M?.makaslar||[]).filter(m=>m.zoneId||!m.nodeId||components[m.nodeId]===components[localSegs[0]?.n1]).map(m=>({...m,axis:m.axis||(M.yatay?'x':'y')})),exterior,eaveAxes,{tip:b.tip,verandaAxes,returnAxis:b.returnAxis}):null;
-    out.push({group:'Metal',name:({H:'H',H3:'Üçlü H',X:'Dörtlü birleşim',U:'Çektirme U',kose:'Köşe direği'})[b.tip]||b.tip,size:uRule?uRule.size:cornerRule?cornerRule.size:`Duvar ${b.k} cm · yükseklik ${height} cm`+(hRule?` · ${hRule.label}`:''),warning:uRule?'Çektirme U boyu bina yüksekliğinden 60 mm kısadır. '+(uRule.widthMm===60?'Kullanılan her 60 mm U boyuna bir yedek eklenir.':'100 mm U için her ölçüde başlayan her beş adede bir yedek eklenir.'):cornerRule?`Çizimde ${cornerRule.nominalCm}’lık köşe direği; Excel kesiti ${cornerRule.sideMm}×${cornerRule.sideMm} mm, boy bina yüksekliği.`:hRule&&hRule.ear!==null?'İç köşede iç duvar dış hattı devam ettiriyor ve makas diğer kol boyunca oturum yapmadan geçiyorsa üçlü H kulaksız ve dübelsizdir. Dış H makas mesnedinde veya saçak omegası hattındaki makas ucunda kulaklı ve dübellidir. Veranda duvarını dik kesen orta makasın altındaki dış üçlü H de kulaklı ve dübellidir. Baş makas boyunca ara noktada kulak yoktur. İç H kulaksız ve dübelsizdir. Profil kesiti ve net boy ayrıca doğrulanmalı.':'Profil kesiti, kulak/dübel ve net boy reçetesi doğrulanmalı.',source:source('joint:'+(b.nid||b.run.owner.id+':'+b.pos)+':'+b.tip,segs,{x:n.x,y:n.y},{roofDirection:G.catiYon,exterior,hRule,cornerRule,uRule,referenceId:uRule?uRule.referenceId:cornerRule?cornerRule.referenceId:height===250&&hRule&&hRule.ear!==null?(({H:{"10":hRule.ear?"tuna-23":"tuna-24","6":!hRule.ear?"tuna-25":""},H3:{"10/6":hRule.ear?"tuna-26":hRule.dowel?"tuna-27":"","6/6":!hRule.ear&&!hRule.dowel?"tuna-28":""}})[b.tip]?.[b.k]||''):''})});}
+    const hRule=['H','H3','X'].includes(b.tip)?LoadingCore.classifyH(point,(M?.makaslar||[]).filter(m=>m.zoneId||!m.nodeId||components[m.nodeId]===components[localSegs[0]?.n1]).map(m=>({...m,axis:m.axis||(M.yatay?'x':'y')})),exterior,eaveAxes,{tip:b.tip,verandaAxes,returnAxis:b.returnAxis,returnCross:b.returnCross}):null;
+    out.push({group:'Metal',name:({H:'H',H3:'Üçlü H',X:b.returnCross?'Dörtlü H':'Dörtlü birleşim',U:'Çektirme U',kose:'Köşe direği'})[b.tip]||b.tip,size:b.returnCross?'98 × 98 × '+(height*10)+' mm · Kulaksız':uRule?uRule.size:cornerRule?cornerRule.size:`Duvar ${b.k} cm · yükseklik ${height} cm`+(hRule?` · ${hRule.label}`:''),warning:b.returnCross?'Dört dik kolun birleştiği içe dönen dış köşede tek kulaksız dörtlü H kullanılır. Bu noktaya köşe direği ve ayrı çektirme U eklenmez.':uRule?'Çektirme U boyu bina yüksekliğinden 60 mm kısadır. '+(uRule.widthMm===60?'Kullanılan her 60 mm U boyuna bir yedek eklenir.':'100 mm U için her ölçüde başlayan her beş adede bir yedek eklenir.'):cornerRule?`Çizimde ${cornerRule.nominalCm}’lık köşe direği; Excel kesiti ${cornerRule.sideMm}×${cornerRule.sideMm} mm, boy bina yüksekliği.`:hRule&&hRule.ear!==null?'İç köşede iç duvar dış hattı devam ettiriyor ve makas diğer kol boyunca oturum yapmadan geçiyorsa üçlü H kulaksız ve dübelsizdir. Dış H makas mesnedinde veya saçak omegası hattındaki makas ucunda kulaklı ve dübellidir. Veranda duvarını dik kesen orta makasın altındaki dış üçlü H de kulaklı ve dübellidir. Baş makas boyunca ara noktada kulak yoktur. İç H kulaksız ve dübelsizdir. Profil kesiti ve net boy ayrıca doğrulanmalı.':'Profil kesiti, kulak/dübel ve net boy reçetesi doğrulanmalı.',source:source('joint:'+(b.nid||b.run.owner.id+':'+b.pos)+':'+b.tip,segs,{x:n.x,y:n.y},{roofDirection:G.catiYon,exterior,hRule,cornerRule,uRule,referenceId:uRule?uRule.referenceId:cornerRule?cornerRule.referenceId:height===250&&hRule&&hRule.ear!==null?(({H:{"10":hRule.ear?"tuna-23":"tuna-24","6":!hRule.ear?"tuna-25":""},H3:{"10/6":hRule.ear?"tuna-26":hRule.dowel?"tuna-27":"","6/6":!hRule.ear&&!hRule.dowel?"tuna-28":""}})[b.tip]?.[b.k]||''):''})});}
    out.push(...BalconyWall.items(height));for(const s of G.segs){if(s.tip==='veranda'&&(!isPref()||!BalconyWall.enabled(s)))continue;const a=getNode(s.n1),b=getNode(s.n2);if(!a||!b)continue;const lengthCm=Math.hypot(b.x-a.x,b.y-a.y);if(lengthCm<=0)continue;const known=[6,10].includes(s.k);out.push({group:'Metal',name:'Alt çerçeve',size:`${s.k*10} × 2500 mm`,warning:known?'Duvar aks uzunlukları kalınlığa göre toplanır; kapı/pencere düşülmez. Toplam/250 yukarı yuvarlanır ve gruba bir yedek eklenir.':'Bu kalınlıkta alt çerçeve kesiti onaylanmalı.',source:source('frame:'+s.id,[s.id],{x:(a.x+b.x)/2,y:(a.y+b.y)/2},{frameRule:known?{rule:'frame250-total-ceil-plus1-v1',lengthCm,widthMm:s.k*10}:null,referenceId:s.k===6?'tuna-38':s.k===10?'tuna-39':''})});}
    const spanReport=skipSpans?{parts:[]}:PrefabOmega60.build();
    for(const p of spanReport.parts){

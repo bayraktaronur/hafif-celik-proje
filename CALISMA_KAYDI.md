@@ -1,3 +1,16 @@
+## 5.9.283 · 21 Aralık 2026 · İçe dönen köşede kulaksız dörtlü H
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-283.html) · [Birleşim kuralı](analizler/2026-12-21-cross-283.md) · [Test](tests/prefab-cross-283.cjs)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-KOSE-DORT-YOL | Tamamlandı | İçe dönen iki dış kolu iki iç kol karşılıyorsa ve dördü de 100 mm ise tek kulaksız dörtlü H kullanılır. Köşe direği ve ona bağlı U kalemleri kaldırılır. |
+| DEV-CAPRAZ-KONTROL | Sürekli | 11 diğer çizim önceki sürüm ile karşılaştırıldı. Aynı birleşime sahip olmayan çizimlerde pano, birleşim ve yükleme sayıları korundu. |
+| DEV-H-VERANDA-ARA | Açık | Veranda üzerindeki orta makasın altında, uçtan uzakta kalan düz H’nin kulak durumu doğrulanacak. |
+| DEV-U-DORT-YOL | Açık | Dörtlü H düzeltmesi sonrası ek U ihtiyacı varsa sebebi sorulacak. Genel yedek kuralı aynı kaldı. |
+
+İş bilgisayarında kod, kural kaydı ve test hazırlandı. Müşteri çizimleri, siparişler ve yerel deneme kopyaları paylaşım dışında kaldı. Ev bilgisayarı doğrulanmadı. Daha önceki şilte, aydınlatma, özel mahya, OSB ve aşık işleri aşağıda korunuyor.
+
 ## 5.9.282 · 21 Aralık 2026 · Balkon duvarı ve stok kesimi
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-282.html) · [Teknik notlar](analizler/2026-12-21-balcony-282.md) · [Balkon testi](tests/prefab-balcony-282.cjs)
