@@ -1,3 +1,16 @@
+## 5.9.284 · 22 Aralık 2026 · Verandada orta makasın kestiği düz H
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-284.html) · [H kuralı ve kontrol](analizler/2026-12-22-veranda-h-284.md) · [Test](tests/prefab-h-263.cjs)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-H-VERANDA-ARA | Tamamlandı | Orta makas verandaya bakan dış duvarı pano ekinde dik kesiyorsa düz H de üçlü H gibi kulaklı ve dübellidir. Önceki deneme kararı güncellendi. |
+| DEV-CAPRAZ-KONTROL | Sürekli | 12 yerel çizim karşılaştırıldı. İkisinde yalnız ilgili düz H sınıfı değişti. Diğer onunda sayımlar değişmedi. |
+| DEV-H-KULAKSIZ-SEVK | Açık | Üç farklı kulaksız satırda sevk miktarı çizimdeki bağlantıları aşıyor. Fazlaların amacı doğrulanmadan otomatik yedek ekleme. |
+| DEV-VERANDA-UCLU-PANO | Açık | Balkonun dikme yanındaki son duvar panosunun aks ve yüz bitişini kontrol et. Mevcut ek yeri bu ölçü farkından etkilenmiyor. |
+
+Program, test ve karar kaydı güncellendi. Sipariş ve çizim dosyaları yerelde kaldı. Diğer bilgisayarda açılış doğrulanmadı. Önceki açık U kontrolü ve diğer notlar aşağıda korundu.
+
 ## 21 Aralık 2026 · H tipi, kulak ve dübel kontrolü
 
 [Birleşim kuralları ve karşılaştırma](analizler/2026-12-21-h-birlesimleri-283.md) · Program 5.9.283 olarak kaldı.
