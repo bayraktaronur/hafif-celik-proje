@@ -1,3 +1,14 @@
+## 22 Aralık 2026 · İki ve üç katlı prefabrik sistem
+
+[Kat yönetimi, referanslar ve kabul kontrolleri](analizler/2026-12-22-cok-katli-prefabrik-285.md) · Plan Studio 5.9.285 değişmedi.
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-KAT-PLAN-285 | Araştırma tamamlandı | İki katlı çizim, revize liste, şase önizlemesi, Revit, Rayon ve Archicad incelendi. Yerel dosya outputs/KAT-REF-01/SP170-referans.md. |
+| DEV-KAT-BAG | Teyit bekliyor | Şase yerleşim ve imalat ölçüsü, kademeler, açıklıklar, dikme sürekliliği ve kesit kotlarını doğrula. |
+| DEV-KAT-UYG | Planlandı | Bağımsız kat planları, komşu kat montajları, bağlantı kontrolü, kat ve bina metrajı. Önce iki katı dene. Üçüncü kat için gerçek referans gerekecek. |
+| DEV-CAPRAZ-KONTROL | Sürekli | Eski tek katlı örneklerin bağlantı ve yükleme sonuçlarını koru. Önceki açık işler aşağıdadır. |
+
 ## 22 Aralık 2026 · Pano eki ve makas karşılaştırması
 
 [Kontrol yöntemi](analizler/2026-12-22-pano-ek-kontrolu-285.md) · Plan Studio 5.9.285 değişmedi.

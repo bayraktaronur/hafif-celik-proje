@@ -1,3 +1,9 @@
+## 22 Aralık 2026 · İki ve üç katlı prefabrik sistem
+
+[Kat yönetimi, referanslar ve kabul kontrolleri](analizler/2026-12-22-cok-katli-prefabrik-285.md) · Plan Studio 5.9.285 değişmedi.
+
+DEV-KAT-PLAN-285 tamamlandı. Mevcut ara kat denemesinde iki farklı sınırla yerleşim kontrol edildi. Bir sonraki adım DEV-KAT-BAG. Ana programa kural veya sürüm değişikliği uygulanmadı. Müşteri verisi, kaynak yolları ve doğrulama özetleri yalnız yerel KAT-REF-01 kaydında tutuldu. Diğer bilgisayar doğrulanmadı.
+
 ## 22 Aralık 2026 · Pano eki ve makas karşılaştırması
 
 [Kontrol yöntemi](analizler/2026-12-22-pano-ek-kontrolu-285.md) · Plan Studio 5.9.285 değişmedi.
