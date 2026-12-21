@@ -1,3 +1,15 @@
+## 5.9.282 · 21 Aralık 2026 · Balkon duvarı ve stok kesimi
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-282.html) · [Teknik notlar](analizler/2026-12-21-balcony-282.md) · [Balkon testi](tests/prefab-balcony-282.cjs)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-BALKON-DUVARI | Tamamlandı | Veranda sınırında isteğe bağlı alçak duvar çizilir. Net açıklık ve yükseklik korunur. Stok adedi kesimden çıkar, kalan alan gösterilir. Pano, kısa H ve alt çerçeve yükleme hesabına katılır. |
+| DEV-KOSE-DORT-YOL | Açık | İçeri dönen dış köşeye iki iç duvar geldiğinde köşe direği, çektirme U ve dörtlü H ayrımı yerinde teyit edilecek. Sayım değiştirilmedi. |
+| DEV-CAPRAZ-KONTROL | Sürekli | Her yeni kuralı diğer kontrol projelerinde de dene. Balkon seçilmeyen on projede yükleme ve kesim sonuçları korundu. |
+
+İş bilgisayarında ana sürüm, test ve teknik kayıt hazırlandı. Müşteri dosyaları ile karşılaştırma görselleri yerelde tutuldu. Ev bilgisayarı doğrulanmadı. Aşağıdaki şilte, aydınlatma, özel mahya, OSB ve aşık takipleri sürüyor.
+
 ## 5.9.281 · 21 Aralık 2026 · Veranda dahil brüt alandan çatı şiltesi
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-281.html) · [Teknik notlar](analizler/2026-12-21-blanket-281.md) · [Şilte testi](tests/prefab-blanket-281.cjs)
