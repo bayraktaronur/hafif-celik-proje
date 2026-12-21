@@ -1,3 +1,12 @@
+## 21 Aralık 2026 · H tipi, kulak ve dübel kontrolü
+
+[Birleşim kuralları ve karşılaştırma](analizler/2026-12-21-h-birlesimleri-283.md) · Program 5.9.283 olarak kaldı.
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-H-BIRLESIM-OZET | Tamamlandı | Düz H, üçlü H, çektirme U, köşe ve dörtlü H seçimi, kulak ve dübel koşulları kaydedildi. |
+| DEV-H-VERANDA-ARA | Denendi | Verandada orta makasın dik kestiği düz H için öneri iki çizimde kulaklı adedini açıklıyor. Ana hesapta uygulanmadı. Kulaksız adet farkları ve bağlantı konumu ayrıca doğrulanacak. |
+
 ## 5.9.283 · 21 Aralık 2026 · İçe dönen köşede kulaksız dörtlü H
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-283.html) · [Birleşim kuralı](analizler/2026-12-21-cross-283.md) · [Test](tests/prefab-cross-283.cjs)

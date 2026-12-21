@@ -1,3 +1,9 @@
+## 21 Aralık 2026 · H tipi, kulak ve dübel kontrolü
+
+[Birleşim kuralları ve karşılaştırma](analizler/2026-12-21-h-birlesimleri-283.md) · Program 5.9.283 olarak kaldı.
+
+DEV-H-BIRLESIM-OZET tamamlandı. DEV-H-VERANDA-ARA için yerel denemede yalnız düz H kulak durumu değişti. On iki çizimin onunda fark görülmedi. Dübel, birleşim tipi ve toplam adet korundu. Sıradaki kontrol kulaksız adetler ve veranda bağlantısı. Müşteri belgeleri ve çizimleri yerelde kaldı. Diğer bilgisayar doğrulanmadı.
+
 ## 5.9.283 · 21 Aralık 2026 · İçe dönen köşede kulaksız dörtlü H
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-283.html) · [Birleşim kuralı](analizler/2026-12-21-cross-283.md) · [Test](tests/prefab-cross-283.cjs)
