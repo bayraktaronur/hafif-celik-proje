@@ -1,3 +1,16 @@
+## 5.9.285 · 22 Aralık 2026 · H yedeklerini projede ayrı gösterme
+
+[Programı aç](taslaklar/odak-atolyesi/prefabrik-285.html) · [H yedeği kararı](analizler/2026-12-22-h-yedek-285.md) · [Test](tests/prefab-h-spare-285.cjs)
+
+| İş | Durum | Sonuç |
+| --- | --- | --- |
+| DEV-H-KULAKSIZ-SEVK | Tamamlandı | İncelenen sevkte üç kulaksız satırın her birine birer yedek yazıldı. Proje yükleme düzeltmesi olarak saklanır. Başka çizimde otomatik yedek yok. |
+| DEV-CAPRAZ-KONTROL | Sürekli | 12 çizimde yedek seçilmediğinde önceki tipler ve adetler aynı kaldı. Eski manuel toplamlar korunur. |
+| DEV-U-DORT-YOL | Açık | Çektirme U farkı bağımsız olarak kontrol edilecek. H yedeği bu satırı değiştirmez. |
+| DEV-VERANDA-UCLU-PANO | Açık | Son pano bitişinde aks ile dikme yüzü arasındaki farkın kontrolü sürüyor. |
+
+Uygulama, test ve karar notu güncellendi. Siparişe özgü dosyalar yerel kaldı. Diğer bilgisayardaki açılış doğrulanmadı. Önceki açık kayıtlar aşağıda korunuyor.
+
 ## 5.9.284 · 22 Aralık 2026 · Verandada orta makasın kestiği düz H
 
 [Programı aç](taslaklar/odak-atolyesi/prefabrik-284.html) · [H kuralı ve kontrol](analizler/2026-12-22-veranda-h-284.md) · [Test](tests/prefab-h-263.cjs)
