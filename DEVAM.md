@@ -1,3 +1,15 @@
+## 22 Aralık 2026 · 5.9.286 kat yönetimi
+
+[Kat yönetimi ve üretim kontrolleri](analizler/2026-12-22-kat-286.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-286.html)
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-KAT-UYG | İlk sürüm tamamlandı | 2 ve 3 kat, şase, kesit, 3D, kat ve bina listeleri. tests/building-286.cjs ve tek kat H kontrolü. |
+| DEV-KAT-BAG | Teyit bekliyor | Şase kesit ve net boyları, ortak dikme, özel enler, alt kat bağlantıları. |
+| DEV-KAT-PILOT | İki katlı pilot ve katalog taslakları hazır | Yerel outputs/PlanStudio-286/index.html. Revize Excel farklarını incele. Gerçek üç katlı örnek henüz yok. |
+| DEV-KAT-SEC | Açık | Tüm 3D elemanlar için listeye seçim, yüz yakalama, seçili öğelerin aktarımı. |
+| DEV-CAPRAZ-KONTROL | Sürekli | Önceki açık işler aşağıdaki kayıtlarda. |
+
 ## 22 Aralık 2026 · İki ve üç katlı prefabrik sistem
 
 [Kat yönetimi, referanslar ve kabul kontrolleri](analizler/2026-12-22-cok-katli-prefabrik-285.md) · Plan Studio 5.9.285 değişmedi.

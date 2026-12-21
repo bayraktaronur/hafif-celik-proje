@@ -1,3 +1,9 @@
+## 22 Aralık 2026 · 5.9.286 kat yönetimi
+
+[Kat yönetimi ve üretim kontrolleri](analizler/2026-12-22-kat-286.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-286.html)
+
+DEV-KAT-UYG ilk sürüm. Önceki ana motorun kat bazında çalışması korundu. Ara montajlar, çok katlı kayıt, aktarım ve 3D kontrol eklendi. Üç kat sentetik örnekle denendi. DEV-KAT-BAG, DEV-KAT-SEC ve DEV-KAT-PILOT açık. Uygulama ve anonim notlar ortak depoya ayrıldı. Referanslar ve çıktılar bu bilgisayarda. Diğer bilgisayar doğrulanmadı.
+
 ## 22 Aralık 2026 · İki ve üç katlı prefabrik sistem
 
 [Kat yönetimi, referanslar ve kabul kontrolleri](analizler/2026-12-22-cok-katli-prefabrik-285.md) · Plan Studio 5.9.285 değişmedi.

@@ -1,0 +1,253 @@
+/* Multi-storey adapter. Independent synchronous evaluation keeps the single-storey
+   takeoff and presentation routines as the source of truth for each plan. */
+window.BuildingStudio=(()=>{
+ 'use strict';
+ const C=BuildingCore,{copy,round}=C;
+ const view={mode:'all',ghost:true,snap:true,selected:null};
+ const current=()=>C.unpack(Studio.state());
+ function transaction(fn,history=true){
+  const b=current();fn(b);
+  if(history&&G.building){
+   const before=current();
+   b.spans.forEach((a,i)=>{
+    const sig=l=>JSON.stringify([l.plan.opt.h,l.plan.n,l.plan.s]);
+    if(before.spans[i]&&[i,i+1].some(j=>sig(before.levels[j])!==sig(b.levels[j])))a.confirmed=false;
+   });
+  }
+  if(document.getElementById('roofDialog').open)RoofStudio.close();
+  const valid=Studio.buildingTransaction(C.pack(b),history);
+  view.mode='all';view.selected=null;SingleStorey.show('plan');draw();Studio.flush();return valid;
+ }
+ function activate(i){
+  if(!G.building||G.building.active===i)return;
+  transaction(b=>{if(!b.levels[i])throw Error('Kat bulunamadı.');b.active=i},false);
+ }
+ // The legacy engine reads G, two thickness values, and three form fields.
+ // Never call asynchronous operations inside this scope or refresh live documents.
+ function inPlan(plan,fn){
+  const old=G,fire=ALCI.FIRE,dis=PF.DIS,ic=PF.IC,seq=ID;
+  const keys=['katYuk','disYuk','fireYuzde'],inputs=keys.map(k=>document.getElementById(k)),values=inputs.map(e=>e.value);
+  const p=copy(plan);
+  try{
+   G={...old,...p.settings,building:null,sistem:p.sistem,opt:p.opt,nodes:p.n,segs:p.s,rooms:p.r,elemanlar:p.e,
+    counters:p.counters,fixtures:p.fixtures,annotations:p.annotations,loading:p.loading,paint3D:p.paint3D||{},sheetInfo:p.sheetInfo||{},
+    roofs:p.roofs,roofMaterials:p.roofMaterials,roofAssemblies:p.roofAssemblies||[],catiYon:p.catiYon,
+    foundation:p.foundation||null,rainDrainage:p.rainDrainage||null,referenceImages:[],secili:null,seciliTip:null,
+    selSegs:[],selPanels:[],trussOverrides:p.settings?.trussOverrides||[],hist:[]};
+   PF.DIS=+p.opt.dis;PF.IC=+p.opt.ic;ALCI.FIRE=p.fire??10;
+   inputs.forEach((el,i)=>el.value=[p.ky,p.dy,ALCI.FIRE][i]);detectRooms();
+   return fn();
+  }finally{G=old;ID=seq;PF.DIS=dis;PF.IC=ic;ALCI.FIRE=fire;inputs.forEach((el,i)=>el.value=values[i])}
+ }
+ function underlay(c){
+  const b=G.building,p=b?.levels[b.active-1]?.plan;
+  // Both adjacent storeys see the same opening in world coordinates.
+  if(b)for(const i of [b.active-1,b.active]){
+   const a=b.spans[i];if(!a?.holes.length)continue;
+   const box=a.box||C.bounds(i===b.active?b.levels[i+1].plan:{s:G.segs,n:G.nodes});
+   if(!box)continue;
+   c.save();c.strokeStyle=i===b.active?'#d99850':'#5fa6cf';c.globalAlpha=.8;c.lineWidth=1.2;
+   for(const h of a.holes){
+    const u=toCv(box.x+h.x,box.y+h.y),w=sc()*h.w,d=sc()*h.h;
+    c.setLineDash([5,4]);c.strokeRect(u.x,u.y,w,d);
+    if(!h.stair)continue;
+    c.setLineDash([]);c.beginPath();const vert=h.h>=h.w;
+    for(let k=1;k<9;k++){
+     c.moveTo(u.x+(vert?0:w*k/9),u.y+(vert?d*k/9:0));
+     c.lineTo(u.x+(vert?w:w*k/9),u.y+(vert?d*k/9:d));
+    }
+    c.moveTo(u.x+(vert?w/2:w/9),u.y+(vert?d/9:d/2));c.lineTo(u.x+(vert?w/2:w),u.y+(vert?d:d/2));c.stroke();
+   }
+   c.restore();
+  }
+  if(!view.ghost||!p)return;
+  const map=new Map(p.n.map(v=>[v.id,toCv(v.x,v.y)]));
+  c.save();c.setLineDash([6,4]);c.strokeStyle='#68cbd3';c.globalAlpha=.52;
+  for(const s of p.s){const a=map.get(s.n1),d=map.get(s.n2);if(!a||!d)continue;
+   c.lineWidth=Math.max(1,sc()*s.k*.55);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(d.x,d.y);c.stroke()}
+  c.fillStyle='#5cf1ea';for(const n of map.values())c.fillRect(n.x-2,n.y-2,4,4);
+  c.restore();
+ }
+ function snap(point,x,y){
+  const b=G.building,p=b?.levels[b.active-1]?.plan;
+  if(!p||!view.ghost||!view.snap||!G.snapWall||G.altKey||G.tool!=='duvar'||G.snapNodeId||G._snapInfo||G._snapBlocked||G.drawing)return point;
+  const t=toCm(x,y),hit=p.n.map(n=>({x:n.x,y:n.y,d:Math.hypot(t.x-n.x,t.y-n.y)*sc()})).sort((a,b)=>a.d-b.d)[0];
+  if(!hit||hit.d>10)return point;
+  G.snapType='axis';G.snapNodeId=null;G._snapLbl='Alt kat aksı';G.snapPt={x:hit.x,y:hit.y};return G.snapPt;
+ }
+ const name=i=>'Ara kat '+(i+1);
+ function frames(b){return b.spans.map((a,i)=>C.layout(a,b.levels[i+1].plan))}
+ function compose(build){
+  const b=current(),z=C.heights(b),base=b.levels[0].plan.foundation?.height||0,parts=frames(b);
+  const items=[],edges=[],counts=[],mode=view.mode,split=mode==='split'?180:0;
+  const all=mode==='all'||mode==='split',hint=document.getElementById('roofHint'),original=hint.textContent;
+  const lift=(p,d)=>({...p,z:(p.z||0)+d});
+  const label=mode==='all'?'Tüm bina':mode==='split'?'Katlar ayrık':mode==='level'?b.levels[b.active].name:'Ara kat şaseleri';
+  try{
+   b.levels.forEach((l,i)=>{
+    if(!all&&!(mode==='level'&&i===b.active))return;
+    const offset=z[i].base+split*2*i+(i?base:0);
+    inPlan(l.plan,()=>{
+     const m=build(),surfaces=window.Paint3D?Paint3D.decorate(m.items):m.items;
+     counts.push({name:l.name,offset,items:surfaces.length});
+     for(const s of surfaces)items.push({...s,partId:s.partId?l.id+'/'+s.partId:undefined,storey:l.id,poly:s.poly.map(p=>lift(p,offset))});
+     for(const e of m.edges)edges.push({...e,...(e.p?{p:lift(e.p,offset)}:{}),...(e.q?{q:lift(e.q,offset)}:{}),...(e.poly?{poly:e.poly.map(p=>lift(p,offset))}:{})});
+    });
+   });
+  }finally{hint.textContent=original}
+  function solid(r,lo,hi,color,id,kind){
+   const {x,y,w,h}=r;if(w<=0||h<=0||hi<=lo)return;
+   const p=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(([x,y])=>({x,y,z:lo})),q=p.map(v=>({...v,z:hi}));
+   const face=poly=>items.push({kind,partId:id,poly,color});
+   face(q);face([...p].reverse());for(let i=0;i<4;i++){const j=(i+1)%4;face([p[i],p[j],q[j],q[i]])}
+  }
+  // Optional presentation geometry. Never infer a production railing or stair kit.
+  b.levels.forEach((l,i)=>{
+   if(!i||!l.rail||!(all||mode==='level'&&i===b.active))return;
+   const z0=z[i].base+base+2*i*split,nodes=new Map(l.plan.n.map(p=>[p.id,p]));
+   for(const s of l.plan.s.filter(s=>s.tip==='veranda'&&!s.balcony)){
+    const p=nodes.get(s.n1),q=nodes.get(s.n2),dx=q.x-p.x,dy=q.y-p.y,v=!dx,len=Math.hypot(dx,dy);
+    if(dx&&dy||len<8)continue;
+    const key=l.id+'/rail/'+s.id;
+    for(const z of [10,92])solid({x:Math.min(p.x,q.x)-2,y:Math.min(p.y,q.y)-2,w:Math.abs(dx)+4,h:Math.abs(dy)+4},z0+z,z0+z+4,'#515d65',key,'rail');
+    const count=Math.min(120,Math.ceil(len/14));
+    for(let j=1;j<count;j++){
+     const t=j/count;solid({x:p.x+t*dx-1.2,y:p.y+t*dy-1.2,w:2.4,h:2.4},z0+14,z0+92,'#63707a',key,'rail');
+    }
+   }
+  });
+  if(all||mode==='frames')parts.forEach((m,i)=>{
+   const a=b.spans[i],lo=z[i].top+base+split*(2*i+1),hi=lo+a.height;
+   if(all)for(const opening of m.holes.filter(h=>h.stair)){
+    const t=Math.min(11,opening.w/10,opening.h/10);
+    const h={x:opening.x+t,y:opening.y+t,w:opening.w-2*t,h:opening.h-2*t};
+    const frame=(r)=>solid(r,lo,hi+a.deck,split?'#8097ab':'#e6e2d8','rim'+i,'chassis');
+    if(opening.x===m.box.x)frame({...opening,w:t});
+    if(opening.y===m.box.y)frame({...opening,h:t});
+    if(opening.x+opening.w===m.box.x+m.box.w)frame({...opening,x:opening.x+opening.w-t,w:t});
+    if(opening.y+opening.h===m.box.y+m.box.h)frame({...opening,y:opening.y+opening.h-t,h:t});
+    const z0=base+z[i].base+2*i*split,rise=z[i+1].base-z[i].base;
+    const v=h.h>=h.w,side=v?h.w:h.h,long=v?h.h:h.w;
+    const count=Math.min(32,Math.ceil(rise/36)),run=long/(count+1);
+    for(let j=0;j<2*count;j++){
+     const k=j<count?j:2*count-1-j,t=(j+1)*rise/(2*count);
+     const x=j<count?0:side*.52,y=long-(k+1)*run,w=side*.48;
+     solid(v?{x:h.x+x,y:h.y+y,w,h:run}:{x:h.x+y,y:h.y+x,w:run,h:w},z0+t-4,z0+t,'#ad8760','stair'+i,'stair');
+    }
+    solid({x:h.x,y:h.y,w:v?side:run,h:v?run:side},z0+rise/2-4,z0+rise/2,'#af8860','stair'+i,'stair');
+   }
+   for(const s of m.parts){
+    const key=i+'-'+s.id,col=mode==='all'?'#e6e2d8':view.selected===key?'#f79b4d':s.invalid?'#de5250':s.step?'#447ca9':'#8097ab';
+    // A display envelope only. Perimeter returns remain continuous at a step.
+    for(const r of s.cells){
+     const t=Math.min(3,r.w/2,r.h/2);
+     if(all)solid(r,hi,hi+a.deck,split?'#b4a681':'#b4ada1',key,'deck');
+     for(const axis of [0,1]){
+      const start=axis?r.y:r.x,stop=start+(axis?r.h:r.w),p=axis?r.x:r.y,q=p+(axis?r.w:r.h);
+      for(const u of [start,stop]){
+       let intervals=[[p,q]];
+       for(const other of s.cells.filter(o=>o!==r)){
+        const v=axis?other.y:other.x;
+        if(Math.abs((u===start?v+(axis?other.h:other.w):v)-u)>.001)continue;
+        const x=axis?other.x:other.y,y=x+(axis?other.w:other.h);
+        intervals=intervals.flatMap(([a,b])=>[[a,Math.min(b,x)],[Math.max(a,y),b]]).filter(([a,b])=>a<b);
+       }
+       for(const [a,b] of intervals){const v=u===start?u:u-t;
+        solid(axis?{x:a,y:v,w:b-a,h:t}:{x:v,y:a,w:t,h:b-a},lo,hi,col,key,'chassis')}
+      }
+     }
+    }
+   }
+  });
+  return {items,edges,building:{counts,frames:parts.map(p=>p.parts.length),mode},caption:label+' · Şase, katmanlar, merdiven ve korkuluklar şematik · İmalat teyitlerini Katlar bölümünde inceleyin.'};
+ }
+ const postKey=(s,r)=>[r.name,s.cornerRule?.sideMm||100,round(s.point.x),round(s.point.y)].join('|');
+ function report(b=current()){
+  const levels=b.levels,assemblies=frames(b),issues=[],rows=[],cuts=[],cost=[],connections=[],postGroups=new Map(),heights=C.heights(b);
+  const warn=(where,msg,id='')=>issues.push({where,msg,id});
+  const line=(where,group,name,size,unit,net,spare,qty,msg,ids=[])=>{const r={where,group,name,size,unit,net,spare,qty,msg,ids};rows.push(r);return r};
+  for(const [i,l]of levels.entries())inPlan(l.plan,()=>{
+   if(l.rail)warn(l.name,'Balkon korkuluğu sunum amaçlı. Malzeme ve bağlantı hesabı bekliyor.');
+   if(i<levels.length-1&&G.roofs.length&&+G.opt.roofBlanketLayers)warn(l.name,'Alt çatının şilte hesabını doğrulayın. Paketler bu katın brüt alanından gelir.');
+   if(!G.segs.length)warn(l.name,'Kat planı boş.');
+   if(l.panel==='Belirlenmedi')warn(l.name,'Duvar pano sistemi seçilmeli.');
+   if(i===levels.length-1&&!G.roofs.length)warn(l.name,'Üst çatı henüz çizilmedi.');
+   if(+l.plan.ky!==+l.plan.opt.h)warn(l.name,'Pano ve kat yüksekliği farklı. Kesiti doğrulayın.');
+   for(const x of PlanProject.analyze(l.plan))if(x.level==='error')warn(l.name,x.message,x.id);
+   const data=LoadingList.calculate(),stock=[];
+   for(const o of data.orphan||[])warn(l.name,'Eşleşmeyen manuel satır. '+(o.name||o.key||''));
+   for(const r of data.rows){
+    const sh=LoadingCore.shipment(r),refs=r.sources||[],panel=r.group==='Panel';
+    const support=i<levels.length-1&&(refs.some(s=>s.hRule)||/saçak omegası|baş makas omegası/i.test(r.name));
+    const note=support?'Ara kat mesnet ve makas teyidi':r.stale?'Ölçü değişti':r.status||'Kontrol';
+    const item=line(l.name,r.group,(panel?l.panel+' · ':'')+r.name,r.size,r.unit,r.calculated??null,sh.spare??null,
+     r.stale||support||panel&&l.panel==='Belirlenmedi'?null:r.qty??null,note,refs.map(s=>l.id+'/'+s.id));
+    if(item.qty==null)warn(l.name,r.name+' · '+note,r.size);
+    if(item.qty!=null)stock.push({...r});
+    for(const s of refs)if(s.point&&(s.postRule||s.cornerRule)){
+     const key=postKey(s,r);
+     if(!postGroups.has(key))postGroups.set(key,[]);
+     postGroups.get(key).push({i,item,s,raw:r,profile:s.cornerRule?.sideMm||100});
+    }
+   }
+   for(const s of LoadingList.items().filter(x=>x.group==='Panel'))cuts.push({where:l.name,id:l.id+'/'+s.source.id,name:s.name,size:s.size,note:l.panel});
+   const fc=FactoryCost.calculate(G.opt.factory||{},stock,Joinery.calculate({}).rows);
+   for(const x of fc.rows)cost.push({where:l.name,name:x.label,size:x.size,qty:x.qty,unit:x.unit,total:x.total??null,note:x.missing?.join(', ')||x.note||''});
+  });
+  const used=new Set(),found=new Set();
+  for(const [key,list] of postGroups){
+   if(new Set(list.map(v=>v.i)).size<2)continue;
+   const p=list[0].s.point,tag=list[0].item.name+' · '+p.x+', '+p.y+' cm';
+   for(const a of list)for(const z of list)if(a.i<z.i){
+    const run=list.filter(t=>t.i>=a.i&&t.i<=z.i);
+    if(run.length!==z.i-a.i+1||new Set(run.map(t=>t.i)).size!==run.length)continue;
+    const record=b.posts.find(t=>t.key===key&&t.a===a.i&&t.b===z.i&&JSON.stringify(t.approval)===JSON.stringify(C.signature(b,a.i,z.i)));
+    connections.push({key,a:a.i,b:z.i,tag,record,run});
+    if(record){
+     found.add(record);
+     if(run.some(t=>used.has(t)||t.item.qty==null||t.item.qty<=0||t.item.qty!==t.item.net)){warn('Ortak','Çakışan veya elle değiştirilmiş direk. '+tag);continue}
+     for(const t of run){used.add(t);t.item.qty--;t.item.net--;t.item.ids=t.item.ids.filter(id=>id!==levels[t.i].id+'/'+t.s.id)}
+     line('Ortak','Metal','Sürekli '+a.item.name.toLocaleLowerCase('tr'),a.profile+' × '+a.profile+' × '+record.mm+' mm','adet',1,0,1,levels[a.i].name+' → '+levels[z.i].name+' · '+tag,[key]);
+    }
+   }
+   if(list.some(t=>!used.has(t)))warn('Ortak','Aynı aksta ayrı sayıldı. Sürekliliği doğrulayın.',tag);
+  }
+  for(const r of b.posts)if(!found.has(r))warn('Ortak','Eski direk eşleşmesi devre dışı.',r.key);
+  assemblies.forEach((m,i)=>{
+   const a=b.spans[i],where=name(i),checks=C.supports(b,i,m);
+   m.checks=checks;
+   for(const h of m.holes.filter(h=>h.stair))warn(where,'Merdiven örnek gösterimdir. Rıht, yön, sahanlık ve malzeme teyidi gerekli.',h.name);
+   for(const msg of m.issues)warn(where,msg);
+   for(const x of checks)warn(where,x.info,x.id);
+   const ok=!m.issues.length&&!checks.length;
+   for(const p of m.parts){
+    const note=p.invalid?'Geçersiz şerit':p.cut?(ok?'Ölçü girildi':'Montaj kontrolü'):'Net boy bekliyor';
+    const size=p.cut?p.cut.w+' × '+p.cut.h+' mm':'Yerleşim '+p.w+' × '+p.h+' cm';
+    const id=a.from+'/'+a.to+'/'+p.id;
+    line(where,'Şase',p.name+' şase',size+' · '+a.height+' cm','adet',1,0,ok&&p.cut?1:null,note,[id]);
+    cuts.push({where,id,name:p.name+' şase',size,note:note+' · '+(p.cut?.note||'')+' · '+JSON.stringify(p.profile)});
+   }
+   if(m.area>0)for(const [item,h] of [['Taban kaplaması',a.deck],['Şase içi yalıtım',a.insulation]])if(h>0)line(where,'Katman',item,h+' cm','m²',m.area,0,null,'Net alan · stok ve fire teyidi');
+  });
+  const groups=new Map();
+  for(const r of rows){
+   if(!r.net&&r.qty===0)continue;
+   const key=JSON.stringify([r.group,r.name,r.size,r.unit,r.group==='Şase'?r.ids[0]:'']);
+   if(!groups.has(key))groups.set(key,{...r,where:'Bina',ids:[],net:0,spare:0,qty:0,origins:[]});
+   const t=groups.get(key);
+   for(const k of ['net','spare','qty'])t[k]=t[k]==null||r[k]==null?null:round(t[k]+r[k]);
+   t.ids.push(...r.ids);t.origins.push(r.where);t.msg=[...new Set(t.origins)].join(' · ')+(t.qty==null?' · Kontrol':'');
+  }
+  if(b.posts.length){cost.length=0;warn('Maliyet','Sürekli direklerin fiyat ve işçilik reçetesi eksik. Kat maliyetleri birleştirilmedi.')}
+  return {b,assemblies,heights,issues,connections,rows,totals:[...groups.values()],cuts,cost};
+ }
+ function book(data){
+  const table=(title,head,rows,widths)=>({title,widths,table:[[data.b.levels[0].plan.projectName+' · '+title],['Ön çalışma · Teyit bekleyenler sevke dahil edilmedi'],['Kat sistemi · cm, imalat ölçüleri mm · Parça kimlikleri kat bazında'],head,...rows.map(r=>r.map(v=>v??''))]});
+  const lines=(title,rows)=>table(title,['Bölüm','Grup','Malzeme','Ölçü','Birim','Hesap','Yedek','Sevk','Durum','Kaynak'],rows.map(r=>[r.where,r.group,r.name,r.size,r.unit,r.net,r.spare,r.qty,r.msg,r.ids.join(' · ')]),[19,17,33,41,10,11,10,11,38,54]);
+  return [lines('Bina toplamı',data.totals),lines('Kat ve montaj',data.rows),
+   table('İmalat kontrolü',['Bölüm','Kimlik','Ürün','Ölçü','Sistem ve profil'],data.cuts.map(x=>[x.where,x.id,x.name,x.size,x.note]),[20,46,28,45,60]),
+   table('Kontrol',['Bölüm','İnceleme','Konum'],data.issues.map(x=>[x.where,x.msg,x.id]),[21,73,44]),
+   table('Kısmi maliyet',['Kat','Kalem','Ölçü','Miktar','Birim','TL','Eksik girdi veya not'],data.cost.map(x=>[x.where,x.name,x.size,x.qty,x.unit,x.total,x.note]),[22,32,43,12,11,15,58])];
+ }
+ return {current,transaction,activate,inPlan,underlay,snap,frames,compose,report,book,view,sceneKey:()=>[view.mode,view.selected]};
+})();

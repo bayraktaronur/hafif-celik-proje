@@ -1,0 +1,48 @@
+/* Kat listesi ve imalat kontrolü */
+#buildingLaunch,#building3D{display:flex;gap:7px;align-items:center}
+#buildingLaunch select,#building3D select,.bldButton{font:inherit;font-size:12px;background:#172631;color:#dbedf3;border:1px solid #435d69;border-radius:6px;padding:7px 10px;max-width:134px}
+#buildingLaunch button,.bldButton{color:#a6ebd6;cursor:pointer;white-space:nowrap}
+body:has(#buildingLaunch) .draft-name{display:none}
+#buildingLaunch select[hidden],#building3D[hidden],body.multiUpper #single-foundation{display:none!important}
+#buildingDialog{width:min(1130px,96vw);max-width:96vw;height:min(805px,94vh);max-height:94vh;margin:auto;padding:0;color:#e4eff3;background:#12202a;border:1px solid #3d5663;border-radius:15px;box-shadow:0 24px 96px #0007;font:14px/1.45 'Segoe UI',sans-serif;color-scheme:dark}
+#buildingDialog::backdrop{background:#060e16b8}
+#buildingDialog[open]{display:grid;grid-template-rows:auto auto 1fr auto}
+#buildingDialog *{box-sizing:border-box}
+#buildingDialog :is(header,footer,nav,.bt,.brow){display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#buildingDialog header,#buildingDialog footer{background:#192b35;padding:15px 22px;justify-content:space-between}
+#buildingDialog h2,#buildingDialog h3,#buildingDialog p{margin:0}
+#buildingDialog h2{font-size:19px}#buildingDialog h3{font-size:15px;margin:0 0 10px}
+#buildingDialog p,#buildingDialog small{color:#abc2cf;font-size:12px}
+#buildingDialog button,#buildingDialog select,#buildingDialog input{background:#11212c;color:inherit;border:1px solid #395361;border-radius:7px;padding:8px 11px;min-width:0;max-width:100%;font:inherit;font-size:13px}
+#buildingDialog button{cursor:pointer;background:#203543}
+#buildingDialog button:hover,#buildingLaunch button:hover{border-color:#86dbbf}
+#buildingDialog :focus-visible{outline:2px solid #8ee6ca}
+#buildingDialog button.on,#buildingDialog button.go{background:#9ce3c7;color:#102b29;border-color:transparent;font-weight:600}
+#buildingDialog button.warn{color:#ffb5a0}
+#buildingDialog nav{padding:12px 22px;border-bottom:1px solid #2b444f}
+#buildingDialog nav span{margin-left:auto;color:#81dabe}
+#buildingDialog main{min-height:0;overflow:auto;padding:19px 22px}
+#buildingDialog .grid{display:grid;grid-template-columns:minmax(265px,33%) minmax(0,1fr);align-items:start;gap:20px}
+#buildingDialog .box{background:#192b36;border:1px solid #324955;border-radius:11px;padding:16px;margin-bottom:12px;min-width:0}
+#buildingDialog .fields{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}
+#buildingDialog .fields label{display:grid;gap:5px;font-size:12px;color:#b6d0db}
+#buildingDialog .fields label>*{width:100%;color:#ecf6f9}
+#buildingDialog .wide{grid-column:1/-1}
+#buildingDialog .level{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;text-align:left;padding:11px 12px}
+#buildingDialog .level small{display:block}
+#buildingDialog .level.on small{color:#285147}
+#buildingDialog .meter{font-size:21px;font-weight:600;color:#9be4ca}
+#buildingDialog .brow{justify-content:space-between;margin-bottom:10px}
+#buildingDialog .call{border-left:3px solid #efb275;padding:5px 12px;font-size:13px;color:#f4cd9e;margin:12px 0}
+#buildingDialog .ok{color:#97dfc4}
+#buildingDialog svg{display:block;width:100%;background:#101d26;border-radius:8px;margin:8px 0}
+#buildingDialog svg [data-part]{cursor:pointer}
+#buildingDialog table{border-collapse:collapse;font-size:12px;text-align:left;font-variant-numeric:tabular-nums;width:100%}
+#buildingDialog td,#buildingDialog th{padding:9px;border-bottom:1px solid #304957;overflow-wrap:anywhere}
+#buildingDialog th{background:#243c48;position:sticky;top:0;color:#c5e2e6}
+#buildingDialog .scroll{max-height:395px;overflow:auto}
+#buildingDialog label{accent-color:#82d7bb}
+#buildingDialog .pending{color:#f6c085}
+#buildingDialog #bmsg{color:#ffd69c;max-width:63%}
+@media(max-width:850px){#buildingDialog .grid{grid-template-columns:1fr}#buildingDialog main{padding:12px}#buildingDialog nav{gap:5px;padding:9px}#buildingDialog .box{padding:11px}.single-storey .single-views button{padding-inline:9px}}
+@media(max-width:1200px){#buildingLaunch select{max-width:92px}.single-storey .workspace-bar{overflow-x:auto}.single-storey .single-views{gap:0}.single-storey .single-views button{white-space:nowrap}}

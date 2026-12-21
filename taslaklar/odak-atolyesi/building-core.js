@@ -1,0 +1,219 @@
+/* One legacy-compatible plan at the root. Inactive plans live once inside the building.
+   Plane coordinates and layout dimensions are cm. A confirmed shop dimension is in mm. */
+(function(root){
+ 'use strict';
+ const copy=o=>JSON.parse(JSON.stringify(o)),round=x=>Math.round(x*1e4)/1e4;
+ const ensure=(v,msg)=>{if(!v)throw Error(msg)};
+ const range=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b;
+ const fits=(s,n)=>typeof s==='string'&&s.length<=n;
+ const label=i=>i?i+'. kat':'Zemin kat';
+ const uid=()=>('k'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10));
+ const level=(i,plan)=>({id:uid(),name:label(i),panel:'Belirlenmedi',plan});
+ const bare=d=>{const {building,...p}=d;return copy({...p,v:'5'})};
+ // Approval is tied to the actual adjacent plans. Ordinary edits also go through
+ // unpack, so the review expires even when the storey dialog has not been opened.
+ function signature(b,from,to){
+  return [b.levels.slice(from,to+1).map(({id,plan:p})=>[id,p.opt.h,
+   p.n.map(n=>[n.id,n.x,n.y]),p.s.map(s=>[s.id,s.n1,s.n2,s.k,s.tip||'']),
+   p.e.map(e=>[e.segId,e.t,e.en,e.yuk])]),
+   b.spans.slice(from,to).map(a=>[a.height,a.deck,a.dir,a.box,a.widths,a.holes,a.pitch,a.stock])];
+ }
+ function unpack(d){
+  const b=d.building?copy(d.building):{schema:1,active:0,levels:[level(0,null)],spans:[],posts:[]};
+  b.levels[b.active].plan=bare(d);
+  for(const l of b.levels)l.plan.projectName=d.projectName;
+  for(const [i,a] of b.spans.entries())if(a.confirmed&&JSON.stringify(a.approval)!==JSON.stringify(signature(b,i,i+1)))a.confirmed=false;
+  return b;
+ }
+ function pack(b){
+  const t=copy(b),l=t.levels[t.active],d=l.plan;delete l.plan;
+  if(t.levels.length===1)return d;
+  for(const [i,a] of t.spans.entries()){
+   if(a.confirmed&&!a.approval)a.approval=signature(b,i,i+1);
+   if(!a.confirmed)delete a.approval;
+  }
+  return {...d,v:'5.2',building:t};
+ }
+ function validate(d,check){
+  const b=d.building;
+  ensure(d.v==='5.2'&&d.sistem==='prefabrik'&&b?.schema===1&&Array.isArray(b.levels)&&[2,3].includes(b.levels.length),'Çok katlı proje bilgisi eksik.');
+  ensure(Number.isInteger(b.active)&&!!b.levels[b.active]&&Array.isArray(b.spans)&&b.spans.length===b.levels.length-1,'Kat sırası geçersiz.');
+  const ids=new Set(),names=new Set();
+  b.levels.forEach((l,i)=>{
+   ensure(/^[a-z0-9_]{1,48}$/i.test(l.id)&&typeof l.id==='string'&&!ids.has(l.id)&&fits(l.name,32)&&l.name.trim()&&!names.has(l.name.trim().toLocaleLowerCase('tr')),'Kat adı veya kimliği geçersiz.');
+   ids.add(l.id);names.add(l.name.trim().toLocaleLowerCase('tr'));
+   ensure(l.rail==null||typeof l.rail==='boolean','Korkuluk görünümü geçersiz.');
+   ensure(['Karkaslı','Pres','Belirlenmedi'].includes(l.panel),'Panel türü geçersiz.');
+   if(i===b.active)ensure(!l.plan,'Etkin kat ikinci kez kaydedilmiş.');
+   else{
+    ensure(l.plan?.sistem==='prefabrik'&&!l.plan.building&&l.plan.v==='5','Bağımsız kat planı geçersiz.');
+    l.plan=check(l.plan);
+   }
+   ensure(!i||!(i===b.active?d:l.plan).foundation,'Zemin betonu yalnız zemin katta olabilir.');
+  });
+  const box=r=>r&&range(r.x,-1e6,1e6)&&range(r.y,-1e6,1e6)&&range(r.w,.1,40000)&&range(r.h,.1,40000);
+  for(const [i,a] of b.spans.entries()){
+   ensure(a.from===b.levels[i].id&&a.to===b.levels[i+1].id&&['x','y'].includes(a.dir),'Ara kat bağlantısı hatalı.');
+   ensure(range(a.height,1,150)&&range(a.deck,0,60)&&range(a.pitch,30,400)&&range(a.stock,1,a.pitch)&&range(a.insulation,0,a.height)&&typeof a.confirmed==='boolean','Şase, modül, yalıtım veya kaplama ölçüsü geçersiz.');
+   ensure((a.box==null||box(a.box))&&Array.isArray(a.holes)&&a.holes.length<=24&&a.holes.every(h=>box(h)&&fits(h.name,48)&&(h.stair==null||typeof h.stair==='boolean')),'Döşeme sınırı veya boşluğu hatalı.');
+   ensure(Array.isArray(a.widths)&&a.widths.length<=500&&a.widths.every(w=>range(w,1,1000)),'Modül dizilimi geçersiz.');
+   ensure(Array.isArray(a.cuts)&&a.cuts.length<=500&&a.cuts.every(c=>fits(c.key,2048)&&range(c.w,1,400000)&&range(c.h,1,400000)&&fits(c.note,150))&&new Set(a.cuts.map(c=>c.key)).size===a.cuts.length,'Şase kesim kaydı geçersiz.');
+  }
+  ensure(Array.isArray(b.posts)&&b.posts.length<=500&&b.posts.every(p=>Number.isInteger(p.a)&&Number.isInteger(p.b)&&p.a>=0&&p.a<p.b&&p.b<b.levels.length&&fits(p.key,220)&&range(p.mm,10,100000)),'Ortak direk kaydı geçersiz.');
+ }
+ function add(b,{kind='shell',roof='keep',panel='Belirlenmedi'}={}){
+  const i=b.levels.length;ensure(i<3,'En fazla üç kat destekleniyor.');
+  const prev=b.levels[i-1],src=prev.plan,d=bare(src);
+  // Local IDs form a namespace with level.id. References inside a copied plan stay valid.
+  for(const k of ['foundation','cameraViews','sheetLayout','image3DLayout','referenceImages','rainDrainage'])delete d[k];
+  d.loading={adjustments:[],manual:[]};d.roofs=[];d.roofAssemblies=[];
+  if(kind!=='all'){
+   d.s=kind==='empty'?[]:d.s.filter(s=>s.dis&&s.tip!=='veranda');
+   const used=new Set(d.s.flatMap(s=>[s.n1,s.n2]));
+   d.n=d.n.filter(n=>used.has(n.id));d.r=[];d.annotations=[];d.counters=[];d.fixtures=[];
+   d.settings={...d.settings,trussOverrides:[]};d.paint3D={};
+   d.e=kind==='openings'?d.e.filter(e=>d.s.some(s=>s.id===e.segId)):[];
+   d.s.forEach(s=>{s.elemanlar=d.e.filter(e=>e.segId===s.id).map(e=>e.id)});
+  }
+  if(roof==='move'&&src.roofs.length){
+   ensure(kind==='all'||!src.roofs.some(r=>r.sourceRoomId||r.attachment),'Bağlı sundurmayı taşımak için tam planı kopyalayın veya çatıyı yerinde bırakın.');
+   for(const k of ['roofs','roofAssemblies','rainDrainage'])if(src[k]){d[k]=src[k];delete src[k]}
+   src.opt.roofBlanketLayers=0;src.roofs=[];src.roofAssemblies=[];
+  }
+  const next=level(i,d);next.panel=panel;
+  b.levels.push(next);b.active=i;
+  b.spans.push({from:prev.id,to:next.id,dir:'y',height:20,deck:2,insulation:0,pitch:125.5,stock:125,box:null,confirmed:false,widths:[],holes:[],cuts:[]});
+ }
+ function removeTop(b){
+  ensure(b.levels.length>1,'Zemin katı silemezsiniz.');
+  b.levels.pop();b.spans.pop();b.posts=b.posts.filter(p=>p.b<b.levels.length);b.active=b.levels.length-1;
+ }
+ function heights(b){
+  let z=0;
+  return b.levels.map(({plan:p},i)=>{const base=z,top=round(z+Number(p.opt.h)),a=b.spans[i];z=round(top+(a?a.height+a.deck:0));return {base,top,next:z}});
+ }
+ function bounds(d){
+  const m=new Map(d.n.map(n=>[n.id,n])),pts=[];
+  for(const s of d.s){
+   if(s.tip==='veranda')continue;
+   const a=m.get(s.n1),b=m.get(s.n2);if(!a||!b)continue;
+   const t=s.k/2;
+   for(const p of [a,b])pts.push([p.x-t,p.y-t],[p.x+t,p.y+t]);
+  }
+  if(!pts.length)return null;
+  const X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]),x=Math.min(...X),y=Math.min(...Y);
+  return {x:round(x),y:round(y),w:round(Math.max(...X)-x),h:round(Math.max(...Y)-y)};
+ }
+ function rotate(r){return {x:r.y,y:r.x,w:r.h,h:r.w}}
+ const end=r=>round(r.x+r.w),bottom=r=>round(r.y+r.h);
+ const uniq=xs=>[...new Set(xs.map(round))].sort((a,b)=>a-b);
+ const area=r=>r.w*r.h;
+ function overlap(p,q){return Math.min(end(p),end(q))-Math.max(p.x,q.x)>.001&&Math.min(bottom(p),bottom(q))-Math.max(p.y,q.y)>.001}
+ function modules(width,holes,pitch){
+  // Re-start the half-module at the opening edge closest to the respective end.
+  const cuts=[0,width],half=pitch/2;
+  for(const r of holes){
+   const v=(r.x+end(r))/2<width/2?r.x:end(r);
+   if(Math.abs(v-Math.round(v/half)*half)<.01)cuts.push(v);
+  }
+  const marks=uniq(cuts),widths=[];
+  for(let i=1;i<marks.length;i++){
+   const mirror=marks[i-1]>=width/2,run=[];
+   let left=round(marks[i]-marks[i-1]);
+   while(left>.0001){run.push(Math.min(left,pitch));left=round(left-pitch)}
+   widths.push(...(mirror?run.reverse():run));
+  }
+  return widths;
+ }
+ // Decompose a single physical module after openings. Group connected rectangles,
+ // keeping a handed, stepped footprint as one object. No offcut becomes a new module.
+ function subtract(r,holes){
+  const hits=holes.filter(h=>overlap(h,r)),xs=uniq([r.x,end(r),...hits.flatMap(h=>[Math.max(r.x,h.x),Math.min(end(r),end(h))])]);
+  const cells=[];
+  for(let i=1;i<xs.length;i++){
+   const x=xs[i-1],w=round(xs[i]-x);let y=0;
+   for(const h of hits.filter(h=>h.x<xs[i]&&end(h)>x).sort((p,q)=>p.y-q.y)){
+    if(h.y>y)cells.push({x,w,y,h:round(h.y-y)});
+    y=Math.max(y,bottom(h));
+   }
+   if(y<r.h)cells.push({x,w,y,h:round(r.h-y)});
+  }
+  const groups=[];
+  while(cells.length){
+   const set=[cells.pop()];
+   for(const p of set)for(let j=cells.length-1;j>=0;j--){
+    const q=cells[j];
+    if((end(p)===q.x||end(q)===p.x)&&Math.min(bottom(p),bottom(q))>Math.max(p.y,q.y))set.push(...cells.splice(j,1));
+   }
+   groups.push(set.sort((a,b)=>a.x-b.x||a.y-b.y));
+  }
+  return groups.sort((a,b)=>a[0].y-b[0].y);
+ }
+ function layout(a,upper){
+  const box=a.box||bounds(upper),issues=[],parts=[];
+  const out={box,issues,parts,area:0,holes:[],missing:0};
+  if(!box){issues.push('Üst kat sınırı tanımlı değil.');return out}
+  const swap=r=>a.dir==='x'?rotate(r):r,frame=swap(box);
+  const holes=a.holes.map(swap);
+  if(holes.some(h=>h.x<0||h.y<0||end(h)>frame.w||bottom(h)>frame.h)){issues.push('Boşluk döşeme sınırını aşıyor.');return out}
+  const world=r=>{const q=swap(r);return {...q,x:round(box.x+q.x),y:round(box.y+q.y)}};
+  out.holes=a.holes.map(h=>({...h,x:round(box.x+h.x),y:round(box.y+h.y)}));
+  if(holes.some((h,i)=>holes.slice(0,i).some(k=>overlap(h,k))))issues.push('Boşluklar kesişiyor. Ortak alan bir kez düşüldü.');
+  const widths=a.widths.length?a.widths:modules(frame.w,holes,a.pitch);
+  if(Math.abs(widths.reduce((n,v)=>n+v,0)-frame.w)>.001||widths.length>500){issues.push('Modül toplamı sınırla uyuşmuyor veya 500 parçayı aşıyor.');return out}
+  let x=0;
+  for(const w of widths){
+   for(const cells of subtract({x,y:0,w,h:frame.h},holes)){
+    const x0=cells[0].x,y0=Math.min(...cells.map(c=>c.y)),W=round(Math.max(...cells.map(end))-x0),H=round(Math.max(...cells.map(bottom))-y0);
+    const invalid=W<=12||H<=12||cells.some(c=>c.h<=12);
+    const step=cells.length>1,half=Math.abs(W-a.pitch/2)<.001,full=Math.abs(W-a.pitch)<.001;
+    const short=H<frame.h-.001;
+    const name=step?'Kademeli':(half?'Yarım':full?'Tam':'Özel')+(short?' · kısa':'');
+    const id='Ş'+String(parts.length+1).padStart(2,'0');
+    const profile=cells.map(c=>[round(c.x-x0),round(c.y-y0),c.w,c.h]);
+    const key=JSON.stringify([a.dir,a.height,a.pitch,a.stock,x0,y0,profile]);
+    const cut=a.cuts.find(c=>c.key===key);
+    const candidate=step||!full&&!half?null:round(a.stock*(half?.5:1)*10);
+    const net=cells.reduce((n,c)=>n+area(c),0);
+    out.area+=net/10000;
+    if(invalid)issues.push(id+' dar şerit. Özel kesim gerekli.');
+    if(!cut||invalid)out.missing++;
+    parts.push({id,key,name,invalid,step,profile,w:W,h:H,cut,stock:candidate,net,cells:cells.map(world)});
+   }
+   x=round(x+w);
+  }
+  if(!parts.length)issues.push('Döşemeyi tamamen kesen boşluk.');
+  if(a.cuts.some(c=>!parts.some(p=>p.key===c.key)))issues.push('Geometri değişti. Eşleşmeyen eski ölçüler devre dışı.');
+  if(!a.confirmed)issues.push('Sınır, kesit, mesnet ve boşluklar teyit bekliyor.');
+  if(out.missing)issues.push(out.missing+' şasenin net imalat ölçüsü bekleniyor.');
+  out.area=round(out.area);return out;
+ }
+ function supports(b,i,plan){
+  if(!plan.box)return [];
+  const lower=b.levels[i].plan,upper=b.levels[i+1].plan;
+  const at=(d,s)=>[s.n1,s.n2].map(id=>d.n.find(n=>n.id===id));
+  const lines=lower.s.map(s=>[...at(lower,s),s.k]);
+  const close=(p,[u,v,k])=>{
+   if(!u||!v)return false;
+   const dx=v.x-u.x,dy=v.y-u.y,t=Math.min(1,Math.max(0,((p.x-u.x)*dx+(p.y-u.y)*dy)/(dx*dx+dy*dy||1)));
+   return Math.hypot(p.x-u.x-t*dx,p.y-u.y-t*dy)<=k/2+.01;
+  };
+  const warnings=[];
+  for(const s of upper.s.filter(s=>s.tip!=='veranda')){
+   const [p,q]=at(upper,s);if(!p||!q)continue;
+   const points=[p,q,{x:(p.x+q.x)/2,y:(p.y+q.y)/2}];
+   if(points.some(t=>!lines.some(l=>close(t,l))))warnings.push({id:s.id,info:'Alt duvar veya kiriş aksını kontrol et',points:[p,q]});
+   const hit=r=>{let a=0,z=1;
+    for(const [k,m] of [['x','w'],['y','h']]){
+     const d=q[k]-p[k],u=r[k]+.01-p[k],v=u+r[m]-.02;
+     if(!d){if(u>0||v<0)return false;continue}
+     a=Math.max(a,Math.min(u/d,v/d));z=Math.min(z,Math.max(u/d,v/d));
+    }return z>a};
+   if(plan.holes.some(hit))warnings.push({id:s.id,info:'Üst duvar boşluktan geçiyor',points:[p,q]});
+   if(points.some(t=>t.x<plan.box.x||t.x>end(plan.box)||t.y<plan.box.y||t.y>bottom(plan.box)))warnings.push({id:s.id,info:'Üst duvar döşeme sınırı dışında',points:[p,q]});
+  }
+  return warnings;
+ }
+ const api={signature,unpack,pack,add,removeTop,validate,heights,layout,bounds,supports,round,copy};
+ if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BuildingCore=api;
+})(globalThis);

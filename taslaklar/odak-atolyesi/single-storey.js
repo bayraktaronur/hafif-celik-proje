@@ -12,7 +12,7 @@
  const action=(host,text,id,run)=>{const b=document.createElement('button');b.type='button';if(id)b.id=id;b.textContent=text;b.onclick=run;host.append(b);return b;};
  for(const [id,label]of Object.entries(labels)){const b=action(viewNav,label,'single-'+id,()=>show(id));b.dataset.singleView=id;}
  const more=document.createElement('details');more.className='single-more';more.innerHTML='<summary>Diğer çalışmalar</summary><div><a href="arakat.html">Arakat ve katman incelemesi ↗</a><p>Önceki taslak ayrı sayfada korunur.</p></div>';nav.append(more);
- const badge=document.createElement('span');badge.className='draft-badge';badge.textContent=draftSystem==='prefabrik'?'PREFABRİK · 285':draftSystem?'BAĞIMSIZ TASLAK · 193':'BAĞIMSIZ TASLAK · 192';q('.project-title').after(badge);
+ const badge=document.createElement('span');badge.className='draft-badge';badge.textContent=draftSystem==='prefabrik'?(window.BuildingCore?'PREFABRİK · 286':'PREFABRİK · 285'):draftSystem?'BAĞIMSIZ TASLAK · 193':'BAĞIMSIZ TASLAK · 192';q('.project-title').after(badge);
  q('.identity small').textContent='PREFABRİKTEN / ODAK ATÖLYESİ';
  $('workflowToggle').hidden=true;if($('hcBtn'))$('hcBtn').hidden=true;
  if(draftSystem==='prefabrik'){
@@ -86,12 +86,12 @@
  // A small live summary makes the common project choices visible in every workspace.
  const summary=document.createElement('div');summary.id='singleSummary';summary.setAttribute('aria-live','polite');intro.after(summary);
  function sync(){if(!ready)return;const s=G.sistem==='prefabrik'?'Prefabrik':'Hafif çelik',closed=G.rooms.filter(r=>r.tip!=='veranda'),text=s+' · '+G.opt.h+' cm · '+closed.length+' mekân';if(summary.textContent!==text)summary.textContent=text;
-  const message=G.sistem==='prefabrik'?'TEK KATLI PREFABRİK':'TEK KATLI HAFİF ÇELİK';if(heading.textContent.trim()!==message)heading.innerHTML='<i></i>'+message;
-  const h=q('.canvas-heading #canvasSystem');if(h)h.textContent=s+' / Zemin kat';
+  const message=G.building?G.building.levels.length+' KATLI PREFABRİK':G.sistem==='prefabrik'?'TEK KATLI PREFABRİK':'TEK KATLI HAFİF ÇELİK';if(heading.textContent.trim()!==message)heading.innerHTML='<i></i>'+message;
+  const h=q('.canvas-heading #canvasSystem');if(h)h.textContent=s+' / '+(G.building?.levels[G.building.active].name||'Zemin kat');
  }
  const prevDraw=window.draw;window.draw=function(...args){const r=prevDraw.apply(this,args);sync();return r;};
  const specRender=ProjectSpecs.render;ProjectSpecs.render=function(...a){const r=specRender.apply(this,a);sync();return r;};
- window.SingleStorey={show,markRoof:v=>mark(v==='3d'?'model':v==='ceiling'?'ceiling':'roof'),loadExample,sourceRevision:'5.9.285',task:'DEV-187'};
+ window.SingleStorey={show,markRoof:v=>mark(v==='3d'?'model':v==='ceiling'?'ceiling':'roof'),loadExample,sourceRevision:window.BuildingCore?'5.9.286':'5.9.285',task:'DEV-187'};
  window.addEventListener('load',()=>{ready=true;if(!hadSaved&&!G.segs.length&&Studio.documents().documents.length===1)loadExample(false);mark('plan');sync();resize();if(!hadSaved)Studio.fit();});
  window.addEventListener('resize',()=>{document.documentElement.style.setProperty('--single-top',nav.getBoundingClientRect().bottom+'px');});
 })();
