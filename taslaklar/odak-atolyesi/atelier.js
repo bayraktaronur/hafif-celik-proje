@@ -28,7 +28,7 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
  const sidebar=el('section','atNavigation','<div class="at-heading">Görünümler'+button('levels','','plus','Kat ekle ve katları yönet')+'</div><div id="atFloors"></div>'+
   button('foundation','Zemin betonu','layers')+button('roof','Çatı planı','roof')+button('ceiling','Tavan planı','grid')+button('joints','Metal birleşimler','joint')+
   '<div class="at-heading">Katmanlar'+button('filters','','gear','Tüm görünüm ayarları')+'</div><div id="atLayers"></div>'+
-  '<div class="at-heading">Proje</div><div id="atCounts"></div>'+button('control','İmalat kontrolü','check'));
+  '<div class="at-heading">Proje</div><div id="atCounts"></div>'+(window.PanelProduction?button('pano','Pano ve kapı tedariki','build'):'')+button('control','İmalat kontrolü','check'));
  left.prepend(sidebar);
  const layers=[['outerDims','Ölçüler','#8c9fae'],['rooms','Mahal isimleri','#2c4653'],['tints','Mahal renkleri','#94c9bd'],['openings','Açıklık ölçüleri','#8aabc9'],['trusses','Makas aksları','#df993f'],['grid','Izgara','#c5d2db']];
  $('atLayers').innerHTML=layers.map(([id,label,color])=>'<button data-at="layer:'+id+'"><i style="background:'+color+'"></i>'+label+'<span></span></button>').join('');
@@ -203,6 +203,7 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
     pair('Başlangıç · cm',coord(endpoints.a))+pair('Bitiş · cm',coord(endpoints.b))+
     (el?pair('Aks uçlarına · cm',fmt(el.start)+' / '+fmt(el.end)):pair('Aks boyu',fmt(Math.hypot(b.x-a.x,b.y-a.y))+' cm')):'')+
    (s?pair('Kalınlık',thickness.length===1?fmt(s.k)+' cm':'Farklı · '+thickness.map(fmt).join(' / ')+' cm'):'')+
+   (type==='eleman'&&window.PanelProduction?button('pano','Pano ve kapı tedariki','build'):'')+
    (best&&!many?button('related','Listede göster','prod'):'')+
    (type==='eleman'?'<small>Açıklık ölçüsü · Kasa ve kesimi siparişten doğrulayın.</small>':'');
   q('.inspector-scroll').scrollTop=0;
@@ -274,7 +275,8 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
    if(cmd==='reference'&&!body.classList.contains('at-tools')){body.classList.add('at-tools');resizeUI();}
    tap(forward[cmd]);
   }else switch(cmd){
-   case 'files':showMenu(button('new','Yeni proje','plus')+button('open','Dosya aç','plan')+button('docs',$('psDocs').textContent,'layers')+button('backup','Yedekler','save')+button('example','Örnek plan','room')+'<hr>'+button('levels','Katları yönet','layers')+button('bill','Ayrıntılı metraj','prod')+button('loading','Yükleme listesi','build')+button('control','İmalat kontrolü','check')+'<hr>'+button('left','Sol panel','plan')+button('right','Sağ panel','gear')+button('classic','Klasik görünüm','grid')+'<small>Plan Studio · 5.9.295</small>',anchor);break;
+   case 'files':showMenu(button('new','Yeni proje','plus')+button('open','Dosya aç','plan')+button('docs',$('psDocs').textContent,'layers')+button('backup','Yedekler','save')+button('example','Örnek plan','room')+'<hr>'+button('levels','Katları yönet','layers')+button('bill','Ayrıntılı metraj','prod')+button('loading','Yükleme listesi','build')+button('control','İmalat kontrolü','check')+'<hr>'+button('left','Sol panel','plan')+button('right','Sağ panel','gear')+button('classic','Klasik görünüm','grid')+'<small>Plan Studio · '+(window.PanelProduction?'5.9.296':'5.9.295')+'</small>',anchor);break;
+   case 'pano':PanelProduction.open(G.seciliTip==='eleman'?G.secili?.id:null);break;
    case 'classic':theme(false);if(body.classList.contains('ps-simple'))tap('psClassic');break;
    case 'views':showMenu(button('plan','Kat planı','plan')+button('foundation','Zemin betonu','layers')+button('roof','Çatı planı','roof')+button('ceiling','Tavan planı','grid'),anchor);break;
    case 'plan':case 'floor':

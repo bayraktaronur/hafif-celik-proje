@@ -21,12 +21,18 @@
  function unpack(d){
   const b=d.building?copy(d.building):{schema:1,active:0,levels:[level(0,null)],spans:[],posts:[]};
   b.levels[b.active].plan=bare(d);
-  for(const l of b.levels)l.plan.projectName=d.projectName;
+  if(!d.building&&d.opt?.panelSystem)b.levels[0].panel=d.opt.panelSystem;
+  for(const l of b.levels){
+   l.plan.projectName=d.projectName;
+   if(l.plan.opt&&(l.panel!=='Belirlenmedi'||l.plan.opt.panelSystem!=null))l.plan.opt.panelSystem=l.panel;
+  }
   for(const [i,a] of b.spans.entries())if(a.confirmed&&JSON.stringify(a.approval)!==JSON.stringify(signature(b,i,i+1)))a.confirmed=false;
   return b;
  }
  function pack(b){
-  const t=copy(b),l=t.levels[t.active],d=l.plan;delete l.plan;
+  const t=copy(b),l=t.levels[t.active],d=l.plan;
+  for(const floor of t.levels)if(floor.plan?.opt&&(floor.panel!=='Belirlenmedi'||floor.plan.opt.panelSystem!=null))floor.plan.opt.panelSystem=floor.panel;
+  delete l.plan;
   if(t.levels.length===1)return d;
   for(const [i,a] of t.spans.entries()){
    if(a.confirmed&&!a.approval)a.approval=signature(b,i,i+1);

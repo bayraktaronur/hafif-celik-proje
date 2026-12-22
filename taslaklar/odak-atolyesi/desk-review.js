@@ -55,6 +55,7 @@
    }
    for(const r of rows){
     if(r.stale||r.qty==null)warn(r.where||r.group,[r.stale?'Düzenlemeyi yeniden kontrol edin.':'',r.qty==null?'Sevk toplamı kesinleşmedi.':'',r.status||r.msg||''].filter(Boolean).join(' '),r.name,'Metraj',r);
+    else if(!multi&&r.sources?.some(s=>s.openPanelRule?.check))warn(r.where||r.group,r.warning,r.name+' · '+r.size,'Teyit',r);
     else if(r.warning&&/teyit|bekliyor|doğrula|belirsiz|kontrol edil|eksik|çakış/i.test(r.warning))warn(r.where||r.group,r.warning,r.name,'Teyit',r);
    }
   }catch(e){warn('Metraj','Liste tamamlanamadı. '+e.message,'','Geometri');}

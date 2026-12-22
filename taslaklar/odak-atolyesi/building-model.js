@@ -230,8 +230,10 @@ window.BuildingStudio=(()=>{
     const sh=LoadingCore.shipment(r),refs=r.sources||[],panel=r.group==='Panel';
     const support=i<levels.length-1&&(refs.some(s=>s.hRule)||/saçak omegası|baş makas omegası/i.test(r.name));
     const note=support?'Ara kat mesnet ve makas teyidi':r.stale?'Ölçü değişti':r.status||'Kontrol';
-    const item=line(l.name,r.group,(panel?l.panel+' · ':'')+r.name,r.size,r.unit,r.calculated??null,sh.spare??null,
-     r.stale||support||panel&&l.panel==='Belirlenmedi'?null:r.qty??null,note,refs.map(s=>l.id+'/'+s.id));
+    const openingRule=refs[0]?.openPanelRule;
+    if(openingRule&&r.warning&&refs.some(s=>s.openPanelRule?.check))warn(l.name,r.warning,r.size);
+    const item=line(l.name,r.group,(panel&&!openingRule?l.panel+' · ':'')+r.name,r.size,r.unit,r.calculated??null,sh.spare??null,
+     r.stale||support||panel&&l.panel==='Belirlenmedi'&&!refs[0]?.openPanelRule?null:r.qty??null,note,refs.map(s=>l.id+'/'+s.id));
     if(item.qty==null)warn(l.name,r.name+' · '+note,r.size);
     if(item.qty!=null)stock.push({...r});
     for(const s of refs)if(s.point&&(s.postRule||s.cornerRule)){

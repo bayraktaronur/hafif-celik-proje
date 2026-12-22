@@ -1,3 +1,11 @@
+## 22 Aralık 2026 · 5.9.296 · Pano ve kapı tedariki
+
+[Plan Studio 296](taslaklar/odak-atolyesi/prefabrik-296.html) · [İnceleme](analizler/2026-12-22-pano-296.md) · [Test](tests/panel-production-296.cjs)
+
+- DEV-SEVK-PANO uygulandı. Kat tipi, tekil pano imalatı, alıcının sağladığı kapı ve 3D imalat boşluğu ayrı yönetiliyor.
+- DEV-IMALAT-TEYIT açık. Bölünmüş pano ve sipariş kapsamı denetlenecek.
+- DEV-CUMBA-MAKAS açık. Sıradaki iş yerleşimde bulunmayan ikinci cumba orta makasının açıklanması. Özel proje ve çıktılar yerel kaldı.
+
 ## 22 Aralık 2026 · 5.9.295 açıklıklı pano denetimi
 
 [Açıklıklı panoların sevk kontrolü](analizler/2026-12-22-aciklikli-pano-295.md) · [Program](taslaklar/odak-atolyesi/prefabrik-295.html)

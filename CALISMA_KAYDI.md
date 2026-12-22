@@ -1,3 +1,7 @@
+## 22 Aralık 2026 · 5.9.296 · DEV-SEVK-PANO
+
+Açıklıklı panoların sevki, kapı tedarik istisnası, mm cinsinden boşluk ve alt kot, kat seçimi ile kayıt kontrolleri uygulandı. Kaynak özetleri ve kapsam analizler/2026-12-22-pano-296.md dosyasında. Sırada DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT var. Müşteri belgeleri ve proje dosyaları paylaşılmadı.
+
 ## 22 Aralık 2026 · DEV-SEVK-PANO
 
 5.9.295 dağıtımında örnek proje yeniden açıldı. CAD pano yerleri, imalat ölçüleri, malzeme listesi, 3D sahne ve otomatik sevk koşulları karşılaştırıldı. 19 kayıtta boş kalan 160 açıklıklı pano satırının ortak nedeni belirlendi. Ayrıntılar analizler/2026-12-22-aciklikli-pano-295.md içinde. Kişiye özel çizimler ve 3D karşılaştırma yalnız yerelde. DEV-IMALAT-TEYIT sürüyor. Üretim motoru değişmedi.

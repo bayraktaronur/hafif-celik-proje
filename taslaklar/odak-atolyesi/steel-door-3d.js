@@ -47,9 +47,16 @@ function fullGlazing(part,zs){
    const yFlip=frontSide/mesh.frontSide;
    const meta={kind:family==='steel'?'steelDoorSTL':'doorSTL',doorFamily:family,doorStyle:style,partId:'opening:'+e.id,openingId:e.id,source:mesh.source,modelKey:mesh.key,
     schematic:style==='al-full',sourceHeightMm:height*10,extensionMm:0,insideSide,frontSide,hingeSide:hinge};
-   models.push({o,a,b});parts.push({...meta,widthMm:(b-a)*10,sourceWidthMm:mesh.width*10,heightMm:height*10,frameWidthMm:mesh.frameWidth*10,nominalWidthMm:mesh.nominalWidth*10,nominalHeightMm:mesh.nominalHeight*10});
+   // Keep the true casing, leaf and hardware. Build the board from its own slot
+   // when a different slot width or an explicit shop cut supersedes the stock mesh.
+   const slot=r.slots.find(p=>p.el?.id===e.id);
+   const boardWidth=slot&&window.PanelProduction?LoadingCore.stockWidth(slot.w,Modular.cutMm(slot.w))?.cutMm:null;
+   const separate=!!boardWidth&&(e.production?.widthMm!=null||e.production?.heightMm!=null||
+     (family==='steel'&&(Math.abs(boardWidth-(b-a)*10)>.05||Math.abs((a+b-slot.a-slot.b)/2)>.01)));
+   models.push({o,a:separate?0:a,b:separate?0:b});parts.push({...meta,widthMm:separate?mesh.frameWidth*10:(b-a)*10,sourceWidthMm:mesh.width*10,heightMm:height*10,frameWidthMm:mesh.frameWidth*10,nominalWidthMm:mesh.nominalWidth*10,nominalHeightMm:mesh.nominalHeight*10});
    for(let i=0;i<mesh.vertices.length;i+=9){
     const triangle=i/9,material=mesh.materials[mesh.materialIds[triangle]],component=mesh.partIds?mesh.parts[mesh.partIds[triangle]]:null,scale=mesh.doorHeightScale||1;
+    if(separate&&material==='panel')continue;
     const resize=style==='al-full'?fullGlazing(mesh.partIds[triangle],[mesh.vertices[i+2],mesh.vertices[i+5],mesh.vertices[i+8]]):null;
     if(style==='al-full'&&!resize)continue;
     const doorZ=z=>material==='panel'?z:material==='hardware'?z+(component?.heightAnchor||0)*(scale-1):(resize?resize(z):z)*scale;

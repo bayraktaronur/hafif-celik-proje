@@ -1,0 +1,24 @@
+#ppConfig{margin:auto;width:min(825px,96vw);padding:0;background:#fff;color:#183847;border:1px solid #d5e1e7;border-radius:15px;box-shadow:0 15px 80px #10283944;max-height:94vh;font:14px/1.4 "Segoe UI",sans-serif}
+#ppConfig::backdrop{background:#122b3b66}
+#ppConfig form{height:min(810px,91vh);display:flex;flex-direction:column}
+#ppConfig :is(header,footer,.pp-options,.pp-line){display:flex;align-items:center;gap:14px;justify-content:space-between}
+#ppConfig :is(header,footer){padding:15px 22px;background:#f2f7f9}
+#ppConfig header{border-bottom:1px solid #d7e3e8}
+#ppConfig h2{font-size:21px;font-weight:620;margin:2px 0}
+#ppConfig small{color:#4d6a78;font-size:12px}
+#ppConfig .pp-scroll{padding:14px 22px;overflow:auto;flex:1}
+#ppConfig .pp-scroll p{font:13px/1.46 "Segoe UI",sans-serif;color:#475f6e;margin:8px 0}
+#ppConfig fieldset{min-inline-size:0;border:1px solid #cee0e5;padding:8px 13px 10px;margin:14px 0;border-radius:10px}
+#ppConfig legend{color:#125972;padding:0 6px;font-weight:650;font-size:14px}
+#ppConfig .pp-buyer{background:#fff8ec;border-color:#cba457}
+#ppConfig label{flex:1;min-width:0;display:grid;gap:5px;font-size:13px;color:#244554}
+#ppConfig :is(input,select,button),#projectSpecs .pp-open{min-width:0;color:inherit;background:#fff;border:1px solid #b8cdd5;border-radius:6px;padding:8px;font:inherit}
+#ppConfig :is(input,select){width:100%;box-sizing:border-box;margin-bottom:6px}
+#ppConfig button,#projectSpecs .pp-open{cursor:pointer;padding:8px 14px;white-space:nowrap}
+#ppConfig button[type=submit],#projectSpecs .pp-open{background:#11655d;color:white;border-color:#11655d}
+#ppConfig button:hover,#projectSpecs .pp-open:hover{filter:brightness(.93)}
+#ppConfig footer{border-top:1px solid #d7e3e8}
+#ppConfig [role=status]{color:#8b4919}
+#ppConfig .pp-blind{display:inline-flex;align-items:center;margin-left:18px;gap:5px;cursor:pointer}
+#ppConfig .pp-blind input{width:auto;margin:0;accent-color:#11655d}
+@media(max-width:650px){#ppConfig :is(.pp-line,.pp-options){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#ppConfig :is(header,.pp-scroll,footer){padding:12px}#ppConfig h2{font-size:17px}}
