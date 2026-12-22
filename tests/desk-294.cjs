@@ -1,0 +1,27 @@
+/* Run with node tests/desk-294.cjs. All coordinates are synthetic. */
+const assert=require('node:assert/strict'),path=require('node:path');
+const D=require(path.join(process.env.STUDIO_APP||path.resolve(__dirname,'../taslaklar/odak-atolyesi'),'desk-geometry.js'));
+assert.equal(D.decimal(' -1,375 '),-1.375);
+for(const value of [null,'',NaN,'2,4,5','1m'])assert.equal(D.decimal(value),null);
+const d=D.between({x:-3,y:1,z:7},{x:0,y:5,z:19});
+assert.equal(d.length,13);assert.equal(d.plan,5);assert.equal(d.dz,12);
+assert.equal(D.between({x:0,y:0},{x:NaN,y:1}),null);
+assert.equal(D.between({x:0,y:0},{x:0,y:0,z:1}).angle,null);
+const jambs=D.opening({x:400,y:30},{x:0,y:30},{t:.25,en:90});
+assert.deepEqual(jambs,[{x:300,y:30},{x:210,y:30}]);
+assert.equal(D.opening({x:0,y:0},{x:0,y:0},{t:0,en:100}),null);
+const ns=[{x:3,y:1,id:'a'},{x:30,y:21,id:'b'}];
+const wall={id:'s',n1:'a',n2:'b',k:10};
+assert.equal(D.check(ns,[wall]).length,0);
+assert.equal(D.check(ns,[wall,{...wall,n1:'b',n2:'a'}]).length,1);
+assert.equal(D.check(ns,[{...wall,k:null,n2:'missing'}]).length,2);
+assert.equal(D.check(ns,[{...wall,n2:'a'}]).length,1);
+const face=(x,y,z,r)=>({poly:[{x,y,z},{x:x+r,y,z},{x:x+r,y:y+r,z},{x,y:y+r,z}]});
+const scene={items:[face(25,25,1,10),face(5,5,20,74),face(80,50,22,4)]};
+const grid=D.indexScene(scene,p=>({x:p.x,y:p.y,depth:p.z}),100,100);
+assert.equal(grid.pick(25,25),undefined);
+assert.equal(grid.pick(35,25),undefined);
+assert.equal(grid.pick(79,5).z,20);
+assert.equal(grid.pick(81,50).z,22);
+assert.equal(grid.pick(50,50),undefined);
+console.log('PASS desk 294 · coordinates, duplicates, planar and spatial distance, hidden corners');

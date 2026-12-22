@@ -1,3 +1,7 @@
+## 22 Aralık 2026 · 5.9.294 · DEV-UI-294, DEV-OLCU-294, DEV-CONTROL-294
+
+Arayüzün üç çalışma alanı mevcut çizim, kayıt, çatı ve üretim komutlarına bağlandı. İki nokta ölçümü ile pafta karşılaştırması, sabit ölçü ekleme ve ön kontrol listesi eklendi. Eski yerel proje dosyalarında aks, duvar ve açıklık verileri kontrol edildi. Doğrudan DWG eşleştirmesi tamamlanmadı. Üretim ve kesim onayı verilmedi. Ayrıntı ve sınırlar analizler/2026-12-22-arayuz-olcu-294.md içinde. Müşteri belgeleri, örnekler ve yerel test çıktıları depoya eklenmedi.
+
 ## 22 Aralık 2026 · 5.9.293 · DEV-CATI-ALIN-ALT
 
 Sağ alın kaplamasının veranda ucuna kadar uzaması pencerelerin üstünde eğri bir alt çizgi ve fazla kaplama alanı oluşturuyordu. Artık kaplama yüzeyi yatay makas gövdesinde sonlanıyor. Saçak altı sağ alın boyunca iki eğimi izliyor. Düzeltilen sınır montaj ve metrajda ortak. Farklı eğim ve uzantılarla dokuz durum, kayıtlı örneğin sağ görünüşü ve yeni proje akışı kontrol edildi. Örnekte çatı düzlemleri, makas aksları ve yükleme adetleri korundu. Kaynak ve proje çizimleri, metraj ve PDF kontrolleri yerel pakette. Kod ve testler ortak depoda. İmalat için proje bazlı teyitler açık.

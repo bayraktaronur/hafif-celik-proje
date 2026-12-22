@@ -1,3 +1,14 @@
+## 22 Aralık 2026 · 5.9.294 sade çalışma alanı ve ölçü
+
+[Plan Studio 294](taslaklar/odak-atolyesi/prefabrik-294.html) · [Kapsam ve açık ölçüler](analizler/2026-12-22-arayuz-olcu-294.md) · [Geometri testi](tests/desk-294.cjs)
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-UI-294 | Uygulandı | Planlar, 3D inceleme, Üretim ve tek tuşla klasik düzen. Mevcut proje ve araçlar kullanılıyor. |
+| DEV-OLCU-294 | Uygulandı | Planda, beton taslağında, çatıda, tavanda ve 3D yüzey köşelerinde iki nokta, pafta farkı, sabit plan ölçüsü. Ayrılmış katlarda ölçü kapalı. |
+| DEV-CONTROL-294 | İlk aşama | Noktalar, uyarılar, miktar ve yedek ayrımı, tek katta kaynağa dönüş ve CSV. |
+| DEV-OLCU-KAYNAK | Açık | Sabit ölçülerin güncelliği, DWG revizyonu, veranda uzantısı, imalat parçalarının gerçek kesitleri ve sevk onayı proje bazında doğrulanacak. |
+
 ## 22 Aralık 2026 · 5.9.293 sağ alın
 
 [Plan Studio 293](taslaklar/odak-atolyesi/prefabrik-293.html) · [Alın sınırı testi](tests/gable-293.cjs)
