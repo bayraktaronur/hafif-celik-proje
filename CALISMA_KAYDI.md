@@ -1,3 +1,7 @@
+## 22 Aralık 2026 · DEV-SEVK-PANO
+
+5.9.295 dağıtımında örnek proje yeniden açıldı. CAD pano yerleri, imalat ölçüleri, malzeme listesi, 3D sahne ve otomatik sevk koşulları karşılaştırıldı. 19 kayıtta boş kalan 160 açıklıklı pano satırının ortak nedeni belirlendi. Ayrıntılar analizler/2026-12-22-aciklikli-pano-295.md içinde. Kişiye özel çizimler ve 3D karşılaştırma yalnız yerelde. DEV-IMALAT-TEYIT sürüyor. Üretim motoru değişmedi.
+
 ## 22 Aralık 2026 · DEV-SEVK-675
 
 5.9.295 üzerinde 19 kayıt ve 25 kat tekrar açıldı. Sevki boş satırlar kat ve bina raporlarında karşılaştırıldı. Çift panolu açıklıklar ve kısa aşık hatları denetlendi. Analiz ve sonraki kontroller analizler/2026-12-22-sevk-bosluklari-295.md içinde. Özel proje verileri ile ayrıntılı raporlar yerel kaldı. Üretim ve sevk kuralları değişmedi.

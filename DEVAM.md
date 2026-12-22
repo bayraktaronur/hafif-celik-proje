@@ -1,3 +1,12 @@
+## 22 Aralık 2026 · 5.9.295 açıklıklı pano denetimi
+
+[Açıklıklı panoların sevk kontrolü](analizler/2026-12-22-aciklikli-pano-295.md) · [Program](taslaklar/odak-atolyesi/prefabrik-295.html)
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-SEVK-PANO | İnceleme tamamlandı | İncelenen örnekte yerleşim sayıları tutuyor. Otomatik miktar kuralı açık panoları kapsamıyor. Yerel 3D karşılaştırmada tüm konumlar denendi. |
+| DEV-IMALAT-TEYIT | Açık | Pano sevki, doğrama tedariki ve ölçü farkları ayrı sınanacak. Diğer açık işler sürüyor. Ana program değişmedi. |
+
 ## 22 Aralık 2026 · 5.9.295 sevk incelemesi
 
 [Sevk miktarı bekleyen satırların incelemesi](analizler/2026-12-22-sevk-bosluklari-295.md) · [Program](taslaklar/odak-atolyesi/prefabrik-295.html)
