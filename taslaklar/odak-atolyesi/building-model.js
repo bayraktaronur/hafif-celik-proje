@@ -50,6 +50,14 @@ window.BuildingStudio=(()=>{
    for(const h of a.holes){
     const u=toCv(box.x+h.x,box.y+h.y),w=sc()*h.w,d=sc()*h.h;
     c.setLineDash([5,4]);c.strokeRect(u.x,u.y,w,d);
+    if(h.kit){
+     const rise=Number(i===b.active?G.opt.h:b.levels[i].plan.opt.h)+a.height+a.deck;
+     if(!BuildingStairs.fit(h,rise)){
+      const kit=BuildingStairs.system(h.kit),[x,y]=kit.place(h),v=toCv(box.x+x,box.y+y);
+      kit.paint(c,v.x,v.y,sc(),i!==b.active);
+     }
+     continue;
+    }
     if(!h.stair)continue;
     c.setLineDash([]);c.beginPath();const vert=h.h>=h.w;
     for(let k=1;k<9;k++){
@@ -142,6 +150,12 @@ window.BuildingStudio=(()=>{
   });
   if(all||mode==='frames')parts.forEach((m,i)=>{
    const a=b.spans[i],lo=z[i].top+base+split*(2*i+1),hi=lo+a.height;
+   if(all)m.holes.forEach((h,j)=>{
+    if(h.kit&&!BuildingStairs.fit(h,z[i+1].base-z[i].base)){
+     const kit=BuildingStairs.system(h.kit);
+     items.push(...kit.mesh(h,base+z[i].base+2*i*split,'U'+i+'-'+j));
+    }
+   });
    if(all)for(const opening of m.holes.filter(h=>h.stair)){
     const t=Math.min(11,opening.w/10,opening.h/10);
     const h={x:opening.x+t,y:opening.y+t,w:opening.w-2*t,h:opening.h-2*t};
@@ -252,6 +266,19 @@ window.BuildingStudio=(()=>{
   assemblies.forEach((m,i)=>{
    const a=b.spans[i],where=name(i),checks=C.supports(b,i,m);
    m.checks=checks;
+   a.holes.forEach((h,j)=>{
+    if(!h.kit)return;
+    const id='U'+(i+1)+'-'+(j+1),position=where+' / '+h.name;
+    const issue=BuildingStairs.fit(h,heights[i].next-heights[i].base);
+    if(issue||!m.holes[j]){warn(position,issue||'Merdiven döşemeye yerleşmiyor.',id);return}
+    const {lines,checks}=BuildingStairs.system(h.kit).records();
+    for(const msg of checks)warn(position,msg,id);
+    for(const r of lines){
+     const source=id+'/'+r.key;
+     line(position,'Merdiven korkuluğu',r.title,r.size,'adet',r.qty,null,null,r.note,[source]);
+     cuts.push({where:position,id:source,name:r.title,size:r.size,note:r.note});
+    }
+   });
    for(const h of m.holes.filter(h=>h.stair))warn(where,'Merdiven örnek gösterimdir. Rıht, yön, sahanlık ve malzeme teyidi gerekli.',h.name);
    for(const msg of m.issues)warn(where,msg);
    for(const x of checks)warn(where,x.info,x.id);

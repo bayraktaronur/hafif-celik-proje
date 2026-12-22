@@ -60,7 +60,7 @@
   for(const [i,a] of b.spans.entries()){
    ensure(a.from===b.levels[i].id&&a.to===b.levels[i+1].id&&['x','y'].includes(a.dir),'Ara kat bağlantısı hatalı.');
    ensure(range(a.height,1,150)&&range(a.deck,0,60)&&range(a.pitch,30,400)&&range(a.stock,1,a.pitch)&&range(a.insulation,0,a.height)&&typeof a.confirmed==='boolean','Şase, modül, yalıtım veya kaplama ölçüsü geçersiz.');
-   ensure((a.box==null||box(a.box))&&Array.isArray(a.holes)&&a.holes.length<=24&&a.holes.every(h=>box(h)&&fits(h.name,48)&&(h.stair==null||typeof h.stair==='boolean')),'Döşeme sınırı veya boşluğu hatalı.');
+   ensure((a.box==null||box(a.box))&&Array.isArray(a.holes)&&a.holes.length<=24&&a.holes.every(h=>box(h)&&fits(h.name,48)&&(h.stair==null||typeof h.stair==='boolean')&&(h.kit===undefined||(!h.stair&&root.BuildingStairs?.valid(h.kit)))),'Döşeme sınırı veya boşluğu hatalı.');
    ensure(Array.isArray(a.widths)&&a.widths.length<=500&&a.widths.every(w=>range(w,1,1000)),'Modül dizilimi geçersiz.');
    ensure(Array.isArray(a.cuts)&&a.cuts.length<=500&&a.cuts.every(c=>fits(c.key,2048)&&range(c.w,1,400000)&&range(c.h,1,400000)&&fits(c.note,150))&&new Set(a.cuts.map(c=>c.key)).size===a.cuts.length,'Şase kesim kaydı geçersiz.');
   }

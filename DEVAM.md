@@ -1,3 +1,12 @@
+## 22 Aralık 2026 · 5.9.291 çelik merdiven ve korkuluk
+
+[Uygulama ve doğrulama](analizler/2026-12-22-merdiven-korkuluk-291.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-291.html)
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-KAT-KORKULUK | Uygulandı | U483, iki kat planı, 3D, tek orta dikme, A3 kontrolü, DXF, CSV ve bina Excel’i. Testler 286–291. |
+| DEV-KAT-KORKULUK-TEYIT | Açık | Kol ve basamak ölçüleri, üst boşluk, gerçek kesit, bağlantı ve mühendislik onayı gerekli. Otomatik sevk kapalı. Siparişe ait çizim ve kaynak özeti yerel pakette. |
+
 ## 22 Aralık 2026 · 5.9.290 şase imalat boyu
 
 [Uygulama ve doğrulama](analizler/2026-12-22-sase-boy-290.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-290.html)

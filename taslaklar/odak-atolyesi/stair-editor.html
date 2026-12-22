@@ -1,0 +1,82 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Plan Studio | Korkuluk çizimi</title>
+<style>summary{cursor:pointer;color:#075d57;font-weight:600;padding:6px 0}summary:hover{color:#b74b12}details{border-top:1px solid #e0e9ed} dialog p{font-size:14px}dialog::backdrop{background:#112e3b99}
+*{box-sizing:border-box}body{margin:0;font:14px/1.46 'Segoe UI',Arial,sans-serif;color:#132f3d;background:#eff4f6;font-variant-numeric:tabular-nums}header,.row,nav,.actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{background:#132f3d;color:white;min-height:62px;padding:8px 20px;gap:18px}header strong{font-size:17px}nav{margin-right:auto}button,input,select{font:inherit;color:inherit;padding:7px 10px;border-radius:5px;background:white;border:1px solid #c4d2d8;min-width:0}button,select{cursor:pointer}button{font-weight:600}button:hover{background:#e5f1f2}button:disabled{opacity:.5;cursor:default}.on,.go{background:#08796e;color:white;border-color:#08796e}.on:hover,.go:hover{background:#055c55}header button{background:none;border-color:#4b6571}header button:hover{background:#335361}header nav button{border-color:transparent;color:#c6d9de}nav button.on{background:#315260;color:white;border-color:#456e7b}
+main{display:grid;grid-template-columns:304px minmax(0,1fr) 300px;min-height:650px;height:calc(100dvh - 62px)}aside{background:white;overflow:auto;padding:18px;border-right:1px solid #cddce1}aside:last-child{border-left:1px solid #cddce1;border-right:none}h2,h3,p{margin:0 0 9px}h2{font-size:19px}h3{font-size:15px}p,small{font-size:13px;color:#48606d}article{display:flex;flex-direction:column;min-width:0}#scene{position:relative;flex:1;min-height:320px;background:radial-gradient(#fff,#edf3f5)}canvas{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}.actions{padding:11px 12px;background:white;border-bottom:1px solid #cfdee3}.actions button{font-size:13px}#modes{margin-right:auto}#plan{display:block;touch-action:manipulation;max-height:310px;width:100%;margin-top:8px}#plan path[role]{cursor:pointer}#plan path[role]:hover{stroke:#cd5a19;stroke-opacity:.35}#list{display:grid;gap:2px;margin:8px 0}#list button{display:flex;text-align:left;align-items:center;gap:8px;font-size:13px;border-color:transparent;padding:6px}#list b{display:inline-grid;place-items:center;min-width:22px;height:22px;background:#e1ecee;border-radius:3px;color:#284758}#list b.active{background:#cf5a18;color:white}#list span{margin-left:auto}#list button.on{background:#e1f1ef;border-color:#b0d4cf;color:#054c43}
+.row>*{flex:1}label{display:block;font-size:13px;color:#425e6c;margin-bottom:9px}label input,label select{width:100%;display:block;margin-top:4px;color:#132f3d;font-size:14px}label input[type=checkbox]{display:inline;width:16px;height:16px;vertical-align:-3px;margin:0 8px 0 0;accent-color:#08796e}hr{border:0;border-top:1px solid #d2dfe2;margin:14px 0}.measure{margin:13px 0;font-weight:600;font-size:14px}.measure div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #dce7e9}.measure b{color:#086b61}.warn{font-size:12.5px;color:#864016;background:#fff2e4;border-left:3px solid #d97434;padding:9px 12px;margin:10px 0}#foot{padding:12px 16px;color:#496371;font-size:13px;background:white;border-top:1px solid #cfdee3}.grow{width:100%}#custom{margin-top:5px}#sheet{margin:16px auto;padding:0 14px;max-width:1350px}#sheet .actions{margin-bottom:14px}#sheet svg{display:block;width:100%;background:#fff;margin-bottom:14px}#sheet svg text{font-family:'Segoe UI',Arial,sans-serif}.drawing{overflow:auto}#hint{font-size:13px;color:#0a625c;padding:8px 0 2px}#state{font-size:12px;color:#cbe0e6}.minor{color:#446370;font-size:12px}#edit .small{font-size:13px}.hide,[hidden]{display:none!important}
+@media(max-width:1050px){main{grid-template-columns:268px minmax(0,1fr) 258px}aside{padding:12px}.row{gap:4px}.actions{gap:4px;padding:8px}header{gap:6px}#state{display:none}}
+@media(max-width:840px){main{grid-template-columns:1fr 1fr;height:auto}article{grid-column:1/-1;grid-row:1;height:60dvh;min-height:500px}aside{overflow:visible}header{padding:10px}header nav{order:3;width:100%}.drawing svg{min-width:930px}}
+@media(max-width:515px){main{display:block}label{min-width:0}#plan{max-height:265px}article{min-height:420px}.actions button{padding:5px}header strong{width:100%}#foot{font-size:12px}}
+@page{size:A3 landscape;margin:0}
+@media print{body{background:white}main,header,#sheet .actions{display:none!important}#sheet,#sheet[hidden]{display:block!important;max-width:none;padding:0;margin:0}#sheet svg{margin:0;width:419mm;height:296mm;break-after:page}#sheet svg:last-child{break-after:auto}.drawing{overflow:visible}}
+#ref{max-width:min(560px,90vw);line-height:1.5;border:0;border-radius:14px;color:#173745;padding:25px}#ref h2{font-size:19px;margin:12px 0}#ref p{font-size:14px}#ref::backdrop{background:#14263490}#minBars{margin:0 0 10px}#trial{background:#f0f6f6;border-radius:9px;padding:5px 9px;margin-bottom:8px}#examples{font-size:12px;line-height:1.9;color:#075d57}#state{max-width:220px}#edit{padding-bottom:65px}#plan{max-height:240px}
+@media(max-width:1200px){header{flex-wrap:wrap;height:auto;padding:8px}header strong{display:none}main{height:calc(100dvh - 68px)}}
+</style>
+<header><strong>Plan Studio &nbsp; / &nbsp; Korkuluk</strong><nav><button class="on" id="design">Çiz ve incele</button><button id="printview">İmalat paftası</button></nav><button id="reference" onclick="by('ref').showModal()">Ölçü kontrolü</button><span id="state">4 + 8 + 3</span><button id="load">Vazgeç</button><button id="save" class="go">Projeye uygula</button></header>
+<main>
+<aside>
+<h2>Hattı seç</h2>
+<div class="row"><button id="left" class="on">Alt kol solda</button><button id="right">Alt kol sağda</button></div>
+<p style="margin-top:9px">İlk basamak alt katta 25 cm taşar. Yön değiştirmek tüm hatları aynalar.</p>
+<svg id="plan" viewBox="0 0 300 300" aria-label="Korkuluk hatlarını gösteren kat planı"></svg>
+<div id="hint">Planda bir çizgiye dokun.</div>
+<div id="list"></div>
+<details id="trial"><summary>Örnek aralıkları karşılaştır</summary>
+<p>Yalnız deneme. Uç dikmesi 40 mm, M yüzü hat sonunda varsayılır. Her akstan 20 mm düşülür. Projeye ve listeye geçmez.</p>
+<div class="row"><label>Çubuk eni<select id="exampleWidth"><option value="12">12 mm</option><option value="14">14 mm</option><option value="16">16 mm</option></select></label>
+<label>İlave pay<select id="exampleReserve"><option value="10">10 mm</option><option value="5">5 mm</option><option value="0">0 mm</option></select></label></div>
+<div id="examples"></div><p>Yalnız yatay açıklık kontrolü. Kesit, yük ve bağlantılar doğrulanmalı.</p></details>
+<button id="custom" class="grow">+ İki noktadan hat çiz</button>
+<button id="remove" class="grow" hidden>Özel hattı kaldır</button>
+</aside>
+<article><div class="actions"><div id="modes"><button id="photoView" class="on">Girişten</button> <button id="orbit">3D</button> <button id="top">Üstten</button> <button id="face">Cephe</button></div><button id="solo">Yalnız korkuluk</button><button id="deck">Döşeme</button><button id="fit">Sığdır</button></div>
+<div id="scene"><canvas aria-label="Korkuluk ve merdivenlerin döndürülebilir modeli"></canvas></div>
+<div id="foot">B alt kol, C üst kol, M ortak orta dikme. Turuncu hat seçili. A üst boşluk korumasını ayrıca kontrol edin. Kesitler temsili. İmalata verilmez.</div></article>
+<aside id="edit">
+<h2 id="title"></h2><label><input type="checkbox" id="enabled">Bu hattı çiz ve listeye al</label>
+<div class="measure" id="m"></div>
+<label>Eleman<select id="kind"><option value="guard">Korkuluk</option><option value="hand">Duvar küpeştesi</option></select></label>
+<div class="row"><label>Üst hat kotu · mm<input id="height" placeholder="Örnek 1100" inputmode="decimal"></label><label id="postlabel">Dikme adedi<input id="count" inputmode="numeric" placeholder="Belirsiz"></label></div>
+<p id="basis"></p>
+<details id="coords"><summary>Uç koordinatları · mm</summary><p>Yerel X sağa, Y aşağı, Z bitmiş zeminden yukarı. Z, hattın oturduğu kottur.</p><div id="coordsbody"></div></details>
+<hr><details><summary>Profil ve bağlantı payları</summary>
+<label>Üst hat profili<input id="profile" maxlength="36" placeholder="Kesit ve et kalınlığı"></label>
+<label>Uçlardan toplam düşüm · mm<input id="deduct" inputmode="decimal" placeholder="Teyit bekliyor"></label>
+<div id="supports"><label><span id="postname">Dikme profili</span><input id="post" maxlength="36" placeholder="Kesit ve et kalınlığı"></label>
+<label>Dikme başına düşüm · mm<input id="trim" inputmode="decimal" placeholder="Bağlantı ve üst profil"></label></div></details>
+<div id="photo">
+<details><summary>Eğimli alt kayıt</summary>
+<p>Aks ön kabulü üst hat ile aynı. Kesimde bağlantı payı ayrı düşülür.</p>
+<label>Alt kayıt profili<input id="bottomSpec" maxlength="36" placeholder="Kesit ve et kalınlığı"></label>
+<label>Toplam düşüm · mm<input id="bottomTrim" inputmode="decimal" placeholder="Teyit bekliyor"></label></details>
+<details open><summary>Ara çubuk ve net boşluk</summary>
+<p>B ve C için ayrı hesap. Girmediğiniz adetler yalnız 3D’de örneklenir.</p>
+<div class="row"><label>Net iç en · mm<input id="clear" inputmode="decimal" placeholder="Yatay"></label><label>Çubuk eni · mm<input id="barW" inputmode="decimal" placeholder="Görünen en"></label></div>
+<div class="row"><label>Ara çubuk adedi<input id="bars" inputmode="numeric" placeholder="Teyitsiz"></label><label>İlave pay · mm<input id="reserve" inputmode="decimal" placeholder="100’den düş"></label></div>
+<p class="warn" id="result"></p><button type="button" id="minBars" hidden>Hesaplanan adedi dene</button>
+<label>Çubuk profili<input id="barSpec" maxlength="36"></label><label>Boydan düşüm · mm<input id="barTrim" inputmode="decimal" placeholder="Üst ve alt toplam"></label>
+</details>
+<details><summary>Ortak orta dikme M</summary><p>Her merdivende alt ve üst iç kolların bağlandığı tek dikme. Toplam boy ve bağlantı doğrulanmalı.</p>
+<label>Dikme kesiti<input id="mastSpec" maxlength="36"></label><label>Toplam boy · mm<input id="mastH" inputmode="decimal" placeholder="Yerinde doğrula"></label></details>
+<hr></div>
+<p id="validation" class="warn"></p>
+<button id="toSheet" class="grow go">Paftayı ve listeyi aç</button>
+</aside>
+</main>
+<section id="sheet" hidden><div class="actions"><button id="back">Çizime dön</button><button id="print" class="go">Yazdır / PDF</button><button id="dxf">DXF indir</button><button id="csv">Parça listesi · CSV</button><span class="minor">Her etkin hat için bir A3 sayfa. Taslak ölçüleri teyit edin.</span></div><div class="drawing" id="pages"></div></section>
+<dialog id="ref"><button onclick="this.parentElement.close()" style="float:right">Kapat</button>
+<h2>Çelik merdiven · 4 + 8 + 3</h2>
+<p>Kat farkı 3020 mm. İlk rıht 215, sonraki 15 rıht 187 mm. Düz basış 250 mm. Çıkış döşemeye sıfır, ilk basamak 250 mm dışarıda. Kol dış eni 901,25 mm.</p>
+<p>İç korkulukta B ve C farklı eğimli hatlardır. M ortaktır. Alt kayıt ile ince çubuklar 3D’de örnektir. A üst boşluk, D ve E duvar küpeşteleri ayrıca değerlendirilir.</p>
+<p>Net boşluk hesabında yatay iç açıklıktan çubukların toplam eni çıkarılır ve kalan, aralık sayısına bölünür. Kullanıcı payı 100 mm sınırından düşülür. Yük altındaki açılma ve diğer boşluklar ayrıca kontrol edilmelidir.</p>
+<p><strong>İmalat onayı yok.</strong> Kayıtlı tip ölçüleri Türkiye’de Planlı Alanlar İmar Yönetmeliği uygulanıyorsa 31. maddedeki kol, basış ve rıht sınırlarını karşılamıyor. 38. madde için 1100 mm koruma yüksekliği ve deformasyon dahil 100 mm geçiş sınırını kontrol edin. 1100 mm, tutunma küpeştesinin kotu değildir.</p>
+<p>Uygulanacak mevzuat, baş kurtarma, kesit, et kalınlığı, ankraj, kaynak ve yük hesabı proje müellifi ve yetkili mühendisle doğrulanmalıdır. 3D profil kesitleri temsilidir.</p>
+<a target="_blank" rel="noopener" href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=23722&amp;MevzuatTertip=5&amp;MevzuatTur=7">Yönetmelik md. 31 ve 38</a> · <a target="_blank" rel="noopener" href="https://www.aile.gov.tr/media/161634/erisilebilirlik_-kilavuzu_binalar_2024.pdf#page=30">Erişilebilirlik kılavuzu</a></dialog>
+<script src="building-stairs.js?v=291"></script>
+<script>
+addEventListener('message',function init(e){
+ if(window.parent===window||e.source!==parent||e.data?.action!=='stair-init')return
+ removeEventListener('message',init)
+ BuildingStairs.system(e.data.kit,true)
+})
+</script></html>

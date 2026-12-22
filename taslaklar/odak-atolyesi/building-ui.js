@@ -8,6 +8,7 @@
  const options=(list,v)=>list.map(([k,t])=>'<option value="'+esc(k)+'" '+(String(k)===String(v)?'selected':'')+'>'+esc(t)+'</option>').join('');
  const select=(id,t,list,v)=>'<label class="wide">'+t+'<select id="'+id+'">'+options(list,v)+'</select></label>';
  const tabs=['Katlar','Ara kat şasesi','Kesit','Malzeme ve imalat','Kontrol'];
+ if(window.BuildingStairs)tabs.push('Merdiven');
  const node=(tag,id,parent,html)=>{const e=document.createElement(tag);e.id=id;e.innerHTML=html;parent.append(e);return e};
  const launch=node('div','buildingLaunch',document.querySelector('.workspace-bar'),'<button class="bldButton" type="button" id="bOpen">Katlar ＋</button><select hidden id="bActive" aria-label="Aktif kat"></select>');
  document.querySelector('.single-views').before(launch);
@@ -65,10 +66,10 @@
   const pos=keep?main.scrollTop:0,b=B.current(),i=b.active,l=b.levels[i],multi=b.spans.length>0;
   if(!multi)tab=0;
   span=Math.max(0,Math.min(b.spans.length-1,span));report=null;
-  dialog.querySelector('nav').innerHTML=tabs.slice(0,multi?5:1).map((t,j)=>button('tab'+j,t,j===tab?'on':'')).join('')+'<span>'+esc(l.name)+'</span>';
+  dialog.querySelector('nav').innerHTML=tabs.slice(0,multi?tabs.length:1).map((t,j)=>button('tab'+j,t,j===tab?'on':'')).join('')+'<span>'+esc(l.name)+'</span>';
   $('bTools').innerHTML=multi?button('bill','Aktif kat metrajı')+button('xlsx','Bina Excel','go'):button('close','Plana dön');
   status(multi?'İmalat öncesi ölçü, bağlantı ve taşıyıcı kontrolleri gerekir.':'Tek katlı kayıtlar mevcut biçimde açılır.');
-  if(tab===0)levels(b,l,i);else if(tab===1)slab(b);else if(tab===2)section(b);else {
+  if(tab===0)levels(b,l,i);else if(tab===1)slab(b);else if(tab===2)section(b);else if(tab===5)stairTab(b);else {
    report=B.report(b);if(tab===3)list();else review(b);
   }
   main.scrollTop=pos;
@@ -84,6 +85,64 @@
  }
  const rectFields=(p,r)=>field(p+'x','X · cm',r.x)+field(p+'y','Y · cm',r.y)+field(p+'w','En · cm',r.w)+field(p+'h','Derinlik · cm',r.h);
  const readRect=p=>Object.fromEntries(['x','y','w','h'].map(k=>[k,num(p+k)]));
+ function stairTab(b){
+  const a=b.spans[span],z=C.heights(b),rise=z[span].next-z[span].base;
+  const m=C.layout(a,b.levels[span+1].plan),r=m.box;
+  const cols=['#ff9953','#61bfff','#f6d06e'];
+  const outline=(q,color)=>'<rect x="'+q.x+'" y="'+q.y+'" width="'+q.w+'" height="'+q.h+'" fill="'+color+'" stroke="#587887" stroke-width="1.8"/>';
+  const map=r?'<svg style="max-height:410px" viewBox="'+[r.x-10,r.y-10,r.w+20,r.h+45].join(' ')+'">'+
+   m.parts.flatMap(p=>p.cells.map(c=>outline(c,'#203b4a'))).join('')+
+   m.holes.map((h,j)=>{
+    const base=outline(h,'#101f28');
+    if(!h.kit||BuildingStairs.fit(h,rise))return base;
+    const u=BuildingStairs.system(h.kit),[x,y]=u.place(h);
+    return '<g data-action="rail'+j+'" style="cursor:pointer">'+base+'<g transform="translate('+x+','+y+')">'+u.outlines(false).map(t=>
+     '<polygon points="'+t.p.join(' ')+'" fill="'+(t.t?'#789499':t.n<5?cols[0]:cols[1])+'" stroke="#192d39" stroke-width="2"/>'
+    ).join('')+'<circle cx="91.125" cy="103.25" r="9" fill="'+cols[2]+'"/></g></g>';
+   }).join('')+'</svg>':'';
+  main.innerHTML='<div class="grid"><div class="box"><h3>Çelik merdiven · 4 + 8 + 3</h3>'+
+   select('bSpan','Kat çifti',b.spans.map((p,i)=>[i,b.levels[i].name+' → '+b.levels[i+1].name]),span)+
+   '<p>Kat farkı '+f(rise)+' cm · 15 basamak · 16 rıht. Döşeme çıkışı alttaki sınırda. İlk basamak 25 cm taşar.</p>'+
+   (a.holes.map((h,j)=>{
+    const issue=BuildingStairs.fit(h,rise);
+    return '<h3 style="margin:16px 0 6px">'+esc(h.name)+' · '+f(h.w)+' × '+f(h.h)+' cm</h3>'+
+     (issue?'<p>'+esc(issue)+'</p>':'<p>'+(h.kit?'Alt kol '+(h.kit.s?'sağda':'solda')+' · '+BuildingStairs.system(h.kit).saveKit().lines.filter(q=>q.enabled).length+' etkin hat':'Ölçü sığıyor. Duvar yüzlerini ve baş yüksekliğini kontrol edin.')+'</p>'+button('rail'+j,h.kit?'Korkuluğu düzenle':'Merdiven yerleştir','go'))+
+     (h.kit?' '+button('unlink'+j,'Yalnız merdiveni kaldır'):'')+'<div style="height:9px;border-bottom:1px solid #334e59"></div>';
+   }).join('')||'<p>Önce ara kat şasesinde bir merdiven boşluğu açın.</p>')+
+   button('tab1','Şase ve boşluklar')+'</div><div class="box"><h3>Şase üzerinde konum</h3>'+map+
+   '<p><b style="color:#ff9953">Alt kol</b> · Sekiz dönüş basamağı · <b style="color:#61bfff">Üst kol</b> · <b style="color:#f6d06e">Ortak dikme</b></p>'+
+   '<p>Bu örnek tip yalnız 302 cm kat farkı içindir. Sol başlangıç sağ duvar yüzüne, sağ başlangıç sol duvar yüzüne hizalanır. Büyük boşlukların kalan kenarları ayrıca çözülmelidir.</p>'+
+   '<p>İmalat taslağı. Üst boşluk, baş yüksekliği, rıhtlar, profiller ve ankrajlar teyit edilmeden sevke girmez.</p>'+button('tab3','Malzeme ve imalat')+'</div></div>';
+ }
+ function openRail(b,n,change){
+  const h=b.spans[span].holes[n],z=C.heights(b)[span],issue=BuildingStairs.fit(h,z.next-z.base);
+  if(issue)throw Error(issue);
+  const shell=document.createElement('dialog'),frame=document.createElement('iframe');
+  shell.id='stairDialog';shell.style.cssText='padding:0;width:98vw;height:96dvh;max-height:96dvh;max-width:98vw;border:0;border-radius:12px;background:white';
+  frame.title='Çelik merdiven ve korkuluk';frame.style.cssText='width:100%;height:100%;border:0;display:block';
+  const kit=h.kit||BuildingStairs.empty();
+  function receive(e){
+   if(!shell.open||e.source!==frame.contentWindow)return;
+   if(e.data?.action==='stair-close')shell.close();
+   if(e.data?.action!=='stair-save')return;
+   run(()=>{
+    const clean=BuildingStairs.system(e.data.kit).saveKit();
+    change((t,a)=>{
+     const q=a.holes[n];
+     if(JSON.stringify(q)!==JSON.stringify(h))throw Error('Boşluk değişti. Tekrar açın.');
+     q.kit=clean;delete q.stair;
+     a.confirmed=false;
+    });
+    shell.close();status('Merdiven projeye uygulandı. Dosyaya aktarmak için proje kaydını alın.');
+   });
+  }
+  shell.onclose=()=>{window.removeEventListener('message',receive);shell.remove()};
+  frame.onload=()=>frame.contentWindow.postMessage({action:'stair-init',kit},'*');
+  window.addEventListener('message',receive);
+  frame.src='stair-editor.html?v=291';shell.append(frame);document.body.append(shell);shell.showModal();
+ }
+
+
  function slab(b){
   const a=b.spans[span],m=C.layout(a,b.levels[span+1].plan),r=m.box||{x:0,y:0,w:0,h:0};
   const warnings=C.supports(b,span,m),p=m.parts[part]||m.parts[0];part=Math.max(0,m.parts.indexOf(p));
@@ -94,7 +153,7 @@
     check('bManual','Özel döşeme sınırı',!!a.box)+'<p>Otomatik sınır üst katın dış dikdörtgenidir. Balkon ve girintileri kontrol edin.</p><div class="fields">'+rectFields('br',r)+'</div>'+check('bConfirm','Sınır, kesit ve mesnetler teyit edildi',a.confirmed)+'<div class="bt" style="margin-top:12px">'+(window.BuildingAssembly?(!a.box&&!a.holes.length&&!a.cuts.length&&!a.widths.length&&!a.confirmed?button('outline','Üst kat izini al'):'')+button('distribute','Boşluklara göre enleri öner'):'')+button('cfg','Montajı uygula','go')+'</div></div>'+
     '<div><div class="box"><div class="brow"><span class="meter">'+m.parts.length+' şase · '+f(m.area)+' m²</span>'+button('frame3d','Şaseleri 3D gör')+'</div>'+svg+'<p>Yeşil seçim · Turuncu boşluk · Kesikli çizgi üst duvar kontrolü</p>'+m.issues.map(v=>'<div class="call">'+esc(v)+'</div>').join('')+
     (p?'<div class="fields">'+select('bPart','Parça · yerleşim',m.parts.map((q,k)=>[k,q.id+' · '+q.name+' · '+f(q.w)+' × '+f(q.h)+' cm']),part)+field('bw','İmalat eni · mm',p.shopWidthMm??'')+field('bh','İmalat boyu · mm',p.shopLengthMm??'')+field('bDetail','İmalat notu / kademe detayı',p.cut?.note||'',true,'text')+'</div><div class="bt">'+button('cut','Kesim ölçüsünü kaydet')+button('clear','Ölçüyü sil')+'<small>'+(p.shopWidthMm?'İmalat eni '+f(p.shopWidthMm/10)+' cm':p.stock?'Stok adayı '+f(p.stock)+' mm':'Özel kesit')+(p.shopLengthMm?' · İmalat boyu '+f(p.shopLengthMm/10)+' cm':' · Boy teyit bekliyor')+'</small></div><p>Yerleşim içinde X, Y, en, boy · cm</p><p>'+p.profile.map(c=>c.map(f).join(' / ')).join(' · ')+'</p>':'')+'</div>'+
-    '<div class="box"><h3>Merdiven ve girintiler</h3><p>Sol üst köşeden sağa X, aşağı Y. Döşeme sınırına göre cm.</p>'+a.holes.map((o,k)=>'<div class="brow"><span>'+esc(o.name)+' · '+f(o.x)+' / '+f(o.y)+' · '+f(o.w)+' × '+f(o.h)+'</span>'+button('del'+k,'Kaldır')+'</div>').join('')+'<div class="fields">'+field('bHole','Boşluk adı','Merdiven',true,'text')+rectFields('bo',{x:0,y:0,w:'',h:''})+check('bStair','Şematik merdiven göster',false)+'</div>'+button('hole','＋ Boşluk aç')+'</div></div></div>';
+    '<div class="box"><h3>Merdiven ve girintiler</h3><p>Sol üst köşeden sağa X, aşağı Y. Döşeme sınırına göre cm.</p>'+a.holes.map((o,k)=>'<div class="brow"><span>'+esc(o.name)+' · '+f(o.x)+' / '+f(o.y)+' · '+f(o.w)+' × '+f(o.h)+'</span>'+(window.BuildingStairs?button('tab5','Merdiven'):'')+button('del'+k,'Kaldır')+'</div>').join('')+'<div class="fields">'+field('bHole','Boşluk adı','Merdiven',true,'text')+rectFields('bo',{x:0,y:0,w:'',h:''})+check('bStair','Şematik merdiven göster',false)+'</div>'+button('hole','＋ Boşluk aç')+'</div></div></div>';
  }
  function section(b){
   const boxes=b.levels.map(l=>C.bounds(l.plan)).filter(Boolean),zs=C.heights(b),plans=B.frames(b);
@@ -173,6 +232,8 @@
   if(key==='hole'){change((t,a)=>{const h={...readRect('bo'),stair:$('bStair').checked,name:val('bHole')||'Boşluk'},box=a.box||C.bounds(t.levels[span+1].plan);
    if(!box||h.x<0||h.y<0||h.x+h.w>box.w||h.y+h.h>box.h)throw Error('Boşluk döşeme içinde kalmalı.');
    a.holes.push(h);a.confirmed=false});return}
+  if(key.startsWith('rail')){openRail(b,n,change);return}
+  if(key.startsWith('unlink')){change((t,a)=>{delete a.holes[n].kit;a.confirmed=false});return}
   if(key.startsWith('del')){change((t,a)=>{a.holes.splice(n,1);a.confirmed=false});return}
   if(key==='cut'||key==='clear'){change((t,a)=>{
    const m=C.layout(a,t.levels[span+1].plan),p=m.parts[part];a.cuts=a.cuts.filter(o=>o.key!==p.key&&m.parts.some(q=>q.key===o.key));
