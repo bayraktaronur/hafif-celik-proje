@@ -172,6 +172,7 @@
    const {a,b}=state,d=D.between(a,b);
    if(!d||d.plan<.01)return;
    const note={id:'dim-'+crypto.randomUUID(),shape:'line',dimKind:'aligned',dimOffset:32,divide:false,x:a.x,y:a.y,w:d.plan,h:0,angle:(d.angle+360)%360,size:12,text:'',style:'solid',color:'#a9dce8',showDims:true};
+   window.AtelierMap?.bind(note,a,b,G);
    Studio.edit(()=>G.annotations.push(note));close();setTool('sec');draw();
    Studio.toast('Ölçü eklendi. Duvarı taşırsanız bu sabit ölçüyü yeniden kontrol edin.');
   };

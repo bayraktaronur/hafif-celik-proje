@@ -3872,7 +3872,7 @@ function pfCizimOnizleme(sn,ep){
       return {a:it.rev?it.L-hi:lo,b:it.rev?it.L-lo:hi,w:hi-lo};
     }).sort(function(p,q){return p.a-q.a;});
     return{start:{id:a.id,x:a.x,y:a.y},end:{x:b.x,y:b.y},slots:slots};
-  }finally{Object.assign(G,saved);}
+  }finally{Object.assign(G,saved);if(TH.atelier)ID=savedId;}
 }
 function drawPreviewPaneller(sn,ep,preview){
   if(!isPref())return;
@@ -4656,6 +4656,8 @@ function draw(){
     ctx.clearRect(0,0,cv.width,cv.height);
     ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
   }else ctx.clearRect(0,0,W,H);
+  const finishScreen=window.PlanAtelier?.screen();
+  try{
   drawBg(W,H);
   drawRooms();
   if(G.building&&ctx.canvas===cv&&!TH.export)window.BuildingStudio?.underlay(ctx);
@@ -4676,6 +4678,7 @@ function draw(){
   drawNumBuf();
   drawSnapInd();
   drawWallDragInfo();
+  }finally{finishScreen?.();}
   updateStats();
 }
 
@@ -4807,7 +4810,7 @@ function drawRooms(){
     ctx.closePath();
     var isVer=room.tip==='veranda';
     var isWet=['banyo','ebanyo','wc'].indexOf(room.tip)>=0;
-    ctx.fillStyle=isSel?TH.roomSel:(isVer?TH.verandaRoom:(isWet?TH.wetRoom:TH.room));
+    ctx.fillStyle=isSel?TH.roomSel:(isVer?TH.verandaRoom:(isWet?TH.wetRoom:(TH.tints?.[room.tip]||TH.room)));
     ctx.fill();
     if(!window.AreaRegions?.has(room.id))window.FloorHatch?.draw(room);
     if(!planVisible('rooms')||window.AreaRegions?.has(room.id))return;
@@ -4937,7 +4940,7 @@ function drawKapi(e,ex,ey,aci,k,sel){
   var s=sc(),p=toCv(ex,ey),w=e.en*s,h2=k*s/2;
   var yan=kapiYan(e),men=kapiMen(e),tip=e.kapiTip||'ic';
   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(aci);
-  var col=sel?'#FFD700':TH.door;
+  var col=sel?(TH.atelier?'#1169df':'#FFD700'):TH.door;
   // Açıklık: duvarı boşalt
   ctx.fillStyle=TH.opening;ctx.fillRect(0,-h2-0.5,w,2*h2+1);
   // Kasa
@@ -4966,7 +4969,7 @@ function drawKapi(e,ex,ey,aci,k,sel){
 function drawPencere(e,ex,ey,aci,k,sel){
   var s=sc(),p=toCv(ex,ey),w=e.en*s,h2=k*s/2;
   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(aci);
-  var col=sel?'#FFD700':TH.win;
+  var col=sel?(TH.atelier?'#1169df':'#FFD700'):TH.win;
   ctx.fillStyle=TH.winFill;ctx.fillRect(0,-h2,w,2*h2);
   ctx.strokeStyle=col;ctx.lineWidth=sel?2:1.4;
   ctx.strokeRect(0,-h2,w,2*h2);
@@ -5620,10 +5623,17 @@ function drawPreview(){
   var sn=getNode(G.drawStart);if(!sn)return;
   if(G._ekKaydir&&G.snapType==='duvar')sn={id:sn.id,x:sn.x+G._ekKaydir.dx,y:sn.y+G._ekKaydir.dy};
   var ep=G.snapPt||G.drawPreviewPt;
-  var preview=pfCizimOnizleme(sn,ep);
+  var preview;
+  try{preview=pfCizimOnizleme(sn,ep);}
+  catch(e){
+    if(!TH.atelier||!String(e.message).startsWith('Birleşim kapı/pencere boşluğuna'))throw e;
+    window.PlanAtelier.blocked();
+    return;
+  }
   if(preview){sn=preview.start;ep=preview.end;}
   var p1=toCv(sn.x,sn.y),p2=toCv(ep.x,ep.y);
   var dx=ep.x-sn.x,dy=ep.y-sn.y,len=Math.hypot(dx,dy);
+  if(TH.atelier)window.PlanAtelier.vector(dx,dy);
   if(len<1)return;
   var s=sc(),k=G.defaultK*s/2;
   var ux=dx/len,uy=dy/len;
@@ -5634,7 +5644,7 @@ function drawPreview(){
   drawPreviewPaneller(sn,ep,preview);
   // Uzunluk etiketi
   ctx.font='bold 11px '+FF;ctx.fillStyle='#58a6ffcc';ctx.textAlign='center';ctx.textBaseline='middle';
-  var previewLabel=Math.round(len)+' cm';
+  var previewLabel=(TH.atelier?window.PSMeasure.fmt(len):Math.round(len))+' cm';
   if(!isPref()){
     const ref=FaceDimensions.mode(),r=FaceDimensions.previewRange(sn,ep,G.defaultK,G.nodes,G.segs,ref,G.tool);
     previewLabel=fmtCm(r[1]-r[0])+' cm · '+({axis:'aks',outer:'dıştan dışa',net:'iç net'}[ref]);
@@ -6943,7 +6953,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:G.building?'5.2':'5',...(G.building?{building:clone(G.building)}:{}),revision:document.documentElement.dataset.desk?'5.9.294':document.documentElement.dataset.gableBase?'5.9.293':document.documentElement.dataset.compound?'5.9.292':document.documentElement.dataset.stairKit?'5.9.291':document.documentElement.dataset.shopLength?'5.9.290':document.documentElement.dataset.shoulder?'5.9.289':document.documentElement.dataset.assembly?'5.9.288':document.documentElement.dataset.facade?'5.9.287':window.BuildingCore?'5.9.286':'5.9.285',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:G.building?'5.2':'5',...(G.building?{building:clone(G.building)}:{}),revision:document.documentElement.dataset.atelier?'5.9.295':document.documentElement.dataset.desk?'5.9.294':document.documentElement.dataset.gableBase?'5.9.293':document.documentElement.dataset.compound?'5.9.292':document.documentElement.dataset.stairKit?'5.9.291':document.documentElement.dataset.shopLength?'5.9.290':document.documentElement.dataset.shoulder?'5.9.289':document.documentElement.dataset.assembly?'5.9.288':document.documentElement.dataset.facade?'5.9.287':window.BuildingCore?'5.9.286':'5.9.285',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -7297,6 +7307,7 @@ updateStatus();
   }
   window.drawBg=function(W,H){
     let g=G.gridCm*sc();if(!Number.isFinite(g)||g<=0)return;while(g<12)g*=5;
+    if(TH.atelier)return window.PlanAtelier.background(W,H,g);
     ctx.fillStyle='#101b29';ctx.fillRect(0,0,W,H);
     if(!planVisible('grid'))return;
     if(isPref())return prefabGrid(W,H);
@@ -8200,7 +8211,7 @@ window.Prefab={panelRef:ref,moveNeighbor,quick,resolve,linked,swap,swapLocal,spl
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent=document.documentElement.dataset.desk?'v5.9.294':document.documentElement.dataset.gableBase?'v5.9.293':document.documentElement.dataset.compound?'v5.9.292':document.documentElement.dataset.stairKit?'v5.9.291':document.documentElement.dataset.shopLength?'v5.9.290':document.documentElement.dataset.shoulder?'v5.9.289':document.documentElement.dataset.assembly?'v5.9.288':document.documentElement.dataset.facade?'v5.9.287':window.BuildingCore?'v5.9.286':'v5.9.285';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent=document.documentElement.dataset.atelier?'v5.9.295':document.documentElement.dataset.desk?'v5.9.294':document.documentElement.dataset.gableBase?'v5.9.293':document.documentElement.dataset.compound?'v5.9.292':document.documentElement.dataset.stairKit?'v5.9.291':document.documentElement.dataset.shopLength?'v5.9.290':document.documentElement.dataset.shoulder?'v5.9.289':document.documentElement.dataset.assembly?'v5.9.288':document.documentElement.dataset.facade?'v5.9.287':window.BuildingCore?'v5.9.286':'v5.9.285';syncUI();draw();
 })();
 
 
@@ -9533,7 +9544,7 @@ return {calculate,compare,open,sheets,scenarios,orderFile}
  window.drawPencere=function(e,ex,ey,angle,k,sel){
   planWindow(e,ex,ey,angle,k,sel);
   const cat=OpeningCatalog.find(c=>c.id===e.catalogId);if(!cat||cat.cols<2)return;
-  const p=toCv(ex,ey),s=sc();ctx.save();ctx.translate(p.x,p.y);ctx.rotate(angle);ctx.strokeStyle=sel?'#FFD700':TH.win;ctx.lineWidth=1;
+  const p=toCv(ex,ey),s=sc();ctx.save();ctx.translate(p.x,p.y);ctx.rotate(angle);ctx.strokeStyle=sel?(TH.atelier?'#1169df':'#FFD700'):TH.win;ctx.lineWidth=1;
   for(let i=1;i<cat.cols;i++){const x=e.en*s*i/cat.cols;ctx.beginPath();ctx.moveTo(x,-k*s/2);ctx.lineTo(x,k*s/2);ctx.stroke();}ctx.restore();
  };
 })();
@@ -11266,7 +11277,7 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
         else $('roofViewpoint').value='iso';
       }
       $('roofHint').textContent=scene.hint;Camera3D.state.yaw=angle;const project=Camera3D.project(scene.points,w,h,{fitCache:scene.fitCache??={},minimum:scene.purlinDetail?1:100,...(scene.sheetView?{padding:[66,105],fill:.98}:{})});
-      if(!target)window.PSMeasure?.frame(scene,project,w,h);
+      if(!target){window.PSMeasure?.frame(scene,project,w,h);window.PlanAtelier?.frame(scene,project,w,h);}
       if(renderScene3D(ctx,w,h,scene.items,scene.edges,project,!target))return;
       if(!target&&!scene.building)window.RainEdit3D?.draw(ctx,scene,project);
     }else{
@@ -11617,10 +11628,11 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
       raster3D(ctx,out.width,out.height,sceneCache.items,lines,project,false,options);
     }
     let x=Infinity,y=Infinity,X=-Infinity,Y=-Infinity;for(const v of sceneCache.points){const q=project(v);x=Math.min(x,q.x);y=Math.min(y,q.y);X=Math.max(X,q.x);Y=Math.max(Y,q.y);}
+    options.atelierProject?.(project);
     return {width:out.width,height:out.height,bounds:{x,y,X,Y},triangles:Scene3D.stats.triangles,presentation:Presentation3D.active()};
    }finally{Object.assign(Camera3D.state,camera);Object.assign(Scene3D.state,display);}
   }
-  window.RoofStudio={currentMode:()=>mode,buildingStats(){return sceneCache?.building||null},assemblyCamera(v){initialCamera=false;Object.assign(Camera3D.state,v);angle=v.yaw;$('roofCamera').value=angle;$('roofProjection').value=v.projection;},getCamera:()=>({...Camera3D.state,yaw:angle}),setCamera(v){initialCamera=false;Object.assign(Camera3D.state,v);angle=v.yaw;$("roofCamera").value=angle;$("roofProjection").value=v.projection;paint();},renderImage,sceneStats,verandaBase,seat,raster3D,vergeEdges,edges3D,trimSurfaces,panelEdges3D,commit,notice,world,repaint:paint,open,close,add,make,fromPlan,fromVeranda,verandaStructure,planVerandaPosts,planStructure,betopanTakeoff,fasciaSurfaces,soffitSurfaces,model,render,fit,setView,verandaMembers,billRows,summary,csv,canvasPoint:at,select(id){selected=id;render();},getSelected:()=>selected};
+  window.RoofStudio={currentMode:()=>mode,display:()=>({hideRoof,showWallDetails,cutaway,showStrips}),buildingStats(){return sceneCache?.building||null},assemblyCamera(v){initialCamera=false;Object.assign(Camera3D.state,v);angle=v.yaw;$('roofCamera').value=angle;$('roofProjection').value=v.projection;},getCamera:()=>({...Camera3D.state,yaw:angle}),setCamera(v){initialCamera=false;Object.assign(Camera3D.state,v);angle=v.yaw;$("roofCamera").value=angle;$("roofProjection").value=v.projection;paint();},renderImage,sceneStats,verandaBase,seat,raster3D,vergeEdges,edges3D,trimSurfaces,panelEdges3D,commit,notice,world,repaint:paint,open,close,add,make,fromPlan,fromVeranda,verandaStructure,planVerandaPosts,planStructure,betopanTakeoff,fasciaSurfaces,soffitSurfaces,model,render,fit,setView,verandaMembers,billRows,summary,csv,canvasPoint:at,select(id){selected=id;render();},getSelected:()=>selected};
 })();
 
 

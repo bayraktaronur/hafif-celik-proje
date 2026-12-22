@@ -96,7 +96,7 @@
   {id:'search-settings',label:'Çizim ayarları',icon:'panel',group:'Üretim ve yakalama',run:()=>Studio.tab('draft-settings')});
  let searchIndex=0,found=[];
  const normalize=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- function results(){const term=normalize($('commandQuery').value);found=commands.filter(c=>normalize(c.label+' '+c.group).includes(term));searchIndex=0;const host=$('commandResults');host.replaceChildren();for(const c of found){const b=button('',c.label,()=>{if(b.disabled)return;search.close();c.run();});b.disabled=!!c.enabled&&!c.enabled();b.innerHTML=svg(c.icon)+'<span><b>'+c.label+'</b><small>'+c.group+'</small></span>'+(c.key?'<kbd>'+c.key+'</kbd>':'');host.append(b);}if(!found.length)host.textContent='Bu adla bir komut bulunamadı.';markResult();}
+ function results(){const term=normalize($('commandQuery').value);found=commands.concat(window.PlanAtelier?.commands?.()||[]).filter(c=>normalize(c.label+' '+c.group).includes(term));searchIndex=0;const host=$('commandResults');host.replaceChildren();for(const c of found){const b=button('',c.label,()=>{if(b.disabled)return;search.close();c.run();});b.disabled=!!c.enabled&&!c.enabled();b.innerHTML=svg(c.icon)+'<span><b>'+c.label+'</b><small>'+c.group+'</small></span>'+(c.key?'<kbd>'+c.key+'</kbd>':'');host.append(b);}if(!found.length)host.textContent='Bu adla bir komut bulunamadı.';markResult();}
  function markResult(){[...$('commandResults').children].forEach((b,i)=>b.classList.toggle('current',i===searchIndex));}
  function openSearch(){search.showModal();$('commandQuery').value='';results();$('commandQuery').focus();}
  $('commandQuery').oninput=results;

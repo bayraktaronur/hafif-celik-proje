@@ -1,3 +1,7 @@
+## 22 Aralık 2026 · 5.9.295 · DEV-UI-RAYON-DENE, DEV-MONTAJ-295, DEV-OLCU-KAYNAK
+
+Seçilen nesneden malzeme satırına, plandaki numaradan 3D izdüşüm ve baskı paftasına geçiş eklendi. Müşteri ve montaj görünümleri çevrimdışı paylaşılabiliyor. İki sürümdeki yerel kayıtlar, katlar, konumlar ve ölçü uyarıları denendi. Üretim onayı verilmedi. Sonraki denetim kesim, sevk miktarı ve bağlantı kotu. Kapsam ve kaynak özeti analizler/2026-12-22-acik-atolye-295.md içinde. Kişisel çizimler ve çıktı örnekleri yerel kaldı.
+
 ## 22 Aralık 2026 · DEV-UI-RAYON
 
 Rayon, Snaptrude, Shapr3D, SketchUp ve Revit karşılaştırıldı. Salt okunur yerel taslakta seçilen pencereye geri dönüş, malzeme işaretleri, ölçüm ve ekran boyutları tarayıcıda denendi. Tasarım önerisi ve sınırları analizler/2026-12-22-rayon-arayuz-incelemesi.md içinde. Yalnız inceleme ve devir notları ortak depoya aktarılacak. Programın ve proje verilerinin sürümü değiştirilmedi.

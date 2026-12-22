@@ -1,3 +1,14 @@
+## 22 Aralık 2026 · 5.9.295 · Çizim, imalat, montaj ve sunum
+
+[Plan Studio 295](taslaklar/odak-atolyesi/prefabrik-295.html) · [Kullanım, doğrulama ve sınırlar](analizler/2026-12-22-acik-atolye-295.md) · [Konum ve ölçü testi](tests/atelier-295.cjs)
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-UI-RAYON-DENE | Tamamlandı | Kullanıcının seçtiği sade düzen ana uygulamada. Plan, 3D, İmalat, Montaj ve Sunum tek şeritte. Klasik arayüz korunuyor. |
+| DEV-MONTAJ-295 | İlk aşama | Aktif katın kaynakları plan, koordinat paftası ve üç açılı sunumda numaralı. Bağlantı kotları, katman sırası ve montaj adımları açık. |
+| DEV-OLCU-KAYNAK | Kısmi | Yeni ve tek kaynaklı sabit plan ölçüsünde kayma denetimi var. Elle yazılan, eski ve birden çok kaynağa oturan uçlar ile DWG revizyonu kapsam dışı. |
+| DEV-IMALAT-TEYIT | Açık | Önceki sürümle aynı kalan boş sevk miktarları sınıflandırılacak. Kesim ve bağlantı ölçüleri güncel imalat paftası ve Excel üzerinden doğrulanacak. |
+
 ## 22 Aralık 2026 · Arayüz karşılaştırması
 
 [Rayon ve benzer programların incelemesi](analizler/2026-12-22-rayon-arayuz-incelemesi.md)

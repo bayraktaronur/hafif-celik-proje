@@ -24,6 +24,10 @@
    if(row)grouped.get(key).rows.push(row);
   };
   for(const {where,d} of levels){
+   for(const v of window.AtelierMap?.stale(d)||[]){
+    const why=v.gap==null?'Kaynak bulunamadı.':'Kaynakla fark '+fmt(v.gap)+' cm.';
+    warn(where,'Sabit ölçü '+fmt(v.length)+' cm · '+v.side+' ucu · '+v.key+' · '+why+' Yeniden ölçün.',v.id,'Ölçü');
+   }
    for(const p of d.n)coords.push({where,group:where,id:p.id,x:p.x,y:p.y});
    for(const i of D.check(d.n,d.s))warn(where,i.msg,i.id,'Geometri');
    for(const i of PlanProject.analyze(d))warn(where,i.message,i.id,i.level==='error'?'Geometri':'Plan');
