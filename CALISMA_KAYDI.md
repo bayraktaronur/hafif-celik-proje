@@ -1,3 +1,9 @@
+## 22 Aralık 2026 · 5.9.290 şase imalat boyu
+
+[Uygulama ve doğrulama](analizler/2026-12-22-sase-boy-290.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-290.html)
+
+DEV-KAT-BOY. Kullanıcıdan teyit edilen tek yerleşim boyu için imalat ölçüsü tanımlandı. Özel kesimler korunuyor. Kontroller tests/building-290.cjs ve yerel proje paketi ile yapıldı. Müşteri çizimleri ve listeler yerelde kaldı.
+
 ## 22 Aralık 2026 · 5.9.289 kademeli şaseler
 
 [Uygulama ve doğrulama](analizler/2026-12-22-kademe-289.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-289.html)

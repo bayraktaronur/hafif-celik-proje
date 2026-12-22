@@ -63,9 +63,13 @@ window.BuildingAssembly=(()=>{
    const start=Math.min(...fs.map(f=>f.x))+inset,end=start+s.w-2*inset;
    // Apply the width allowance at the two outside edges only. The inner
    // return remains on the original opening coordinate.
+   // Centre the steel within the placement length for display only. Clip the
+   // two outer ends, keeping internal shoulders and the deck on their axes.
+   const trim=s.shopLengthMm==null?0:Math.max(0,(s.h-s.shopLengthMm/10)/2);
+   const first=Math.min(...fs.map(f=>f.y))+trim,last=first+s.h-2*trim;
    const members=fs.map(f=>{
-    const x=Math.max(f.x,start);
-    return {...f,id:key,x,width:Math.min(f.x+f.width,end)-x};
+    const x=Math.max(f.x,start),y=Math.max(f.y,first);
+    return {...f,id:key,x,y,width:Math.min(f.x+f.width,end)-x,length:Math.min(f.y+f.length,last)-y};
    });
    const exact=a.height===20&&!s.invalid&&members.every(f=>f.width>ref.left.extent[0]+ref.right.extent[0]&&f.length>18.1);
    if(!exact)fallback.push(key);
@@ -89,7 +93,7 @@ window.BuildingAssembly=(()=>{
       if(w<=0)continue;
       const verts=r.vertices;
       for(let k=0;k<verts.length;k+=9){
-       const poly=[0,3,6].map(d=>DraftFrames.world(member,start-member.x+verts[k+d]*w/r.extent[0],(side==='head'?0:f.length-r.extent[1])+verts[k+d+1],z+Math.min(20,r.z+verts[k+d+2])));
+       const poly=[0,3,6].map(d=>DraftFrames.world(member,start-member.x+verts[k+d]*w/r.extent[0],(side==='head'?0:member.length-r.extent[1])+verts[k+d+1],z+Math.min(20,r.z+verts[k+d+2])));
        push({kind:'chassis',partId:key,member:side,poly});
       }
      }
@@ -97,7 +101,7 @@ window.BuildingAssembly=(()=>{
     if(only)continue;
     if(v.deck&&a.deck>0)solid({x0:0,x1:f.width,y0:0,y1:f.length},base+a.height+gap*2.35,a.deck,'#c7b99d','deck');
     if(v.insulation&&exact)for(const r of DraftFloorLayers.cavities(member))
-     solid({...r,x0:r.x0+member.x-f.x,x1:r.x1+member.x-f.x},base+(a.height-infill)/2+gap*1.7,infill,'#c2c983','insulation');
+     solid({...r,x0:r.x0+member.x-f.x,x1:r.x1+member.x-f.x,y0:r.y0+member.y-f.y,y1:r.y1+member.y-f.y},base+(a.height-infill)/2+gap*1.7,infill,'#c2c983','insulation');
     if(v.ceiling)for(const r of DraftFloorLayers.ceilingRects(f,lower)){
      for(let x=r.x0;x<r.x1;x+=60)for(let y=r.y0;y<r.y1;y+=120)
       solid({x0:x,x1:Math.min(x+59.75,r.x1),y0:y,y1:Math.min(y+119.75,r.y1)},base+gap*.4-1.25,1.25,'#e6e7df','ceiling');

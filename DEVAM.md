@@ -1,3 +1,15 @@
+## 22 Aralık 2026 · 5.9.290 şase imalat boyu
+
+[Uygulama ve doğrulama](analizler/2026-12-22-sase-boy-290.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-290.html)
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-KAT-BOY | Uzun şase kuralı uygulandı | Plan ve imalat boyları 3D, ölçü formu ve metrajda ayrıldı. Yerel paket outputs/PlanStudio-290. |
+| DEV-KAT-BAG | Teyit bekliyor | Kısa şaselerin boyları, kademeli parçaların imalat detayı, özel enler ve mesnetler. |
+| DEV-KAT-PILOT | Sürüyor | Diğer cihaz kontrolü ve üç katlı saha örneği. |
+| DEV-KAT-SEC | Açık | 3D eleman seçimi ve aktarımı. |
+| DEV-CAPRAZ-KONTROL | Sürekli | Önceki açık konular alt kayıtlarda. |
+
 ## 22 Aralık 2026 · 5.9.289 kademeli şaseler
 
 [Uygulama ve doğrulama](analizler/2026-12-22-kademe-289.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-289.html)

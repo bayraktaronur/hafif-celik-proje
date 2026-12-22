@@ -257,10 +257,13 @@ window.BuildingStudio=(()=>{
    for(const x of checks)warn(where,x.info,x.id);
    const ok=!m.issues.length&&!checks.length;
    for(const p of m.parts){
-    const note=p.invalid?'Geçersiz şerit':p.cut?(ok?'Ölçü girildi':'Montaj kontrolü'):p.shopWidthMm?'Net boy bekliyor':'Net en ve boy bekliyor';
-    const size=p.cut?p.cut.w+' × '+p.cut.h+' mm':(p.shopWidthMm?'İmalat eni '+p.shopWidthMm+' mm · ':'')+'Yerleşim '+p.w+' × '+p.h+' cm';
+    const w=p.shopWidthMm,h=p.shopLengthMm,ready=!!(w&&h&&(!p.step||p.cut?.note));
+    const note=p.invalid?'Geçersiz şerit':!w&&!h?'Net en ve boy bekliyor':!w?'Net en bekliyor':!h?'Net boy bekliyor':
+     !ready?'Kademe imalat detayı bekleniyor':ok?'Ölçü belirlendi':'Montaj kontrolü';
+    const shop=w&&h?'İmalat '+w+' × '+h+' mm':w?'İmalat eni '+w+' mm':h?'İmalat boyu '+h+' mm':'';
+    const size=(shop?shop+' · ':'')+'Yerleşim '+p.w+' × '+p.h+' cm';
     const id=a.from+'/'+a.to+'/'+p.id;
-    line(where,'Şase',p.name+' şase',size+' · '+a.height+' cm','adet',1,0,ok&&p.cut?1:null,note,[id]);
+    line(where,'Şase',p.name+' şase',size+' · '+a.height+' cm','adet',1,0,ok&&ready?1:null,note,[id]);
     cuts.push({where,id,name:p.name+' şase',size,note:note+' · '+(p.cut?.note||'')+' · '+JSON.stringify(p.profile)});
    }
    if(m.area>0)for(const [item,h] of [['Taban kaplaması',a.deck],['Şase içi yalıtım',a.insulation]])if(h>0)line(where,'Katman',item,h+' cm','m²',m.area,0,null,'Net alan · stok ve fire teyidi');

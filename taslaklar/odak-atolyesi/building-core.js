@@ -155,7 +155,7 @@
   return groups.sort((a,b)=>a[0].y-b[0].y);
  }
  // Full and half widths are shop dimensions in mm. Keep the original placement
- // outline in cm, including the recess in a handed cassette. Never infer length.
+ // outline in cm, including the recess in a handed cassette.
  function shopWidth(a,width,cut){
   if(cut)return cut.w;
   if(a.stock!==125||![125,125.5].includes(a.pitch))return null;
@@ -191,18 +191,23 @@
     const net=cells.reduce((n,c)=>n+area(c),0);
     out.area+=net/10000;
     if(invalid)issues.push(id+' dar şerit. Özel kesim gerekli.');
-    if(!cut||invalid)out.missing++;
-    parts.push({id,key,name,invalid,step,profile,w:W,h:H,cut,stock:candidate,shopWidthMm:invalid?null:shopWidth(a,W,cut),net,cells:cells.map(world)});
+    const shopWidthMm=invalid?null:shopWidth(a,W,cut);
+    // One approved overall length, not a general rounding or end deduction rule.
+    const shopLengthMm=invalid?null:(cut?.h??(H===700.25?7000:null));
+    if(!shopWidthMm||!shopLengthMm)out.missing++;
+    parts.push({id,key,name,invalid,step,profile,w:W,h:H,cut,stock:candidate,shopWidthMm,shopLengthMm,net,cells:cells.map(world)});
    }
    x=round(x+w);
   }
   if(!parts.length)issues.push('Döşemeyi tamamen kesen boşluk.');
   if(a.cuts.some(c=>!parts.some(p=>p.key===c.key)))issues.push('Geometri değişti. Eşleşmeyen eski ölçüler devre dışı.');
   if(!a.confirmed)issues.push('Sınır, kesit, mesnet ve boşluklar teyit bekliyor.');
-  if(out.missing){
-   const special=parts.filter(p=>!p.shopWidthMm).length;
-   issues.push(out.missing+' şasenin net boyu'+(special?', '+special+' özel şasenin eni':'')+' teyit bekliyor.');
-  }
+  const lengths=parts.filter(p=>!p.shopLengthMm),widthsPending=parts.filter(p=>!p.shopWidthMm);
+  const details=parts.filter(p=>p.step&&!p.cut?.note&&p.shopWidthMm&&p.shopLengthMm);
+  const ids=ps=>ps.length<=12?' ('+ps.map(p=>p.id).join(', ')+')':'';
+  if(lengths.length)issues.push(lengths.length+' şasenin net boyu teyit bekliyor'+ids(lengths)+'.');
+  if(widthsPending.length)issues.push(widthsPending.length+' şasenin net eni teyit bekliyor'+ids(widthsPending)+'.');
+  if(details.length)issues.push('Kademe imalat detayı bekleniyor'+ids(details)+'.');
   out.area=round(out.area);return out;
  }
  function supports(b,i,plan){
