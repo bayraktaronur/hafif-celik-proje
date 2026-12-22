@@ -1,3 +1,9 @@
+## 22 Aralık 2026 · 5.9.289 kademeli şaseler
+
+[Uygulama ve doğrulama](analizler/2026-12-22-kademe-289.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-289.html)
+
+DEV-KAT-KADEME. Sağ ve sol kademede başlık devam ediyor. İmalat enleri ölçü ekranında ve Excel çıktısında gösteriliyor. Bağlantı, net boy ve özel ölçüler teyit bekliyor. Plan yerleşimleri korunarak tarayıcı ve geometri kontrolleri tamamlandı. Müşteri dosyaları yerelde.
+
 ## 22 Aralık 2026 · 5.9.288 ara kat şaseleri
 
 [Karşılaştırma ve kontroller](analizler/2026-12-22-ara-kat-288.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-288.html)

@@ -39,10 +39,14 @@ window.BuildingAssembly=(()=>{
   }
   return fs;
  }
- function exposed(f,fs,top){
+ function endRails(f,fs,top){
   let intervals=[[f.x,f.x+f.width]];
   for(const g of fs){
    if(g===f||Math.abs(top?g.y+g.length-f.y:g.y-f.y-f.length)>.001)continue;
+   // At an aligned step, carry the wider end rail all the way between its
+   // side members. The narrow leg terminates against it without a second rail.
+   const left=g.x-f.x,right=f.x+f.width-g.x-g.width;
+   if(g.width<f.width-.001&&left>=-.001&&right>=-.001&&Math.min(left,right)<.001)continue;
    intervals=intervals.flatMap(([x,end])=>[[x,Math.min(end,g.x)],[Math.max(x,g.x+g.width),end]]).filter(([x,end])=>end-x>.001);
   }
   return intervals;
@@ -54,9 +58,19 @@ window.BuildingAssembly=(()=>{
   const fallback=[],infill=a.insulation||Math.min(19,a.height);
   for(const s of m.parts){
    const key=i+'-'+s.id,selected=key===view.selected,fs=strips(a,s);
-   const exact=a.height===20&&!s.invalid&&fs.every(f=>f.width>ref.left.extent[0]+ref.right.extent[0]&&f.length>18.1);
+   const width=s.shopWidthMm??s.stock;
+   const inset=width==null?0:Math.max(0,(s.w-width/10)/2);
+   const start=Math.min(...fs.map(f=>f.x))+inset,end=start+s.w-2*inset;
+   // Apply the width allowance at the two outside edges only. The inner
+   // return remains on the original opening coordinate.
+   const members=fs.map(f=>{
+    const x=Math.max(f.x,start);
+    return {...f,id:key,x,width:Math.min(f.x+f.width,end)-x};
+   });
+   const exact=a.height===20&&!s.invalid&&members.every(f=>f.width>ref.left.extent[0]+ref.right.extent[0]&&f.length>18.1);
    if(!exact)fallback.push(key);
-   for(const f of fs){
+   for(const [j,f] of fs.entries()){
+    const member=members[j];
     const solid=(r,z,h,color,kind)=>{
      if(h<=0||r.x1<=r.x0||r.y1<=r.y0)return;
      const p=[[r.x0,r.y0],[r.x1,r.y0],[r.x1,r.y1],[r.x0,r.y1]].map(([x,y])=>DraftFrames.world(f,x,y,z)),q=p.map(t=>({...t,z:z+h}));
@@ -64,30 +78,26 @@ window.BuildingAssembly=(()=>{
      face(q);face(p.slice().reverse());for(let k=0;k<4;k++){const n=(k+1)%4;face([p[k],p[n],q[n],q[k]])}
     };
     if(exact&&(only||v.chassis)){
-     // Centre nominal 125/62.5 cm steel on its placement axis. Do not scale the profile.
-     const extra=s.stock==null?0:Math.max(0,(f.width-s.stock/10)/2);
-     const member={...f,id:key,x:f.x+extra,width:f.width-2*extra};
-     const head=exposed(f,fs,true),tail=exposed(f,fs,false),z=base+1.05*gap;
+     const head=endRails(member,members,true),tail=endRails(member,members,false),z=base+1.05*gap;
      const push=t=>items.push({...t,layerId:'chassis',color:selected?'#32ad8d':t.member==='cross'?'#93a9b9':'#748fa2'});
      for(const t of DraftFrames.mesh(member,z,selected)){
       if(t.member==='head'&&fs.length>1||t.member==='tail'&&fs.length>1)continue;
       push(t);
      }
      if(fs.length>1)for(const [side,ends] of [['head',head],['tail',tail]])for(const [x,end] of ends){
-      // Only the exposed shoulder gets an end rail, never an internal divider.
       const start=x+ref.left.extent[0],w=end-x-ref.left.extent[0]-ref.right.extent[0],r=ref[side];
       if(w<=0)continue;
       const verts=r.vertices;
       for(let k=0;k<verts.length;k+=9){
-       const poly=[0,3,6].map(d=>DraftFrames.world(f,start-f.x+verts[k+d]*w/r.extent[0],(side==='head'?0:f.length-r.extent[1])+verts[k+d+1],z+Math.min(20,r.z+verts[k+d+2])));
+       const poly=[0,3,6].map(d=>DraftFrames.world(member,start-member.x+verts[k+d]*w/r.extent[0],(side==='head'?0:f.length-r.extent[1])+verts[k+d+1],z+Math.min(20,r.z+verts[k+d+2])));
        push({kind:'chassis',partId:key,member:side,poly});
       }
      }
     }
     if(only)continue;
     if(v.deck&&a.deck>0)solid({x0:0,x1:f.width,y0:0,y1:f.length},base+a.height+gap*2.35,a.deck,'#c7b99d','deck');
-    if(v.insulation&&exact)for(const r of DraftFloorLayers.cavities(f))
-     solid(r,base+(a.height-infill)/2+gap*1.7,infill,'#c2c983','insulation');
+    if(v.insulation&&exact)for(const r of DraftFloorLayers.cavities(member))
+     solid({...r,x0:r.x0+member.x-f.x,x1:r.x1+member.x-f.x},base+(a.height-infill)/2+gap*1.7,infill,'#c2c983','insulation');
     if(v.ceiling)for(const r of DraftFloorLayers.ceilingRects(f,lower)){
      for(let x=r.x0;x<r.x1;x+=60)for(let y=r.y0;y<r.y1;y+=120)
       solid({x0:x,x1:Math.min(x+59.75,r.x1),y0:y,y1:Math.min(y+119.75,r.y1)},base+gap*.4-1.25,1.25,'#e6e7df','ceiling');

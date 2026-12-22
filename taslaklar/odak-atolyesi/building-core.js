@@ -154,6 +154,15 @@
   }
   return groups.sort((a,b)=>a[0].y-b[0].y);
  }
+ // Full and half widths are shop dimensions in mm. Keep the original placement
+ // outline in cm, including the recess in a handed cassette. Never infer length.
+ function shopWidth(a,width,cut){
+  if(cut)return cut.w;
+  if(a.stock!==125||![125,125.5].includes(a.pitch))return null;
+  if(width===125.5||width===125)return 1250;
+  if(width===62.75||width===62.5)return 625;
+  return null;
+ }
  function layout(a,upper){
   const box=a.box||bounds(upper),issues=[],parts=[];
   const out={box,issues,parts,area:0,holes:[],missing:0};
@@ -183,14 +192,17 @@
     out.area+=net/10000;
     if(invalid)issues.push(id+' dar şerit. Özel kesim gerekli.');
     if(!cut||invalid)out.missing++;
-    parts.push({id,key,name,invalid,step,profile,w:W,h:H,cut,stock:candidate,net,cells:cells.map(world)});
+    parts.push({id,key,name,invalid,step,profile,w:W,h:H,cut,stock:candidate,shopWidthMm:invalid?null:shopWidth(a,W,cut),net,cells:cells.map(world)});
    }
    x=round(x+w);
   }
   if(!parts.length)issues.push('Döşemeyi tamamen kesen boşluk.');
   if(a.cuts.some(c=>!parts.some(p=>p.key===c.key)))issues.push('Geometri değişti. Eşleşmeyen eski ölçüler devre dışı.');
   if(!a.confirmed)issues.push('Sınır, kesit, mesnet ve boşluklar teyit bekliyor.');
-  if(out.missing)issues.push(out.missing+' şasenin net imalat ölçüsü bekleniyor.');
+  if(out.missing){
+   const special=parts.filter(p=>!p.shopWidthMm).length;
+   issues.push(out.missing+' şasenin net boyu'+(special?', '+special+' özel şasenin eni':'')+' teyit bekliyor.');
+  }
   out.area=round(out.area);return out;
  }
  function supports(b,i,plan){

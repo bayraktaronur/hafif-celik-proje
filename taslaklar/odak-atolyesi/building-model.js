@@ -257,8 +257,8 @@ window.BuildingStudio=(()=>{
    for(const x of checks)warn(where,x.info,x.id);
    const ok=!m.issues.length&&!checks.length;
    for(const p of m.parts){
-    const note=p.invalid?'Geçersiz şerit':p.cut?(ok?'Ölçü girildi':'Montaj kontrolü'):'Net boy bekliyor';
-    const size=p.cut?p.cut.w+' × '+p.cut.h+' mm':'Yerleşim '+p.w+' × '+p.h+' cm';
+    const note=p.invalid?'Geçersiz şerit':p.cut?(ok?'Ölçü girildi':'Montaj kontrolü'):p.shopWidthMm?'Net boy bekliyor':'Net en ve boy bekliyor';
+    const size=p.cut?p.cut.w+' × '+p.cut.h+' mm':(p.shopWidthMm?'İmalat eni '+p.shopWidthMm+' mm · ':'')+'Yerleşim '+p.w+' × '+p.h+' cm';
     const id=a.from+'/'+a.to+'/'+p.id;
     line(where,'Şase',p.name+' şase',size+' · '+a.height+' cm','adet',1,0,ok&&p.cut?1:null,note,[id]);
     cuts.push({where,id,name:p.name+' şase',size,note:note+' · '+(p.cut?.note||'')+' · '+JSON.stringify(p.profile)});

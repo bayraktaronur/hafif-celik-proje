@@ -1,3 +1,15 @@
+## 22 Aralık 2026 · 5.9.289 kademeli şaseler
+
+[Uygulama ve doğrulama](analizler/2026-12-22-kademe-289.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-289.html)
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-KAT-KADEME | Tamamlandı | Kademeli şase başlığı iki yan profili birleştiriyor. Standart tam ve yarım imalat enleri aks ölçüsünden ayrı işlendi. Yerel paket outputs/PlanStudio-289. |
+| DEV-KAT-BAG | Teyit bekliyor | Şase boyları, özel enler, bağlantılar, travers ve kiriş aksları. |
+| DEV-KAT-PILOT | Sürüyor | Diğer cihaz kontrolü ve üç katlı saha örneği. |
+| DEV-KAT-SEC | Açık | 3D eleman seçimi ve aktarımı. |
+| DEV-CAPRAZ-KONTROL | Sürekli | Önceki açık konular alt kayıtlarda. |
+
 ## 22 Aralık 2026 · 5.9.288 ara kat şaseleri
 
 [Karşılaştırma ve kontroller](analizler/2026-12-22-ara-kat-288.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-288.html)
