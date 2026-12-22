@@ -1,3 +1,12 @@
+## 22 Aralık 2026 · 5.9.295 sevk incelemesi
+
+[Sevk miktarı bekleyen satırların incelemesi](analizler/2026-12-22-sevk-bosluklari-295.md) · [Program](taslaklar/odak-atolyesi/prefabrik-295.html)
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-SEVK-675 | İnceleme tamamlandı | 547 ön miktar, 124 kontrol ve 4 hesap eksiği ayrıştırıldı. Program değişmedi. |
+| DEV-IMALAT-TEYIT | Açık | Açıklıklı panolardan başlanarak stok dönüşümü, makas tipleri ve kısa aşık kesimleri sipariş ve paftalarla doğrulanacak. Diğer açık işler sürüyor. |
+
 ## 22 Aralık 2026 · 5.9.295 · Çizim, imalat, montaj ve sunum
 
 [Plan Studio 295](taslaklar/odak-atolyesi/prefabrik-295.html) · [Kullanım, doğrulama ve sınırlar](analizler/2026-12-22-acik-atolye-295.md) · [Konum ve ölçü testi](tests/atelier-295.cjs)

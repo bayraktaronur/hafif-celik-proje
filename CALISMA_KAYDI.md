@@ -1,3 +1,7 @@
+## 22 Aralık 2026 · DEV-SEVK-675
+
+5.9.295 üzerinde 19 kayıt ve 25 kat tekrar açıldı. Sevki boş satırlar kat ve bina raporlarında karşılaştırıldı. Çift panolu açıklıklar ve kısa aşık hatları denetlendi. Analiz ve sonraki kontroller analizler/2026-12-22-sevk-bosluklari-295.md içinde. Özel proje verileri ile ayrıntılı raporlar yerel kaldı. Üretim ve sevk kuralları değişmedi.
+
 ## 22 Aralık 2026 · 5.9.295 · DEV-UI-RAYON-DENE, DEV-MONTAJ-295, DEV-OLCU-KAYNAK
 
 Seçilen nesneden malzeme satırına, plandaki numaradan 3D izdüşüm ve baskı paftasına geçiş eklendi. Müşteri ve montaj görünümleri çevrimdışı paylaşılabiliyor. İki sürümdeki yerel kayıtlar, katlar, konumlar ve ölçü uyarıları denendi. Üretim onayı verilmedi. Sonraki denetim kesim, sevk miktarı ve bağlantı kotu. Kapsam ve kaynak özeti analizler/2026-12-22-acik-atolye-295.md içinde. Kişisel çizimler ve çıktı örnekleri yerel kaldı.
