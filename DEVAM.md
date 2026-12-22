@@ -1,3 +1,12 @@
+## 22 Aralık 2026 · 5.9.293 sağ alın
+
+[Plan Studio 293](taslaklar/odak-atolyesi/prefabrik-293.html) · [Alın sınırı testi](tests/gable-293.cjs)
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-CATI-ALIN-ALT | Uygulandı | Sağ kanatta yatay alt başlık, alın kaplamasının ve net alan hesabının sonudur. Üst profil ve saçak altı verandaya eğimli devam eder. Yeni projede ve kayıtlı planda kontrol edildi. |
+| DEV-CATI-CUMBA-TEYIT | Açık | Uzantı, direk kesimi, mesnet, bağlantı ve iniş kontrolü sürüyor. Üretim teyidi bekleniyor. Yerel çizim paketi R03 olarak güncellendi. |
+
 ## 22 Aralık 2026 · 5.9.292 cumba ve sağ veranda
 
 [Plan Studio 292](taslaklar/odak-atolyesi/prefabrik-292.html) · [Geometri testi](tests/compound-292.cjs)

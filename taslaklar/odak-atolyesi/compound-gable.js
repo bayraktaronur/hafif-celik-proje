@@ -78,16 +78,25 @@
   }else row(point(b-e,h),point(join,h),'head',null,'Cumba');
   return rows;
  }
+ // Only the upper chord continues out over the veranda. The end wall
+ // and its board takeoff both stop at the foot of the horizontal chord.
+ // Coordinates here are local to the wing, including the rear eave.
+ function infillEdge(z,v,w){
+  if(z.compound?.version!==1||z.compound.part!==1||!close(v.x,z.w)||!close(w.x,z.w))return null;
+  const end=z.compound.t.foot;
+  const clip=p=>({...p,y:Math.min(p.y,end)});
+  return [clip(v),clip(w)];
+ }
  function under(items,zones){
   const z=zones.find(q=>q.compound?.part===1);if(!z)return;
   const t=z.compound.t,at=t.y+t.foot;
   for(const item of items.slice()){
    if(!['post','ceiling','soffit','cladding','beam','verandaBeam'].includes(item.kind)||!item.poly)continue;
    if(!item.poly.some(p=>p.x>=t.x+t.body-.01&&p.y>at))continue;
-   if(item.kind==='cladding'&&item.zone!==z.id)continue;
+   if(item.kind==='cladding'&&(item.zone!==z.id||item.mountedGable&&!item.stepSkin))continue;
    if(item.kind==='soffit'&&item.zone!==z.id)continue;
    // The underside and the front post meet the sloping extension, never pierce it.
-   if(item.kind==='soffit'&&item.zone===z.id&&item.poly.every(p=>p.x>=t.x+t.width-.1)){
+   if(item.kind==='soffit'&&!item.mounted&&item.poly.every(p=>p.x>=t.x+t.width-.1)){
     item.poly=item.poly.map(p=>({...p,z:t.base+(at-p.y)*t.pitch/100}));continue;
    }
    const poly=item.poly,out=[];
@@ -197,5 +206,5 @@
  }
 
 
- return {detect,solve,build,frame,under,install,valid};
+ return {detect,solve,build,frame,infillEdge,under,install,valid};
 });

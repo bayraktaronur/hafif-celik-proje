@@ -1,6 +1,6 @@
 /* Finished underside only. RoofCore and all manufacturing lengths stay intact. */
 (function(){
- function build(m,zones,C){const out=[];
+ function build(m,zones,C,compoundWing=null){const out=[];
   const ccw=poly=>poly.reduce((n,p,i)=>{const q=poly[(i+1)%poly.length];return n+p.x*q.y-q.x*p.y;},0)<0?poly.slice().reverse():poly;
   function subtract(poly,cutter){if(!C.intersect(poly,cutter).length)return [poly];let inside=poly;const parts=[];for(let i=0;i<cutter.length&&inside.length;i++){const p=cutter[i],q=cutter[(i+1)%cutter.length],a=p.y-q.y,b=q.x-p.x,c=q.y*p.x-q.x*p.y;const outside=C.clip(inside,-a,-b,-c);if(outside.length)parts.push(outside);inside=C.clip(inside,a,b,c);}return parts;}
   for(const face of roofFaces(m,zones,C)){const z=zones.find(z=>z.id===face.zoneId);if(!z||z.parapet)continue;
@@ -12,6 +12,10 @@
      const t=z.angle*Math.PI/180,a=Math.cos(t),b=Math.sin(t),c=-a*z.x-b*z.y;
      bands.push({poly:C.clip(C.clip(poly,a,b,c),-a,-b,z.w-c),gable:false});
      bands.push({poly:C.clip(poly,-a,-b,-c),gable:true},{poly:C.clip(poly,a,b,c-z.w),gable:true});
+    }else if(z===compoundWing){
+     // The right verge follows both roof planes. Only the rear eave is flat.
+     const edge=z.x+z.w;
+     bands.push({poly:C.clip(poly,-1,0,edge),gable:false},{poly:C.clip(poly,1,0,-edge),gable:true});
     }else bands.push({poly,gable:false});
    }
    for(const {poly,gable} of bands){if(C.area(poly)<.001)continue;

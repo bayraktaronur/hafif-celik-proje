@@ -1,6 +1,9 @@
 /* Installed gable skin / gutter contact only. Manufacturing roof and run data stay intact. */
 (function(root){
- function faceInfo(f,z,C){const base=z.childJoin?.support||C.basePolygon(z).map(p=>C.transform(z,p)),p=f.poly[0],q=f.poly.find(q=>Math.hypot(q.x-p.x,q.y-p.y)>.01);if(!q)return null;const L=Math.hypot(q.x-p.x,q.y-p.y),u={x:(q.x-p.x)/L,y:(q.y-p.y)/L};let n={x:-u.y,y:u.x};if(C.pointIn(base,{x:(p.x+q.x)/2+n.x*.1,y:(p.y+q.y)/2+n.y*.1}))n={x:-n.x,y:-n.y};let thickness=10;
+ function faceInfo(f,z,C){const base=z.childJoin?.support||C.basePolygon(z).map(p=>C.transform(z,p)),p=f.poly[0],q=f.poly.find(q=>Math.hypot(q.x-p.x,q.y-p.y)>.01);if(!q)return null;const L=Math.hypot(q.x-p.x,q.y-p.y),u={x:(q.x-p.x)/L,y:(q.y-p.y)/L};let n={x:-u.y,y:u.x};if(C.pointIn(base,{x:(p.x+q.x)/2+n.x*.1,y:(p.y+q.y)/2+n.y*.1}))n={x:-n.x,y:-n.y};
+  // Overhang segments outside the wall polygon keep the same outward normal.
+  if(f.outward)n=f.outward;
+  let thickness=10;
   if(typeof G!=='undefined')for(const w of G.segs){if(w.tip==='veranda')continue;const a=getNode(w.n1),b=getNode(w.n2);if(!a||!b)continue;const length=Math.hypot(b.x-a.x,b.y-a.y);if(length&&Math.abs((b.x-a.x)*u.y-(b.y-a.y)*u.x)<length*.001&&Math.abs((a.x-p.x)*n.x+(a.y-p.y)*n.y)<(+w.k||10)/2+.5){thickness=+w.k||10;break;}}
   return {n,offset:thickness/2+1.31};
  }

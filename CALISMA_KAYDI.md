@@ -1,3 +1,7 @@
+## 22 Aralık 2026 · 5.9.293 · DEV-CATI-ALIN-ALT
+
+Sağ alın kaplamasının veranda ucuna kadar uzaması pencerelerin üstünde eğri bir alt çizgi ve fazla kaplama alanı oluşturuyordu. Artık kaplama yüzeyi yatay makas gövdesinde sonlanıyor. Saçak altı sağ alın boyunca iki eğimi izliyor. Düzeltilen sınır montaj ve metrajda ortak. Farklı eğim ve uzantılarla dokuz durum, kayıtlı örneğin sağ görünüşü ve yeni proje akışı kontrol edildi. Örnekte çatı düzlemleri, makas aksları ve yükleme adetleri korundu. Kaynak ve proje çizimleri, metraj ve PDF kontrolleri yerel pakette. Kod ve testler ortak depoda. İmalat için proje bazlı teyitler açık.
+
 ## 22 Aralık 2026 · 5.9.292 · DEV-CATI-CUMBA
 
 Çatı menüsünden tek katlı, sağ verandalı ve önde cumbalı planda üç bölüm üretilir. Makas yönü geometriden gelir. Alın ve tavan yüzeyleri uzantıya göre kapatılır. Alt çatıda otomatik iniş çakışması önlenir. İmalat ön hesabında gövde ve yatay uzantı ayrı gösterilir. Tarayıcıda sıfırdan üretim, geri yükleme ve malzeme satırları kontrol edildi. tests/compound-292.cjs sentetik örneklerle çalışır. Mevcut planlar kendiliğinden değiştirilmez. Üretim, statik ve yağmur inişi kararları için teyit gerekir. Kaynak müşteri belgeleri, çizimler ve yerel paket depoya eklenmedi.
