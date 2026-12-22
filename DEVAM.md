@@ -1,3 +1,12 @@
+## 22 Aralık 2026 · 5.9.292 cumba ve sağ veranda
+
+[Plan Studio 292](taslaklar/odak-atolyesi/prefabrik-292.html) · [Geometri testi](tests/compound-292.cjs)
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-CATI-CUMBA | Uygulandı | Çatı menüsünde solda ana beşik, önde cumba, sağda veranda. Gövde ve uzantı ayrı. Yön, iki dere, kayıt, açma ve yükleme satırları kontrol edildi. |
+| DEV-CATI-CUMBA-TEYIT | Açık | Yatay uzantı bir ön değerdir. Proje bazında kontrol edilecek. Mesnetler, saha bağlantısı, iniş ve kesim onayı bekliyor. Çizimler yerel pakette. |
+
 ## 22 Aralık 2026 · 5.9.291 çelik merdiven ve korkuluk
 
 [Uygulama ve doğrulama](analizler/2026-12-22-merdiven-korkuluk-291.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-291.html)

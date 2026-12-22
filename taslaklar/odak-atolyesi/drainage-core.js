@@ -41,7 +41,12 @@
   const cfg=settings(value);validate(cfg);const list=runs(model,zones,C),warnings=[],result=[];
   for(const r of list){const opt=cfg.runs[r.key]||{enabled:true,mode:'both',positions:[]};r.active=r.enabled&&opt.enabled;r.option=opt;r.pipes=[];if(!r.active){result.push(r);continue;}
    const inset=Math.min(r.len/2,Math.max(20,r.overhang+8)),[a,b]=automaticOffsets(r,inset,r.len-inset);
-   const positions=opt.mode==='none'?[]:opt.mode==='custom'?opt.positions:opt.mode==='start'?[a]:opt.mode==='end'?[b]:b-a<12?[(a+b)/2]:[a,b];
+   // A standard downpipe cannot pass through a lower roof. Keep its gutter.
+   const overRoof=zones.some(z=>z.id!==r.zoneId&&z.compound?.version===1&&z.compound.part===1&&
+     z.compound.t&&Math.abs((r.p.x+r.q.x)/2-z.compound.t.x-z.compound.t.join)<.1&&
+     Math.min(r.p.y,r.q.y)>=z.compound.t.y+z.compound.t.foot-.1);
+   if(overRoof&&opt.mode!=='none')warnings.push(r.label+' · Alt çatı üzerinde iniş detayı gerekiyor.');
+   const positions=overRoof||opt.mode==='none'?[]:opt.mode==='custom'?opt.positions:opt.mode==='start'?[a]:opt.mode==='end'?[b]:b-a<12?[(a+b)/2]:[a,b];
    for(const offset of positions){if(offset<4.5||offset>r.len-4.5){warnings.push(r.label+': '+offset+' cm iniş konumu saçak dışında; konumu düzenleyin.');continue;}if(r.pipes.some(p=>Math.abs(p.offset-offset)<12)){warnings.push(r.label+': inişler birbirine çok yakın.');continue;}
     const mounted=root.RainMount?.distance(r,offset,cfg);
     if(opt.mounts?.[String(offset)]&&mounted==null)warnings.push(r.label+': kayıtlı montaj yüzeyi değişti; inişi yeniden yakalayın.');

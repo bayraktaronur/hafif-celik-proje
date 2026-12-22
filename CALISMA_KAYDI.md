@@ -1,3 +1,7 @@
+## 22 Aralık 2026 · 5.9.292 · DEV-CATI-CUMBA
+
+Çatı menüsünden tek katlı, sağ verandalı ve önde cumbalı planda üç bölüm üretilir. Makas yönü geometriden gelir. Alın ve tavan yüzeyleri uzantıya göre kapatılır. Alt çatıda otomatik iniş çakışması önlenir. İmalat ön hesabında gövde ve yatay uzantı ayrı gösterilir. Tarayıcıda sıfırdan üretim, geri yükleme ve malzeme satırları kontrol edildi. tests/compound-292.cjs sentetik örneklerle çalışır. Mevcut planlar kendiliğinden değiştirilmez. Üretim, statik ve yağmur inişi kararları için teyit gerekir. Kaynak müşteri belgeleri, çizimler ve yerel paket depoya eklenmedi.
+
 ## 22 Aralık 2026 · 5.9.291 çelik merdiven ve korkuluk
 
 [Uygulama ve doğrulama](analizler/2026-12-22-merdiven-korkuluk-291.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-291.html)
