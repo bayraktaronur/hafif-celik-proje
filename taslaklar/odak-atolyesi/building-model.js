@@ -90,7 +90,7 @@ window.BuildingStudio=(()=>{
     inPlan(l.plan,()=>{
      const m=build(),surfaces=window.Paint3D?Paint3D.decorate(m.items):m.items;
      counts.push({name:l.name,offset,items:surfaces.length});
-     for(const s of surfaces)items.push({...s,partId:s.partId?l.id+'/'+s.partId:undefined,storey:l.id,poly:s.poly.map(p=>lift(p,offset))});
+     for(const s of surfaces)items.push({...s,...(b.exterior&&s.kind==='post'?{color:b.exterior.band}:{}),partId:s.partId?l.id+'/'+s.partId:undefined,storey:l.id,poly:s.poly.map(p=>lift(p,offset))});
      for(const e of m.edges)edges.push({...e,...(e.p?{p:lift(e.p,offset)}:{}),...(e.q?{q:lift(e.q,offset)}:{}),...(e.poly?{poly:e.poly.map(p=>lift(p,offset))}:{})});
     });
    });
@@ -108,7 +108,23 @@ window.BuildingStudio=(()=>{
    for(const s of l.plan.s.filter(s=>s.tip==='veranda'&&!s.balcony)){
     const p=nodes.get(s.n1),q=nodes.get(s.n2),dx=q.x-p.x,dy=q.y-p.y,v=!dx,len=Math.hypot(dx,dy);
     if(dx&&dy||len<8)continue;
-    const key=l.id+'/rail/'+s.id;
+    const key=l.id+'/rail/'+s.id,ext=b.exterior;
+    if(ext){
+     const glass=ext.rail==='glass',n=Math.min(120,Math.ceil(len/(glass?100:12)));
+     const x=Math.min(p.x,q.x),y=Math.min(p.y,q.y);
+     const strip=(start,end,r,lo,hi)=>solid(v?{x:x-r,y:y+start,w:r*2,h:end-start}:{x:x+start,y:y-r,w:end-start,h:r*2},z0+lo,z0+hi,ext.color,key,'rail');
+     strip(0,len,2.5,96,100);strip(0,len,1.6,9,12);
+     const step=len/n;
+     for(let j=0;j<=n;j++){
+      const s=j*step,r=glass||j===0||j===n?1.8:.95;
+      strip(s-r,s+r,r,0,96);
+      if(glass&&j<n&&step>6){
+       const at=(d,z)=>({x:v?x:x+d,y:v?y+d:y,z:z0+z});
+       items.push({partId:key,kind:'rail',material:'glass',alpha:.24,color:'#95adb5',poly:[at(s+2,13),at(s+step-2,13),at(s+step-2,95),at(s+2,95)]});
+      }
+     }
+     continue;
+    }
     for(const z of [10,92])solid({x:Math.min(p.x,q.x)-2,y:Math.min(p.y,q.y)-2,w:Math.abs(dx)+4,h:Math.abs(dy)+4},z0+z,z0+z+4,'#515d65',key,'rail');
     const count=Math.min(120,Math.ceil(len/14));
     for(let j=1;j<count;j++){
@@ -136,24 +152,36 @@ window.BuildingStudio=(()=>{
     }
     solid({x:h.x,y:h.y,w:v?side:run,h:v?run:side},z0+rise/2-4,z0+rise/2,'#af8860','stair'+i,'stair');
    }
+   // The exterior fascia follows only exposed returns, never the seams between frames.
+   const band=mode==='all'&&b.exterior?.band,deckTop=hi+a.deck;
+   const cells=band?m.parts.flatMap(s=>s.cells):null;
    for(const s of m.parts){
-    const key=i+'-'+s.id,col=mode==='all'?'#e6e2d8':view.selected===key?'#f79b4d':s.invalid?'#de5250':s.step?'#447ca9':'#8097ab';
+    const key=i+'-'+s.id,col=mode==='all'?(b.exterior?.band||'#e6e2d8'):view.selected===key?'#f79b4d':s.invalid?'#de5250':s.step?'#447ca9':'#8097ab';
     // A display envelope only. Perimeter returns remain continuous at a step.
     for(const r of s.cells){
      const t=Math.min(3,r.w/2,r.h/2);
-     if(all)solid(r,hi,hi+a.deck,split?'#b4a681':'#b4ada1',key,'deck');
+     if(all)solid(r,hi,hi+a.deck,split?'#b4a681':(b.exterior?.band||'#b4ada1'),key,'deck');
      for(const axis of [0,1]){
       const start=axis?r.y:r.x,stop=start+(axis?r.h:r.w),p=axis?r.x:r.y,q=p+(axis?r.w:r.h);
       for(const u of [start,stop]){
        let intervals=[[p,q]];
-       for(const other of s.cells.filter(o=>o!==r)){
-        const v=axis?other.y:other.x;
-        if(Math.abs((u===start?v+(axis?other.h:other.w):v)-u)>.001)continue;
-        const x=axis?other.x:other.y,y=x+(axis?other.w:other.h);
-        intervals=intervals.flatMap(([a,b])=>[[a,Math.min(b,x)],[Math.max(a,y),b]]).filter(([a,b])=>a<b);
-       }
+       const exposed=nearby=>{
+        for(const other of nearby){
+         if(other===r)continue;
+         const v=axis?other.y:other.x;
+         if(Math.abs((u===start?v+(axis?other.h:other.w):v)-u)>.001)continue;
+         const x=axis?other.x:other.y,y=x+(axis?other.w:other.h);
+         intervals=intervals.flatMap(([a,b])=>[[a,Math.min(b,x)],[Math.max(a,y),b]]).filter(([a,b])=>a<b);
+        }
+       };
+       exposed(s.cells);
        for(const [a,b] of intervals){const v=u===start?u:u-t;
         solid(axis?{x:a,y:v,w:b-a,h:t}:{x:v,y:a,w:t,h:b-a},lo,hi,col,key,'chassis')}
+       if(cells){
+        exposed(cells);
+        const outer=u===start?u-.82:u-.18;
+        for(const [a,b] of intervals)solid(axis?{x:a,y:outer,w:b-a,h:1}:{x:outer,y:a,w:1,h:b-a},lo,deckTop,band,key,'band');
+       }
       }
      }
     }

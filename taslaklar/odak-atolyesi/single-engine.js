@@ -6939,7 +6939,7 @@ updateStatus();
   function toast(message,error=false){$('toast').textContent=message;$('toast').classList.toggle('error',error);$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',error?6500:3500);}
   function state(){
     const used=new Set(G.segs.flatMap(s=>[s.n1,s.n2]));
-    return {v:G.building?'5.2':'5',...(G.building?{building:clone(G.building)}:{}),revision:window.BuildingCore?'5.9.286':'5.9.285',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
+    return {v:G.building?'5.2':'5',...(G.building?{building:clone(G.building)}:{}),revision:document.documentElement.dataset.facade?'5.9.287':window.BuildingCore?'5.9.286':'5.9.285',projectName,...(G.cameraViews?.length?{cameraViews:clone(G.cameraViews)}:{}),...(G.scenePresentation?{scenePresentation:clone(G.scenePresentation)}:{}),...(G.rainDrainage?{rainDrainage:clone(G.rainDrainage)}:{}),...(G.image3DLayout?{image3DLayout:clone(G.image3DLayout)}:{}),...(G.foundation?{foundation:clone(G.foundation)}:{}),...(G.referenceImages?.length?{referenceImages:clone(G.referenceImages)}:{}),paint3D:clone(G.paint3D||{}),dimensionReference:G.dimensionReference||'outer',sheetInfo:clone(G.sheetInfo||{}),...(G.sheetLayout?{sheetLayout:clone(G.sheetLayout)}:{}),loading:clone(G.loading||{adjustments:[],manual:[]}),sistem:G.sistem,catiYon:G.catiYon,opt:clone(G.opt),
       n:clone(G.nodes.filter(n=>used.has(n.id))),s:clone(G.segs),e:clone(G.elemanlar),r:clone(G.rooms),annotations:clone(G.annotations||[]),fixtures:clone(G.fixtures||[]),counters:clone(G.counters||[]),roofs:clone(G.roofs||[]),roofMaterials:clone(G.roofMaterials||[]),roofAssemblies:clone(G.roofAssemblies||[]),
       ky:+$('katYuk').value,dy:+$('disYuk').value,fire:ALCI.FIRE,
       settings:{...(G.viewFilters?{viewFilters:clone(G.viewFilters)}:{}),snapPresetSaved:true,moduleAxisSnap:G.moduleAxisSnap!==false,panelDrawMode:G.panelDrawMode||'mixed',trussOverrides:clone((G.trussOverrides||[]).filter(e=>used.has(e.nodeId))),snapTargets:clone(G.snapTargets||{}),moveAlign:!!G.moveAlign,moveModule:!!G.moveModule,gridCm:G.gridCm,defaultK:G.defaultK,snapGrid:G.snapGrid,snapWall:G.snapWall,elStep:G.elStep,duvarYakala:G.duvarYakala,pnlEtiket:G.pnlEtiket,catiYon:G.catiYon,makasGoster:G.makasGoster,olcuModu:G.olcuModu,ortho:G.ortho,inputUnit:G.inputUnit,selectionMode:G.selectionMode||'wall',panelSync:G.panelSync!==false,freeSnapStep:G.freeSnapStep||5}};
@@ -8196,7 +8196,7 @@ window.Prefab={panelRef:ref,moveNeighbor,quick,resolve,linked,swap,swapLocal,spl
   const trussEditor=document.createElement('div');trussEditor.id='trussEditor';trussEditor.className='sb';trussEditor.innerHTML='<div class="sb-t">Makas yerleşimi</div><p class="panel-help">Otomatik aks: 125,5 cm. Panel ve kapı düzenlemesi makasları taşımaz.</p><label class="field-label" for="trussSelect">Taşınacak makas</label><select id="trussSelect" class="si full" onchange="Prefab.trussSelect()"></select><label class="field-label" for="trussPosition">Yeni aks koordinatı (cm)</label><input id="trussPosition" class="si full" type="text" inputmode="decimal"><div class="panel-actions"><button id="trussMove" class="sib" onclick="Prefab.trussMove()">Konuma taşı</button><button id="trussReset" class="sib" onclick="Prefab.trussMove(true)">Otomatik aksa dön</button></div><p class="panel-help">Konum çizim başlangıcına göredir. Elle taşıdıktan sonra H mesnet uyumunu Plan kontrolünden inceleyin.</p>';
   document.querySelector('.view-options').parentElement.after(trussEditor);
   const toggleSnap=window.toggleSnapW;window.toggleSnapW=function(){toggleSnap();refreshSnap();};
-  document.querySelector('.inspector-footer>span:last-child').textContent=window.BuildingCore?'v5.9.286':'v5.9.285';syncUI();draw();
+  document.querySelector('.inspector-footer>span:last-child').textContent=document.documentElement.dataset.facade?'v5.9.287':window.BuildingCore?'v5.9.286':'v5.9.285';syncUI();draw();
 })();
 
 
@@ -10592,7 +10592,17 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
   }
   function projected3D(m,w,h){const points=[...m.faces.flatMap(f=>f.poly.map(p=>({...p,z:C.height(f,p)}))),...planStructure().flatMap(i=>i.poly)];Camera3D.state.yaw=angle;return Camera3D.project(points,w,h);}
   // Prefer an oblique view from the veranda, when one side is identifiable.
-  let initialCamera=true;
+  let initialCamera=true,facadeKey=null;
+  function facadeCamera(scene){
+    const b=scene.building&&G.building,settings=b?.exterior;
+    const key=settings?b.levels[0].id+':'+settings.yaw+':'+settings.pitch:null;
+    if(facadeKey===key)return;
+    if(!key){if(facadeKey)initialCamera=true;facadeKey=null;return;}
+    facadeKey=key;initialCamera=false;Camera3D.reset();
+    angle=settings.yaw;
+    Object.assign(Camera3D.state,{yaw:angle,pitch:settings.pitch,projection:'perspective'});
+    $('roofCamera').value=angle;$('roofProjection').value='perspective';$('roofViewpoint').value='architectural';
+  }
   function presentationAngle(scene){
     let x=0,y=0,n=0;
     for(const item of scene?.items||[])if(item.kind==='post')for(const p of item.poly){x+=p.x;y+=p.y;n++;}
@@ -11240,6 +11250,7 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
        if(!scene.building&&window.Paint3D)scene.items=Paint3D.decorate(scene.items);scene.points=scene.items.flatMap(i=>i.poly);scene.hint=$('roofHint').textContent;sceneCache=scene;sceneKeyCache=sceneKey;sceneStats.builds++;
       }
       if(!target)sheetCamera(!!scene.sheetView,scene.specialYaw);
+      if(!target&&scene.items.length&&!scene.sheetView)facadeCamera(scene);
       if(initialCamera&&!target&&scene.items.length){
         initialCamera=false;
         if(isPref()&&!G.cameraViews?.length&&window.Presentation3D?.active())presentationAngle(scene);

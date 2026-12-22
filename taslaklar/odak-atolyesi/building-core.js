@@ -38,6 +38,11 @@
   const b=d.building;
   ensure(d.v==='5.2'&&d.sistem==='prefabrik'&&b?.schema===1&&Array.isArray(b.levels)&&[2,3].includes(b.levels.length),'Çok katlı proje bilgisi eksik.');
   ensure(Number.isInteger(b.active)&&!!b.levels[b.active]&&Array.isArray(b.spans)&&b.spans.length===b.levels.length-1,'Kat sırası geçersiz.');
+  if(b.exterior!==undefined){
+   const e=b.exterior;
+   ensure(e&&range(e.yaw,0,360)&&range(e.pitch,0,85)&&['glass','picket'].includes(e.rail)&&
+    [e.color,e.band].every(s=>typeof s==='string'&&/^#[a-f0-9]{6}$/i.test(s)),'Cephe görünümü geçersiz.');
+  }
   const ids=new Set(),names=new Set();
   b.levels.forEach((l,i)=>{
    ensure(/^[a-z0-9_]{1,48}$/i.test(l.id)&&typeof l.id==='string'&&!ids.has(l.id)&&fits(l.name,32)&&l.name.trim()&&!names.has(l.name.trim().toLocaleLowerCase('tr')),'Kat adı veya kimliği geçersiz.');

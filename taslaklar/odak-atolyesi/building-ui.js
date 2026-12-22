@@ -16,6 +16,14 @@
  const modes=[['all','Tüm bina'],['split','Katları ayır'],['frames','Şaseler'],['level','Aktif kat']];
  const tools=node('div','building3D',$('roofDialog').querySelector('.roof-head')||$('roofDialog'),'<select id="bMode" aria-label="Bina görünümü">'+options(modes,'all')+'</select>'+button('manage','Katlar'));
  tools.hidden=true;tools.querySelector('button').classList.add('bldButton');
+ const facade=node('button','bFacade',tools,'Cephe');
+ facade.className='bldButton';facade.hidden=true;facade.type='button';
+ facade.title='Tüm binayı kayıtlı cephe açısından göster';
+ facade.onclick=()=>{
+  const ext=G.building?.exterior;if(!ext)return;
+  $('bMode').value=B.view.mode='all';B.view.selected=null;
+  RoofStudio.setCamera({yaw:ext.yaw,pitch:ext.pitch,projection:'perspective',zoom:1,panX:0,panY:0});
+ };
  const intro=document.querySelector('.single-level strong');
  const choices=['Belirlenmedi','Karkaslı','Pres'].map(s=>[s,s]);
  let tab=0,span=0,part=0,page=0,report=null,last='';
@@ -33,6 +41,7 @@
    $('single-plan').closest('.workspace-bar').setAttribute('aria-label',b?'Çok katlı proje':'Proje görünümleri');
    if(!b){B.view.mode='all';B.view.selected=null}
   }
+  facade.hidden=!b?.exterior;
   $('bMode').value=B.view.mode;
   const z=(i?b.levels[0].plan.foundation?.height:G.foundation?.height)||0;
   const level=i?b.spans.slice(0,i).reduce((v,a,j)=>v+(+b.levels[j].plan.opt.h)+a.height+a.deck,z):z;

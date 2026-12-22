@@ -1,3 +1,9 @@
+## 22 Aralık 2026 · 5.9.287 dubleks cepheleri
+
+[Model karşılaştırması ve kontroller](analizler/2026-12-22-cephe-287.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-287.html)
+
+DEV-KAT-CEPHE. Ön mahyalar ana çatı yönüne dönüyordu. Bağıl çatı yönleri ve doğramalar modelde düzeltildi. Kayıtlı görünüm ve korkuluklar programa eklendi. Beş yeniden açılış, üç görünüm, metraj, tek ve çok kat testleri yapıldı. Çizim ve dağıtım dosyaları yerelde. DEV-KAT-BAG, DEV-KAT-PILOT ve DEV-KAT-SEC açık. Diğer bilgisayar teyitsiz.
+
 ## 22 Aralık 2026 · 5.9.286 kat yönetimi
 
 [Kat yönetimi ve üretim kontrolleri](analizler/2026-12-22-kat-286.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-286.html)

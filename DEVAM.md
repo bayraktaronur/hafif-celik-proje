@@ -1,3 +1,15 @@
+## 22 Aralık 2026 · 5.9.287 dubleks cepheleri
+
+[Model karşılaştırması ve kontroller](analizler/2026-12-22-cephe-287.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-287.html)
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-KAT-CEPHE | Görsel revizyon hazır | Dört katalog cephesi, 92 için iki alternatif. tests/building-287.cjs ve 286 kontrolleri geçti. Yerel outputs/PlanStudio-287. |
+| DEV-KAT-BAG | Teyit bekliyor | Ölçülü plan ve cephe çelişkisi, alt ve üst bağlantılar, şase kesitleri, üretim ölçüleri. |
+| DEV-KAT-PILOT | Sürüyor | Diğer bilgisayarda yeni çizim paketinin açılışı ve üç katlı gerçek örnek bekliyor. |
+| DEV-KAT-SEC | Açık | 3D eleman seçimi ve aktarımı. |
+| DEV-CAPRAZ-KONTROL | Sürekli | Önceki açık konular alt kayıtlarda. |
+
 ## 22 Aralık 2026 · 5.9.286 kat yönetimi
 
 [Kat yönetimi ve üretim kontrolleri](analizler/2026-12-22-kat-286.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-286.html)
