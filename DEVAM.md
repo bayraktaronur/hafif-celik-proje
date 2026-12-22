@@ -1,3 +1,16 @@
+## 23 Aralık 2026 · 5.9.297 · Çıkma çatısı ve 3D montaj
+
+[Plan Studio 297](taslaklar/odak-atolyesi/prefabrik-297.html) · [Kararlar ve kaynaklar](analizler/2026-12-23-cikma-montaj-297.md) · [Denetim](tests/auto-bay-review-297.cjs)
+
+| İş | Durum | Sonuç ve sıradaki adım |
+| --- | --- | --- |
+| DEV-CIKMA-225 | Tamamlandı | Üç dış duvarı izleyen otomatik küçük çatı ve 225 cm varsayılanı. Alın rengi cepheyi izler. |
+| DEV-MONTAJ-3D | Tamamlandı | Projeden bağımsız açılan HTML, montaj izleme, ölçü, konumlu not, PNG ve PDF. Fiziksel telefon denemesi yapılmadı. |
+| DEV-CUMBA-MAKAS | Açık | Sırada yerleşimde bulunmayan ikinci cumba orta makasının açıklanması var. |
+| DEV-IMALAT-TEYIT | Açık | Bölünmüş pano ve sipariş kapsamı denetlenecek. |
+
+Çalışma alanındaki outputs klasöründe Plan-Studio-297.zip, Maltepe-Ofis-3D-297.html, Maltepe-Ofis-Montaj-297.pdf ve Acili-Pencere örnekleri mevcut. Müşteri dosyaları yerel kaldı. Diğer bilgisayardaki çizim kopyaları doğrulanmadı.
+
 ## 22 Aralık 2026 · 5.9.296 · Pano ve kapı tedariki
 
 [Plan Studio 296](taslaklar/odak-atolyesi/prefabrik-296.html) · [İnceleme](analizler/2026-12-22-pano-296.md) · [Test](tests/panel-production-296.cjs)

@@ -131,6 +131,11 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
   const k=JSON.stringify([mode,term,group]);
   if(itemsKey!==k){
    itemsKey=k;
+   if(window.ProjectReview&&!$('atAnimate')){
+    const b=el('button','atAnimate','3D montajı izle');b.type='button';b.dataset.at='review';
+    card.querySelector('.at-heading strong').after(b);
+   }
+   if($('atAnimate'))$('atAnimate').hidden=mode!=='install';
    card.querySelector('strong').textContent=mode==='install'?'Montaj planı':'Malzeme listesi';
    $('atTotal').textContent=(G.building?.levels[G.building.active].name||'Aktif kat')+' · '+visible.length+(mode==='install'?' konumlu satır':' satır');
    host.innerHTML=visible.map(o=>'<button data-row="'+d.rows.indexOf(o)+'"><span>'+esc(o.r.name)+'<small>'+esc(o.r.size)+'</small></span><b>'+esc(mode==='install'?o.marks.length:val(o.r.qty))+'</b></button>').join('');
@@ -268,6 +273,7 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
   if(cmd!=='pan')cancelPan();
   const map={save:'planKaydet()',new:'yeniPlan()',backup:'Studio.showBackups()'};
   const forward={open:'fi',undo:'undoBtn',redo:'redoBtn',docs:'psDocs',levels:'bOpen',search:'commandFind',focus:'psFocus',left:'commandProjectToggle',right:'commandInspectorToggle',foundation:'single-foundation',roof:'single-roof',ceiling:'single-ceiling',model:'psModel',measure:'psMeasure',control:'psChecks',allRows:'psProduction',example:'singleExample',bill:'single-bill',loading:'loadingOpen',outputs:'single-export',reference:'referenceToggle'};
+  if(cmd==='review')return window.ProjectReview.open();
   if(map[cmd])q('.header-actions [onclick="'+map[cmd]+'"]')?.click();
   else if(forward[cmd]){
    if(['foundation','roof','ceiling','model','outputs','bill','reference'].includes(cmd)){setMode('');window.AtelierTour?.stop();}
@@ -306,7 +312,7 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
  story.hidden=true;
  empty.innerHTML='<h2>Proje araçları</h2><p>Ölçülerini ve malzeme kaydını görmek için planda bir duvar, kapı veya pencere seçin.</p>'+
   button('measure','İki nokta ölç','measure')+button('reference','Referans yerleştir','plan')+button('allRows','Metraj ve sevk','prod')+
-  '<hr><h3>Çıktılar</h3>'+button('outputs','Plan ve imalat paftası','print')+button('tour','3D sunum','film')+button('install','Montaj konumları','build');
+  '<hr><h3>Çıktılar</h3>'+button('outputs','Plan ve imalat paftası','print')+button('tour','3D sunum','film')+(window.ProjectReview?button('review','3D montaj ve müşteri dosyası','model'):'')+button('install','Montaj konumları','build');
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-at]');
   if(b&&enabled()){

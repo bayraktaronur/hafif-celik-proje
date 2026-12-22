@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · 5.9.297 · DEV-CIKMA-225 ve DEV-MONTAJ-3D
+
+VP 528 ön görünüşü ve güncel 220–230 cm isteği incelendi. Otomatik 225 cm çıkma, projeden çevrimdışı 3D montaj, ölçü, notlu HTML ve PDF eklendi. Dört yön, birden fazla çıkma, kaydetme, 120 cm ölçü, mobil ekran benzetimi ve geri bildirim dosyası kontrol edildi. Kaynaklar ve denetimler analizler/2026-12-23-cikma-montaj-297.md içinde. Çıktılar yerel. Sırada DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT var.
+
 ## 22 Aralık 2026 · 5.9.296 · DEV-SEVK-PANO
 
 Açıklıklı panoların sevki, kapı tedarik istisnası, mm cinsinden boşluk ve alt kot, kat seçimi ile kayıt kontrolleri uygulandı. Kaynak özetleri ve kapsam analizler/2026-12-22-pano-296.md dosyasında. Sırada DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT var. Müşteri belgeleri ve proje dosyaları paylaşılmadı.

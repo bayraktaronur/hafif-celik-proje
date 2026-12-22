@@ -122,7 +122,7 @@
      const n=h-36.3;
      return {...C.transform(z,{x:x+w/10,y:a+(d*cos-n*sin)/10}),z:top+(d*sin+n*cos)/10};
     };
-    part(out,[[-14,-60],[-25.5,-60],[-25.5,-48],[-17.5,-41],[-17.5,-19],[-25.5,-12],[-25.5,0],[25.5,0],[25.5,-12],[17.5,-19],[17.5,-41],[25.5,-48],[25.5,-60],[14,-60]],0,0,10*(b-a)/cos,pt,grey,'trussU');
+    part(out,[[-14,-60],[-25.5,-60],[-25.5,-48],[-17.5,-41],[-17.5,-19],[-25.5,-12],[-25.5,0],[25.5,0],[25.5,-12],[17.5,-19],[17.5,-41],[25.5,-48],[25.5,-60],[14,-60]],0,0,10*(b-a)/cos,pt,grey,'trussU',z.id+'-'+x);
    }
   }
  }
@@ -323,5 +323,5 @@
  for(const id of ['oaLift','oaBoard','oaFix'])$(id).onchange=()=>R.render();
  for(const id of ['roofCutaway','roofHide','roofStrips'])$(id).addEventListener('click',leave,true);
  $('roofDialog').addEventListener('close',leave);
- window.PurlinAssembly={sync,leave,pick,current:()=>scene};
+ window.PurlinAssembly={overview,sync,leave,pick,current:()=>scene};
 })();

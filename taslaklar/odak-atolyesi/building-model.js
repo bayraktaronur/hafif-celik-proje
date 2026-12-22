@@ -33,7 +33,7 @@ window.BuildingStudio=(()=>{
     counters:p.counters,fixtures:p.fixtures,annotations:p.annotations,loading:p.loading,paint3D:p.paint3D||{},sheetInfo:p.sheetInfo||{},
     roofs:p.roofs,roofMaterials:p.roofMaterials,roofAssemblies:p.roofAssemblies||[],catiYon:p.catiYon,
     foundation:p.foundation||null,rainDrainage:p.rainDrainage||null,referenceImages:[],secili:null,seciliTip:null,
-    selSegs:[],selPanels:[],trussOverrides:p.settings?.trussOverrides||[],hist:[]};
+    selSegs:[],selPanels:[],bayRoofOff:p.settings?.bayRoofOff||[],trussOverrides:p.settings?.trussOverrides||[],hist:[]};
    PF.DIS=+p.opt.dis;PF.IC=+p.opt.ic;ALCI.FIRE=p.fire??10;
    inputs.forEach((el,i)=>el.value=[p.ky,p.dy,ALCI.FIRE][i]);detectRooms();
    return fn();

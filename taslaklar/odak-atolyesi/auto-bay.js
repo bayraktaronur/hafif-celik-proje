@@ -1,0 +1,164 @@
+// Three-sided projections on the outside of a closed floor plan. Units are cm.
+// Local X runs along the facade, local +Y points out of the room.
+(function(){
+ 'use strict';
+ const tol=.01,near=v=>Math.abs(v)<tol,round=x=>Math.round(x*1e5)/1e5;
+ function detect(g){
+  const nodes=new Map(g.nodes.map(n=>[n.id,n])),walls=new Map(),found=[];
+  for(const s of g.segs)if(s.dis&&s.tip!=='veranda'){
+   walls.set(s.n1+'\n'+s.n2,s);walls.set(s.n2+'\n'+s.n1,s);
+  }
+  for(const room of g.rooms){
+   if(room.tip==='veranda'||room.nodeIds.length<6)continue;
+   const pts=room.nodeIds.map(id=>nodes.get(id));if(pts.some(p=>!p))continue;
+   const sum=pts.reduce((a,p,i)=>{const q=pts[(i+1)%pts.length];return a+p.x*q.y-p.y*q.x;},0);
+   if(sum>0)pts.reverse();
+   const runs=[];
+   for(let i=0;i<pts.length;i++){
+    const a=pts[i],b=pts[(i+1)%pts.length],s=walls.get(a.id+'\n'+b.id);
+    const len=Math.hypot(b.x-a.x,b.y-a.y);
+    if(!s||len<tol){runs.push(null);continue;}
+    const dx=(b.x-a.x)/len,dy=(b.y-a.y)/len;
+    runs.push({a,b,dx,dy,k:s.k,ids:[a.id],segs:[s.id]});
+   }
+   // Combine collinear panel sections, including across the first room vertex.
+   const parallel=(a,b)=>a&&b&&Math.abs(a.dx-b.dx)<1e-6&&Math.abs(a.dy-b.dy)<1e-6;
+   for(let i=runs.length-1;i>=0&&runs.length>1;i--){
+    const r=runs[i],next=runs[(i+1)%runs.length];
+    if(parallel(r,next)&&r.k===next.k){
+     r.b=next.b;r.ids.push(...next.ids);r.segs.push(...next.segs);runs.splice((i+1)%runs.length,1);
+    }
+   }
+   if(runs.length<6)continue;
+   for(let i=0;i<runs.length;i++){
+    const [before,l,f,r,after]=[0,1,2,3,4].map(j=>runs[(i+j)%runs.length]);
+    if(!l||!r||!parallel(before,f)||!parallel(f,after))continue;
+    if(!near(f.b.x-f.a.x)&&!near(f.b.y-f.a.y))continue;
+    const ux=Math.round(f.dx),uy=Math.round(f.dy),a=l.a;
+    const u=p=>(p.x-a.x)*ux+(p.y-a.y)*uy,v=p=>(p.y-a.y)*ux-(p.x-a.x)*uy;
+    const width=u(r.b),d=v(f.a),left=u(f.a),right=width-u(f.b);
+    if(!near(v(r.b))||!near(v(f.b)-d)||d<10||left<tol||right<tol||u(f.b)-left<10)continue;
+    // Intersect the outside faces of the sloping walls with the facade and front.
+    const rear=before.k/2,front=d+f.k/2;
+    const inset=(x,k,y)=>(x*y-k/2*Math.hypot(d,x))/d;
+    const lo=inset(left,l.k,rear),hi=inset(right,r.k,rear);
+    const w=round(width-lo-hi),depth=round(front-rear);
+    const L=round(inset(left,l.k,front)-lo),R=round(inset(right,r.k,front)-hi);
+    if(!(w>=10&&w<=20000&&depth>=10&&depth<=20000&&L>0&&R>0&&L+R<w))continue;
+    const key=JSON.stringify([a.id,r.b.id]);
+    found.push({key,room:room.id,k:before.k,segs:[...l.segs,...f.segs,...r.segs],frontIds:[...l.ids.slice(1),...f.ids,...r.ids],shape:{
+     x:round(a.x+ux*lo-uy*rear),y:round(a.y+uy*lo+ux*rear),w,d:depth,
+     angle:ux===1?0:uy===1?90:ux===-1?180:270,autoBay:{key,left:L,right:R}
+    }});
+   }
+  }
+  return found;
+ }
+ function valid(z){
+  const {left,right,key}=z.autoBay;
+  return z.type==='bay'&&!z.outline&&typeof key==='string'&&key.length<=500&&
+    Number.isFinite(left)&&Number.isFinite(right)&&left>0&&right>0&&left+right<z.w;
+ }
+ function base(z){
+  return [{x:0,y:0},{x:z.w,y:0},{x:z.w-z.autoBay.right,y:z.d},{x:z.autoBay.left,y:z.d}];
+ }
+ function sync(g,C,R){
+  if(!R||!g.roofs)return;
+  const prev=new Map(g.roofs.filter(z=>z.autoBay).map(z=>[z.autoBay.key,z]));
+  if(!prev.size&&!g.segs.some(s=>s.dis&&s.tip!=='veranda'))return;
+  const manual=g.roofs.filter(z=>!z.autoBay),next=manual.slice();
+  const candidates=g.opt.cati==='yok'?[]:detect(g);
+  for(const {key,shape,segs} of candidates){
+   if(next.length>=24||g.bayRoofOff?.includes(key))continue;
+   const mid=C.transform(shape,{x:(shape.w+shape.autoBay.left-shape.autoBay.right)/2,y:shape.d*.65});
+   const back=C.transform(shape,{x:shape.w/2,y:-1});
+   const covers=(z,p)=>C.pointIn(C.basePolygon(z),C.untransform(z,p));
+   if(manual.some(z=>z.type==='bay'&&covers(z,mid)))continue;
+   const host=manual.find(z=>z.type!=='bay'&&!z.attachment&&covers(z,back));
+   const old=prev.get(key);
+   const z=old?{...old,...shape}:R.make({...shape,type:'bay',name:'Çokgen çıkma '+(next.length-manual.length+1),
+     eaves:[12,12,12,12],pitch:Math.min(20,+g.opt.egim||20),...(host?{material:host.material,width:host.width}:{} )});
+   // Independent lower canopy. A shared group would cut away the part under the main overhang.
+   z.group=z.id;
+   const head=Math.max(0,...g.elemanlar.filter(e=>segs.includes(e.segId)).map(e=>
+    (window.PanelProduction?.sill(e)??(e.tip_==='kapi'?0:210-e.yuk))+Math.max(e.yuk,(e.production?.heightMm||0)/10)));
+   z.wallTop=Math.min(+g.opt.h,Math.max(225,head));
+   R.seat(z);
+   if(z.h<head){z.h=head;z.roofElevation=head;if(z.levelControl)z.levelControl.base=head;}
+   next.push(z);
+  }
+  if(prev.size||next.length!==manual.length)g.roofs=next;
+ }
+ function levels(g){
+  const seg=new Map(),node=new Map(),caps=[];
+  const zones=new Map(g.roofs.filter(z=>z.autoBay).map(z=>[z.autoBay.key,z]));
+  if(zones.size)for(const b of detect(g)){
+   const z=zones.get(b.key);if(!z)continue;
+   for(const id of b.segs)seg.set(id,z.h);
+   for(const id of b.frontIds)node.set(id,z.h);
+   caps.push({...b,z});
+  }
+  return {seg,node,caps};
+ }
+ // Close the wall above the opening on the original facade plane.
+ function infill(levels,C,height,drawBox){
+  for(const {z,k} of levels.caps){
+   if(z.h>=height)continue;
+   drawBox([[0,-k],[z.w,-k],[z.w,0],[0,0]].map(([x,y])=>C.transform(z,{x,y})),z.h,height,z.id);
+  }
+ }
+ // Split ceiling triangles and their seam lines at the rear of each canopy.
+ function ceiling(layout,room,levels,C){
+  for(const b of levels.caps){
+   if(room.id!==b.room)continue;
+   const z=b.z,poly=base(z).map(p=>C.transform(z,p));
+   layout.surfaces=layout.surfaces.flatMap(s=>{
+    const low=C.intersect(s.poly,poly);
+    if(!low.length)return [s];
+    return C.subtract(s.poly,poly).map(p=>({...s,poly:p.map(q=>({...q,z:s.poly[0].z}))}))
+     .concat({...s,poly:low.map(q=>({...q,z:z.h}))});
+   });
+   layout.lines=layout.lines.flatMap(line=>{
+    const a=line.p,dx=line.q.x-a.x,dy=line.q.y-a.y,ts=[0,1];
+    poly.forEach((u,i)=>{
+     const v=poly[(i+1)%poly.length],ex=v.x-u.x,ey=v.y-u.y,D=dx*ey-dy*ex;
+     if(Math.abs(D)<1e-7)return;
+     const t=((u.x-a.x)*ey-(u.y-a.y)*ex)/D,s=((u.x-a.x)*dy-(u.y-a.y)*dx)/D;
+     if(t>0&&t<1&&s>=0&&s<=1)ts.push(t);
+    });
+    ts.sort((a,b)=>a-b);
+    const at=(t,h)=>({x:a.x+dx*t,y:a.y+dy*t,z:h});
+    return ts.slice(1).flatMap((t,i)=>{
+     const v=ts[i],h=C.pointIn(poly,at((v+t)/2,0))?z.h-.04:a.z;
+     return t-v<1e-7?[]:[{...line,p:at(v,h),q:at(t,h),length:line.length*(t-v)}];
+    });
+   });
+  }
+ }
+ function excluded(g){
+  const active=new Set(g.roofs.filter(z=>z.autoBay).map(z=>z.autoBay.key));
+  return new Set(active.size?detect(g).filter(b=>active.has(b.key)).flatMap(b=>b.frontIds):[]);
+ }
+ function hide(g,z){
+  if(z?.autoBay)g.bayRoofOff=[...new Set([...(g.bayRoofOff||[]),z.autoBay.key])];
+ }
+ function decorate(g,z,R){
+  const el=id=>document.getElementById(id);
+  let restore=el('restoreBayRoofs');
+  if(!restore){
+   restore=document.createElement('button');restore.type='button';restore.id='restoreBayRoofs';
+   restore.textContent='Çıkma çatılarını geri getir';
+   restore.onclick=()=>{if(R.commit(()=>{g.bayRoofOff=[];})){R.render();R.fit();}};
+   el('roofZones').after(restore);
+  }
+  restore.hidden=!g.bayRoofOff?.length;
+  if(!z?.autoBay)return;
+  for(const id of ['rz_x','rz_y','rz_w','rz_d','rz_angle','rz_type','rz_group','roofDuplicate','roofTurn','roofReverse']){
+   if(el(id))el(id).disabled=true;
+  }
+  const help=el('roofForm').querySelector('.panel-help');
+  if(help)help.textContent='Bu çatı üç çıkma duvarını otomatik izler. Biçimini değiştirmek için kat planındaki duvarları düzenleyin.'+
+    (g.roofs.every(r=>r.autoBay)?' Ana çatı henüz çizilmedi.':'');
+ }
+ window.AutoBay={detect,base,valid,sync,excluded,hide,decorate,levels,infill,ceiling};
+})();
