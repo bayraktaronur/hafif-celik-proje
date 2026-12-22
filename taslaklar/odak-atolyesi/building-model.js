@@ -78,6 +78,14 @@ window.BuildingStudio=(()=>{
  const name=i=>'Ara kat '+(i+1);
  function frames(b){return b.spans.map((a,i)=>C.layout(a,b.levels[i+1].plan))}
  function compose(build){
+  if(!window.BuildingAssembly)return composeBase(build);
+  if(!BuildingAssembly.accepts(view.mode))return BuildingAssembly.populate(current(),composeBase(build),view.mode);
+  return BuildingAssembly.compose(current(),view,mode=>{
+   const old=view.mode;
+   try{view.mode=mode;return composeBase(build)}finally{view.mode=old}
+  });
+ }
+ function composeBase(build){
   const b=current(),z=C.heights(b),base=b.levels[0].plan.foundation?.height||0,parts=frames(b);
   const items=[],edges=[],counts=[],mode=view.mode,split=mode==='split'?180:0;
   const all=mode==='all'||mode==='split',hint=document.getElementById('roofHint'),original=hint.textContent;
@@ -277,5 +285,5 @@ window.BuildingStudio=(()=>{
    table('Kontrol',['Bölüm','İnceleme','Konum'],data.issues.map(x=>[x.where,x.msg,x.id]),[21,73,44]),
    table('Kısmi maliyet',['Kat','Kalem','Ölçü','Miktar','Birim','TL','Eksik girdi veya not'],data.cost.map(x=>[x.where,x.name,x.size,x.qty,x.unit,x.total,x.note]),[22,32,43,12,11,15,58])];
  }
- return {current,transaction,activate,inPlan,underlay,snap,frames,compose,report,book,view,sceneKey:()=>[view.mode,view.selected]};
+ return {current,transaction,activate,inPlan,underlay,snap,frames,compose,report,book,view,sceneKey:()=>[view.mode,view.selected,window.BuildingAssembly?.state]};
 })();

@@ -1,3 +1,15 @@
+## 22 Aralık 2026 · 5.9.288 ara kat şaseleri
+
+[Karşılaştırma ve kontroller](analizler/2026-12-22-ara-kat-288.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-288.html)
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-KAT-IZ | Hazır | Üst kat izi, ayrı katmanlar ve referans profilleri doğrulandı. Yerel paket outputs/PlanStudio-288. |
+| DEV-KAT-BAG | Teyit bekliyor | Alt duvar ve kiriş aksları, girintiler, net kesim ve bağlantılar. |
+| DEV-KAT-PILOT | Sürüyor | Diğer cihazda kontrol ve üç katlı saha örneği. |
+| DEV-KAT-SEC | Açık | 3D eleman seçimi ve aktarımı. |
+| DEV-CAPRAZ-KONTROL | Sürekli | Önceki açık konular alt kayıtlarda. |
+
 ## 22 Aralık 2026 · 5.9.287 dubleks cepheleri
 
 [Model karşılaştırması ve kontroller](analizler/2026-12-22-cephe-287.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-287.html)

@@ -1,3 +1,9 @@
+## 22 Aralık 2026 · 5.9.288 ara kat şaseleri
+
+[Karşılaştırma ve kontroller](analizler/2026-12-22-ara-kat-288.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-288.html)
+
+DEV-KAT-IZ. Referans şase ve katman görünümü bina düzenleyicisine bağlandı. Oturum ve boşluk önerileri, tarayıcıda kayıt, metraj ve tek kat kontrolleri denendi. Yerel model paketi ve proje detayları depoya dahil edilmedi. DEV-KAT-BAG, DEV-KAT-PILOT ve DEV-KAT-SEC açık.
+
 ## 22 Aralık 2026 · 5.9.287 dubleks cepheleri
 
 [Model karşılaştırması ve kontroller](analizler/2026-12-22-cephe-287.md) · [Plan Studio](taslaklar/odak-atolyesi/prefabrik-287.html)

@@ -13,7 +13,7 @@
  document.querySelector('.single-views').before(launch);
  const dialog=node('dialog','buildingDialog',document.body,'<header><div><small>PLAN STUDIO / PREFABRİK</small><h2>Kat yönetimi</h2></div><div class="bt">'+button('3d','3D görünüm')+button('close','Kapat ×')+'</div></header><nav></nav><main></main><footer><span id="bmsg" role="status"></span><div class="bt" id="bTools"></div></footer>');
  const main=dialog.querySelector('main');
- const modes=[['all','Tüm bina'],['split','Katları ayır'],['frames','Şaseler'],['level','Aktif kat']];
+ const modes=[['all','Tüm bina'],...(window.BuildingAssembly?.modes||[]),['split','Katları ayır'],['frames','Şaseler'],['level','Aktif kat']];
  const tools=node('div','building3D',$('roofDialog').querySelector('.roof-head')||$('roofDialog'),'<select id="bMode" aria-label="Bina görünümü">'+options(modes,'all')+'</select>'+button('manage','Katlar'));
  tools.hidden=true;tools.querySelector('button').classList.add('bldButton');
  const facade=node('button','bFacade',tools,'Cephe');
@@ -21,7 +21,7 @@
  facade.title='Tüm binayı kayıtlı cephe açısından göster';
  facade.onclick=()=>{
   const ext=G.building?.exterior;if(!ext)return;
-  $('bMode').value=B.view.mode='all';B.view.selected=null;
+  $('bMode').value=B.view.mode='all';B.view.selected=null;window.BuildingAssembly?.show('all');
   RoofStudio.setCamera({yaw:ext.yaw,pitch:ext.pitch,projection:'perspective',zoom:1,panX:0,panY:0});
  };
  const intro=document.querySelector('.single-level strong');
@@ -42,7 +42,7 @@
    if(!b){B.view.mode='all';B.view.selected=null}
   }
   facade.hidden=!b?.exterior;
-  $('bMode').value=B.view.mode;
+  $('bMode').value=B.view.mode;window.BuildingAssembly?.show(B.view.mode);
   const z=(i?b.levels[0].plan.foundation?.height:G.foundation?.height)||0;
   const level=i?b.spans.slice(0,i).reduce((v,a,j)=>v+(+b.levels[j].plan.opt.h)+a.height+a.deck,z):z;
   const text=esc(l?.name||'Zemin kat')+' <small>'+(level?'+'+f(level/100):'±0,00')+' m</small>';
@@ -57,7 +57,7 @@
  }
  $('bOpen').onclick=()=>show();tools.querySelector('button').onclick=()=>show();
  $('bActive').onchange=e=>run(()=>{B.activate(+e.target.value);sync()});
- $('bMode').onchange=e=>{B.view.mode=e.target.value;B.view.selected=null;RoofStudio.repaint()};
+ $('bMode').onchange=e=>{B.view.mode=e.target.value;B.view.selected=null;if(window.BuildingAssembly)BuildingAssembly.camera(B.view.mode);else RoofStudio.repaint()};
  $('single-bill').addEventListener('click',e=>{if(G.building){e.stopImmediatePropagation();page=0;show(3)}},true);
  const num=id=>{const el=$(id);if(!el||el.value.trim()===''||!Number.isFinite(+el.value))throw Error('Ölçü alanlarını doldurun.');return +el.value};
  const val=id=>$(id).value.trim();
@@ -91,7 +91,7 @@
   const svg='<svg viewBox="'+[r.x-15,r.y-15,r.w+30,r.h+30].join(' ')+'" style="max-height:330px" aria-label="Şase yerleşimi">'+rect(r,'#1a2935','#638399')+m.parts.map((s,k)=>'<g data-part="'+k+'">'+s.cells.map(t=>rect(t,s.invalid?'#a13b37':s===p?'#78d5b6':s.step?'#295778':'#28404f','#91b3c6')).join('')+'<text x="'+(s.cells[0].x+s.cells[0].w/2)+'" y="'+(s.cells[0].y+s.cells[0].h/2)+'" font-size="'+Math.min(s.cells[0].w*.44,r.w/41)+'" fill="'+(s===p?'#14332b':'#deeff5')+'" text-anchor="middle">'+s.id+'</text></g>').join('')+m.holes.map(h=>rect(h,'#643e2b','#fcb866')).join('')+warnings.map(q=>'<path stroke="#ffb552" stroke-width="4" fill="none" stroke-dasharray="10 6" d="M'+q.points.map(t=>t.x+' '+t.y).join('L')+'"/>').join('')+'</svg>';
   main.innerHTML='<div class="grid"><div class="box"><h3>Montaj ve kesit</h3><div class="fields">'+
     select('bSpan','Kat çifti',b.spans.map((a,j)=>[j,b.levels[j].name+' → '+b.levels[j+1].name]),span)+select('bDir','Şase doğrultusu',[['y','Düşey · Y'],['x','Yatay · X']],a.dir)+field('bH','Şase · cm',a.height)+field('bDeck','Taban · cm',a.deck)+field('bPitch','Tam modül · cm',a.pitch)+field('bStock','Stok eni · cm',a.stock)+field('bIns','İç yalıtım · cm',a.insulation,true)+field('bWidths','Özel enler · cm, boşlukla ayır',a.widths.join(' '),true,'text')+'</div>'+
-    check('bManual','Özel döşeme sınırı',!!a.box)+'<p>Otomatik sınır üst katın dış dikdörtgenidir. Balkon ve girintileri kontrol edin.</p><div class="fields">'+rectFields('br',r)+'</div>'+check('bConfirm','Sınır, kesit ve mesnetler teyit edildi',a.confirmed)+'<div class="bt" style="margin-top:12px">'+button('cfg','Montajı uygula','go')+'</div></div>'+
+    check('bManual','Özel döşeme sınırı',!!a.box)+'<p>Otomatik sınır üst katın dış dikdörtgenidir. Balkon ve girintileri kontrol edin.</p><div class="fields">'+rectFields('br',r)+'</div>'+check('bConfirm','Sınır, kesit ve mesnetler teyit edildi',a.confirmed)+'<div class="bt" style="margin-top:12px">'+(window.BuildingAssembly?(!a.box&&!a.holes.length&&!a.cuts.length&&!a.widths.length&&!a.confirmed?button('outline','Üst kat izini al'):'')+button('distribute','Boşluklara göre enleri öner'):'')+button('cfg','Montajı uygula','go')+'</div></div>'+
     '<div><div class="box"><div class="brow"><span class="meter">'+m.parts.length+' şase · '+f(m.area)+' m²</span>'+button('frame3d','Şaseleri 3D gör')+'</div>'+svg+'<p>Yeşil seçim · Turuncu boşluk · Kesikli çizgi üst duvar kontrolü</p>'+m.issues.map(v=>'<div class="call">'+esc(v)+'</div>').join('')+
     (p?'<div class="fields">'+select('bPart','Parça · yerleşim',m.parts.map((q,k)=>[k,q.id+' · '+q.name+' · '+f(q.w)+' × '+f(q.h)+' cm']),part)+field('bw','Net en · mm',p.cut?.w??'')+field('bh','Net boy · mm',p.cut?.h??'')+field('bDetail','İmalat notu / kademe detayı',p.cut?.note||'',true,'text')+'</div><div class="bt">'+button('cut','Kesim ölçüsünü kaydet')+button('clear','Ölçüyü sil')+'<small>'+(p.stock?'Stok adayı '+f(p.stock)+' mm':'Özel kesit')+'</small></div><p>Parça içinde X, Y, en, boy · cm</p><p>'+p.profile.map(c=>c.map(f).join(' / ')).join(' · ')+'</p>':'')+'</div>'+
     '<div class="box"><h3>Merdiven ve girintiler</h3><p>Sol üst köşeden sağa X, aşağı Y. Döşeme sınırına göre cm.</p>'+a.holes.map((o,k)=>'<div class="brow"><span>'+esc(o.name)+' · '+f(o.x)+' / '+f(o.y)+' · '+f(o.w)+' × '+f(o.h)+'</span>'+button('del'+k,'Kaldır')+'</div>').join('')+'<div class="fields">'+field('bHole','Boşluk adı','Merdiven',true,'text')+rectFields('bo',{x:0,y:0,w:'',h:''})+check('bStair','Şematik merdiven göster',false)+'</div>'+button('hole','＋ Boşluk aç')+'</div></div></div>';
@@ -145,7 +145,7 @@
   if(key.startsWith('span')){span=n;part=0;tab=1;paint();return}
   if(['3d','split','frame3d'].includes(key)){
    dialog.close();B.view.mode=key==='split'?'split':key==='frame3d'?'frames':'all';B.view.selected=key==='frame3d'?span+'-Ş'+String(part+1).padStart(2,'0'):null;
-   sync();SingleStorey.show('model');RoofStudio.fit();return;
+   sync();SingleStorey.show('model');RoofStudio.fit();if(window.BuildingAssembly?.accepts(B.view.mode))BuildingAssembly.camera(B.view.mode);return;
   }
   if(key==='bill'){dialog.close();SingleStorey.show('bill');return}
   if(key==='xlsx')return excel();
@@ -155,6 +155,16 @@
   }
   if(key==='add'){change(t=>{if($('bGround'))t.levels[0].panel=val('bGround');C.add(t,{kind:val('bKind'),panel:val('bType'),roof:$('bRoof')?val('bRoof'):'keep'})});return}
   if(key==='saveName'){change(t=>Object.assign(t.levels[i],{name:val('bName'),panel:val('bPanel'),rail:!!$('bRail')?.checked}));return}
+  if(key==='outline'){
+   change((t,a)=>{t.spans[span]=BuildingAssembly.footprint(t.levels[span+1].plan,a)});
+   status('Kapalı alan ve duvar izi alındı. Balkon, merdiven ve girintileri kontrol edin. Plan değişirse sınırı güncelleyin.');return;
+  }
+  if(key==='distribute'){
+   const b=B.current(),a=b.spans[span],box=$('bManual').checked?readRect('br'):C.bounds(b.levels[span+1].plan);
+   $('bWidths').value=BuildingAssembly.widths({...a,dir:val('bDir'),box,stock:num('bStock')}).join(' ');
+   $('bPitch').value=num('bStock');$('bConfirm').checked=false;
+   status('Öneri hazır. Özel ölçüleri kontrol edin. Kaydetmek için Montajı uygula düğmesine basın.');return;
+  }
   if(key==='cfg'){change((t,a)=>{
    delete a.approval;Object.assign(a,{dir:val('bDir'),pitch:num('bPitch'),stock:num('bStock'),deck:num('bDeck'),height:num('bH'),insulation:num('bIns'),box:$('bManual').checked?readRect('br'):null,
     widths:val('bWidths')?val('bWidths').split(/\s+/).map(x=>Number(x.replace(',','.'))):[],confirmed:$('bConfirm').checked});
