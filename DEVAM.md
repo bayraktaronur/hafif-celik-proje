@@ -1,3 +1,12 @@
+## 22 Aralık 2026 · Arayüz karşılaştırması
+
+[Rayon ve benzer programların incelemesi](analizler/2026-12-22-rayon-arayuz-incelemesi.md)
+
+| İş | Durum | Sonuç veya sonraki adım |
+| --- | --- | --- |
+| DEV-UI-RAYON | İncelendi | Beş ürünün resmi arayüz belgeleri karşılaştırıldı. Seçim, ölçü ve malzeme bağlantısı yerel taslakta denendi. |
+| DEV-UI-RAYON-DENE | Açık | Tek üst şerit ve alttaki araçlar kullanıcıyla değerlendirilecek. Ana uygulama 5.9.294 olarak korundu. |
+
 ## 22 Aralık 2026 · 5.9.294 sade çalışma alanı ve ölçü
 
 [Plan Studio 294](taslaklar/odak-atolyesi/prefabrik-294.html) · [Kapsam ve açık ölçüler](analizler/2026-12-22-arayuz-olcu-294.md) · [Geometri testi](tests/desk-294.cjs)

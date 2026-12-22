@@ -1,3 +1,7 @@
+## 22 Aralık 2026 · DEV-UI-RAYON
+
+Rayon, Snaptrude, Shapr3D, SketchUp ve Revit karşılaştırıldı. Salt okunur yerel taslakta seçilen pencereye geri dönüş, malzeme işaretleri, ölçüm ve ekran boyutları tarayıcıda denendi. Tasarım önerisi ve sınırları analizler/2026-12-22-rayon-arayuz-incelemesi.md içinde. Yalnız inceleme ve devir notları ortak depoya aktarılacak. Programın ve proje verilerinin sürümü değiştirilmedi.
+
 ## 22 Aralık 2026 · 5.9.294 · DEV-UI-294, DEV-OLCU-294, DEV-CONTROL-294
 
 Arayüzün üç çalışma alanı mevcut çizim, kayıt, çatı ve üretim komutlarına bağlandı. İki nokta ölçümü ile pafta karşılaştırması, sabit ölçü ekleme ve ön kontrol listesi eklendi. Eski yerel proje dosyalarında aks, duvar ve açıklık verileri kontrol edildi. Doğrudan DWG eşleştirmesi tamamlanmadı. Üretim ve kesim onayı verilmedi. Ayrıntı ve sınırlar analizler/2026-12-22-arayuz-olcu-294.md içinde. Müşteri belgeleri, örnekler ve yerel test çıktıları depoya eklenmedi.
