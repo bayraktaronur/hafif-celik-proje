@@ -60,15 +60,40 @@
   for(const key of Object.keys(cfg.runs))if(!list.some(r=>r.key===key))warnings.push('Çatı değişti: eski bir saçak ayarı artık kullanılmıyor.');
   return {runs:result,cfg,warnings,totals:{gutter:result.filter(r=>r.active).reduce((s,r)=>s+r.len/100,0),pipes:result.reduce((s,r)=>s+r.pipes.length,0)}};
  }
- function mesh(model,zones,C,value){
-  const data=layout(model,zones,C,value),M=root.DrainageModel,items=[];if(!M)return{...data,items};const {cfg}=data;
+ // Gutter coordinates in the stored mounting profile. Project its outer envelope,
+ // not a rectangle, onto the open end shared with the verge.
+ const anchorY=15.9,anchorZ=251.0739746;
+ let cachedGutter,profile;
+ function endProfile(){
+  const gutter=root.DrainageModel?.gutter;
+  if(!gutter)return [];
+  if(cachedGutter===gutter)return profile;
+  const pts=gutter.flat().filter(p=>p[0]<.01).map(p=>[Math.max(0,anchorY-p[1]),p[2]+1-anchorZ]);
+  pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  function half(points){
+   const out=[];
+   for(const p of points){
+    while(out.length>=2&&cross(out.at(-2),out.at(-1),p)<=1e-7)out.pop();
+    out.push(p);
+   }
+   out.pop();return out;
+  }
+  cachedGutter=gutter;
+  profile=half(pts).concat(half(pts.reverse()));
+  return profile;
+ }
+ function mesh(model,zones,C,value,data=layout(model,zones,C,value),cuts=[]){
+  const M=root.DrainageModel,items=[];if(!M)return{...data,items};const {cfg}=data;
   const add=(polys,transform,kind,r,id)=>{for(const poly of polys)items.push({kind,drainage:true,runKey:r.key,zone:r.zoneId,partId:id,color:cfg.color,poly:poly.map(p=>{const a=transform(p);return{x:r.p.x+r.u.x*a[0]+r.inward.x*a[1],y:r.p.y+r.u.y*a[0]+r.inward.y*a[1],z:a[2]};})});};
-  for(const r of data.runs){if(!r.active)continue;const zshift=r.p.z+1-251.0739746,ys=-15.9;
+  for(const r of data.runs){if(!r.active)continue;const zshift=r.p.z+1-anchorZ,ys=-anchorY;
    const join=end=>{const p=r[end],other=data.runs.find(a=>a!==r&&a.active&&Math.abs(a.p.z-p.z)<.01&&[a.p,a.q].some(q=>Math.hypot(q.x-p.x,q.y-p.y)<.01));if(!other)return 0;const d=other.inward.x*r.u.x+other.inward.y*r.u.y;return Math.abs(d)>.1?(1-other.inward.x*r.inward.x-other.inward.y*r.inward.y)/d:0;},startJoin=join('p'),endJoin=join('q');
-   const extension=root.MountedGable?.extension(r,zones,C)||{start:0,end:0},displayLen=r.len+extension.start+extension.end;
+   const extension=root.MountedGable?.extension(r,zones,C)||{start:0,end:0};
+   for(const cut of cuts)if(cut.key===r.key)extension[cut.end]=cut.offset;
+   const displayLen=r.len+extension.start+extension.end;
    const stretch=x=>(x<1?x:x>199.758?displayLen-(200.758-x):1+(x-1)*(displayLen-2)/198.758)-extension.start;
    add(M.gutter,p=>{const t=p[0]/200.758,Y=p[1]+ys;return[stretch(p[0])+((1-t)*startJoin+t*endJoin)*Y,Y,p[2]+zshift];},'rainGutter',r,'gutter:'+r.key);
-   const hangers=Math.max(2,Math.ceil(r.len/90)+1);for(let i=0;i<hangers;i++)add(M.hanger,p=>[p[0]-167.264+i*(r.len-2)/(hangers-1)+1,p[1]+ys,p[2]+zshift],'gutterHanger',r,'hanger:'+r.key+':'+i);
+   const hangers=Math.max(2,Math.ceil(r.len/90)+1);for(let i=0;i<hangers;i++)add(M.hanger,p=>[p[0]-167.264+i*(displayLen-2)/(hangers-1)+1-extension.start,p[1]+ys,p[2]+zshift],'gutterHanger',r,'hanger:'+r.key+':'+i);
    for(const pipe of r.pipes){const id='pipe:'+r.key+':'+pipe.offset,xs=pipe.offset-163.72885,extra=pipe.extra;
     const upper=p=>[p[0]+xs,p[1]+ys,p[2]+zshift];
     const lower=p=>{let z=p[2];if(z<=13)z+=cfg.outlet;else if(z>=216)z+=zshift-extra;else{const t=(z-13)/203,anchor=cfg.outlet+13+pipe.straight*(135/203);z=z<147?cfg.outlet+13+(z-13)*(anchor-1-cfg.outlet-13)/134:z<=149?anchor+(z-148):anchor+1+(z-149)*(pipe.straight+cfg.outlet+13-anchor-1)/67;}return[p[0]+xs,p[1]+ys+extra,z];};
@@ -79,5 +104,5 @@
   }return{...data,items};
  }
  function billRows(model,zones,C,value){const d=layout(model,zones,C,value),row=(kalem,olcu,birim,miktar)=>({grup:'Yağmur suyu',kalem,olcu,birim,miktar}),rows=[row('Yağmur deresi','STL kesiti · açık saçak boyunca','m',d.totals.gutter)];for(const r of d.runs)for(const p of r.pipes)rows.push(row('Yağmur inişi',r.label+' · A’dan '+p.offset.toFixed(1)+' cm · düşey boy '+(p.top-d.cfg.outlet).toFixed(1)+' cm','adet',1));return rows;}
- root.RainDrainage={settings,validate,runs,layout,mesh,billRows};
+ root.RainDrainage={settings,validate,runs,layout,mesh,billRows,endProfile};
 })(typeof window==='undefined'?globalThis:window);

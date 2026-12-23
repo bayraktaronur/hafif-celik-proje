@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · 5.9.302 · DEV-ALIN-SACAK-302
+
+Üst kanadın trapezi örtmesi, dere ucunun yan kapaması ve alın yüzünde saçak sacı kesimi uygulandı. Plan, 3D, çevrimdışı montaj, üç örneğin metrajı ve yükleme satırları kontrol edildi. 301 ile ortak üç eski test uyumsuzluğu ve alternatif kontroller [raporda](analizler/2026-12-23-alin-v-sacak-302.md). Müşteri çizimi aktarılmadı. DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT açık. Sırada ikinci cumba makasının yerleşimi var.
+
 ## 23 Aralık 2026 · 5.9.301 · DEV-CIKMA-CEPHE-301 ve DEV-ALIN-V-301
 
 Çıkma üstündeki duvarın cepheye ve içeriye bakan yüzleri ayrı boyanıyor. Sade ve ayrıntılı 3D, dış kaplama, telefon ve bilgisayar boyutlarında çevrimdışı montaj, yükleme listesi, Alın V katalog kesiti ve paket denetlendi. [Kayıt ve kaynaklar](analizler/2026-12-23-cikma-cephe-301.md). Müşteri çizimi aktarılmadı. DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT açık.

@@ -11,5 +11,5 @@
  function extension(r,zones,C){const own=zones.find(z=>z.id===r.zoneId),result={start:0,end:0};if(!own||own.outline||own.attachment||own.childJoin)return result;const footprint=C.footprint(own).map(p=>C.transform(own,p));
   for(const [key,end,sign] of [['start',r.p,-1],['end',r.q,1]]){let best=Infinity;for(const z of zones.filter(z=>z.id!==own.id&&z.group===own.group&&z.type==='besik'&&!z.parapet)){const base=C.basePolygon(z);for(let i=0;i<base.length;i++){const a=base[i],b=base[(i+1)%base.length];if(Math.abs(a.x-b.x)>.001)continue;const p=C.transform(z,a),q=C.transform(z,b),info=faceInfo({poly:[p,q]},z,C),n=info.n,contact={x:p.x+n.x*info.offset,y:p.y+n.y*info.offset},den=sign*(r.u.x*n.x+r.u.y*n.y);if(Math.abs(den)<.1)continue;const t=((contact.x-end.x)*n.x+(contact.y-end.y)*n.y)/den;if(t<.01||t>100||t>=best)continue;const hit={x:end.x+r.u.x*sign*t,y:end.y+r.u.y*sign*t};if(!C.contains(footprint,hit))continue;const local=C.untransform(z,hit);if(local.y<Math.min(a.y,b.y)-.1||local.y>Math.max(a.y,b.y)+.1)continue;const f=C.zoneFaces(z).find(f=>C.contains(f.poly,hit));if(!f||C.height(f,hit)<end.z+.1)continue;best=t;}}if(Number.isFinite(best))result[key]=best;}return result;
  }
- root.MountedGable={build,extension};
+ root.MountedGable={build,extension,faceInfo};
 })(window);

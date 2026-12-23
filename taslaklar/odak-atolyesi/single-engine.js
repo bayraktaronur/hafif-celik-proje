@@ -10325,8 +10325,18 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
   function darken(hex){return '#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*.72).toString(16).padStart(2,'0')).join('');}
   const visibleRoofEdge=e=>!e.noRidgeCap||e.type==='step';
   function edges3D(m){return m.edges.filter(e=>visibleRoofEdge(e)&&!(['verge','eave'].includes(e.type)&&G.roofs.find(z=>z.id===e.zoneId)?.parapet)).map(e=>['ridge','hip'].includes(e.type)?{...e,color:darken(roofColor(e.zoneId))}:e.type==='step'?{...e,color:'#d8dedc'}:e);}
-  function trimSurfaces(m){
-    // Visible folds only. Keep the cut lines, zone boundaries and soffit unchanged.
+  function installedEdges(m,rain){
+    if(!window.RoofEdgeFinish)return null;
+    if(!rain){
+      const cfg=RainDrainage.settings(G.rainDrainage),runs=RainDrainage.runs(m,G.roofs,C);
+      for(const r of runs)r.active=r.enabled&&cfg.runs[r.key]?.enabled!==false;
+      rain={runs};
+    }
+    return RoofEdgeFinish.junctions(m,G.roofs,C,rain);
+  }
+  function trimSurfaces(m,joints=installedEdges(m)){
+    // Metal trim wraps over the installed covering. Keep stock and roof areas unchanged.
+    const finish=window.RoofEdgeFinish?.white||'#e9ebe7';
     const rise=f=>C.ribHeight*Math.hypot(1,f.a,f.b);
     const cap=f=>G.roofs.find(z=>z.id===f.zoneId)?.material==='trapez'?Math.max(3.3,rise(f)+.25):.4;
     const out=[];
@@ -10344,17 +10354,18 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
         const poly=C.intersect(tri,strip);if(poly.length<3||C.area(poly)<.001)continue;
         const mid={x:(e.p.x+e.q.x)/2,y:(e.p.y+e.q.y)/2};if(Math.abs(C.height(face,mid)-(e.p.z+e.q.z)/2)>.1)continue;
         if(!isVerge&&G.roofs.some(z=>z.id===face.zoneId&&z.material==='shingle'))continue;
-        out.push({kind:isVerge?'vergeTrim':'ridgeCap',edgeType:e.type,zone:face.zoneId,poly:poly.map(p=>({...p,z:C.height(face,p)+(isVerge?topOffset:cap(face))})),color:roofColor(face.zoneId),shade:roofShade(face)*(isVerge?.94:.82)});
+        out.push({kind:isVerge?'vergeTrim':'ridgeCap',edgeType:e.type,zone:face.zoneId,poly:poly.map(p=>({...p,z:C.height(face,p)+(isVerge?topOffset:cap(face))})),color:isVerge?finish:roofColor(face.zoneId),shade:roofShade(face)*(isVerge?1:.82)});
         if(isVerge){
-          // Close the inner rim and both open ends of the folded top against the valleys.
+          // The inner fold stops above the crest. End folds close the open ends only.
           const offset=p=>((p.x-e.p.x)*n.x+(p.y-e.p.y)*n.y)/width;
           const along=p=>((p.x-e.p.x)*(e.q.x-e.p.x)+(p.y-e.p.y)*(e.q.y-e.p.y))/L;
           for(let j=0;j<poly.length;j++){
             const a=poly[j],b=poly[(j+1)%poly.length];
-            if(![a,b].every(p=>Math.abs(Math.abs(offset(p))-width)<.001)&&
-               ![0,L].some(d=>[a,b].every(p=>Math.abs(along(p)-d)<.001)))continue;
+            const inner=[a,b].every(p=>Math.abs(Math.abs(offset(p))-width)<.001);
+            if(!inner&&![0,L].some(d=>[a,b].every(p=>Math.abs(along(p)-d)<.001)))continue;
+            const foot=inner&&zone.material==='trapez'?rise(face)+.02:0;
             const at=(p,d)=>({...p,z:C.height(face,p)+d});
-            out.push({kind:'vergeFold',zone:face.zoneId,poly:[at(a,topOffset),at(b,topOffset),at(b,0),at(a,0)],color:roofColor(face.zoneId),shade:.82});
+            out.push({kind:'vergeFold',zone:face.zoneId,poly:[at(a,topOffset),at(b,topOffset),at(b,foot),at(a,foot)],color:finish,shade:.82});
           }
         }
       }
@@ -10382,11 +10393,12 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
         const at=(p,d,outside=true)=>({x:p.x+(outside?sign*n.x*.25/width:0),y:p.y+(outside?sign*n.y*.25/width:0),z:p.z+d});
         const rim=(poly,color,kind='vergeFold')=>out.push({kind,edgeType:e.type,zone:e.zoneId,poly,color,shade:.87});
         const hi=topOffset,lo=bottomOffset;
-        rim([at(e.p,hi),at(e.q,hi),at(e.q,lo),at(e.p,lo)],'#d8dedc','vergeLip');
-        for(const d of [hi,lo])rim([at(e.p,d),at(e.q,d),at(e.q,d,false),at(e.p,d,false)],d===hi?roofColor(e.zoneId):'#d8dedc');
+        rim([at(e.p,hi),at(e.q,hi),at(e.q,lo),at(e.p,lo)],finish,'vergeLip');
+        for(const d of [hi,lo])rim([at(e.p,d),at(e.q,d),at(e.q,d,false),at(e.p,d,false)],d===hi?finish:'#d8dedc');
         for(const p of [e.p,e.q])rim([at(p,hi),at(p,lo),at(p,lo,false),at(p,hi,false)],'#d8dedc');
       }
     }
+    if(joints)out.push(...RoofEdgeFinish.endFaces(joints));
     return out;
   }
   function supportFields(z){
@@ -10394,15 +10406,19 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
     return '<details open><summary>Veranda kutu profilleri</summary><p>Dikmeler ve ön yatay kiriş ayrı ayarlanır. Ölçüler mm; boylar veranda geometrisinden alınır.</p>'+['post','beam'].map(k=>'<h4>'+(k==='post'?'Dikmeler':'Üst ön yatay kiriş')+'</h4>'+(k==='beam'?'<label>Kiriş eklensin mi?<select name="support_beam_enabled"><option value="no" '+(!s.beam.enabled?'selected':'')+'>Hayır</option><option value="yes" '+(s.beam.enabled?'selected':'')+'>Evet</option></select></label>':'')+[['width','En'],['depth',k==='beam'?'Yükseklik':'Derinlik'],['thickness','Et kalınlığı']].map(([v,label])=>field('support_'+k+'_'+v,label+' · mm',s[k][v],'number','min="0.1" max="1000" required')).join('')).join('')+['left','right'].map(k=>'<label class="roof-check"><input type="checkbox" name="support_beam_'+k+'" '+(s.beam[k]?'checked':'')+'>'+(k==='left'?'Sol':'Sağ')+' yan kiriş eklensin · üst kiriş kesiti</label>').join('')+'<p>Listelenen boylar geometrik net boydur; bağlantı ve kesim payları ayrıca belirlenir.</p></details>';
   }
   function supportSettings(z){return {post:{width:100,depth:100,thickness:2,...z.supports?.post},beam:{enabled:false,left:false,right:false,width:100,depth:100,thickness:2,...z.supports?.beam}};}
-  function fasciaSurfaces(m){
-    return m.edges.filter(e=>['eave','high'].includes(e.type)).flatMap(e=>{
+  function fasciaSurfaces(m,joints=installedEdges(m)){
+    return m.edges.filter(e=>['eave','high'].includes(e.type)).flatMap(source=>{
+      const e=joints?.edges.get(source)||source;
       const z=G.roofs.find(z=>z.id===e.zoneId),depth=z?.fasciaDepth??15;if(!depth||z?.parapet)return [];
-      return [{kind:'fascia',zone:e.zoneId,poly:[e.p,e.q,{...e.q,z:z.type==='kirma'&&z.datum==='trim'?z.h:e.q.z-depth},{...e.p,z:z.type==='kirma'&&z.datum==='trim'?z.h:e.p.z-depth}],color:'#d8dedc',shade:e.type==='verge'?.87:1}];
+      return [{kind:'fascia',zone:e.zoneId,siteCut:e!==source,poly:[e.p,e.q,{...e.q,z:z.type==='kirma'&&z.datum==='trim'?z.h:e.q.z-depth},{...e.p,z:z.type==='kirma'&&z.datum==='trim'?z.h:e.p.z-depth}],color:'#d8dedc',shade:e.type==='verge'?.87:1}];
     });
   }
   // Close only exposed eave strips, from the support face to the fascia bottom.
-  function soffitSurfaces(m){
-    if(window.MountedSoffit)return MountedSoffit.build(m,G.roofs,C,window.CompoundGable?.valid(G)?G.roofs[1]:null);
+  function soffitSurfaces(m,joints=installedEdges(m)){
+    if(window.MountedSoffit){
+      const faces=MountedSoffit.build(m,G.roofs,C,window.CompoundGable?.valid(G)?G.roofs[1]:null);
+      return joints?RoofEdgeFinish.notch(faces,joints,C):faces;
+    }
     const out=[];
     for(const e of m.edges.filter(e=>['eave','high'].includes(e.type))){
       const z=G.roofs.find(z=>z.id===e.zoneId);if(!z||z.parapet)continue;
@@ -10637,12 +10653,19 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
         if(z.parapet)items.push(...ParapetOptions.band(z,G.roofs,C,m.parapetLayout));
       });
       const ceiling=CeilingPanels.build();if(!hideRoof)items.push(...ceiling.surfaces);
-      if(!hideRoof&&!inspection)(!cutaway&&window.MountedSoffit?.roofFaces?MountedSoffit.roofFaces(m,G.roofs,C):m.faces).forEach(f=>{const z=G.roofs.find(z=>z.id===f.zoneId),view=C.roofLayerView(f,z,cutaway,!!G.opt.osb);items.push(...view.surfaces);if(!view.top)return;f=view.top;
+      if(!hideRoof&&!inspection){
+       const faces=!cutaway&&window.MountedSoffit?.roofFaces?MountedSoffit.roofFaces(m,G.roofs,C):m.faces;
+       const installed=!cutaway&&window.RoofEdgeFinish?RoofEdgeFinish.coverings(m,items,C,faces):faces;
+       installed.forEach(f=>{const z=G.roofs.find(z=>z.id===f.zoneId),view=C.roofLayerView(f,z,cutaway,!!G.opt.osb);items.push(...view.surfaces);if(!view.top)return;f=view.top;
        if(z.material==='shingle'&&window.AutoBay?.shingles){
          const tabs=AutoBay.shingles(f,z,C,roofColor(z.id));
          for(const tab of tabs)items.push({...tab,shade:roofShade(f)});
        }else if(z.material==='trapez')items.push(...C.trapezSurfaces(f).map(item=>({...item,color:roofColor(z.id),shade:roofShade(f)*(item.profileShade||1)})));else items.push({poly:f.poly.map(p=>({...p,z:C.height(f,p)})),color:roofColor(z.id),zone:z.id,shade:roofShade(f),roof:true,metalTile:z.material==='metal'});});
-      if(!hideRoof&&!cutaway&&!inspection){const rain=RainDrainage.mesh(m,G.roofs,C,G.rainDrainage);for(const group of [fasciaSurfaces(m),soffitSurfaces(m),trimSurfaces(m).filter(i=>!window.MountedSoffit||i.kind!=="vergeBottom"),rain.items])for(const surface of group)items.push(surface);if(rain.warnings.length)$('roofHint').textContent+=' · Dere / iniş: '+rain.warnings.join(' ');}if(cutaway&&!hideRoof)$('roofHint').textContent='3B kesit · Üst örtü → nem bariyeri / membran → OSB (yalnız seçilen katmanlar) · Kalınlıklar temsili; metraj değişmez.';
+      }
+      if(!hideRoof&&!cutaway&&!inspection){
+        const layout=RainDrainage.layout(m,G.roofs,C,G.rainDrainage),joints=installedEdges(m,layout);
+        const rain=RainDrainage.mesh(m,G.roofs,C,G.rainDrainage,layout,joints?.cuts);
+        for(const group of [fasciaSurfaces(m,joints),soffitSurfaces(m,joints),trimSurfaces(m,joints).filter(i=>!window.MountedSoffit||i.kind!=="vergeBottom"),rain.items])for(const surface of group)items.push(surface);if(rain.warnings.length)$('roofHint').textContent+=' · Dere / iniş: '+rain.warnings.join(' ');}if(cutaway&&!hideRoof)$('roofHint').textContent='3B kesit · Üst örtü → nem bariyeri / membran → OSB (yalnız seçilen katmanlar) · Kalınlıklar temsili; metraj değişmez.';
       if(!hideRoof&&window.CompoundGable?.valid(G))CompoundGable.under(items,G.roofs);
       if(inspection)for(const item of inspection.items)items.push(item);
       return FoundationData.compose(items,inspection?[]:[...(!hideRoof&&!cutaway&&showStrips?panelEdges3D(m,selected,$('roofLayoutLayer').value):[]),...(hideRoof||cutaway?[]:edges3D(m)),...(hideRoof?[]:ceiling.lines)],G.foundation);
@@ -11112,7 +11135,7 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
       const poly=out?item.poly:item.poly.map(project),color=rgb(item.color);
       let shade=item.shade||1;
       let tileAxis=0;
-      const mask=item.metalTile?3:item.kind==='vergeTrim'||item.kind==='vergeLip'?1:
+      const mask=item.metalTile?3:['vergeTrim','vergeLip','vergeEnd','vergeFold'].includes(item.kind)?1:
         item.kind==='wallJoint'?4:item.kind==='opening'||item.kind==='steelDoorSTL'?5:item.kind==='post'?6:item.kind==='wallPanel'||item.kind==='cladding'||item.kind==='foundation'||item.kind==='concrete'?2:0;
       if(cfg&&poly.length>=3){
         const [p,q,r]=item.poly,dx=q.x-p.x,dy=q.y-p.y,dz=q.z-p.z,u=r.x-p.x,v=r.y-p.y,t=r.z-p.z;
@@ -11152,7 +11175,7 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
     if(out)return;
     if(!moving)finishPixels(frame,items,width,height,project.camera||{c:{x:0,y:0,z:0},ox:0,oy:0,ca:1,sa:0,sb:0,cb:1,scale:1},project.camera?cfg:null,preset,light,strength,options.background==='white');
     if(cfg)edges=edges.filter(e=>e.type==='panel'||e.type==='valley'||e.type==='step');
-    for(const e of edges){const a=project(e.p),b=project(e.q),steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*2)),color=rgb(e.color||COLORS[e.type]||(e.type==='panel'?'#d9e8ed':'#879ba9'));for(let i=0;i<=steps;i++){const t=i/steps,x=Math.round(a.x+(b.x-a.x)*t),y=Math.round(a.y+(b.y-a.y)*t),d=a.depth+(b.depth-a.depth)*t;if(x<0||x>=width||y<0||y>=height)continue;const k=y*width+x;if(vergeMask[k]===1&&['ridge','hip'].includes(e.type)&&d<=depth[k]+2)continue;if(d>=depth[k]-2){if(cfg){frame.seams.push(k);continue;}pixels[k*4]=color[0];pixels[k*4+1]=color[1];pixels[k*4+2]=color[2];pixels[k*4+3]=255;}}}
+    for(const e of edges){const a=project(e.p),b=project(e.q),steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*2)),color=rgb(e.color||COLORS[e.type]||(e.type==='panel'?'#d9e8ed':'#879ba9'));for(let i=0;i<=steps;i++){const t=i/steps,x=Math.round(a.x+(b.x-a.x)*t),y=Math.round(a.y+(b.y-a.y)*t),d=a.depth+(b.depth-a.depth)*t;if(x<0||x>=width||y<0||y>=height)continue;const k=y*width+x;if(vergeMask[k]===1&&['ridge','hip','verge','step','roofHatch','panel'].includes(e.type)&&d<=depth[k]+2)continue;if(d>=depth[k]-2){if(cfg){frame.seams.push(k);continue;}pixels[k*4]=color[0];pixels[k*4+1]=color[1];pixels[k*4+2]=color[2];pixels[k*4+3]=255;}}}
     frame.layer.getContext('2d').putImageData(frame.image,0,0);
     const ink=cfg&&!moving&&(strength||options.separate)?inkLayer(frame,width,height):null;
     if(options.separate)return {base:frame.layer,ink};
@@ -11342,6 +11365,10 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
       if(drag?.zone&&hover){const z={...drag.zone,x:drag.zone.x+hover.x-drag.start.x,y:drag.zone.y+hover.y-drag.start.y};path(ctx,C.footprint(z).map(p=>C.transform(z,p)),at);ctx.strokeStyle='#fff';ctx.setLineDash([6,3]);ctx.stroke();ctx.setLineDash([]);}
     }
     if(mode==='plan'&&window.RoofWorkflow&&!(showStrips&&(['osb','membran','special-ridge'].includes($('roofLayoutLayer').value)||($('roofLayoutLayer').value==='top'&&m.tilePlans.some(t=>t.zoneId===selected)))))RoofWorkflow.paint(ctx,at);
+    if(mode==='plan'&&window.RoofEdgeFinish&&(!showStrips||$('roofLayoutLayer').value==='top')){
+      const joints=installedEdges(m);
+      RoofEdgeFinish.draw(ctx,at,joints,trimSurfaces(m,joints),w,h);
+    }
     if(target){ctx.fillStyle='#d6e4ef';ctx.font='13px system-ui';ctx.textAlign='left';ctx.fillText('Çatı '+(mode==='3d'?'3B':'planı')+' · '+number(m.area)+' m² · ölçüler cm',18,26);}
   }
   function sectionOutline(ctx,w,h,z){
@@ -11679,7 +11706,8 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
         const layout=C.purlinRuns(G.roofs,m,!!G.opt.osb,true);
         const frames=PurlinAssembly.overview(layout,m,null);
         const lift=Number(G.foundation?.height||0);
-        for(const f of frames.items)scene.items.push({...f,poly:f.poly.map(p=>({...p,z:p.z+lift}))});
+        const steel=window.RoofEdgeFinish?RoofEdgeFinish.behindFascia(frames.items,layout,m,G.roofs,C):frames.items;
+        for(const f of steel)scene.items.push({...f,poly:f.poly.map(p=>({...p,z:p.z+lift}))});
       }
       return scene;
     }
@@ -11693,7 +11721,7 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
       if(view)view.mode=old[4];$('roofHint').textContent=old[5];
     }
   }
-  window.RoofStudio={reviewScene,currentMode:()=>mode,display:()=>({hideRoof,showWallDetails,cutaway,showStrips}),buildingStats(){return sceneCache?.building||null},assemblyCamera(v){initialCamera=false;Object.assign(Camera3D.state,v);angle=v.yaw;$('roofCamera').value=angle;$('roofProjection').value=v.projection;},getCamera:()=>({...Camera3D.state,yaw:angle}),setCamera(v){initialCamera=false;Object.assign(Camera3D.state,v);angle=v.yaw;$("roofCamera").value=angle;$("roofProjection").value=v.projection;paint();},renderImage,sceneStats,verandaBase,seat,raster3D,vergeEdges,edges3D,trimSurfaces,panelEdges3D,commit,notice,world,repaint:paint,open,close,add,make,fromPlan,fromVeranda,verandaStructure,planVerandaPosts,planStructure,betopanTakeoff,fasciaSurfaces,soffitSurfaces,model,render,fit,setView,verandaMembers,billRows,summary,csv,canvasPoint:at,select(id){selected=id;render();},getSelected:()=>selected};
+  window.RoofStudio={reviewScene,currentMode:()=>mode,display:()=>({hideRoof,showWallDetails,cutaway,showStrips}),buildingStats(){return sceneCache?.building||null},assemblyCamera(v){initialCamera=false;Object.assign(Camera3D.state,v);angle=v.yaw;$('roofCamera').value=angle;$('roofProjection').value=v.projection;},getCamera:()=>({...Camera3D.state,yaw:angle}),setCamera(v){initialCamera=false;Object.assign(Camera3D.state,v);angle=v.yaw;$("roofCamera").value=angle;$("roofProjection").value=v.projection;paint();},renderImage,sceneStats,verandaBase,seat,raster3D,vergeEdges,edges3D,installedEdges,trimSurfaces,panelEdges3D,commit,notice,world,repaint:paint,open,close,add,make,fromPlan,fromVeranda,verandaStructure,planVerandaPosts,planStructure,betopanTakeoff,fasciaSurfaces,soffitSurfaces,model,render,fit,setView,verandaMembers,billRows,summary,csv,canvasPoint:at,select(id){selected=id;render();},getSelected:()=>selected};
 })();
 
 
