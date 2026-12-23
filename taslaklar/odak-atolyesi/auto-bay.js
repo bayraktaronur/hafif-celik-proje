@@ -71,15 +71,15 @@
   for(const {key,shape,segs} of candidates){
    if(next.length>=24||g.bayRoofOff?.includes(key))continue;
    const mid=C.transform(shape,{x:(shape.w+shape.autoBay.left-shape.autoBay.right)/2,y:shape.d*.65});
-   const back=C.transform(shape,{x:shape.w/2,y:-1});
    const covers=(z,p)=>C.pointIn(C.basePolygon(z),C.untransform(z,p));
    if(manual.some(z=>z.type==='bay'&&covers(z,mid)))continue;
-   const host=manual.find(z=>z.type!=='bay'&&!z.attachment&&covers(z,back));
    const old=prev.get(key);
    const z=old?{...old,...shape}:R.make({...shape,type:'bay',name:'Çokgen çıkma '+(next.length-manual.length+1),
-     eaves:[12,12,12,12],pitch:Math.min(20,+g.opt.egim||20),...(host?{material:host.material,width:host.width}:{} )});
+     eaves:[12,12,12,12],pitch:20,material:"shingle",width:100,gutters:false});
    // Independent lower canopy. A shared group would cut away the part under the main overhang.
    z.group=z.id;
+   // Also upgrade earlier automatic bays when opening a saved plan.
+   z.material='shingle';z.width=100;z.gutters=false;
    const head=Math.max(0,...g.elemanlar.filter(e=>segs.includes(e.segId)).map(e=>
     (window.PanelProduction?.sill(e)??(e.tip_==='kapi'?0:210-e.yuk))+Math.max(e.yuk,(e.production?.heightMm||0)/10)));
    z.wallTop=Math.min(+g.opt.h,Math.max(225,head));
@@ -153,12 +153,44 @@
   }
   restore.hidden=!g.bayRoofOff?.length;
   if(!z?.autoBay)return;
-  for(const id of ['rz_x','rz_y','rz_w','rz_d','rz_angle','rz_type','rz_group','roofDuplicate','roofTurn','roofReverse']){
+  const check=el('roofForm').querySelector('[name="gutters"]');
+  if(check){check.checked=false;check.disabled=true;}
+  for(const id of ['rz_material','rz_x','rz_y','rz_w','rz_d','rz_angle','rz_type','rz_group','roofDuplicate','roofTurn','roofReverse']){
    if(el(id))el(id).disabled=true;
   }
   const help=el('roofForm').querySelector('.panel-help');
-  if(help)help.textContent='Bu çatı üç çıkma duvarını otomatik izler. Biçimini değiştirmek için kat planındaki duvarları düzenleyin.'+
+  if(help)help.textContent='Bu çatı üç çıkma duvarını izler. Shingle kaplıdır. Çıkma saçağında dere ve iniş yoktur. Biçimini değiştirmek için kat planındaki duvarları düzenleyin.'+
     (g.roofs.every(r=>r.autoBay)?' Ana çatı henüz çizilmedi.':'');
  }
- window.AutoBay={detect,base,valid,sync,excluded,hide,decorate,levels,infill,ceiling};
+ // The tabs follow each hip plane. Their joints are visual and never counted as sheet cuts.
+ function shingles(f,z,C,color){
+  const slope=Math.hypot(f.a,f.b);
+  const surface=(poly,tint)=>({kind:'shingle',roof:true,zone:z.id,color:tint,
+   poly:poly.map(p=>({...p,z:C.height(f,p)}))});
+  if(slope<.0001)return [surface(f.poly,color)];
+  const x=f.a/slope,y=f.b/slope,base=(f.c-z.h-Math.max(12,z.fasciaDepth??12))/slope;
+  const along=p=>x*p.x+y*p.y+base,across=p=>y*(p.x-z.x)-x*(p.y-z.y);
+  const width=33,course=14.5/Math.hypot(1,slope),out=[];
+  const heights=f.poly.map(along),hh=Math.max(...heights);
+  const shades=[.82,.91,.96,1,1.06,1.11,.55].map(m=>'#'+color.slice(1).match(/../g).map(v=>
+   Math.min(255,Math.round(parseInt(v,16)*m)).toString(16).padStart(2,'0')).join(''));
+  const add=(poly,i)=>{if(poly.length>=3&&C.area(poly)>.000001)out.push(surface(poly,shades[i]));};
+  const origin=y*z.x-x*z.y;
+  for(let j=Math.floor(Math.min(...heights)/course);j*course<hh;j++){
+   const a=j*course,b=a+course,o=j%2*width/2;
+   const band=C.clip(f.poly,x,y,base-a);
+   add(C.clip(band,-x,-y,a+.52-base),6);
+   const row=C.clip(C.clip(band,x,y,base-a-.52),-x,-y,b-base);
+   if(!row.length)continue;
+   const ww=row.map(across),hi=Math.max(...ww);
+   for(let i=Math.floor((Math.min(...ww)-o)/width);i*width+o<hi;i++){
+    const u=i*width+o+origin;
+    const tab=C.clip(row,y,-x,-u);
+    add(C.clip(tab,-y,x,u+.45),6);
+    add(C.clip(C.clip(tab,y,-x,-u-.45),-y,x,u+width),Math.abs(i*17+j*7+i*j*3)%6);
+   }
+  }
+  return out;
+ }
+ window.AutoBay={shingles,detect,base,valid,sync,excluded,hide,decorate,levels,infill,ceiling};
 })();

@@ -1,3 +1,16 @@
+## 23 Aralık 2026 · 5.9.298 · Makas alınları ve shingle
+
+[Plan Studio 298](taslaklar/odak-atolyesi/prefabrik-298.html) · [Bulgular ve kaynaklar](analizler/2026-12-23-alin-shingle-298.md) · [Kontroller](tests/gable-shingle-298.cjs)
+
+| İş | Durum | Sonuç ve sıradaki adım |
+| --- | --- | --- |
+| DEV-ALIN-298 | Tamamlandı | Alın altındaki yatay yüzey kaldırıldı. Giriş alnı dış cephe rengiyle kapatıldı. Bağlı çatıda takılı direk görünümü düzeltildi. |
+| DEV-SHINGLE-298 | Tamamlandı | Otomatik pencere çıkması shingle kaplı ve deresiz. Ana örtü ve yağmur suyu hatları bağımsız. |
+| DEV-CUMBA-MAKAS | Açık | Sırada yerleşimde bulunmayan ikinci cumba orta makasının açıklanması var. |
+| DEV-IMALAT-TEYIT | Açık | Bölünmüş pano, sipariş kapsamı ve giriş direklerindeki stok boyu ile oturma kotu farkı kontrol edilecek. |
+
+Yeni müşteri örnekleri outputs klasöründe yerel kaldı. Diğer bilgisayardaki çizim kopyaları doğrulanmadı.
+
 ## 23 Aralık 2026 · 5.9.297 · Çıkma çatısı ve 3D montaj
 
 [Plan Studio 297](taslaklar/odak-atolyesi/prefabrik-297.html) · [Kararlar ve kaynaklar](analizler/2026-12-23-cikma-montaj-297.md) · [Denetim](tests/auto-bay-review-297.cjs)

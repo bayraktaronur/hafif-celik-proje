@@ -7,7 +7,7 @@
  function runs(model,zones,C){
   const out=[];
   for(const e of model.edges.filter(e=>e.type==='eave')){
-   const z=zones.find(z=>z.id===e.zoneId);if(!z||z.parapet)continue;
+   const z=zones.find(z=>z.id===e.zoneId);if(!z||z.parapet||z.autoBay)continue;
    let p={...e.p},q={...e.q};const lp=C.untransform(z,p),lq=C.untransform(z,q);if(lp.x>lq.x+.001||(Math.abs(lp.x-lq.x)<.001&&lp.y>lq.y))[p,q]=[q,p];
    const len=Math.hypot(q.x-p.x,q.y-p.y);if(len<10)continue;const u={x:(q.x-p.x)/len,y:(q.y-p.y)/len},mid=e.exposedMid??{x:(p.x+q.x)/2,y:(p.y+q.y)/2};
    const face=model.faces.find(f=>f.zoneId===z.id&&f.poly.some((a,i)=>{const b=f.poly[(i+1)%f.poly.length],v={x:b.x-a.x,y:b.y-a.y},l=Math.hypot(v.x,v.y);return Math.abs(v.x*(mid.y-a.y)-v.y*(mid.x-a.x))<.01*l&&((mid.x-a.x)*v.x+(mid.y-a.y)*v.y)>=-.01&&((mid.x-b.x)*v.x+(mid.y-b.y)*v.y)<=.01;}));

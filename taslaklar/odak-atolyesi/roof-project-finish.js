@@ -8,7 +8,7 @@
   if(!['trapez','sandvic'].includes(material))throw Error('Desteklenen proje kaplamasını seçin.');
   const m=RoofCore.MATERIALS.find(m=>m.id===material),w=Number(width),saved=G.paint3D?.roof,entry=palette.find(p=>p[0]===color)||(saved?.code===color?[saved.code,saved.name,saved.hex]:null);
   if(!m.widths.includes(w)||!entry)throw Error('Geçerli kaplama eni ve renk seçin.');
-  if(G.opt.kaplama===material&&+G.opt.trapezEn===w&&G.roofs.every(z=>z.material===material&&z.width===w)&&(G.paint3D?.roof?.code||'')===color)return true;
+  if(G.opt.kaplama===material&&+G.opt.trapezEn===w&&G.roofs.every(z=>z.autoBay||(z.material===material&&z.width===w))&&(G.paint3D?.roof?.code||'')===color)return true;
   const ok=Studio.edit(()=>{G.opt.kaplama=material;G.opt.trapezEn=w;ProjectSpecs.propagate('kaplama');
    G.paint3D={...(G.paint3D||{})};if(entry[0])G.paint3D.roof={code:entry[0],name:entry[1].split(' · ')[0],hex:entry[2]};else delete G.paint3D.roof;
    RoofCore.validate(G.roofs,G.roofMaterials);RoofCore.calculate(G.roofs,G.roofMaterials,!!G.opt.osb);
@@ -21,7 +21,7 @@
  function widths(value){const m=RoofCore.MATERIALS.find(m=>m.id===$('finishMaterial').value);$('finishWidth').replaceChildren(...m.widths.map(w=>new Option(w+' cm',w)));$('finishWidth').value=String(m.widths.includes(+value)?+value:m.widths.at(-1));}
  function sync(){
   // Imported and mixed roofs can differ from the default for new roofs.
-  const field=$('finishMaterial'),width=$('finishWidth'),zones=G.roofs||[];
+  const field=$('finishMaterial'),width=$('finishWidth'),zones=(G.roofs||[]).filter(z=>!z.autoBay);
   const first=zones[0],material=first?.material||G.opt.kaplama,cm=first?.width??G.opt.trapezEn;
   const mixed=zones.some(z=>z.material!==material||z.width!==cm);
   field.querySelector('[data-existing]')?.remove();
@@ -31,7 +31,7 @@
     current.dataset.existing='';current.disabled=true;field.add(current);field.value='existing';
     width.replaceChildren(new Option(mixed||!cm?'—':cm+' cm',cm));width.disabled=true;
     $('finishApply').disabled=true;
-    $('finishStatus').textContent='Mevcut kaplama korunuyor. Rengi Boyacı üzerinden değiştirebilirsiniz. Tüm çatılara uygulamak için yeni bir kaplama seçin.';
+    $('finishStatus').textContent='Mevcut kaplama korunuyor. Rengi Boyacı üzerinden değiştirebilirsiniz. Ana çatı ve verandalar için yeni bir kaplama seçin.';
   }else{if(width.disabled)$('finishStatus').textContent='2B, 3B, metraj ve çıktılar aynı proje bilgisini kullanır.';field.value=material;width.disabled=false;widths(cm);$('finishApply').disabled=false;}
   $('finishColor').replaceChildren(...palette.map(p=>new Option(p[1],p[0])));const color=G.paint3D?.roof;if(color&&!palette.some(p=>p[0]===color.code))$('finishColor').add(new Option(colorLabel(),color.code));$('finishColor').value=color?.code||'';}
  function updateFinish(){
@@ -42,7 +42,7 @@
    try{ok=apply({material,width,color});}
    catch(e){sync();$('finishStatus').textContent=e.message;return;}
    sync();
-   $('finishStatus').textContent=ok?'Seçim tüm çatılara uygulandı. 3B görünüm ve metraj güncellendi.':'Değişiklik uygulanamadı. Önceki seçim korundu.';
+   $('finishStatus').textContent=ok?'Seçim ana çatı ve verandalar için uygulandı. 3B görünüm ve metraj güncellendi.':'Değişiklik uygulanamadı. Önceki seçim korundu.';
  }
  $('finishMaterial').onchange=()=>{const cm=+$('finishWidth').value;$('finishWidth').disabled=false;widths(cm||100);updateFinish();};
  $('finishWidth').onchange=$('finishColor').onchange=$('finishApply').onclick=updateFinish;

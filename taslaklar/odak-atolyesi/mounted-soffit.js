@@ -16,6 +16,25 @@
      // The right verge follows both roof planes. Only the rear eave is flat.
      const edge=z.x+z.w;
      bands.push({poly:C.clip(poly,-1,0,edge),gable:false},{poly:C.clip(poly,1,0,-edge),gable:true});
+    }else if(z.type==='besik'&&!z.attachment){
+     // The end of a drawn outline or a child roof is a rake too. Split the
+     // underside at each actual gable support, including the corner returns.
+     const base=C.basePolygon(z),rim=C.footprint(z);
+     let flat=[poly];
+     for(let i=0;i<base.length&&rim.length===base.length&&flat.length;i++){
+      const j=(i+1)%base.length;
+      if(Math.abs(base[i].x-base[j].x)>.001||Math.abs(rim[i].x-rim[j].x)>.001)continue;
+      const a=base[i].x,b=rim[i].x,y=rim[i].y,v=rim[j].y;
+      if(Math.abs(a-b)<.001||Math.abs(y-v)<.001)continue;
+      const strip=ccw([[a,y],[b,y],[b,v],[a,v]].map(([x,y])=>C.transform(z,{x,y})));
+      flat=flat.flatMap(part=>{
+       const overlap=C.intersect(part,strip);
+       if(!overlap.length||C.area(overlap)<.000001)return [part];
+       bands.push({poly:overlap,gable:true});
+       return subtract(part,strip);
+      });
+     }
+     for(const part of flat)bands.push({poly:part,gable:false});
     }else bands.push({poly,gable:false});
    }
    for(const {poly,gable} of bands){if(C.area(poly)<.001)continue;

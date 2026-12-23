@@ -8,8 +8,8 @@
   steelDoorSTL:[2,'Kapı'],opening:[2,'Doğrama'],door:[2,'Kapı'],windowSTL:[2,'Pencere'],
   rail:[3,'Korkuluk'],chassis:[3,'Ara kat karkası'],deck:[3,'Döşeme'],band:[3,'Kat bandı'],stair:[3,'Merdiven'],
   trussU:[4,'Makas üst başlığı'],omegaPurlin:[5,'Omega aşık'],cladding:[6,'Makas alnı'],gableOmega:[6,'Alın omega'],
-  roofLayer:[6,'Çatı alt katmanı'],roofLayerEdge:[6,'Katman kenarı'],trapezProfile:[6,'Trapez sac'],ceiling:[7,'Tavan'],
-  fascia:[8,'Saçak'],soffit:[8,'Saçak altı'],rainDownpipe:[8,'İniş borusu'],rainGutter:[8,'Oluk'],pipeClamp:[8,'Kelepçe'],gutterHanger:[8,'Oluk askısı']
+  shingle:[6,'Shingle'],roofLayer:[6,'Çatı alt katmanı'],roofLayerEdge:[6,'Katman kenarı'],trapezProfile:[6,'Trapez sac'],ceiling:[7,'Tavan'],
+  vergeBottom:[8,'Eğimli saçak altı'],vergeLip:[8,'Alın V'],soffitCorner:[8,'Saçak köşesi'],fascia:[8,'Saçak'],soffit:[8,'Saçak altı'],rainDownpipe:[8,'İniş borusu'],rainGutter:[8,'Oluk'],pipeClamp:[8,'Kelepçe'],gutterHanger:[8,'Oluk askısı']
  };
  function collect(items){
   const levels=G.building?BuildingStudio.current().levels:[],seen=new Map(),counter=new Map();

@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · 5.9.298 · DEV-ALIN-298 ve DEV-SHINGLE-298
+
+Ana ve bağlı çatı alınlarında eğimli dönüş düzeltildi. Maltepe örneğine alın kaplaması ve iki giriş direği eklendi. Otomatik çıkmalar shingle kaplı ve deresiz. Sekiz sınır kontrolü, önceki kayıt, yüzey toplamı, dere, metraj, ölçü ve not denetimleri geçti. Kaynaklar analizler/2026-12-23-alin-shingle-298.md dosyasında. Müşteri verileri yerel. Sırada DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT var.
+
 ## 23 Aralık 2026 · 5.9.297 · DEV-CIKMA-225 ve DEV-MONTAJ-3D
 
 VP 528 ön görünüşü ve güncel 220–230 cm isteği incelendi. Otomatik 225 cm çıkma, projeden çevrimdışı 3D montaj, ölçü, notlu HTML ve PDF eklendi. Dört yön, birden fazla çıkma, kaydetme, 120 cm ölçü, mobil ekran benzetimi ve geri bildirim dosyası kontrol edildi. Kaynaklar ve denetimler analizler/2026-12-23-cikma-montaj-297.md içinde. Çıktılar yerel. Sırada DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT var.
