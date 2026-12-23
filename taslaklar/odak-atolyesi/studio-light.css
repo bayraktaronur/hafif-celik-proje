@@ -1,0 +1,69 @@
+/* Shared finishing rules for docked editors and dialogs. Preserve Classic and all model finishes. */
+#bLayers label[hidden], #buildingDialog #bWoolSize[hidden]{display:none!important}
+#buildingDialog .outsidePanel{padding:12px;border:1px solid #8dacae66;border-radius:8px;margin:12px 0 20px}
+#buildingDialog .outsidePanel summary{cursor:pointer;font-weight:600}
+#buildingDialog #bWool{accent-color:#087059}
+body.at-light{
+ --ui-bg:#fff;--ui-line:#dbe5e9;--ui-sub:#516a7a;--ui-sheet:#f5f8f9;--ui-text:#172e3f;
+ --ui-accent:#086851;--ui-pick:#e1f3ed;
+}
+body.at-light :is(#foundationWorkspace,#roofDialog,#buildingDialog,.modal,dialog,#bLayers,.ps-tools,#buildingLaunch,.roof-task-panel,#roofProperties,.command-pop){
+ background-color:var(--ui-bg)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important;
+ scrollbar-color:#c1d1d7 transparent;accent-color:var(--ui-accent);color-scheme:light
+}
+body.at-light :is(#foundationWorkspace,#roofDialog,#buildingDialog,.modal,dialog,#buildingLaunch) :is(header,footer,section,aside,main,nav,details,summary,fieldset,h2,h3,.box,table,th,td,.roof-task-panel,.roof-legend,.roof-stats,.roof-head,.roof-body,.roof-left,.roof-center,.roof-right,.roof-left>*,.roof-right>*,.roof-right>*>div,.roof-right .ps-details div,.fd-tools,.fd-key,.fd-suggestion,.roof-task-bar,.roof-task-tabs,.ps-tools,#roofProperties,#roofForm,#roofReport,#bLayers,.roof-create-group,#roofProjectDefaults,#roofZones,.roof-form,.ps-details,.single-roof-group){
+ background:var(--ui-bg)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important;scrollbar-color:#c1d1d7 transparent
+}
+body.at-light :is(#foundationWorkspace,#roofDialog,#buildingDialog,.modal,dialog,#buildingLaunch) :is(p,label,small,legend,.sub,.hint,.meter,.ps-pair,.muted,.info,.note,.desc,summary span,.roof-legend span,output,dt,dd,.roof-task-panel>div>span,#bmsg,.fd-key span,header span,footer span){
+ color:var(--ui-sub)!important;border-color:var(--ui-line)!important
+}
+body.at-light :is(#foundationWorkspace,#roofDialog,#buildingDialog,.modal,dialog,#buildingLaunch) :is(h1,h2,h3,h4,b,strong,.value,.roof-stats b,.roof-zone small){
+ color:var(--ui-text)!important;border-color:var(--ui-line)!important
+}
+body.at-light :is(#foundationWorkspace,#roofDialog,#buildingDialog,.modal,dialog,#buildingLaunch) :is(button,select,textarea,input:not([type=range],[type=checkbox],[type=radio],[type=color]),.si,.btn,.field input:not([type=color]),kbd,option){
+ background:var(--ui-bg)!important;color:var(--ui-text)!important;border-color:#ccdce1!important;box-shadow:none!important
+}
+body.at-light :is(#foundationWorkspace,#roofDialog,#buildingDialog,.modal,dialog,#buildingLaunch) :is(button.active,button.on,button.selected,button[aria-pressed=true],button[aria-selected=true],button:hover:not(:disabled),summary:hover,.is-active,.roof-task-tabs .active,.roof-zone.active){
+ background:var(--ui-pick)!important;color:var(--ui-accent)!important;border-color:#aedacc!important
+}
+body.at-light :is(#foundationWorkspace,#buildingDialog,#roofDialog,.modal,dialog) :is(button.fd-primary,button.go,button.primary,button#roofApply,button.mok,button[data-at=advance]){
+ background:var(--ui-accent)!important;color:white!important;border-color:var(--ui-accent)!important
+}
+body.at-light :is(#foundationWorkspace,#buildingDialog,#roofDialog,.modal,dialog) :is(.call,.warn,.warning,.ps-warn,#roofNotice,.error){
+ background:#fff7e6!important;color:#834315!important;border-color:#efdeb9!important
+}
+body.at-light :is(#foundationWorkspace,#buildingDialog,#roofDialog,.modal,dialog) :is(th,thead,footer,.fd-key,.fd-canvas-wrap,.fd-suggestion,.roof-legend,.roof-center,#roofStage,.box .meter,.roof-task-panel .help,.roof-task-panel .tip,.outsidePanel,#bLayers label){
+ background:var(--ui-sheet)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important
+}
+body.at-light :is(#roofDialog,#foundationWorkspace) :is(#fdLive,#roofHint,.ps-tools,#bLayers){
+ background:#fffffff5!important;color:#345261!important;border:1px solid var(--ui-line)!important;box-shadow:0 3px 15px #18384512!important
+}
+body.at-light #roofDialog .ps-tools svg{color:inherit!important}
+body.at-light #roofDialog .roof-left{padding:10px 12px}
+body.at-light #roofDialog .roof-left :is(h3,summary){font-size:12px;line-height:1.5;padding:6px 0}
+body.at-light #roofDialog .roof-left details{border-radius:7px;padding:6px 8px}
+body.at-light #roofDialog #roofNotice{padding:5px 16px}
+body.at-light #roofDialog .roof-stats{padding:8px 16px}
+body.at-light #foundationWorkspace .fd-key .fd-wall:before{border-color:#637d8d}
+body.at-light #foundationWorkspace .fd-key .fd-door:before{border-color:#a65900}
+body.at-light #foundationWorkspace .fd-key .fd-veranda:before{border-color:#926224}
+body.at-light #foundationWorkspace .fd-key .fd-concrete:before{border-color:#006e57}
+body.at-light #buildingDialog svg{background:#f3f7f8}
+body.at-light #buildingDialog svg rect:is([fill="#1a2935"],[fill="#203b4a"],[fill="#28404f"]){fill:#e0ecf0;stroke:#86a5b4}
+body.at-light #buildingDialog svg text[fill="#deeff5"]{fill:#193e4e}
+body.at-light #buildingDialog .fields label:has(#bWool){display:flex;align-items:center;gap:7px;font-weight:600;color:var(--ui-accent)!important}
+body.at-light #buildingDialog #bWool{width:16px;height:16px;margin:0}
+body.at-light #buildingDialog .bt button{white-space:normal}
+body.at-light #buildingDialog #bWoolSize:not([hidden]){display:grid;gap:5px}
+body.at-light :is(#foundationWorkspace,#roofDialog,#buildingDialog,.modal,dialog) :focus-visible{outline:2px solid #2a9681;outline-offset:1px}
+body.at-light :is(#roofDialog,#buildingDialog,#foundationWorkspace) :is(button,select,input):disabled{opacity:.56}
+
+body.at-light :is(#costSheet .stats div,#joinerySheet .roll,#referencePanel,#referencePanel header,#referencePanel button,#referencePanel select,#referencePanel input,#referencePanel kbd,#referencePanel .ref-controls,.roof-nav-tools,.ps-nav){background:#f5f9f9!important;color:#204155!important;border-color:#d5e4e8!important}
+body.at-light :is(#referencePanel,#costSheet .stats,#joinerySheet .roll) :is(label,small,h2,b,h3,span,p,div),body.at-light .modal .sl,body.at-light #angleHint,body.at-light #fdTotals,body.at-light #buildingDialog nav span{color:#315568!important}
+body.at-light #buildingDialog svg text[fill="#c2eade"]{fill:#195749}
+body.at-light #referencePanel{box-shadow:0 8px 38px #233b4c25!important}
+body.at-light #roofDialog #modelNavigation{background:#fffffff7!important;border-color:#d7e3e6!important;box-shadow:0 3px 13px #1b354518!important}
+body.at-light #roofDialog :is(#singleRoofFeedback,#roofReference,#roofReview,#roofLevelEditor,#roofCameraMenu,#roofProjectDefaults,.roof-form-group){background:var(--ui-sheet)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important}
+body.at-light #buildingDialog .meter,body.at-light #buildingDialog .box .meter{color:#0a5f52!important}
+body.at-light #fdLive:empty{display:none}
+body.at-light #roofDialog :is(.roof-left,.roof-right,.ps-info) .ps-pair{color:#314e60}

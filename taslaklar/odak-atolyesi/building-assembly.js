@@ -55,7 +55,7 @@ window.BuildingAssembly=(()=>{
  function assembly(a,m,plan,base,i,view,v=state){
   const items=[],mode=view.mode,only=mode==='frames'||mode==='seated',gap=mode==='layers'?v.gap:0;
   const lower={nodes:plan.n,segs:plan.s},ref=FRAME_REFERENCE.members;
-  const fallback=[],infill=a.insulation||Math.min(19,a.height);
+  const fallback=[],infill=a.insulation;
   for(const s of m.parts){
    const key=i+'-'+s.id,selected=key===view.selected,fs=strips(a,s);
    const width=s.shopWidthMm??s.stock;
@@ -99,9 +99,13 @@ window.BuildingAssembly=(()=>{
      }
     }
     if(only)continue;
-    if(v.deck&&a.deck>0)solid({x0:0,x1:f.width,y0:0,y1:f.length},base+a.height+gap*2.35,a.deck,'#c7b99d','deck');
-    if(v.insulation&&exact)for(const r of DraftFloorLayers.cavities(member))
-     solid({...r,x0:r.x0+member.x-f.x,x1:r.x1+member.x-f.x,y0:r.y0+member.y-f.y,y1:r.y1+member.y-f.y},base+(a.height-infill)/2+gap*1.7,infill,'#c2c983','insulation');
+    if(v.deck&&a.deck>0)solid({x0:0,x1:f.width,y0:0,y1:f.length},base+a.height+gap*2.35,a.deck,a.deckMaterial==='fibercement'?'#c8cecf':'#d9d2c0','deck');
+    if(v.insulation&&infill>0&&!s.invalid)for(const r of DraftFloorLayers.cavities(member)){
+     const limits=f.direction==='y'?{u:m.box.x,w:m.box.w,v:m.box.y,h:m.box.h}:{u:m.box.y,w:m.box.h,v:m.box.x,h:m.box.w};
+     solid({x0:Math.max(r.x0+member.x,limits.u)-f.x,x1:Math.min(r.x1+member.x,limits.u+limits.w)-f.x,
+      y0:Math.max(r.y0+member.y,limits.v)-f.y,y1:Math.min(r.y1+member.y,limits.v+limits.h)-f.y},
+      base+(a.height-infill)/2+gap*1.7,infill,'#c2c983','insulation');
+    }
     if(v.ceiling)for(const r of DraftFloorLayers.ceilingRects(f,lower)){
      for(let x=r.x0;x<r.x1;x+=60)for(let y=r.y0;y<r.y1;y+=120)
       solid({x0:x,x1:Math.min(x+59.75,r.x1),y0:y,y1:Math.min(y+119.75,r.y1)},base+gap*.4-1.25,1.25,'#e6e7df','ceiling');
@@ -116,6 +120,14 @@ window.BuildingAssembly=(()=>{
   const items=[],walls=new Set(['wallPanel','wallJoint','opening','steelDoorSTL','post','rail']),fallback=[];
   for(const s of source.items){
    if(steel)break;
+   if(s.kind?.startsWith('outside')){
+    const i=b.levels.findIndex(l=>l.id===s.storey)-1;
+    if(mode==='stack'||mode==='layers'){
+     const platform=['outsideGuard','outsideLanding'].includes(s.kind);
+     items.push(lift(s,(i*3+(platform?2.35:0))*gap));
+    }
+    continue;
+   }
    if(s.kind==='stair'&&mode==='stack'){items.push(s);continue}
    if(!walls.has(s.kind)&&!s.kind?.startsWith('foundation'))continue;
    const i=b.levels.findIndex(l=>l.id===s.storey||s.partId?.startsWith(l.id+'/'));
@@ -131,14 +143,14 @@ window.BuildingAssembly=(()=>{
    if((steel||mode==='seated'||state.chassis)&&result.fallback.length)for(const t of source.items)
     if(t.kind==='chassis'&&result.fallback.includes(t.partId))items.push(lift(t,(3*i+1.05)*gap));
   });
-  const missing=b.spans.some(a=>!a.insulation);
-  const note=mode==='layers'||mode==='stack'?' · Alt tavan temsili'+(missing&&state.insulation?' · Yalıtım örnek dolgu, metraja eklenmedi':''):'';
+  const included=b.spans.some(a=>a.insulation>0);
+  const note=mode==='layers'||mode==='stack'?' · Alt tavan temsili'+(included?'':' · Ara kat taş yünü seçilmedi'):'';
   return {items,edges:[],building:{...source.building,mode},caption:labels[mode]+' · '+source.building.frames.slice(0,mode==='seated'?1:undefined).join(' + ')+' şase · Travers dağılımı ve birleşimler temsili'+note+(fallback.length?' · '+fallback.length+' özel kesit yalnız sınırla gösterildi.':'')};
  }
  function mount(){
   const el=document.createElement('div');
   el.id='bLayers';el.hidden=true;
-  el.innerHTML=DraftFloorLayers.definitions.map(d=>'<label><input type="checkbox" checked data-layer="'+d.id+'"><i style="background:'+d.color+'"></i>'+d.name+'</label>').join('')+'<label>Aralık <input type="range" min="0" max="180" step="5" value="100" aria-label="Görsel katman aralığı"></label>';
+  el.innerHTML=DraftFloorLayers.definitions.map(d=>'<label><input type="checkbox" checked data-layer="'+d.id+'"><i style="background:'+d.color+'"></i>'+(d.id==='insulation'?'Taş yünü':d.name)+'</label>').join('')+'<label>Aralık <input type="range" min="0" max="180" step="5" value="100" aria-label="Görsel katman aralığı"></label>';
   document.getElementById('roofStage').append(el);
   el.addEventListener('change',e=>{
    const id=e.target.dataset.layer;
@@ -151,10 +163,13 @@ window.BuildingAssembly=(()=>{
   const el=document.getElementById('bLayers')||mount();
   el.hidden=mode!=='layers'&&mode!=='stack';
   el.lastElementChild.hidden=mode!=='layers';
+  const wool=el.querySelector('[data-layer="insulation"]');
+  wool.closest('label').hidden=!G.building?.spans?.some(a=>a.insulation>0);
+  wool.title='Seçili taş yününü göster veya gizle. Proje seçimi için Katlar → Ara kat şasesi.';
  }
  function camera(mode){
   show(mode);
-  if(accepts(mode))RoofStudio.setCamera({yaw:33,pitch:mode==='frames'?52:mode==='seated'?39:29,zoom:1,panX:0,panY:0,projection:'parallel'});
+  if(accepts(mode))RoofStudio.setCamera({yaw:G.building?.spans.some(a=>a.exteriorStair)?-32:33,pitch:mode==='frames'?52:mode==='seated'?39:26,zoom:1,panX:0,panY:0,projection:'parallel'});
   else if(mode==='all'&&G.building?.exterior)document.getElementById('bFacade').click();
   else RoofStudio.repaint();
  }
@@ -196,8 +211,8 @@ window.BuildingAssembly=(()=>{
   const replace=new Set(),added=[];
   b.spans.forEach((a,i)=>{
    const m=BuildingCore.layout(a,b.levels[i+1].plan);
-   const out=assembly(a,m,b.levels[i].plan,base+z[i].top+(mode==='split'?(2*i+1)*180:0),i,{mode:'frames'});
-   for(const t of out.items){added.push(t);replace.add(t.partId)}
+   const out=assembly(a,m,b.levels[i].plan,base+z[i].top+(mode==='split'?(2*i+1)*180:0),i,{mode:'stack'},{chassis:true,insulation:true,ceiling:false,deck:false});
+   for(const t of out.items){added.push(t);if(t.kind==='chassis')replace.add(t.partId)}
   });
   source.items=source.items.filter(s=>s.kind!=='chassis'||!replace.has(s.partId)).concat(added);
   return source;

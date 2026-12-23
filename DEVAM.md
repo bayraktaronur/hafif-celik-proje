@@ -1,3 +1,16 @@
+## 23 Aralık 2026 · 5.9.303 · Ara kat ve dış merdiven
+
+[Plan Studio 303](taslaklar/odak-atolyesi/prefabrik-303.html) · [Yerleşim, montaj, kaynaklar ve testler](analizler/2026-12-23-ara-kat-303.md)
+
+| İş | Durum | Sonuç ve sıradaki adım |
+| --- | --- | --- |
+| DEV-ARA-KAT-303 | Tamamlandı | Boyuna şase balkon sonuna kadar uzuyor. 16 mm Betopan veya Fibercement, isteğe bağlı taş yünü, son aşamada çevre Betopanı, iki katta ve modelde dış merdiven ve açık tema tamamlandı. [Test](tests/building-303.cjs) |
+| DEV-SASE-TEYIT-303 | Açık | 5 cm yerleşim farkı, net şase boyları, merdiven alt ve üst kotları ile ankrajları imalattan önce doğrula. |
+| DEV-CUMBA-MAKAS | Açık | İkinci cumba orta makasının yerleşimde görünmemesi incelenecek. |
+| DEV-IMALAT-TEYIT | Açık | Bölünmüş pano, sipariş kapsamı ve giriş direklerindeki stok boyu ile oturma kotu farkı kontrol edilecek. |
+
+Kaynak, rapor ve testler ortak çalışma kapsamındadır. Yerel müşteri paketi ve fiyat dosyaları aktarılmadı. Diğer bilgisayardaki çizim durumu doğrulanmadı.
+
 ## 23 Aralık 2026 · 5.9.302 · Alın V, dere ucu ve saçak sacı
 
 [Plan Studio 302](taslaklar/odak-atolyesi/prefabrik-302.html) · [Montaj detayı, kaynaklar ve kontrol sonuçları](analizler/2026-12-23-alin-v-sacak-302.md)

@@ -16,7 +16,7 @@
   return [b.levels.slice(from,to+1).map(({id,plan:p})=>[id,p.opt.h,
    p.n.map(n=>[n.id,n.x,n.y]),p.s.map(s=>[s.id,s.n1,s.n2,s.k,s.tip||'']),
    p.e.map(e=>[e.segId,e.t,e.en,e.yuk])]),
-   b.spans.slice(from,to).map(a=>[a.height,a.deck,a.dir,a.box,a.widths,a.holes,a.pitch,a.stock])];
+   b.spans.slice(from,to).map(a=>[a.height,a.deck,a.dir,a.box,a.widths,a.holes,a.pitch,a.stock,...(a.exteriorStair?[a.exteriorStair]:[])])];
  }
  function unpack(d){
   const b=d.building?copy(d.building):{schema:1,active:0,levels:[level(0,null)],spans:[],posts:[]};
@@ -66,6 +66,9 @@
   for(const [i,a] of b.spans.entries()){
    ensure(a.from===b.levels[i].id&&a.to===b.levels[i+1].id&&['x','y'].includes(a.dir),'Ara kat bağlantısı hatalı.');
    ensure(range(a.height,1,150)&&range(a.deck,0,60)&&range(a.pitch,30,400)&&range(a.stock,1,a.pitch)&&range(a.insulation,0,a.height)&&typeof a.confirmed==='boolean','Şase, modül, yalıtım veya kaplama ölçüsü geçersiz.');
+   ensure(a.deckMaterial==null||['betopan','fibercement'].includes(a.deckMaterial),'Ara kat kaplama türü geçersiz.');
+   ensure(a.woolRate==null||range(a.woolRate,0,1e9),'Taş yünü birim fiyatını kontrol edin.');
+   ensure(a.exteriorStair==null||root.OutsideStair?.valid(a.exteriorStair),'Dış merdiven ölçüleri geçersiz.');
    ensure((a.box==null||box(a.box))&&Array.isArray(a.holes)&&a.holes.length<=24&&a.holes.every(h=>box(h)&&fits(h.name,48)&&(h.stair==null||typeof h.stair==='boolean')&&(h.kit===undefined||(!h.stair&&root.BuildingStairs?.valid(h.kit)))),'Döşeme sınırı veya boşluğu hatalı.');
    ensure(Array.isArray(a.widths)&&a.widths.length<=500&&a.widths.every(w=>range(w,1,1000)),'Modül dizilimi geçersiz.');
    ensure(Array.isArray(a.cuts)&&a.cuts.length<=500&&a.cuts.every(c=>fits(c.key,2048)&&range(c.w,1,400000)&&range(c.h,1,400000)&&fits(c.note,150))&&new Set(a.cuts.map(c=>c.key)).size===a.cuts.length,'Şase kesim kaydı geçersiz.');
@@ -93,7 +96,7 @@
   }
   const next=level(i,d);next.panel=panel;
   b.levels.push(next);b.active=i;
-  b.spans.push({from:prev.id,to:next.id,dir:'y',height:20,deck:2,insulation:0,pitch:125.5,stock:125,box:null,confirmed:false,widths:[],holes:[],cuts:[]});
+  b.spans.push({from:prev.id,to:next.id,dir:'y',height:20,deck:1.6,deckMaterial:'betopan',insulation:0,pitch:125.5,stock:125,box:null,confirmed:false,widths:[],holes:[],cuts:[]});
  }
  function removeTop(b){
   ensure(b.levels.length>1,'Zemin katı silemezsiniz.');
@@ -169,12 +172,47 @@
   if(width===62.75||width===62.5)return 625;
   return null;
  }
+ // Perimeter segments follow the exposed edges generated for the band.
+ function perimeter(cells,voids){
+  if(!cells.length)return 0;
+
+  let length=0;
+  const adjacent=cells.concat(voids);
+  for(const c of cells)for(const swap of [false,true]){
+   const r=swap?rotate(c):c;
+   for(const side of [-1,1]){
+    const u=side>0?bottom(r):r.y;
+    let intervals=[[r.x,end(r)]];
+    for(const other of adjacent){
+     if(other===c)continue;
+     const t=swap?rotate(other):other;
+     if((side>0?t.y:bottom(t))!==u)continue;
+     intervals=intervals.flatMap(([a,b])=>[[a,Math.min(b,t.x)],[Math.max(a,end(t)),b]]).filter(([a,b])=>b-a>.001);
+     if(!intervals.length)break;
+    }
+    for(const [a,b] of intervals)length+=b-a;
+   }
+  }
+  return round(length);
+ }
+ const deckName=a=>a.deckMaterial==='fibercement'?'Fibercement':'Betopan';
  function layout(a,upper){
   const box=a.box||bounds(upper),issues=[],parts=[];
   const out={box,issues,parts,area:0,holes:[],missing:0};
   if(!box){issues.push('Üst kat sınırı tanımlı değil.');return out}
   const swap=r=>a.dir==='x'?rotate(r):r,frame=swap(box);
   const holes=a.holes.map(swap);
+  out.internalArea=0;
+  const s=a.exteriorStair;
+  let extension,run;
+  if(s?.balcony>0){
+   const {x,y,balcony:w,landing:h,angle}=s;
+   const r=[{x,y,w,h},{x:x-h,y,w:h,h:w},{x:x-w,y:y-h,w,h},{x,y:y-w,w:h,h:w}][angle/90];
+   const q=swap({x:round(r.x-box.x),y:round(r.y-box.y),w:r.w,h:r.h});
+   if((angle%180?'x':'y')!==a.dir||q.x<0||end(q)>frame.w||!(bottom(q)===0||q.y===frame.h)){
+    issues.push('Balkon için şase yönünü ve cephenin dış yüzündeki sahanlık konumunu kontrol edin.');
+   }else{extension=r;run=q;out.balcony=r}
+  }
   if(holes.some(h=>h.x<0||h.y<0||end(h)>frame.w||bottom(h)>frame.h)){issues.push('Boşluk döşeme sınırını aşıyor.');return out}
   const world=r=>{const q=swap(r);return {...q,x:round(box.x+q.x),y:round(box.y+q.y)}};
   out.holes=a.holes.map(h=>({...h,x:round(box.x+h.x),y:round(box.y+h.y)}));
@@ -184,6 +222,21 @@
   let x=0;
   for(const w of widths){
    for(const cells of subtract({x,y:0,w,h:frame.h},holes)){
+    out.internalArea+=cells.reduce((n,c)=>n+area(c),0)/10000;
+    let balcony=false;
+    if(run){
+     const expanded=[];
+     for(const cell of cells){
+      const from=Math.max(run.x,cell.x),to=Math.min(end(run),end(cell));
+      const fullEnd=run.y<0?cell.y===0:bottom(cell)===frame.h;
+      if(from>=to||!fullEnd){expanded.push(cell);continue}
+      balcony=true;
+      if(from>cell.x)expanded.push({...cell,w:round(from-cell.x)});
+      expanded.push({x:from,y:run.y<0?run.y:cell.y,w:round(to-from),h:round(cell.h+run.h)});
+      if(to<end(cell))expanded.push({...cell,x:to,w:round(end(cell)-to)});
+     }
+     cells.splice(0,cells.length,...expanded);
+    }
     const x0=cells[0].x,y0=Math.min(...cells.map(c=>c.y)),W=round(Math.max(...cells.map(end))-x0),H=round(Math.max(...cells.map(bottom))-y0);
     const invalid=W<=12||H<=12||cells.some(c=>c.h<=12);
     const step=cells.length>1,half=Math.abs(W-a.pitch/2)<.001,full=Math.abs(W-a.pitch)<.001;
@@ -201,11 +254,17 @@
     // One approved overall length, not a general rounding or end deduction rule.
     const shopLengthMm=invalid?null:(cut?.h??(H===700.25?7000:null));
     if(!shopWidthMm||!shopLengthMm)out.missing++;
-    parts.push({id,key,name,invalid,step,profile,w:W,h:H,cut,stock:candidate,shopWidthMm,shopLengthMm,net,cells:cells.map(world)});
+    parts.push({id,key,name:name+(balcony?" · balkon":""),balcony,invalid,step,profile,w:W,h:H,cut,stock:candidate,shopWidthMm,shopLengthMm,net,cells:cells.map(world)});
    }
    x=round(x+w);
   }
   if(!parts.length)issues.push('Döşemeyi tamamen kesen boşluk.');
+  if(extension&&Math.abs(out.area-out.internalArea-area(extension)/10000)>.0001)issues.push('Balkon altında döşeme boşluğu var. Şase yerleşimini kontrol edin.');
+  out.extent=extension?{x:Math.min(extension.x,box.x),y:Math.min(extension.y,box.y),w:Math.max(end(extension),end(box))-Math.min(extension.x,box.x),h:Math.max(bottom(extension),bottom(box))-Math.min(extension.y,box.y)}:box;
+  out.internalArea=round(out.internalArea);
+  // A closed opening has its own rim. Exclude it from the facade strip.
+  out.innerVoids=out.holes.filter(h=>h.x>box.x&&h.y>box.y&&end(h)<end(box)&&bottom(h)<bottom(box));
+  out.bandLength=perimeter(parts.flatMap(p=>p.cells),out.innerVoids);
   if(a.cuts.some(c=>!parts.some(p=>p.key===c.key)))issues.push('Geometri değişti. Eşleşmeyen eski ölçüler devre dışı.');
   if(!a.confirmed)issues.push('Sınır, kesit, mesnet ve boşluklar teyit bekliyor.');
   const lengths=parts.filter(p=>!p.shopLengthMm),widthsPending=parts.filter(p=>!p.shopWidthMm);
@@ -242,6 +301,6 @@
   }
   return warnings;
  }
- const api={signature,unpack,pack,add,removeTop,validate,heights,layout,bounds,supports,round,copy};
+ const api={deckName,signature,unpack,pack,add,removeTop,validate,heights,layout,bounds,supports,round,copy};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BuildingCore=api;
 })(globalThis);

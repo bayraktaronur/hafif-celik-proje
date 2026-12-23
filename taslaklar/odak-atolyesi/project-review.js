@@ -7,6 +7,7 @@
   wallPanel:[1,'Duvar panosu'],wallJoint:[1,'Birleşim'],hCover:[1,'H kapak'],post:[1,'Dikme'],beam:[1,'Kiriş'],wall:[1,'Duvar'],
   steelDoorSTL:[2,'Kapı'],opening:[2,'Doğrama'],door:[2,'Kapı'],windowSTL:[2,'Pencere'],
   rail:[3,'Korkuluk'],chassis:[3,'Ara kat karkası'],deck:[3,'Döşeme'],band:[3,'Kat bandı'],stair:[3,'Merdiven'],
+  insulation:[3,'Ara kat taş yünü'],outsidePost:[3,'Sahanlık ayakları'],outsideLanding:[3,'Dış sahanlık'],outsideFlight:[3,'Dış merdiven taşıyıcısı'],outsideTreads:[3,'Dış merdiven basamakları'],outsideHand:[3,'Merdiven korkuluğu'],outsideGuard:[3,'Balkon korkuluğu'],
   trussU:[4,'Makas üst başlığı'],omegaPurlin:[5,'Omega aşık'],cladding:[6,'Makas alnı'],gableOmega:[6,'Alın omega'],
   shingle:[6,'Shingle'],roofLayer:[6,'Çatı alt katmanı'],roofLayerEdge:[6,'Katman kenarı'],trapezProfile:[6,'Trapez sac'],ceiling:[7,'Tavan'],
   vergeBottom:[8,'Eğimli saçak altı'],vergeLip:[8,'Alın V'],vergeTrim:[8,'Alın V üst kanadı'],vergeFold:[8,'Alın V dönüşü'],vergeEnd:[8,'Alın V dere ucu'],soffitCorner:[8,'Saçak köşesi'],fascia:[8,'Saçak sacı'],soffit:[8,'Saçak altı'],rainDownpipe:[8,'İniş borusu'],rainGutter:[8,'Oluk'],pipeClamp:[8,'Kelepçe'],gutterHanger:[8,'Oluk askısı']
@@ -15,21 +16,34 @@
   const levels=G.building?BuildingStudio.current().levels:[],seen=new Map(),counter=new Map();
   const openings=new Map(G.elemanlar.map(e=>[e.id,e]));
   for(const f of items){
-   const floor=Math.max(0,levels.findIndex(l=>l.id===f.storey)),level=levels[floor];
+   const spanIndex=Number(String(f.partId).split('-')[0]);
+   const floor=Number.isInteger(spanIndex)&&['deck','band','chassis','insulation'].includes(f.kind)?spanIndex:Math.max(0,levels.findIndex(l=>l.id===f.storey)),level=levels[floor];
    const opening=f.openingId&&(level?level.plan?.e?.find(e=>e.id===f.openingId):openings.get(f.openingId));
    const [phase,label]=opening?[2,opening.tip_==='kapi'?'Kapı':'Pencere']:groups[f.kind]||(f.roof?[6,'Çatı örtüsü']:[8,'Bitiş profili']);
-   const step=phase<=3?floor*4+phase:4*Math.max(levels.length,1)+phase-4;
-   const category=(level&&phase<=3?level.name+' · ':'')+phases[phase];
+   let step=phase<=3?floor*4+phase:4*Math.max(levels.length,1)+phase-4;
+   let category=(level&&phase<=3?level.name+' · ':'')+phases[phase];
+   const joint=spanIndex;
+   if(['chassis','insulation','deck','band'].includes(f.kind)&&Number.isInteger(joint)){
+    // Install each floor before the storey it carries. Close exposed edges last.
+    const i=joint+1;
+    if(f.kind==='band'){step=4*levels.length+10+joint;category='Cephe · Ara kat '+i+' çevre Betopanı'}
+    else{
+     step=joint*4+3+({chassis:0,insulation:.1,deck:.2})[f.kind];
+     category='Ara kat '+i+' · '+(f.kind==='deck'?(f.board||'Zemin levhası'):f.kind==='insulation'?'Taş yünü':'Şaseler');
+    }
+   }
+   if(f.kind?.startsWith('outside')){step=floor*4+3.4;category='Dış merdiven ve balkon · '+level.name}
    const key=[step,floor,opening?'opening':f.kind||label,f.asikId||f.partId||f.zone||f.zoneId||f.segmentId||''].join('/');
    if(!seen.has(key)){
     const n=(counter.get(label)||0)+1;counter.set(label,n);
     const detail=opening?opening.en+' × '+opening.yuk+' cm':f.panelLabel||f.jointType||'';
-    const title=String(f.partId||'').includes('bayHeader:')?'Çıkma üstü cephe':label+' '+n+(detail?' · '+detail:'');
+    const title=f.kind==='chassis'&&f.partId?.includes('-Ş')?'Ara kat şasesi '+f.partId.split('-').at(-1):f.kind==='band'?'Cephe Betopanı '+n:f.kind==='deck'&&f.board?f.board+' · '+n:String(f.partId||'').includes('bayHeader:')?'Çıkma üstü cephe':label+' '+n+(detail?' · '+detail:'');
     seen.set(key,{title,category,step,phase,faces:[],level:level?.name||''});
    }
    seen.get(key).faces.push(f);
   }
-  return [...seen.values()].sort((a,b)=>a.step-b.step);
+  const order=t=>t.startsWith('Ara kat karkası')||t.startsWith('Balkon şasesi')?0:t.startsWith('Ara kat taş yünü')?1:t.startsWith('Sahanlık ayakları')?2:t.startsWith('Dış sahanlık')?3:4;
+  return [...seen.values()].sort((a,b)=>a.step-b.step||order(a.title)-order(b.title));
  }
  // Indexed positions in hundredths of a centimetre. Do not include raw project data or material prices.
  function pack(name,parts,info){
@@ -180,7 +194,8 @@ dialog{max-width:min(92vw,435px);width:100%;border:0;border-radius:16px;padding:
   });
   for(let i=0;i<N;i++)extend(all,i);
   let step=last,playing=false,selected=-1,alone=-1,hide=false,level='',tab='stages',mode='orbit',first=null;
-  let cam={yaw:23,pitch:23,zoom:1,x:0,y:0},w=0,h=0,ratio=1,scale=1,project,need=0,timer=0,until=0,duration=0,dirty=false;
+  const iso=list.some(q=>q.name.startsWith('Dış merdiven'))?[-31,16]:[23,23];
+  let cam={yaw:iso[0],pitch:iso[1],zoom:1,x:0,y:0},w=0,h=0,ratio=1,scale=1,project,need=0,timer=0,until=0,duration=0,dirty=false;
   let pixels,img,depth,hit,active=-1,focus=-1,waiting=null;
   const embedded=window.self!==window.top;
   $('exit').hidden=!embedded;
@@ -427,7 +442,7 @@ dialog{max-width:min(92vw,435px);width:100%;border:0;border-radius:16px;padding:
   $('roof').hidden=!list.some(p=>p.phase>=4)||!list.some(p=>p.phase<4);
   function resetFit(){cam.zoom=1;cam.x=cam.y=0;}
   $('fit').onclick=()=>{resetFit();redraw();};
-  $('view').onchange=()=>{const a={iso:[23,23],front:[0,0],right:[90,0],left:[270,0],back:[180,0],top:[0,90]}[$('view').value];if(a){[cam.yaw,cam.pitch]=a;resetFit();redraw();}};
+  $('view').onchange=()=>{const a={iso,front:[0,0],right:[90,0],left:[270,0],back:[180,0],top:[0,90]}[$('view').value];if(a){[cam.yaw,cam.pitch]=a;resetFit();redraw();}};
   $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{hint('Tam ekran için tarayıcı menüsünü kullanın.');}};
   if(!document.fullscreenEnabled)$('full').hidden=true;
   function go(i){
@@ -496,7 +511,7 @@ dialog{max-width:min(92vw,435px);width:100%;border:0;border-radius:16px;padding:
     if(series){
      sequence=true;selected=alone=-1;level='';hide=false;
      records.forEach(({name,start,count},i)=>{
-      step=start+count-1;cam={yaw:23,pitch:list[step].phase<=3?38:23,zoom:1,x:0,y:0};
+      step=start+count-1;cam={yaw:iso[0],pitch:list[step].phase<=3?38:23,zoom:1,x:0,y:0};
       sheet(String(i+1).padStart(2,'0')+' / '+records.length,name,'Montaj adımları '+(start+1)+' – '+(step+1)+'   ·   '+list.length+' adım').append(el('p',D.info,'foot'));
      });
     }else{

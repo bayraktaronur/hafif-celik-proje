@@ -39,7 +39,9 @@
   const rows=[];
   for(const r of catalog){
    const refs=buildingRows?(r.ids||[]).map(k=>lookup.get(k)).filter(Boolean):r.sources||[];
-   if(buildingRows&&!refs.length&&r.where!==level.name)continue;
+   const spanRow=buildingRows&&Number.isInteger(r.span)&&[r.span,r.span+1].includes(g.building?.active);
+   if(buildingRows&&!refs.length&&r.where!==level.name&&!spanRow)continue;
+   if(spanRow&&r.position)refs.push({id:'span/'+r.span+'/'+(r.ids?.[0]||r.name),point:r.position});
    const marks=refs.map(geo.position).filter(Boolean);
    const key=JSON.stringify([level?.id,r.where,r.group,r.name,r.size,r.key]);
    const group=marks.some(m=>m.kind==='joint')?'Birleşim':r.group;

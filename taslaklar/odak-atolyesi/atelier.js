@@ -279,6 +279,11 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
    if(['foundation','roof','ceiling','model','outputs','bill','reference'].includes(cmd)){setMode('');window.AtelierTour?.stop();}
    if(['search','levels'].includes(cmd))plan();
    if(cmd==='reference'&&!body.classList.contains('at-tools')){body.classList.add('at-tools');resizeUI();}
+   if(cmd==='foundation'&&G.building?.active)BuildingStudio.activate(0);
+   if(cmd==='roof'&&G.building&&!G.roofs.length){
+    const j=G.building.levels.findLastIndex(l=>l.plan?.roofs?.length);
+    if(j>=0)BuildingStudio.activate(j);
+   }
    tap(forward[cmd]);
   }else switch(cmd){
    case 'files':showMenu(button('new','Yeni proje','plus')+button('open','Dosya aç','plan')+button('docs',$('psDocs').textContent,'layers')+button('backup','Yedekler','save')+button('example','Örnek plan','room')+'<hr>'+button('levels','Katları yönet','layers')+button('bill','Ayrıntılı metraj','prod')+button('loading','Yükleme listesi','build')+button('control','İmalat kontrolü','check')+'<hr>'+button('left','Sol panel','plan')+button('right','Sağ panel','gear')+button('classic','Klasik görünüm','grid')+'<small>Plan Studio · '+(window.PanelProduction?'5.9.296':'5.9.295')+'</small>',anchor);break;

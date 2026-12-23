@@ -21,7 +21,7 @@ assert.equal(b.levels[1].plan.loading.manual.length,0);
 a.confirmed=true;
 const approved=C.pack(b);assert(C.unpack(approved).spans[0].confirmed);
 approved.opt.h=300;assert(!C.unpack(approved).spans[0].confirmed);
-C.add(b,{kind:'shell'});assert.deepEqual(C.heights(b).map(h=>h.base),[0,282,564]);
+C.add(b,{kind:'shell'});assert.deepEqual(C.heights(b).map(h=>h.base),[0,281.6,563.2]);
 assert.throws(()=>C.add(b));const saved=C.pack(b);C.validate(saved,d=>d);
 assert.throws(()=>C.validate({...saved,building:{...saved.building,active:9}},d=>d));
 C.removeTop(b);C.removeTop(b);assert.equal(C.pack(b).v,'5');assert.throws(()=>C.removeTop(b));

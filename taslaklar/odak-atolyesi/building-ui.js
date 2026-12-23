@@ -85,13 +85,29 @@
  }
  const rectFields=(p,r)=>field(p+'x','X · cm',r.x)+field(p+'y','Y · cm',r.y)+field(p+'w','En · cm',r.w)+field(p+'h','Derinlik · cm',r.h);
  const readRect=p=>Object.fromEntries(['x','y','w','h'].map(k=>[k,num(p+k)]));
+ const outsideFields={x:'Cephe X',y:'Cephe Y',width:'Kol eni',landing:'Sahanlık derinliği',balcony:'Balkon boyu',count:'Basamak adedi',tread:'Basamak gidişi',guard:'Korkuluk boyu',start:'İlk kot',apron:'Başlangıç payı'};
+ function outsidePanel(a,box,rise){
+  const s=a.exteriorStair||{x:box?.x||0,y:(box?.y||0)+(box?.h||0),angle:0,width:120,landing:125.5,balcony:0,count:16,tread:25,guard:110,start:0,apron:0};
+  return '<details class="outsidePanel" '+(a.exteriorStair?'open':'')+'><summary>Düz dış merdiven ve sahanlık</summary>'+
+   '<p>Ölçüler cm. Başlangıç noktası sahanlığın cephe ve balkonla birleştiği köşedir. Balkon boyu sıfırsa ek şase oluşmaz.</p><div class="fields">'+
+   select('out-angle','Balkon yönü',[[0,'Sağa'],[90,'Aşağı'],[180,'Sola'],[270,'Yukarı']],s.angle)+
+   Object.entries(outsideFields).map(([k,t])=>field('out-'+k,t,s[k])).join('')+'</div><div class="bt">'+button('saveOutside','Dış merdiveni uygula','go')+
+   (a.exteriorStair?button('removeOutside','Kaldır'):'')+'</div><p>Kat farkı '+f(rise)+' cm · Ön yerleşim. Ölçüleri imalattan önce doğrulayın.</p></details>';
+ }
  function stairTab(b){
   const a=b.spans[span],z=C.heights(b),rise=z[span].next-z[span].base;
   const m=C.layout(a,b.levels[span+1].plan),r=m.box;
   const cols=['#ff9953','#61bfff','#f6d06e'];
   const outline=(q,color)=>'<rect x="'+q.x+'" y="'+q.y+'" width="'+q.w+'" height="'+q.h+'" fill="'+color+'" stroke="#587887" stroke-width="1.8"/>';
-  const map=r?'<svg style="max-height:410px" viewBox="'+[r.x-10,r.y-10,r.w+20,r.h+45].join(' ')+'">'+
+  const pts=a.exteriorStair?OutsideStair.corners({active:0,spans:[a]}):[];
+  const ext={...(m.extent||r)};
+  for(const p of pts){
+   const x=Math.min(ext.x,p.x),y=Math.min(ext.y,p.y);
+   Object.assign(ext,{x,y,w:Math.max(ext.x+ext.w,p.x)-x,h:Math.max(ext.y+ext.h,p.y)-y});
+  }
+  const map=r?'<svg style="max-height:410px" viewBox="'+[ext.x-10,ext.y-10,ext.w+20,ext.h+45].join(' ')+'">'+
    m.parts.flatMap(p=>p.cells.map(c=>outline(c,'#203b4a'))).join('')+
+   (a.exteriorStair?OutsideStair.diagram(a.exteriorStair):'')+
    m.holes.map((h,j)=>{
     const base=outline(h,'#101f28');
     if(!h.kit||BuildingStairs.fit(h,rise))return base;
@@ -100,16 +116,18 @@
      '<polygon points="'+t.p.join(' ')+'" fill="'+(t.t?'#789499':t.n<5?cols[0]:cols[1])+'" stroke="#192d39" stroke-width="2"/>'
     ).join('')+'<circle cx="91.125" cy="103.25" r="9" fill="'+cols[2]+'"/></g></g>';
    }).join('')+'</svg>':'';
-  main.innerHTML='<div class="grid"><div class="box"><h3>Çelik merdiven · 4 + 8 + 3</h3>'+
+  main.innerHTML='<div class="grid"><div class="box"><h3>Merdivenler</h3>'+
    select('bSpan','Kat çifti',b.spans.map((p,i)=>[i,b.levels[i].name+' → '+b.levels[i+1].name]),span)+
+   outsidePanel(a,r,rise)+'<h3>İç merdiven · 4 + 8 + 3</h3>'+
    '<p>Kat farkı '+f(rise)+' cm · 15 basamak · 16 rıht. Döşeme çıkışı alttaki sınırda. İlk basamak 25 cm taşar.</p>'+
    (a.holes.map((h,j)=>{
     const issue=BuildingStairs.fit(h,rise);
     return '<h3 style="margin:16px 0 6px">'+esc(h.name)+' · '+f(h.w)+' × '+f(h.h)+' cm</h3>'+
      (issue?'<p>'+esc(issue)+'</p>':'<p>'+(h.kit?'Alt kol '+(h.kit.s?'sağda':'solda')+' · '+BuildingStairs.system(h.kit).saveKit().lines.filter(q=>q.enabled).length+' etkin hat':'Ölçü sığıyor. Duvar yüzlerini ve baş yüksekliğini kontrol edin.')+'</p>'+button('rail'+j,h.kit?'Korkuluğu düzenle':'Merdiven yerleştir','go'))+
      (h.kit?' '+button('unlink'+j,'Yalnız merdiveni kaldır'):'')+'<div style="height:9px;border-bottom:1px solid #334e59"></div>';
-   }).join('')||'<p>Önce ara kat şasesinde bir merdiven boşluğu açın.</p>')+
+   }).join('')||'<p>İç merdiven için döşeme boşluğu gereklidir. Dış merdiven boşluk açmaz.</p>')+
    button('tab1','Şase ve boşluklar')+'</div><div class="box"><h3>Şase üzerinde konum</h3>'+map+
+   (a.exteriorStair?'<p>Dış merdiven · '+a.exteriorStair.count+' basamak · '+f(a.exteriorStair.width)+' cm en · '+f(a.exteriorStair.tread*a.exteriorStair.count)+' cm gidiş</p>':'')+
    '<p><b style="color:#ff9953">Alt kol</b> · Sekiz dönüş basamağı · <b style="color:#61bfff">Üst kol</b> · <b style="color:#f6d06e">Ortak dikme</b></p>'+
    '<p>Bu örnek tip yalnız 302 cm kat farkı içindir. Sol başlangıç sağ duvar yüzüne, sağ başlangıç sol duvar yüzüne hizalanır. Büyük boşlukların kalan kenarları ayrıca çözülmelidir.</p>'+
    '<p>İmalat taslağı. Üst boşluk, baş yüksekliği, rıhtlar, profiller ve ankrajlar teyit edilmeden sevke girmez.</p>'+button('tab3','Malzeme ve imalat')+'</div></div>';
@@ -147,9 +165,9 @@
   const a=b.spans[span],m=C.layout(a,b.levels[span+1].plan),r=m.box||{x:0,y:0,w:0,h:0};
   const warnings=C.supports(b,span,m),p=m.parts[part]||m.parts[0];part=Math.max(0,m.parts.indexOf(p));
   const rect=(r,color,stroke)=>'<rect x="'+r.x+'" y="'+r.y+'" width="'+r.w+'" height="'+r.h+'" fill="'+color+'" stroke="'+stroke+'" stroke-width="1.5"/>';
-  const svg='<svg viewBox="'+[r.x-15,r.y-15,r.w+30,r.h+30].join(' ')+'" style="max-height:330px" aria-label="Şase yerleşimi">'+rect(r,'#1a2935','#638399')+m.parts.map((s,k)=>'<g data-part="'+k+'">'+s.cells.map(t=>rect(t,s.invalid?'#a13b37':s===p?'#78d5b6':s.step?'#295778':'#28404f','#91b3c6')).join('')+'<text x="'+(s.cells[0].x+s.cells[0].w/2)+'" y="'+(s.cells[0].y+s.cells[0].h/2)+'" font-size="'+Math.min(s.cells[0].w*.44,r.w/41)+'" fill="'+(s===p?'#14332b':'#deeff5')+'" text-anchor="middle">'+s.id+'</text></g>').join('')+m.holes.map(h=>rect(h,'#643e2b','#fcb866')).join('')+warnings.map(q=>'<path stroke="#ffb552" stroke-width="4" fill="none" stroke-dasharray="10 6" d="M'+q.points.map(t=>t.x+' '+t.y).join('L')+'"/>').join('')+'</svg>';
+  const svg='<svg viewBox="'+[(m.extent||r).x-15,(m.extent||r).y-15,(m.extent||r).w+30,(m.extent||r).h+30].join(' ')+'" style="max-height:330px" aria-label="Şase yerleşimi">'+rect(r,'#1a2935','#638399')+m.parts.map((s,k)=>'<g data-part="'+k+'">'+s.cells.map(t=>rect(t,s.invalid?'#a13b37':s===p?'#78d5b6':s.step?'#295778':'#28404f','#91b3c6')).join('')+'<text x="'+(s.cells[0].x+s.cells[0].w/2)+'" y="'+(s.cells[0].y+s.cells[0].h/2)+'" font-size="'+Math.min(s.cells[0].w*.44,r.w/41)+'" fill="'+(s===p?'#14332b':'#deeff5')+'" text-anchor="middle">'+s.id+'</text></g>').join('')+m.holes.map(h=>rect(h,'#643e2b','#fcb866')).join('')+warnings.map(q=>'<path stroke="#ffb552" stroke-width="4" fill="none" stroke-dasharray="10 6" d="M'+q.points.map(t=>t.x+' '+t.y).join('L')+'"/>').join('')+'</svg>';
   main.innerHTML='<div class="grid"><div class="box"><h3>Montaj ve kesit</h3><div class="fields">'+
-    select('bSpan','Kat çifti',b.spans.map((a,j)=>[j,b.levels[j].name+' → '+b.levels[j+1].name]),span)+select('bDir','Şase doğrultusu',[['y','Düşey · Y'],['x','Yatay · X']],a.dir)+field('bH','Şase · cm',a.height)+field('bDeck','Taban · cm',a.deck)+field('bPitch','Tam modül · cm',a.pitch)+field('bStock','Stok eni · cm',a.stock)+field('bIns','İç yalıtım · cm',a.insulation,true)+field('bWidths','Özel enler · cm, boşlukla ayır',a.widths.join(' '),true,'text')+'</div>'+
+    select('bSpan','Kat çifti',b.spans.map((a,j)=>[j,b.levels[j].name+' → '+b.levels[j+1].name]),span)+select('bDir','Şase doğrultusu',[['y','Düşey · Y'],['x','Yatay · X']],a.dir)+field('bH','Şase · cm',a.height)+select('bBoard','Şase üstü zemin',[[ 'betopan','Betopan · 16 mm'],['fibercement','Fibercement · 16 mm']],a.deckMaterial||'betopan')+(a.deck!==1.6?'<small class="wide">Kayıtlı taban '+f(a.deck*10)+' mm. Montajı uygula ile 16 mm yapılır. Kat kotunu ve merdiveni kontrol edin.</small>':'')+field('bPitch','Tam modül · cm',a.pitch)+field('bStock','Stok eni · cm',a.stock)+check('bWool','Ara kat taş yünü',a.insulation>0)+'<label id="bWoolSize" '+(a.insulation>0?'':'hidden')+'>Kalınlık · cm<input type="number" min="0.1" step="any" id="bIns" value="'+(a.insulation||'')+'">Birim fiyat · TL/m²<input id="bWoolRate" type="number" min="0" step="any" placeholder="Fiyat bekliyor" value="'+(a.woolRate??'')+'"></label><small class="wide">İsteğe bağlı. Açık balkon hariç '+f(m.internalArea||0)+' m². Seçimi Montajı uygula ile kaydedin.</small>'+field('bWidths','Özel enler · cm, boşlukla ayır',a.widths.join(' '),true,'text')+'</div>'+
     check('bManual','Özel döşeme sınırı',!!a.box)+'<p>Otomatik sınır üst katın dış dikdörtgenidir. Balkon ve girintileri kontrol edin.</p><div class="fields">'+rectFields('br',r)+'</div>'+check('bConfirm','Sınır, kesit ve mesnetler teyit edildi',a.confirmed)+'<div class="bt" style="margin-top:12px">'+(window.BuildingAssembly?(!a.box&&!a.holes.length&&!a.cuts.length&&!a.widths.length&&!a.confirmed?button('outline','Üst kat izini al'):'')+button('distribute','Boşluklara göre enleri öner'):'')+button('cfg','Montajı uygula','go')+'</div></div>'+
     '<div><div class="box"><div class="brow"><span class="meter">'+m.parts.length+' şase · '+f(m.area)+' m²</span>'+button('frame3d','Şaseleri 3D gör')+'</div>'+svg+'<p>Yeşil seçim · Turuncu boşluk · Kesikli çizgi üst duvar kontrolü</p>'+m.issues.map(v=>'<div class="call">'+esc(v)+'</div>').join('')+
     (p?'<div class="fields">'+select('bPart','Parça · yerleşim',m.parts.map((q,k)=>[k,q.id+' · '+q.name+' · '+f(q.w)+' × '+f(q.h)+' cm']),part)+field('bw','İmalat eni · mm',p.shopWidthMm??'')+field('bh','İmalat boyu · mm',p.shopLengthMm??'')+field('bDetail','İmalat notu / kademe detayı',p.cut?.note||'',true,'text')+'</div><div class="bt">'+button('cut','Kesim ölçüsünü kaydet')+button('clear','Ölçüyü sil')+'<small>'+(p.shopWidthMm?'İmalat eni '+f(p.shopWidthMm/10)+' cm':p.stock?'Stok adayı '+f(p.stock)+' mm':'Özel kesit')+(p.shopLengthMm?' · İmalat boyu '+f(p.shopLengthMm/10)+' cm':' · Boy teyit bekliyor')+'</small></div><p>Yerleşim içinde X, Y, en, boy · cm</p><p>'+p.profile.map(c=>c.map(f).join(' / ')).join(' · ')+'</p>':'')+'</div>'+
@@ -157,6 +175,7 @@
  }
  function section(b){
   const boxes=b.levels.map(l=>C.bounds(l.plan)).filter(Boolean),zs=C.heights(b),plans=B.frames(b);
+  boxes.push(...plans.map(m=>m.extent).filter(Boolean));
   const x=Math.min(0,...boxes.map(r=>r.x)),end=Math.max(100,...boxes.map(r=>r.x+r.w)),min=Math.min(0,...boxes.map(r=>r.y)),max=Math.max(1,...boxes.map(r=>r.y+r.h));
   main.innerHTML='<div class="box"><div class="brow"><h3>Duvar ve döşeme kesiti · <span id="bY"></span></h3>'+button('split','3D’de ayır')+'</div><input style="width:100%" aria-label="Kesit Y" type="range" step=".25" id="bSlice" min="'+min+'" max="'+max+'" value="'+((min+max)/2)+'"><div id="bSection"></div><p>Duvar aksları ve şase zarfı · Kotlar beton üstünden. Çatı, doğrama açıklıkları ve bağlantı detayı bu kesitte yer almaz.</p></div>';
   const drawCut=()=>{
@@ -173,7 +192,7 @@
      const h=Math.abs(u.y-v.y)<.01,tx=h?Math.min(u.x,v.x):u.x+Math.max(0,Math.min(1,(y-u.y)/(v.y-u.y)))*(v.x-u.x)-s.k/2;
      out+=rect(tx,h?Math.abs(u.x-v.x):s.k,z.base,z.top-z.base,h?'#335364':'#aed2e5');
     }
-    if(a)for(const q of plans[i].parts)for(const r of q.cells)if(y>=r.y&&y<r.y+r.h)out+=rect(r.x,r.w,z.top,a.height,'#64c6ac')+(a.deck?rect(r.x,r.w,z.top+a.height,a.deck,'#edb673'):'');
+    if(a)for(const q of plans[i].parts)for(const r of q.cells)if(y>=r.y&&y<r.y+r.h)out+=rect(r.x,r.w,z.top,a.height,'#64c6ac')+(a.insulation&&y>=plans[i].box.y&&y<plans[i].box.y+plans[i].box.h?rect(Math.max(r.x,plans[i].box.x),Math.min(r.x+r.w,plans[i].box.x+plans[i].box.w)-Math.max(r.x,plans[i].box.x),z.top+(a.height-a.insulation)/2,a.insulation,'#b2af55'):'')+(a.deck?rect(r.x,r.w,z.top+a.height,a.deck,'#edb673'):'');
    });
    $('bSection').innerHTML='<svg viewBox="0 0 1045 459">'+out+'</svg>';
   };$('bSlice').oninput=drawCut;drawCut();
@@ -197,6 +216,19 @@
  function act(key){
   const n=Number(key.match(/[0-9]+$/)?.[0]),b=B.current(),i=b.active;
   const change=fn=>{B.transaction(t=>fn(t,t.spans[span]));paint(true)};
+  if(key==='saveOutside'||key==='removeOutside'){
+   change((t,a)=>{
+    if(key==='removeOutside')a.exteriorStair=null;
+    else{
+     const s=Object.fromEntries(['angle',...Object.keys(outsideFields)].map(k=>[k,num('out-'+k)]));
+     if(!OutsideStair.valid(s)||s.start>=C.heights(t)[span].next-C.heights(t)[span].base)throw Error('Dış merdiven ölçülerini kontrol edin.');
+     a.exteriorStair=s;
+     const m=C.layout(a,t.levels[span+1].plan);
+     if(s.balcony&&!m.parts.some(p=>p.balcony))throw Error('Şase doğrultusu ve sahanlık konumu cepheyle uyuşmuyor.');
+    }
+    a.confirmed=false;delete a.approval;
+   });Studio.fit();return;
+  }
   if(key==='close'||key==='plan'){dialog.close();if(key==='plan')SingleStorey.show('plan');return}
   if(key.startsWith('tab')){tab=n;page=part=0;paint();return}
   if(key.startsWith('pg')){page=n;list();return}
@@ -225,8 +257,11 @@
    status('Öneri hazır. Özel ölçüleri kontrol edin. Kaydetmek için Montajı uygula düğmesine basın.');return;
   }
   if(key==='cfg'){change((t,a)=>{
-   delete a.approval;Object.assign(a,{dir:val('bDir'),pitch:num('bPitch'),stock:num('bStock'),deck:num('bDeck'),height:num('bH'),insulation:num('bIns'),box:$('bManual').checked?readRect('br'):null,
+   delete a.approval;Object.assign(a,{dir:val('bDir'),pitch:num('bPitch'),stock:num('bStock'),deck:1.6,deckMaterial:val('bBoard'),height:num('bH'),insulation:$('bWool').checked?num('bIns'):0,box:$('bManual').checked?readRect('br'):null,
     widths:val('bWidths')?val('bWidths').split(/\s+/).map(x=>Number(x.replace(',','.'))):[],confirmed:$('bConfirm').checked});
+   if(a.insulation>0&&val('bWoolRate'))a.woolRate=num('bWoolRate');else delete a.woolRate;
+   if($('bWool').checked&&(!(a.insulation>0)||a.insulation>a.height))throw Error('Taş yünü kalınlığı sıfırdan büyük olmalı ve şase yüksekliğini geçmemeli.');
+   if(a.exteriorStair?.balcony&&!C.layout(a,t.levels[span+1].plan).balcony)throw Error('Balkon şasesi için yönü ve sahanlığın cephe üzerindeki konumunu kontrol edin.');
    if(a.height<1||a.pitch<30||a.widths.some(x=>!(x>0)))throw Error('Geçersiz kesit veya yerleşim.');
   });return}
   if(key==='hole'){change((t,a)=>{const h={...readRect('bo'),stair:$('bStair').checked,name:val('bHole')||'Boşluk'},box=a.box||C.bounds(t.levels[span+1].plan);
@@ -254,6 +289,7 @@
   if(el.dataset.part!=null){part=+el.dataset.part;paint(true)}else act(el.dataset.action);
  }));
  dialog.addEventListener('change',e=>run(()=>{
+   if(e.target.id==='bWool'){$('bWoolSize').hidden=!e.target.checked;if(e.target.checked)$('bIns').focus()}
   if(e.target.id==='bSpan'){span=+e.target.value;part=0;paint()}
   if(e.target.id==='bPart'){part=+e.target.value;paint(true)}
   if(e.target.id==='bGhost'||e.target.id==='bSnap'){B.view.ghost=$('bGhost').checked;B.view.snap=$('bSnap').checked;draw()}

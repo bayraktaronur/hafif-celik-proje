@@ -4676,6 +4676,7 @@ function draw(){
   drawBg(W,H);
   drawRooms();
   if(G.building&&ctx.canvas===cv&&!TH.export)window.BuildingStudio?.underlay(ctx);
+  if(G.building)window.OutsideStair?.paint(ctx,G.building,p=>toCv(p.x,p.y),TH.export||document.body.classList.contains('at-light'));
   drawMakas();
   PlanPresentation.wallLayer(ctx,drawSegs);
   drawNodes();
@@ -5343,7 +5344,8 @@ function drawSheetElevation(row){
   const project=(a,d)=>v?toCv(d*sign,a):toCv(a,d*sign);
   const dir=v?-Math.PI/2:0;
   const coord=(p,k)=>({x:p.x+(v?sign*k:0),y:p.y+(v?0:sign*k)});
-  const point=(a,k)=>coord(project(a,front),k);
+  const pad=window.OutsideStair?.margin(G.building,v?front*sign:0,v?0:front*sign,v?sign:0,v?0:sign)||0;
+  const point=(a,k)=>coord(project(a,front+pad),k);
   const levels=detail.length>refs.length?[detail,refs,[refs[0],refs.at(-1)]]:[refs,[refs[0],refs.at(-1)]];
   const gap=23,first=16;
   ctx.save();ctx.setLineDash([]);ctx.textAlign='center';ctx.textBaseline='middle';
@@ -5412,6 +5414,7 @@ function drawDimsPanel(){
       if(Math.abs(lastB-pts[pts.length-1])>0.3)pts.push(lastB);
       if(Math.abs(C1-pts[pts.length-1])>0.3)pts.push(C1);
     }
+    if(r.dis&&o.dimOff==null&&!o.dimSide)off1+=(window.OutsideStair?.margin(G.building,a.x,a.y,sx,sy)||0)*s;
     var meta={segId:o.id,architectural:faceDims,side:side,sx:sx,sy:sy,wallPx:wallPx,baseOff:off1};
     var zincirVar=planVisible('chains')&&pts.length>2&&!dimGizli(o,'zincir');
     if(zincirVar){
@@ -5480,6 +5483,7 @@ function drawDimsPanel(){
     var p=getNode(sg.n1),q=getNode(sg.n2);if(!p||!q)return;var L=dist(p.x,p.y,q.x,q.y);if(L*s<18)return;
     var ux=(q.x-p.x)/L,uy=(q.y-p.y)/L,side=sg.dimSide||dimAutoSide(sg,[]);
     var d0=verUcPay(sg.n1,sg),d1=L-verUcPay(sg.n2,sg),off=Math.max(sg.k*s/2+10,sg.k*s/2+16+(sg.dimOff||0)*s);
+    if(sg.dimOff==null&&!sg.dimSide)off+=(window.OutsideStair?.margin(G.building,p.x,p.y,-uy*side,ux*side)||0)*s;
     _dimRow={row:'toplam',meta:{segId:sg.id,side:side,sx:-uy*side,sy:ux*side,wallPx:sg.k*s/2},off:off};
     _dimLine(p.x,p.y,ux,uy,-uy*side,ux*side,d0,d1,off,sg.k*s/2,fmtCm(d1-d0),DIM.txt,true);_dimRow=null;
   });
@@ -7335,6 +7339,7 @@ updateStatus();
   };
   function fit(){
     const points=G.nodes.concat(window.TextNotes?TextNotes.bounds():[]);
+    points.push(...(window.OutsideStair?.corners(G.building)||[]));
     if(!points.length){G.zoom=1;G.pan={x:100,y:80};draw();return;}
     const xs=points.map(n=>n.x),ys=points.map(n=>n.y),minX=Math.min(...xs),minY=Math.min(...ys),w=Math.max(100,Math.max(...xs)-minX),h=Math.max(100,Math.max(...ys)-minY);
     G.zoom=Math.max(.025,Math.min(5,Math.min((cwrap.clientWidth-180)/w,(cwrap.clientHeight-180)/h)/G.scale));
@@ -10235,7 +10240,7 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
   function materialForm(){const el=$('roofMaterialEditor');el.hidden=false;el.innerHTML=`<form class="roof-material-form" id="roofNewMaterial"><h3>YENİ KAPLAMA</h3><label>Ad<input name="name" required maxlength="100"></label><label>Hesap birimi<select name="unit"><option value="sheet">En × boy levha</option><option value="package">Paket</option><option value="area">m²</option></select></label><label>Net kapatma eni (cm)<input name="width" type="number" min="10" max="500" value="100"></label><label>Paket kaplama alanı (m²)<input name="coverage" type="number" min="0.1" max="100" step="any" value="3"></label><label>Renk<input name="color" type="color" value="#84939d"></label><button class="primary">Kaplamayı ekle</button></form>`;
     $('roofNewMaterial').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),m={id:'custom_'+Date.now().toString(36),name:d.get('name').trim(),unit:d.get('unit'),widths:[+d.get('width')],packageArea:+d.get('coverage'),color:d.get('color')};commit(()=>{G.roofMaterials.push(m);const z=get();z.material=m.id;z.width=m.widths[0];z.packageArea=m.packageArea;});};el.scrollIntoView({block:'nearest'});
   }
-  function bounds(){const points=G.roofs.flatMap(z=>C.footprint(z).map(p=>C.transform(z,p)));if(showStrips&&$('roofLayoutLayer'))for(const r of panelsFor(model(),selected,$('roofLayoutLayer').value))points.push(...r.polygons.flat());G.nodes.forEach(n=>points.push(n));if(!points.length)return {x:0,y:0,w:1200,d:900};const x=Math.min(...points.map(p=>p.x)),y=Math.min(...points.map(p=>p.y));return {x,y,w:Math.max(...points.map(p=>p.x))-x,d:Math.max(...points.map(p=>p.y))-y};}
+  function bounds(){const points=G.roofs.flatMap(z=>C.footprint(z).map(p=>C.transform(z,p)));if(showStrips&&$('roofLayoutLayer'))for(const r of panelsFor(model(),selected,$('roofLayoutLayer').value))points.push(...r.polygons.flat());G.nodes.forEach(n=>points.push(n));points.push(...(window.OutsideStair?.corners(G.building)||[]));if(!points.length)return {x:0,y:0,w:1200,d:900};const x=Math.min(...points.map(p=>p.x)),y=Math.min(...points.map(p=>p.y));return {x,y,w:Math.max(...points.map(p=>p.x))-x,d:Math.max(...points.map(p=>p.y))-y};}
   function fit(){const r=$('roofStage').getBoundingClientRect(),b=bounds();view.scale=Math.max(.01,Math.min((r.width-100)/Math.max(b.w,100),(r.height-115)/Math.max(b.d,100)));view.x=r.width/2-(b.x+b.w/2)*view.scale;view.y=r.height/2+20-(b.y+b.d/2)*view.scale;paint();}
   function at(p){return {x:p.x*view.scale+view.x,y:p.y*view.scale+view.y};}
   function world(e){const r=$('roofCanvas').getBoundingClientRect();return {x:(e.clientX-r.left-view.x)/view.scale,y:(e.clientY-r.top-view.y)/view.scale};}
@@ -11299,12 +11304,13 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
   }
   function paint(target){
     if(!dialog.open&&!target)return;const cv=target||$('roofCanvas'),rect=$('roofStage').getBoundingClientRect(),w=target?cv.width:Math.max(1,rect.width),h=target?cv.height:Math.max(1,rect.height),ratio=target?1:devicePixelRatio||1;if(!target){if(cv.width!==Math.floor(w*ratio))cv.width=w*ratio;if(cv.height!==Math.floor(h*ratio))cv.height=h*ratio;}
-    const ctx=cv.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);if(mode!=='3d'||target){ctx.fillStyle='#0d1722';ctx.fillRect(0,0,w,h);}let m;try{m=model();}catch(e){notice(e.message,true);return;}
+    const ctx=cv.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);const lightPlan=document.body.classList.contains('at-light');if(mode!=='3d'||target){ctx.fillStyle=lightPlan?'#f9fbfc':'#0d1722';ctx.fillRect(0,0,w,h);}let m;try{m=model();}catch(e){notice(e.message,true);return;}
     if(mode==='section'){section(ctx,w,h);return;}if(mode==='report')return;
     if(mode==='ceiling'){
-      const ceiling=CeilingPanels.build();
-      for(const s of ceiling.surfaces){ctx.beginPath();s.poly.forEach((p,i)=>{const q=at(p);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.closePath();ctx.fillStyle=s.color;ctx.fill();}
-      for(const l of ceiling.lines){const p=at(l.p),q=at(l.q);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=l.color;ctx.lineWidth=1;ctx.stroke();}
+      const ceiling=CeilingPanels.build(),stair=G.building?.spans[G.building.active-1]?.exteriorStair;
+      const outside=poly=>stair&&OutsideStair.owns(stair,OutsideStair.center(poly));
+      for(const s of ceiling.surfaces){if(outside(s.poly))continue;ctx.beginPath();s.poly.forEach((p,i)=>{const q=at(p);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.closePath();ctx.fillStyle=s.color;ctx.fill();}
+      for(const l of ceiling.lines){if(outside([l.p,l.q]))continue;const p=at(l.p),q=at(l.q);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=l.color;ctx.lineWidth=1;ctx.stroke();}
       $('roofHint').textContent=G.opt.ceilingMode==='board'?'Tavan · 120 × 250 cm alçıpan · mini H yok · yeşil: ıslak hacim ve veranda/sundurma':'Tavan · 60 × 120 cm · mini H birleşimleri · yeşil: ıslak hacim ve veranda/sundurma';return;
     }
     const drawEdge=(e,project)=>{const p=project(e.p),q=project(e.q);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=COLORS[e.type];ctx.lineWidth=['ridge','valley'].includes(e.type)?2:1;ctx.stroke();};
@@ -11342,7 +11348,8 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
       if(renderScene3D(ctx,w,h,scene.items,scene.edges,project,!target))return;
       if(!target&&!scene.building)window.RainEdit3D?.draw(ctx,scene,project);
     }else{
-      const step=100*view.scale;ctx.strokeStyle='#182737';ctx.lineWidth=1;if(step>12){for(let x=view.x%step;x<w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=view.y%step;y<h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}}
+      const step=100*view.scale;ctx.strokeStyle=lightPlan?'#e2e9ec':'#182737';ctx.lineWidth=1;if(step>12){for(let x=view.x%step;x<w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=view.y%step;y<h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}}
+      window.OutsideStair?.paint(ctx,G.building,at,lightPlan);
       G.segs.forEach(s=>{const a=getNode(s.n1),b=getNode(s.n2);if(!a||!b)return;ctx.save();ctx.beginPath();const p=at(a),q=at(b);ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='#697f92';ctx.lineWidth=Math.max(1,s.k*view.scale);if(s.tip==='veranda'){const dash=Math.max(6,ctx.lineWidth*1.2);ctx.lineCap='butt';ctx.setLineDash([dash,dash*.75]);}ctx.stroke();ctx.restore();});
       G.roofs.forEach(z=>{const mat=materials().find(m=>m.id===z.material);ctx.beginPath();m.faces.filter(f=>f.zoneId===z.id).forEach(f=>{f.poly.forEach((p,i)=>{const q=at(p);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.closePath();});ctx.globalAlpha=z.id===selected?.72:.43;ctx.fillStyle=roofColor(z.id);ctx.fill();ctx.globalAlpha=1;});m.edges.filter(visibleRoofEdge).forEach(e=>drawEdge(e,at));ParapetOptions.drawPlan(ctx,m.parapetLayout,at);G.roofs.filter(z=>z.sourceRoomId).forEach(z=>{const b=z.attachment?.base||z;verandaMembers(z).forEach(p=>{const poly=[[-p.w/2,-p.d/2],[p.w/2,-p.d/2],[p.w/2,p.d/2],[-p.w/2,p.d/2]].map(([x,y])=>C.transform(b,{x:p.x+x,y:p.y+y}));path(ctx,poly,at);ctx.fillStyle='#aebdcc';ctx.fill();ctx.strokeStyle='#23384d';ctx.lineWidth=1;ctx.stroke();});});
       if(showStrips&&get()){
@@ -11360,7 +11367,8 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
           ctx.restore();$('roofHint').textContent=specialRidgeHint(m,selected);
         }else if(!rows.length){ctx.fillStyle='#e4f1fa';ctx.textAlign='left';ctx.fillText('Bu örtü paket / m² üzerinden hesaplanır; levha kesim şeması yoktur.',25,h-25);}
       }
-      G.roofs.forEach(z=>{const poly=C.footprint(z).map(p=>C.transform(z,p));if(z.id===selected&&!showStrips){path(ctx,poly,at);ctx.setLineDash([5,4]);ctx.strokeStyle='#f5d38a';ctx.lineWidth=1.3;ctx.stroke();ctx.setLineDash([]);}if(showStrips&&z.id===selected)return;const p=at(C.transform(z,{x:z.w/2,y:z.d/2}));ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillStyle='#eef6fc';ctx.fillText(z.name,p.x,p.y-7);ctx.fillStyle='#c6d6e4';ctx.font='10px system-ui';ctx.fillText(number(z.w,1)+' × '+number(z.d,1)+' · %'+number(z.pitch,1)+' · kot '+number(z.h,1),p.x,p.y+9);});
+      G.roofs.forEach(z=>{const poly=C.footprint(z).map(p=>C.transform(z,p));if(z.id===selected&&!showStrips){path(ctx,poly,at);ctx.setLineDash([5,4]);ctx.strokeStyle='#f5d38a';ctx.lineWidth=1.3;ctx.stroke();ctx.setLineDash([]);}if(showStrips&&z.id===selected)return;const p=at(C.transform(z,{x:z.w/2,y:z.d/2}));ctx.textAlign='center';ctx.font='12px system-ui';if(lightPlan){ctx.fillStyle='#ffffffee';ctx.fillRect(p.x-95,p.y-21,190,39)}
+      ctx.fillStyle=lightPlan?'#193b4a':'#eef6fc';ctx.fillText(z.name,p.x,p.y-7);ctx.fillStyle=lightPlan?'#385767':'#c6d6e4';ctx.font='10px system-ui';ctx.fillText(number(z.w,1)+' × '+number(z.d,1)+' · %'+number(z.pitch,1)+' · kot '+number(z.h,1),p.x,p.y+9);});
       if(action?.start&&hover){const p=at(action.start),q=at(hover);ctx.strokeStyle='#8cddf0';ctx.setLineDash([6,4]);ctx.strokeRect(p.x,p.y,q.x-p.x,q.y-p.y);ctx.setLineDash([]);}
       if(drag?.zone&&hover){const z={...drag.zone,x:drag.zone.x+hover.x-drag.start.x,y:drag.zone.y+hover.y-drag.start.y};path(ctx,C.footprint(z).map(p=>C.transform(z,p)),at);ctx.strokeStyle='#fff';ctx.setLineDash([6,3]);ctx.stroke();ctx.setLineDash([]);}
     }
@@ -11374,12 +11382,12 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
   function sectionOutline(ctx,w,h,z){
     const fs=model().faces.filter(f=>f.zoneId===z.id),u=z.w/2,segments=[];
     fs.forEach(f=>{const ps=f.poly.map(p=>C.untransform(z,p)),ys=[];ps.forEach((a,i)=>{const b=ps[(i+1)%ps.length];if(Math.abs(b.x-a.x)>.00001&&u>=Math.min(a.x,b.x)-.001&&u<=Math.max(a.x,b.x)+.001)ys.push(a.y+(u-a.x)*(b.y-a.y)/(b.x-a.x));});if(ys.length>=2){const lo=Math.min(...ys),hi=Math.max(...ys);if(hi-lo>.001)segments.push([lo,hi].map(y=>({x:y,y:C.height(f,C.transform(z,{x:u,y}))})));}});
-    if(!segments.length){ctx.fillStyle='#d4e2ef';ctx.fillText('Kesit doğrusu bu bölümün yüzeyinden geçmiyor.',30,80);return;}
+    if(!segments.length){ctx.fillStyle=(document.body.classList.contains('at-light')?'#274654':'#d4e2ef');ctx.fillText('Kesit doğrusu bu bölümün yüzeyinden geçmiyor.',30,80);return;}
     const bands=ParapetOptions.sectionBands(z,model(),C,G.roofs),pts=segments.flat(),min=Math.min(...pts.map(p=>p.x),...bands.map(b=>b.lo)),max=Math.max(...pts.map(p=>p.x),...bands.map(b=>b.hi)),top=Math.max(...pts.map(p=>p.y),...bands.map(b=>b.top)),scale=Math.min((w-100)/(max-min),(h-150)/Math.max(100,top)),at=p=>({x:50+(p.x-min)*scale,y:h-60-p.y*scale});
-    ctx.strokeStyle='#f8d286';ctx.lineWidth=3;ctx.font='12px system-ui';ctx.fillStyle='#d4e2ef';segments.forEach(s=>{path(ctx,s,at);ctx.stroke();});ctx.fillText('Seçili bölüm: yerel Y kesiti · yalnız gerçek çatı yüzeyleri · cm',20,30);
+    ctx.strokeStyle=(document.body.classList.contains('at-light')?'#b26b12':'#f8d286');ctx.lineWidth=3;ctx.font='12px system-ui';ctx.fillStyle=(document.body.classList.contains('at-light')?'#274654':'#d4e2ef');segments.forEach(s=>{path(ctx,s,at);ctx.stroke();});ctx.fillText('Seçili bölüm: yerel Y kesiti · yalnız gerçek çatı yüzeyleri · cm',20,30);
     if(C.purlinSpacing(z,!!G.opt.osb)===350&&z.type==='besik'){
       const layout=C.purlinRuns([z],model(),!!G.opt.osb);let count=0;
-      ctx.save();ctx.fillStyle='#73e5c0';ctx.font='12px system-ui';ctx.textAlign='left';
+      ctx.save();ctx.fillStyle=(document.body.classList.contains('at-light')?'#08705a':'#73e5c0');ctx.font='12px system-ui';ctx.textAlign='left';
       for(const row of layout.runs){
         const a=C.untransform(z,row.p),b=C.untransform(z,row.q);
         if(u<Math.min(a.x,b.x)-.001||u>Math.max(a.x,b.x)+.001)continue;
@@ -11392,18 +11400,18 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
     }
     ParapetOptions.drawSection(ctx,bands,at);const base=C.basePolygon(z);base.forEach((a,i)=>{const b=base[(i+1)%base.length];if(Math.abs(b.x-a.x)<.001||u<Math.min(a.x,b.x)||u>Math.max(a.x,b.x))return;const y=a.y+(u-a.x)*(b.y-a.y)/(b.x-a.x),p=at({x:y,y:z.wallTop??G.opt.h}),q=at({x:y,y:z.floorLevel||0});ctx.strokeStyle='#8199af';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();});
   }
-  function section(ctx,w,h){const z=get();if(!z){ctx.fillStyle='#aebed0';ctx.font='14px system-ui';ctx.fillText('Kesit için bir çatı bölümü seçin.',30,70);return;}
+  function section(ctx,w,h){const z=get();if(!z){ctx.fillStyle=(document.body.classList.contains('at-light')?'#3d5e6e':'#aebed0');ctx.font='14px system-ui';ctx.fillText('Kesit için bir çatı bölümü seçin.',30,70);return;}
     if(z.outline){sectionOutline(ctx,w,h,z);return;}
     const fs=C.zoneFaces(z),outline=C.footprint(z),min=Math.min(...outline.map(p=>p.y)),max=Math.max(...outline.map(p=>p.y)),vals=[min,max],u=z.w/2;
     fs.forEach(f=>{const ps=f.poly.map(p=>C.untransform(z,p));ps.forEach((p,i)=>{const q=ps[(i+1)%ps.length];if((p.x-u)*(q.x-u)<=0&&Math.abs(q.x-p.x)>1e-8){const v=p.y+(u-p.x)*(q.y-p.y)/(q.x-p.x);vals.push(v);}});});
     vals.sort((a,b)=>a-b);const pts=vals.filter((v,i)=>!i||v-vals[i-1]>.001).map(v=>{const p=C.transform(z,{x:u,y:v});return {x:v,y:Math.min(...fs.map(f=>C.height(f,p)))};});const bands=ParapetOptions.sectionBands(z,model(),C,G.roofs),high=Math.max(...pts.map(p=>p.y),...bands.map(b=>b.top)),low=Math.min(...pts.map(p=>p.y)),s=Math.min((w-110)/Math.max(100,max-min),(h-200)/Math.max(100,high+40,(z.wallTop??(+G.opt.h||250))+40)),base=h-65,project=p=>({x:55+(p.x-min)*s,y:base-p.y*s});
-    ctx.fillStyle='#263542';ctx.strokeStyle='#7891a4';ctx.lineWidth=1;
+    ctx.fillStyle=(document.body.classList.contains('at-light')?'#dfebee':'#263542');ctx.strokeStyle='#7891a4';ctx.lineWidth=1;
     const wall=z.wallTop??(+G.opt.h||250),floor=z.floorLevel??0;for(const x of [0,z.d]){const p=project({x,y:wall}),q=project({x,y:floor});ctx.fillRect(p.x-3,p.y,6,q.y-p.y);ctx.strokeRect(p.x-3,p.y,6,q.y-p.y);}
     const floorA=project({x:0,y:floor}),floorB=project({x:z.d,y:floor});ctx.beginPath();ctx.moveTo(floorA.x-15,floorA.y);ctx.lineTo(floorB.x+15,floorB.y);ctx.stroke();ctx.font='12px system-ui';ctx.fillStyle='#a8d8ed';ctx.textAlign='left';ctx.fillText('Döşeme +'+number(floor)+' cm',floorA.x,floorA.y+20);ctx.fillText('Duvar üstü +'+number(wall)+' cm',floorA.x,project({x:0,y:wall}).y+20);
     ctx.strokeStyle='#637d95';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(40,project({x:0,y:z.h}).y);ctx.lineTo(w-40,project({x:0,y:z.h}).y);ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle='#efbc70';ctx.lineWidth=3;ctx.beginPath();pts.forEach((p,i)=>{const q=project(p);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);});ctx.stroke();
     if(z.type==='besik'){
       const spacing=C.purlinSpacing(z,!!G.opt.osb);
-      if(spacing){const peak=pts.reduce((a,b)=>a.y>b.y?a:b),ends=[pts[0],pts.at(-1)],info=[];ctx.save();ctx.fillStyle='#73e5c0';
+      if(spacing){const peak=pts.reduce((a,b)=>a.y>b.y?a:b),ends=[pts[0],pts.at(-1)],info=[];ctx.save();ctx.fillStyle=(document.body.classList.contains('at-light')?'#08705a':'#73e5c0');
        for(const eave of ends){const L=Math.hypot(peak.x-eave.x,peak.y-eave.y)*10,layout=C.purlinStations(L,spacing);if(!layout){info.push('Kısa yüz: uç yerleşimi kontrolü');continue;}
         for(const mm of layout.positions){const t=mm/L,q=project({x:eave.x+(peak.x-eave.x)*t,y:eave.y+(peak.y-eave.y)*t});ctx.beginPath();ctx.arc(q.x,q.y-5,3,0,Math.PI*2);ctx.fill();}
         info.push(layout.positions.length+' sıra · son aralık '+number(layout.remainderMm,1)+' mm');}
@@ -12911,6 +12919,7 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
  exportPreview.style.maxHeight='520px';exportPreview.style.cursor='zoom-in';exportPreview.title='Büyütmek / küçültmek için tıklayın';exportPreview.onclick=()=>{const large=exportPreview.style.maxHeight==='none';exportPreview.style.maxHeight=large?'520px':'none';};
  for(const [type,label] of [['pdf','PDF çıktı'],['dxf','DXF çıktı']]){const b=document.createElement('button');b.id='export-'+type;b.className='tb';b.textContent=label;b.onclick=()=>open(type);document.querySelector('.header-actions').append(b);}
  function render(target,s,pan={x:0,y:0},steps=null){
+  const partial=!!steps;
   const profile=!steps&&format!=='dxf'&&dialog.open?$('exportProfile').value:'current';
   const save={zoom:G.zoom,pan:G.pan,secili:G.secili,seciliTip:G.seciliTip,selSegs:G.selSegs,selPanels:G.selPanels,wallDrag:G.wallDrag,lblDrag:G.lblDrag,drawing:G.drawing,snapPt:G.snapPt,
     viewFilters:G.viewFilters,pnlEtiket:G.pnlEtiket,makasGoster:G.makasGoster,olcuModu:G.olcuModu},old={ctx,TH,DIM};
@@ -12922,6 +12931,7 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
      if(!shop)steps=[['ODA',drawRooms],['DUVAR',drawSegs],['DONATI_METIN',drawElemanlar],['PANEL_BAGLANTI',()=>{if(isPref())drawPrefabSections(pfAnaliz());}],['OLCU',drawDims]];
      if(client||profile==='architecture')TH={...TH,clientSheet:client,axisSheet:isPref()};
    }
+   if(!partial&&G.building&&window.OutsideStair){target.setLayer?.('DIS_MERDIVEN');OutsideStair.paint(ctx,G.building,p=>toCv(p.x,p.y),true)}
    for(const [name,fn] of (steps||[['ODA',drawRooms],['MAKAS',drawMakas],['DUVAR',drawSegs],['PANEL_BAGLANTI',drawPanels],['KAPLAMA',drawAlciGorsel],['DONATI_METIN',drawElemanlar],['OLCU',drawDims]])){target.setLayer?.(name);if(window.PlanPresentation?.active()&&name==='DUVAR'&&target.canvas){PlanPresentation.wallLayer(target,fn);}else fn();}
 
   }finally{Object.assign(G,save);ctx=old.ctx;TH=old.TH;DIM=old.DIM;draw();}
@@ -12939,6 +12949,7 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
  function dxfObjects(){
  const out=[],capture=(layer,fn)=>{const r=PlanCanvasRecorder();if(layer==='OLCU')r.nativeDimension=d=>r.items.push(CadSymbols.dimension(d));render(r,1,{x:0,y:0},[[layer,fn]]);return r.items;};let serial=0;
  function block(name,items,origin){if(!items.length)return;origin=origin||(items[0].points?.[0]||{x:items[0].x,y:items[0].y});out.push({blockName:'PS_'+name+'_'+(++serial),layer:items[0].layer,origin:{...origin},items:items.map(e=>e.points?{...e,points:e.points.map(p=>({x:p.x-origin.x,y:p.y-origin.y}))}:{...e,x:e.x-origin.x,y:e.y-origin.y})});}
+ if(G.building&&window.OutsideStair)block('DIS_MERDIVEN',capture('DIS_MERDIVEN',()=>OutsideStair.paint(ctx,G.building,p=>toCv(p.x,p.y),true)));
  const panelOpenings=new Set();
  function openingItems(e){const save={elemanlar:G.elemanlar,fixtures:G.fixtures,counters:G.counters,annotations:G.annotations};try{Object.assign(G,{elemanlar:[e],fixtures:[],counters:[],annotations:[]});return capture('DONATI_METIN',drawElemanlar);}finally{Object.assign(G,save);}}
  if(isPref()){

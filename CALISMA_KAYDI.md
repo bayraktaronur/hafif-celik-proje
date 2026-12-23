@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · 5.9.303 · DEV-ARA-KAT-303
+
+210 Limit yerleşimine göre balkon tarafındaki boyuna şaseler uzatıldı. Şase üstünde 16 mm Betopan veya Fibercement ve opsiyonel taş yünü var. Cephe çevre Betopanı son aşamaya taşındı. Dış merdiven iki plan, 3D ve montajda birleştirildi. Beton, çatı ve diğer ekranlarda açık tema gözden geçirildi. Sekiz test ile kayıt, mobil görünüm, maliyet ve montaj denemeleri geçti. [Rapor](analizler/2026-12-23-ara-kat-303.md) · Sırada DEV-SASE-TEYIT-303 yerleşim ve imalat ölçülerinin doğrulanması var. Önceki DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT işleri sürüyor. Müşteri çıktıları yerel bilgisayarda kaldı.
+
 ## 23 Aralık 2026 · 5.9.302 · DEV-ALIN-SACAK-302
 
 Üst kanadın trapezi örtmesi, dere ucunun yan kapaması ve alın yüzünde saçak sacı kesimi uygulandı. Plan, 3D, çevrimdışı montaj, üç örneğin metrajı ve yükleme satırları kontrol edildi. 301 ile ortak üç eski test uyumsuzluğu ve alternatif kontroller [raporda](analizler/2026-12-23-alin-v-sacak-302.md). Müşteri çizimi aktarılmadı. DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT açık. Sırada ikinci cumba makasının yerleşimi var.

@@ -73,7 +73,9 @@
   details.lastChild.textContent=$('roofHint').textContent;
   if(!model){overlay.replaceChildren();return;}
   const t=project(),sel=G.roofs.find(z=>z.id===RoofStudio.getSelected())||G.roofs[0];
-  const key=JSON.stringify([view,t,sel?.id,sel?.pitch,sel?.name,sel?.wallTop,G.segs.length,G.nodes.length,G.roofs.length,G.building?.levels?.length]);
+  const whole=G.building&&window.BuildingStudio?.view.mode!=='level',spans=whole?G.building.spans:[];
+  const counts=whole?G.building.levels.reduce((a,l)=>[a[0]+(l.plan?.s||G.segs).length,a[1]+(l.plan?.roofs||G.roofs).length],[0,0]):[G.segs.length,G.roofs.length];
+  const key=JSON.stringify([view,counts,spans,t,sel?.id,sel?.pitch,sel?.name,sel?.wallTop,G.segs.length,G.nodes.length,G.roofs.length,G.building?.levels?.length]);
   if(key!==last){
    last=key;
    const side=$('psSelection'),gable=t&&scene===1&&!(G.building?.levels?.length>1);
@@ -81,11 +83,13 @@
    side.innerHTML='<h3>'+view+'</h3><h2></h2>'+(gable?
     field('Duvar üstü','+'+fmt(t.base)+' cm')+field('Yatay gövde',fmt(t.span)+' cm')+field('Çatı eğimi','%'+fmt(t.pitch))+
     '<p>Alın kaplaması yatay gövdenin ucunda biter. Üst profil verandaya uzanır.</p><label><input type="checkbox" id="psDim" checked> Ölçüleri göster</label>':
-    field('Duvar parçası',G.segs.length)+field('Çatı bölümü',G.roofs.length)+(sel?field('Seçili çatı eğimi','%'+fmt(sel.pitch)):'')+
+    field('Duvar parçası',counts[0])+field('Çatı bölümü',counts[1])+(sel?field('Seçili çatı eğimi','%'+fmt(sel.pitch)):'')+
     '<p>İki nokta arasındaki mesafeyi görmek için Ölç’e basın.</p>')+
     (t?'<div class="ps-warn"><b>Ölçü teyidi</b><p>'+fmt(t.tail)+' cm yatay uzantı ön değerdir. Kesimden önce paftayla doğrulayın.</p></div>'+button('psBoard','Betopan hesabını gör'):'')+
-    button('psReview','İmalat kontrolü');
-   side.querySelector('h2').textContent=gable?'Sağ alın':sel?.name||'Aktif kat';
+    spans.map((a,i)=>field('Ara kat '+(i+1),BuildingCore.deckName(a)+' · '+fmt(a.deck*10)+' mm')+field('Taş yünü',a.insulation?fmt(a.insulation)+' cm':'Yok')).join('')+
+    (spans.length?button('psSpanSettings','Ara kat ayarları'):'')+button('psReview','İmalat kontrolü');
+   if($('psSpanSettings'))$('psSpanSettings').onclick=()=>BuildingStudio.open(1);
+   side.querySelector('h2').textContent=gable?'Sağ alın':whole?'Tüm bina':sel?.name||'Aktif kat';
    if($('psDim'))$('psDim').onchange=dimensionOverlay;
    if($('psBoard'))$('psBoard').onclick=()=>DeskReview.open('board');
    $('psReview').onclick=()=>DeskReview.open('issues');

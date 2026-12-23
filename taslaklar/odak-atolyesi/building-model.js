@@ -106,7 +106,9 @@ window.BuildingStudio=(()=>{
     inPlan(l.plan,()=>{
      const m=build(),surfaces=window.Paint3D?Paint3D.decorate(m.items):m.items;
      counts.push({name:l.name,offset,items:surfaces.length});
-     for(const s of surfaces)items.push({...s,...(b.exterior&&s.kind==='post'?{color:b.exterior.band}:{}),partId:s.partId?l.id+'/'+s.partId:undefined,storey:l.id,poly:s.poly.map(p=>lift(p,offset))});
+     const balcony=b.spans[i-1]?.exteriorStair;
+     const omit=s=>balcony&&['post','ceiling','beam','rail'].includes(s.kind)&&OutsideStair.owns(balcony,OutsideStair.center(s.poly));
+     for(const s of surfaces)if(!omit(s))items.push({...s,...(b.exterior&&s.kind==='post'?{color:b.spans[i]?.exteriorStair?b.exterior.color:b.exterior.band}:{}),partId:s.partId?l.id+'/'+s.partId:undefined,storey:l.id,poly:s.poly.map(p=>lift(p,offset))});
      for(const e of m.edges)edges.push({...e,...(e.p?{p:lift(e.p,offset)}:{}),...(e.q?{q:lift(e.q,offset)}:{}),...(e.poly?{poly:e.poly.map(p=>lift(p,offset))}:{})});
     });
    });
@@ -124,6 +126,7 @@ window.BuildingStudio=(()=>{
    for(const s of l.plan.s.filter(s=>s.tip==='veranda'&&!s.balcony)){
     const p=nodes.get(s.n1),q=nodes.get(s.n2),dx=q.x-p.x,dy=q.y-p.y,v=!dx,len=Math.hypot(dx,dy);
     if(dx&&dy||len<8)continue;
+     if(window.OutsideStair?.owns(b.spans[i-1]?.exteriorStair,OutsideStair.center([p,q])))continue;
     const key=l.id+'/rail/'+s.id,ext=b.exterior;
     if(ext){
      const glass=ext.rail==='glass',n=Math.min(120,Math.ceil(len/(glass?100:12)));
@@ -147,6 +150,12 @@ window.BuildingStudio=(()=>{
      const t=j/count;solid({x:p.x+t*dx-1.2,y:p.y+t*dy-1.2,w:2.4,h:2.4},z0+14,z0+92,'#63707a',key,'rail');
     }
    }
+  });
+  b.spans.forEach((a,i)=>{
+   if(!a.exteriorStair||!(all||mode==='level'&&[i,i+1].includes(b.active)))return;
+   const lo=base+z[i].base+2*i*split;
+   OutsideStair.model(b,i,lo+split,z[i+1].base-z[i].base,items);
+   if(mode==='level'&&parts[i].balcony)solid(parts[i].balcony,lo+z[i].next-z[i].base-a.height-a.deck,lo+z[i].next-z[i].base,'#d7d1c4',i+'-balcony','deck');
   });
   if(all||mode==='frames')parts.forEach((m,i)=>{
    const a=b.spans[i],lo=z[i].top+base+split*(2*i+1),hi=lo+a.height;
@@ -175,14 +184,18 @@ window.BuildingStudio=(()=>{
     solid({x:h.x,y:h.y,w:v?side:run,h:v?run:side},z0+rise/2-4,z0+rise/2,'#af8860','stair'+i,'stair');
    }
    // The exterior fascia follows only exposed returns, never the seams between frames.
-   const band=mode==='all'&&b.exterior?.band,deckTop=hi+a.deck;
-   const cells=band?m.parts.flatMap(s=>s.cells):null;
+   const band=mode==='all'&&(b.exterior?.band||'#e6e2d8'),deckTop=hi+a.deck;
+   const cells=band?m.parts.flatMap(s=>s.cells).concat(m.innerVoids||[]):null;
    for(const s of m.parts){
     const key=i+'-'+s.id,col=mode==='all'?(b.exterior?.band||'#e6e2d8'):view.selected===key?'#f79b4d':s.invalid?'#de5250':s.step?'#447ca9':'#8097ab';
     // A display envelope only. Perimeter returns remain continuous at a step.
     for(const r of s.cells){
      const t=Math.min(3,r.w/2,r.h/2);
-     if(all)solid(r,hi,hi+a.deck,split?'#b4a681':(b.exterior?.band||'#b4ada1'),key,'deck');
+     if(all&&a.deck){
+       const first=items.length;
+       solid(r,hi,hi+a.deck,a.deckMaterial==='fibercement'?'#c8cecf':'#d9d2c0',key,'deck');
+       for(let k=first;k<items.length;k++)items[k].board=C.deckName(a)+' · '+round(a.deck*10)+' mm';
+      }
      for(const axis of [0,1]){
       const start=axis?r.y:r.x,stop=start+(axis?r.h:r.w),p=axis?r.x:r.y,q=p+(axis?r.w:r.h);
       for(const u of [start,stop]){
@@ -268,6 +281,15 @@ window.BuildingStudio=(()=>{
   assemblies.forEach((m,i)=>{
    const a=b.spans[i],where=name(i),checks=C.supports(b,i,m);
    m.checks=checks;
+   if(a.exteriorStair){
+    const s=a.exteriorStair,note='Ön yerleşim · imalat ölçüleri, bağlantılar ve mesnetler teyit bekliyor';
+    warn(where,note,'Dış merdiven ve balkon');
+    const flight=line(where,'Dış merdiven','Basamak',s.width+' × '+s.tread+' cm','adet',s.count,0,null,note);
+    const landing=line(where,'Dış merdiven','Sahanlık',s.width+' × '+s.landing+' cm','adet',1,0,null,note);
+    const {point,run}=OutsideStair.frame(s);
+    flight.position=point(-s.width/2,-run/2);landing.position=point(-s.width/2,s.landing/2);
+    for(const row of [flight,landing])row.span=i;
+   }
    a.holes.forEach((h,j)=>{
     if(!h.kit)return;
     const id='U'+(i+1)+'-'+(j+1),position=where+' / '+h.name;
@@ -292,10 +314,25 @@ window.BuildingStudio=(()=>{
     const shop=w&&h?'İmalat '+w+' × '+h+' mm':w?'İmalat eni '+w+' mm':h?'İmalat boyu '+h+' mm':'';
     const size=(shop?shop+' · ':'')+'Yerleşim '+p.w+' × '+p.h+' cm';
     const id=a.from+'/'+a.to+'/'+p.id;
-    line(where,'Şase',p.name+' şase',size+' · '+a.height+' cm','adet',1,0,ok&&ready?1:null,note,[id]);
+    const chassis=line(where,'Şase',p.name+' şase',size+' · '+a.height+' cm','adet',1,0,ok&&ready?1:null,note,[id]);
+    const c=p.cells[0];chassis.position={x:c.x+c.w/2,y:c.y+c.h/2};chassis.span=i;
     cuts.push({where,id,name:p.name+' şase',size,note:note+' · '+(p.cut?.note||'')+' · '+JSON.stringify(p.profile)});
    }
-   if(m.area>0)for(const [item,h] of [['Taban kaplaması',a.deck],['Şase içi yalıtım',a.insulation]])if(h>0)line(where,'Katman',item,h+' cm','m²',m.area,0,null,'Net alan · stok ve fire teyidi');
+   if(m.bandLength){
+    const edge=line(where,'Cephe','Ara kat çevre Betopanı',round(m.bandLength/100)+' m × '+round(a.height+a.deck)+' cm','m²',round(m.bandLength*(a.height+a.deck)/10000),0,null,'Bina tamamlandıktan sonra · ekler ve kesim teyidi');
+    edge.span=i;
+   }
+   if(m.area>0)for(const [item,h] of [['Zemin '+C.deckName(a),a.deck],['Ara kat taş yünü',a.insulation]])if(h>0){
+    const isWool=item==='Ara kat taş yünü',area=isWool?m.internalArea:m.area;
+    if(!area)continue;
+    const row=line(where,'Katman',item,isWool?h+' cm':round(h*10)+' mm','m²',area,0,null,isWool?'Kapalı döşeme alanı · açık balkon hariç · fire ve stok teyidi':'Net alan · stok ve fire teyidi');
+    row.span=i;
+    if(isWool){
+     const rate=a.woolRate;
+     cost.push({where,name:item,size:row.size,qty:area,unit:'m²',total:rate==null?null:Math.round(area*rate*100)/100,
+      note:rate==null?'Birim fiyat bekliyor':rate.toLocaleString('tr-TR')+' TL/m² · doğrudan malzeme bedeli'});
+    }
+   }
   });
   const groups=new Map();
   for(const r of rows){
