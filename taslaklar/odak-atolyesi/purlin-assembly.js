@@ -104,6 +104,7 @@
   const trusses=RoofWorkflow.trusses(z),seen=new Set();
   for(const truss of trusses){
    const x=C.untransform(z,truss.p).x;
+   if(window.SteelTruss)SteelTruss.members(out,z,truss,faces,layerDepth(z),part);
    for(const {f,points} of local){
     const yy=[];
     points.forEach((p,i)=>{
@@ -304,7 +305,7 @@
   const key=JSON.stringify([active,r.id,$('oaLift').checked,$('oaBoard').checked,$('oaFix').checked,G.trussOverrides,G.nodes,G.segs]);
   if(!scene||scene.model!==m||scene.signature!==key){
    const view=isRoof?overview(layout,m,r.id):{items:example(r,active,$('oaLift').checked,hasBoard&&$('oaBoard').checked,$('oaFix').checked),missing:0};
-   const hint=seat?'Omega aşık · 96 × 35 × 0,8 mm · Örnek oturma ve bağlantı':joint?'İki kesim ucu · 20 cm ortak uzunluk · Parçalar karşılaştırma için ayrıldı':'Omega aşık · '+r.label+' · '+fmt(r.lengthMm/10)+' cm · Turuncu ek konumları örnek';
+   const hint=seat?'Omega aşık · 96 × 35 × 0,8 mm · Örnek oturma ve bağlantı':joint?'İki kesim ucu · 20 cm ortak uzunluk · Parçalar karşılaştırma için ayrıldı':'Çelik makas iç düzeni referanstır · Omega aşık · '+r.label+' · '+fmt(r.lengthMm/10)+' cm · Turuncu ek konumları örnek';
    scene={...view,model:m,signature:key,key:++keyNo,close:!isRoof,hint};
   }
   const missing=layout.pending.length+sums.invalid;
@@ -323,5 +324,9 @@
  for(const id of ['oaLift','oaBoard','oaFix'])$(id).onchange=()=>R.render();
  for(const id of ['roofCutaway','roofHide','roofStrips'])$(id).addEventListener('click',leave,true);
  $('roofDialog').addEventListener('close',leave);
- window.PurlinAssembly={overview,sync,leave,pick,current:()=>scene};
+ function profile(z,t,m){
+  const data=window.SteelTruss?.shape(z,t,m.structureFaces??m.faces,layerDepth(z));
+  return data&&{...data,channel:SteelTruss.channel,inner:SteelTruss.inner};
+ }
+ window.PurlinAssembly={profile,overview,sync,leave,pick,current:()=>scene};
 })();

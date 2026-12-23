@@ -1,7 +1,7 @@
 /* Standalone model review. Only rendered geometry, part titles and the reviewer's annotations leave the editor. */
 (function(){
  'use strict';
- const phases=['Temel ve giriş','Duvar ve birleşimler','Kapı ve pencereler','Ara kat ve merdiven','Makas üst başlıkları','Aşıklar','Alın ve üst örtü','Tavan','Saçak ve yağmur inişleri'];
+ const phases=['Temel ve giriş','Duvar ve birleşimler','Kapı ve pencereler','Ara kat ve merdiven','Çelik makaslar','Aşıklar','Alın ve üst örtü','Tavan','Saçak ve yağmur inişleri'];
  const groups={
   foundation:[0,'Temel'],foundationStep:[0,'Basamak'],foundationSide:[0,'Beton kenarı'],foundationLanding:[0,'Sahanlık'],
   wallPanel:[1,'Duvar panosu'],wallJoint:[1,'Birleşim'],hCover:[1,'H kapak'],post:[1,'Dikme'],beam:[1,'Kiriş'],wall:[1,'Duvar'],
@@ -19,7 +19,7 @@
     for(const a of [...z.frames,...z.runs]){
      const k=z.level+'/'+a.ref,txt=z.code+' / '+a.key;
      const value=v=>v==null?'—':v.toLocaleString('tr-TR',{maximumFractionDigits:2,useGrouping:false});
-     const note=a.width!=null?a.type+' · M01’den '+value(a.offset)+' mm · Açıklık '+value(a.width)+' mm':
+     const note=a.width!=null?a.type+(a.steel?' · İç düzen referans':' · Üst başlık')+(a.miss?.some(Boolean)?' · H aksı eksik':'')+' · M01’den '+value(a.offset)+' mm · Açıklık '+value(a.width)+' mm':
       'Yüz '+a.face+' · Saçaktan eğimde '+value(a.station)+' mm · Hat '+value(a.length)+' mm';
      const prior=roofLabels.get(k);
      roofLabels.set(k,prior?{txt:prior.txt+' + '+a.key,note:'Aynı eksende birden çok hat. Paftaya bakın.'}:{txt,note});
@@ -52,7 +52,7 @@
     const detail=opening?opening.en+' × '+opening.yuk+' cm':(f.kind==='outsidePost'||f.kind==='outsideLanding'?f.profile:'')||f.panelLabel||f.jointType||'';
     const title=f.kind==='chassis'&&f.partId?.includes('-Ş')?'Ara kat şasesi '+f.partId.split('-').at(-1):f.kind==='band'?'Cephe Betopanı '+n:f.kind==='deck'&&f.board?f.board+' · '+n:String(f.partId||'').includes('bayHeader:')?'Çıkma üstü cephe':label+' '+n+(detail?' · '+detail:'');
     const code=f.asikId&&roofLabels.get(floor+'/'+f.asikId);
-    seen.set(key,{title:code?code.txt+' · '+label:title,detail:code?.note,category,step,phase,faces:[],level:level?.name||''});
+    seen.set(key,{title:code?code.txt+' · '+(f.kind==='trussU'&&code.note.includes('İç düzen')?'Çelik makas':label):title,detail:code?.note,category,step,phase,faces:[],level:level?.name||''});
    }
    seen.get(key).faces.push(f);
   }
@@ -91,11 +91,16 @@
  }
  function current(){
   const j=Studio.state();
-  return pack(j.projectName||'Proje',collect(RoofStudio.reviewScene()),'Plan Studio · '+j.revision+'   /   Görsel montaj sırası. Sadece modelde bulunan parçalar gösterilir. Makaslarda hesaplanmış üst başlıklar gösterilir. İmalat ve saha sırasını uygulama projesinden doğrulayın.');
+  return pack(j.projectName||'Proje',collect(RoofStudio.reviewScene()),'Plan Studio · '+j.revision+'   /   Görsel montaj sırası. Sadece modelde bulunan parçalar gösterilir. Çelik makas iç düzeni referans uyarlamasıdır. H aksları için paftayı kontrol edin. İmalat ve saha sırasını uygulama projesinden doğrulayın.');
  }
- function open(){
+ function steelOnly(){
+  const parts=collect(RoofStudio.reviewScene()).filter(p=>p.phase===4||p.phase===5);
+  if(!parts.some(p=>p.phase===4))throw Error('Bu çatıda makas görünümü bulunamadı.');
+  return pack((Studio.state().projectName||'Proje')+' · Çelik makas',parts,'Çelik makas • İç düzen referans uyarlamasıdır. Kesim ve bağlantı için kullanmayın. Mesnetler için montaj paftasına bakın.');
+ }
+ function open(steel=false){
   try{
-   const html=page(current()),dialog=document.createElement('dialog'),frame=document.createElement('iframe');
+   const html=page(steel===true?steelOnly():current()),dialog=document.createElement('dialog'),frame=document.createElement('iframe');
    dialog.id='reviewDialog';dialog.style.cssText='position:fixed;margin:0;padding:0;border:0;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#eef2f4;border-radius:0';
    frame.style.cssText='width:100%;height:100%;border:none;display:block';frame.title='3D montaj ve müşteri dosyası';
    dialog.append(frame);document.body.append(dialog);dialog.onclose=()=>dialog.remove();frame.srcdoc=html;dialog.showModal();
@@ -106,7 +111,7 @@
   const b=document.createElement('button');b.type='button';b.id='exportReview';b.className='sib';
   b.textContent='3D montaj · Müşteri dosyası (HTML)';b.onclick=()=>{formats.closest('dialog').close();open();};formats.prepend(b);
  }
- window.ProjectReview={open,current,pack,page};
+ window.ProjectReview={open,current,pack,page,steelOnly};
  const style=`
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;color:#17343c;font:14px 'Segoe UI',system-ui,sans-serif;background:#eef3f4}
 :root{--green:#006b5b;--ink:#15363c;--muted:#526b71;--border:#d8e3e2;--shade:0 3px 13px #183d4512}
@@ -291,7 +296,7 @@ dialog{max-width:min(92vw,435px);width:100%;border:0;border-radius:16px;padding:
     const lift=i===step?rising*rising*Math.min(85,(all[5]-all[2])*.25):0;
     for(let k=info[i].start;k<list[i].end;k+=4){
      if((tris[k+3]>>>24)!==pass)continue;
-     const c=shade[k/4],hot=i===selected||i===step&&playing&&step<last;
+     const c=shade[k/4],hot=(i===selected&&!(alone===i&&list[i].phase===4))||i===step&&playing&&step<last;
      const color=hot?((c&0xfefefe)>>>1)+0x1765ff-0x0b327f:c;
      triangle(k,color,-lift*vertical,lift*s,pass);
     }
@@ -322,6 +327,7 @@ dialog{max-width:min(92vw,435px);width:100%;border:0;border-radius:16px;padding:
    if(first)dot(...pos(first.p));ctx.restore();
   }
   function redraw(fast=false){
+   if($('oneSteel'))text('oneSteel',alone<0?'Tek makas':'Karkas');
    cancelAnimationFrame(need);need=requestAnimationFrame(()=>paint(fast));
    clearTimeout(timer);if(fast)timer=setTimeout(()=>redraw(),145);
   }
@@ -454,6 +460,22 @@ dialog{max-width:min(92vw,435px);width:100%;border:0;border-radius:16px;padding:
   function setHide(v){hide=v;text('roof',hide?'Çatıyı göster':'Çatıyı gizle');$('roof').classList.toggle('on',hide);}
   $('roof').onclick=()=>{stop();clearPick();setHide(!hide);redraw();};
   $('roof').hidden=!list.some(p=>p.phase>=4)||!list.some(p=>p.phase<4);
+  if(list.every(p=>p.phase===4||p.phase===5)&&list.some(p=>p.phase===4)){
+   const label=document.createElement('span');label.textContent=list.some(m=>m.detail.includes('İç düzen'))?'İç düzen referanstır · Kesim için kullanmayın':'Üst başlıklar · Ön inceleme';
+   label.style.cssText='position:absolute;top:64px;left:50%;transform:translateX(-50%);padding:4px 9px;font-size:12px;color:#754719;background:#fff4de;border-radius:6px;white-space:nowrap;pointer-events:none';
+   $('stage').prepend(label);
+   const b=document.createElement('button');b.id='oneSteel';b.textContent='Tek makas';b.title='Seçilen veya ilk makası karşıdan göster';
+   $('roof').after(b);
+   b.onclick=()=>{
+    stop();tool('orbit');
+    if(alone>=0){clearPick();[cam.yaw,cam.pitch]=iso;$('view').value='iso';resetFit();redraw();return}
+    const i=list[selected]?.phase===4?selected:list[step]?.phase===4?step:list.findIndex(p=>p.phase===4);
+    clearPick();if(i>step){step=i;update()}
+    alone=i;const edge=info[i].b,front=edge[3]-edge[0]>edge[4]-edge[1];
+    cam.yaw=front?0:90;cam.pitch=0;$('view').value=front?'front':'right';
+    resetFit();choose(i);
+   };
+  }
   function resetFit(){cam.zoom=1;cam.x=cam.y=0;}
   $('fit').onclick=()=>{resetFit();redraw();};
   $('view').onchange=()=>{const a={iso,front:[0,0],right:[90,0],left:[270,0],back:[180,0],top:[0,90]}[$('view').value];if(a){[cam.yaw,cam.pitch]=a;resetFit();redraw();}};

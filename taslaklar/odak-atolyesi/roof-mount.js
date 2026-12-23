@@ -44,10 +44,18 @@ window.RoofMount=(()=>{
    const poly=C.footprint(z).map(p=>point(C.transform(z,p)));
    const edges=model.edges.filter(e=>e.zoneId===z.id&&['eave','ridge'].includes(e.type)).map(e=>({kind:e.type,p:point(e.p),q:point(e.q)}));
    const notes=[...new Set(lay.pending.filter(p=>p.zoneId===z.id).map(p=>p.reason))];
+   let steel=null;
    const frames=RoofWorkflow.trusses(z).map((t,i)=>{
+    const shape=window.PurlinAssembly?.profile?.(z,t,model);
+    if(shape&&!steel)steel=shape;
     const p=point(t.p),q=point(t.q),axis=Math.abs(p.x-q.x)<Math.abs(p.y-q.y)?'x':'y';
     const m={key:'M'+no(i),ref:z.id+'-'+C.untransform(z,t.p).x,p,q,axis,pos:p[axis],width:Math.hypot(q.x-p.x,q.y-p.y),
       type:t.trussKind==='head'?'Baş':t.trussKind==='middle'?'Orta':'Özel',support:t.supported===true,role:t.role||'',extra:mm(t.extensionCm||0)};
+    if(t.seats){
+     m.brackets=t.seats.brackets;m.seats=[t.seats.from,t.seats.to];m.allowance=t.seats.pay.map(mm);m.net=mm(t.seats.net);
+     m.miss=m.seats.map(k=>!['H','H3','uç'].includes(k));
+    }
+    m.steel=!!shape;
     return m
    });
    const axis=frames[0]?.axis||(Math.abs(Math.cos(z.angle*Math.PI/180))>.5?'x':'y');
@@ -91,11 +99,12 @@ window.RoofMount=(()=>{
    if(!runs.length)notes.push('Bu bölüm için otomatik aşık hattı yok.');
    if(!aligned)notes.push('Makaslar aynı doğrultuda değil. Uç koordinatlarını kontrol edin.');
    if(frames.some(f=>!f.support))notes.push('Bazı makaslarda iki mesnet de doğrulanamadı.');
+   if(frames.some(m=>m.miss?.some(Boolean)))notes.push(frames.filter(m=>m.miss?.some(Boolean)).map(m=>m.key).join(', ')+' • H aksı ve mesnet bağlantısı kontrol bekliyor.');
    if(runs.some(r=>!r.stock))notes.push('Özel aşık boyu veya ek kararı gerekiyor.');
    if(runs.some(r=>r.returnMm))notes.push('Duvara dönen aşıkların uçlarını kontrol edin.');
    if(![...frames,...runs].every(m=>finite(m.p)&&finite(m.q))||!poly.every(finite))throw Error('Çatı koordinatlarını kontrol edin.');
    const entries=doors.filter(d=>C.pointIn(poly,d));
-   out.push({entries,name:z.name||code,code,floor:name,level:index,frames,axis,runs,slopes,edges,poly,walls,cut,notes,aligned});
+   out.push({entries,steel,name:z.name||code,code,floor:name,level:index,frames,axis,runs,slopes,edges,poly,walls,cut,notes,aligned});
   }
  }
  function capture(){
@@ -180,7 +189,7 @@ window.RoofMount=(()=>{
    const c=isM?(f.check||!f.support?orange:f.type==='Baş'?navy:blue):green;
    const p=pos(f.p),q=pos(f.q),a=co(f);
    const start=xy(a,lo-6),end=xy(label[i],lo-(vertical?34:44));
-   let g=line(p,q,c,3.8)+line(p,q,'transparent',12)+dot(p,c,4.6)+dot(q,c,4.6);
+   let g=line(p,q,c,3.8)+line(p,q,'transparent',12)+dot(p,f.miss?.[0]?orange:c,f.miss?.[0]?8:4.6)+dot(q,f.miss?.[1]?orange:c,f.miss?.[1]?8:4.6);
    g+=line(xy(a,Math.min(vertical?p.y:p.x,vertical?q.y:q.x)),start,c,1)+line(start,end,c,1.2)+tag(end,f.key,c);
    if(z.aligned&&i){
     const prior=co(items[i-1]),u=Math.min(a,prior),v=Math.max(a,prior);
@@ -256,7 +265,14 @@ window.RoofMount=(()=>{
   for(const m of z.frames){
    const slice=a=>P(m.p.x+(a-d(m.p))*r.dx,m.p.y+(a-d(m.p))*r.dy);
    const p=to(slice(0)),q=to(slice(s.ridge)),t=to(slice(s.ridge+v.ridge));
-   g+=mark(m.key,line(p,q,blue,4)+line(q,t,blue,4)+line(p,q,'transparent',11)+line(q,t,'transparent',11));
+   let body='';
+   if(z.steel&&m.steel){
+    const steel=z.steel,base=rise(m.p)-steel.heel;
+    const pt=(x,y)=>loc(eye(P(m.p.x+(m.q.x-m.p.x)*x/steel.span,m.p.y+(m.q.y-m.p.y)*x/steel.span),base+y));
+    body=line(pt(0,0),pt(steel.span,0),navy,2.8);
+    for(const [a,b,c,d] of steel.webs)body+=line(pt(a,b),pt(c,d),'#4b7799',1.45);
+   }
+   g+=mark(m.key,body+line(p,q,blue,4)+line(q,t,blue,4)+line(p,q,'transparent',11)+line(q,t,'transparent',11));
   }
   for(const e of z.edges)if(e.kind==='ridge')g+=line(to(e.p),to(e.q),orange,2,'7 5');
   let annotations='';
@@ -323,6 +339,74 @@ window.RoofMount=(()=>{
    note('Uçlar','Üst çizimdeki dik çizgiler mesnet akslarıdır. Kesit çatı doğrultusunu gösterir. Makas imalat detayı ayrıca doğrulanmalı.',true),z.frames,'profile');
  }
 
+ function jointPages(z){
+  const rows=z.frames.filter(f=>f.seats),c=z.axis==='y'?'x':'y',dir=c==='x'?['Sol','Sağ']:['Üst','Alt'];
+  const ordered=f=>f.p[c]<f.q[c]?f.seats:f.seats.slice().reverse();
+  const ok=k=>['uç','H','H3'].includes(k);
+  const name=k=>({'uç':'Köşe aksı','H3':'Üçlü H','H':'H','pencere':'Pencere','pano':'Pano','açıklık':'Açıklık'})[k]||'Kontrol';
+  for(const part of cut(rows,10)){
+   const r=part[0],v=r.allowance,miss=part.flatMap(f=>ordered(f).map((k,j)=>ok(k)?null:f.key+' / '+dir[j]+' • '+name(k)).filter(Boolean));
+   const detail=part.flatMap(f=>f.brackets||[]).filter(Boolean);
+   const near=detail.length===1?' Aksa göre pano sınırları '+fmt(detail[0][0])+' ve +'+fmt(detail[0][1])+' mm.':'';
+   let g=text(P(425,35),'Karşılıklı iki saçak duvarı',navy,21);
+   for(const j of [0,1]){
+    const xx=j?674:176;
+    g+=text(P(xx,70),dir[j]+' duvar',muted,16)+line(P(xx,93),P(xx,542),'#dbe7ed',17);
+   }
+   for(const [i,f] of part.entries()){
+    const y=111+i*416/Math.max(1,part.length-1),seat=ordered(f),k=f.type==='Baş'?navy:blue;
+    let t=tag(P(41,y),f.key,k)+line(P(176,y),P(674,y),k,2.8)+line(P(341,y),P(509,y),'white',24);
+    t+=text(P(425,y+5),fmt(f.offset)+' mm',navy,16);
+    for(const j of [0,1]){
+     const x=j?674:176,a=seat[j],color=ok(a)?(a==='uç'?navy:green):orange;
+     if(!ok(a))t+=dot(P(x,y),color,10)+text(P(x,y+5),'!', 'white',15);
+     else if(a==='uç')t+='<rect x="'+(x-8)+'" y="'+(y-8)+'" height="16" width="16" fill="'+color+'"/>';
+     else t+=line(P(x-11,y-6),P(x+11,y-6),color,3)+line(P(x-11,y+6),P(x+11,y+6),color,3)+line(P(x,y-6),P(x,y+6),color,3)+(a==='H3'?line(P(x+6,y+6),P(x+6,y+15),color,3):'');
+     t+=text(P(j?694:156,y+5),name(a),color,15,0,650,j?'start':'end');
+    }
+    g+=mark(f.key,t);
+   }
+   g+=text(P(425,582),'Ortadaki ölçüler ilk makasın aksından alınır. Sıralar şematiktir.',muted,15);
+   const labels=part.map(f=>[f.key,fmt(f.offset),...ordered(f).map(k=>ok(k)?name(k):'<em>'+name(k)+'</em>')]);
+   push(z,'Makas uçları ve H profilleri','Saçak duvarlarında pano birleşim kontrolü',svg(g),legend(green,'H merkezi')+legend(orange,'H bulunamadı')+legend(navy,'Baş makas'),
+    '<h3>İki ucu ayrı okuyun</h3>'+table(['Kod','M01’den',...dir],labels)+
+    note('Uç payları dahil',fmt(v[0])+' + '+fmt(r.net)+' + '+fmt(v[1])+' = '+fmt(v[0]+r.net+v[1])+' mm. İki köşe payı ilk ve son aralığın içindedir.')+
+    (miss.length?note('Bağlantı ayrıntısı gerekli',miss.join(' • ')+'.'+near+' H eşleşmesi yok. Mesnet çözümünü doğrulayın.',true):note('Plan kontrolü','H ile eşleşme geometriktir. Bağlantıyı taşıyıcı projeden kontrol edin.')),part,'frames');
+  }
+  const s=z.steel;
+  if(!s)return;
+  const K= Math.min(734/s.span,164/s.crest),map=(x,h)=>P(425+(x-s.span/2)*K,237-K*h);
+  let g=text(P(30,29),'01    Çelik makasın görünüşü',navy,20,0,700,'start');
+  const steel='#295775',web='#008576',brace='#567f9a';
+  const seg=(x,y,u,v,c,w)=>line(map(x,y),map(u,v),c,w);
+  const middle=s.depth/2, y0=s.heel-middle*Math.hypot(1,s.slope),y1=s.crest-middle*Math.hypot(1,s.slope);
+  g+=seg(0,middle,s.span,middle,steel,s.depth*K)+seg(0,y0,s.span/2,y1,steel,s.depth*K)+seg(s.span/2,y1,s.span,y0,steel,s.depth*K);
+  for(const [x,h,y,H] of s.webs)g+=seg(x,h,y,H,x===y?web:brace,Math.max(2,30*K));
+  for(const x of [0,s.span]){
+   const p=map(x,0);
+   g+='<path d="M'+p.x+' 240l-10 13h20z" fill="'+navy+'"/>';
+  }
+  g+=dim(map(0,0),map(s.span,0),'Mesnet aksları   '+fmt(s.span)+' mm',navy,52);
+  g+=text(P(425,323),'Dikme ve çaprazlar referans yerleşimidir. Kesim ölçüsü alınmaz.',orange,16);
+  g+=line(P(28,351),P(822,351),'#d0dde1')+text(P(30,385),'02    Bükümlü çelik sac kesitleri',navy,20,0,700,'start');
+  for(const j of [0,1]){
+   const path=j?s.inner:s.channel,k=j?3.6:2.25,x=j?534:110,y=j?497:427,c=j?web:steel;
+   const profile=path.map(([u,h])=>[x+u*k,y-h*k].join(',')).join(' ');
+   g+='<polyline points="'+profile+'" stroke="'+c+'" stroke-width="'+(j?3:2.6)+'" fill="none" stroke-linejoin="round"/>';
+   const left=j?635:226;
+   g+=text(P(left,454),j?'İç profil':'Dış U profili',c,19,0,700,'start');
+   for(const [i,t] of (j?['30 × 30 mm','Sac   0,8 mm','Açılım   112 mm']:['51 × 60,45 mm','Sac   1 mm','Açılım   200 mm']).entries())
+    g+=text(P(left,488+i*29),t,navy,17,0,500,'start');
+  }
+  g+=text(P(425,601),'Kesitler farklı büyütmelerle gösterilmiştir.',muted,15);
+  push(z,'Prefabrik çelik makas','Karkas ve profil kesitleri   /   Referans uyarlaması',svg(g,620),legend(steel,'Üst ve alt başlık')+legend(web,'Dikme')+legend(brace,'Çapraz'),
+   '<h3>Çizimdeki ölçü ve kaynaklar</h3>'+
+   note('Proje geometrisi','Mesnet açıklığı '+fmt(s.span)+' mm • Çatı eğimi %'+fmt(s.slope*100)+'. Baş makas ve orta makas kodları yerleşim paftasındadır.')+
+   note('Dış U • üst ve alt başlık','Profilin açıklığı gövdeye bakar. Dış U ve iç profil kesitleri AutoCAD profil detayından alınmıştır.')+
+   note('İç profil • dikme ve çapraz','SP255 çizimindeki 9360 mm makasın iç düzeni bu açıklığa görsel olarak uyarlandı. Ölçüler her iki projede farklı olabilir.')+
+   note('İmalat onayı bekleniyor','Kesit seçimi, iç eleman boyları, delikler, ekler, mesnetler ve bağlantılar bu proje için teyit edilmelidir. Bu görünüşten kesim yapmayın.',true));
+ }
+
  const plans=[];
  function push(z,title,sub,figure,cap,side,items=[],type=''){
   plans.push({z,title,sub,figure,cap,side,items,type})
@@ -334,14 +418,17 @@ window.RoofMount=(()=>{
   const special=F.filter(f=>f.check).map(f=>F[F.indexOf(f)-1].key+'–'+f.key+' arası '+fmt(f.gap)+' mm').join(', ');
   const frameHint=special?note('Kısa aks aralığı',special+'. Modeldeki bu aralığı yerleştirmeden önce projeden doğrulayın.',true):'';
   for(const part of cut(F,11)){
-   const lines=part.map(f=>[f.key,esc(f.type)+(f.support?'':' *'),fmt(f.offset),f===first?'—':f.shared&&!f.gap?'Ortak':(f.check?'<em>'+fmt(f.gap)+'</em>':fmt(f.gap)),fmt(f.width)]);
+   const missed=part.filter(f=>f.miss?.some(Boolean));
+   const lines=part.map(f=>[f.key,esc(f.type)+(f.support&&!missed.includes(f)?'':' *'),fmt(f.offset),f===first?'—':f.shared&&!f.gap?'Ortak':(f.check?'<em>'+fmt(f.gap)+'</em>':fmt(f.gap)),fmt(f.width)]);
    push(z,'Makas yerleşimi',F.filter(f=>f.type==='Baş').length+' baş makas · '+F.filter(f=>f.type==='Orta').length+' orta makas · '+F.length+' konum',
     plot(z,part,true),legend(navy,'Baş')+legend(blue,'Orta')+legend(soft,'Duvar aksı')+legend('#a55b02','Mahya')+legend(orange,'Kontrol')+(z.entries.length?legend('#823fa2','Dış kapı') : ''),
     '<h3>İlk makasın ekseninden ölçün</h3>'+table(['Kod','Tür','M01’den','Aralık','Açıklık'],lines)+
     note('Başlangıç • M01',(z.entries.length?'Dış kapıyı mor işaretle eşleştirin. ':'')+(z.aligned?'M01’den '+dir+' okuyun. ':'')+'Aks makasın orta çizgisidir. Aralık bir önceki aksa uzaklıktır. Açıklık iki uç arasındaki yatay mesafedir. Kesim boyu olarak kullanmayın.')+
+    (missed.length?note('* H profili bulunamadı',missed.map(f=>f.key).join(', ')+' • Turuncu uçta birleşimi kontrol edin. Makas uçları paftasına bakın.',true):'')+
     frameHint+(part.some(f=>!f.support)?note('* Mesnet kontrolü','İki uçta duvar eşleşmesi doğrulanamadı. Uç tablosuna bakın.',true):''),part,'frames');
   }
   if(!A.length&&!F.length)push(z,'Yerleşim bekliyor','Hesaplanabilir hat bulunamadı',plot(z,[],true),'Çatı izdüşümü',note('Eksik veri',msg,true));
+  jointPages(z);
   profile(z);
   for(const s of z.slopes){
    const runs=s.keys.map(k=>A.find(f=>f.key===k));
@@ -373,7 +460,7 @@ window.RoofMount=(()=>{
    '<h3>Parçayı çizimde bulun</h3>'+note('M • Makas','Makaslar iki mesnet arasındadır. M01’i yerleşim paftasındaki aynı uçlarla eşleştirin. Mavi çizgiler üst eğim hatlarını gösterir.')+
    note('A • Aşık','Yeşil çizgiler makasların üzerinden geçen aşık eksenleridir. Her yüzün ölçüleri kendi saçağından başlar.')+
    note('Hatları kontrol edin','Ekranda bir çizgiye dokunun veya üstteki Hat listesinden seçim yapın. Basılı paftada kodların uçlarını koordinat tablosundan kontrol edin.')+
-   note('Model kapsamı','Çizim eksenleri gösterir. Makas iç çubukları, geçici destekler, birleşim ve bağlantı detayları için onaylı proje gerekir.',true),F.concat(A),'iso');
+   note('Model kapsamı',z.steel?'Çelik makas iç düzeni referans uyarlamasıdır. Bağlantı detayları ve geçici destekler için onaylı proje gerekir.':'Çizim eksenleri gösterir. Makas iç çubukları, geçici destekler, birleşim ve bağlantı detayları için onaylı proje gerekir.',true),F.concat(A),'iso');
   const groups=new Map();
   for(const r of A){
    const sig=JSON.stringify([r.length,r.stock]);if(!groups.has(sig))groups.set(sig,[]);groups.get(sig).push(r)

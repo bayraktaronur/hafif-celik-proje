@@ -3521,7 +3521,10 @@ function makasAnalizBina(dis,Y){
   dis.forEach(function(s){[getNode(s.n1),getNode(s.n2)].forEach(function(n){lo=Math.min(lo,al(n));hi=Math.max(hi,al(n));});});
   if(hi-lo<1)return null;
   var pos=[],p=lo;
-  while(p<=hi+0.6){pos.push(Math.min(p,hi));p+=PF.PANEL;}
+  const sides=dis.flatMap(s=>[dik(getNode(s.n1)),dik(getNode(s.n2))]);
+  const rail=window.SteelTruss?.grid(Y?'x':'y',lo,hi,Math.min(...sides),Math.max(...sides));
+  if(rail)pos=rail.xs.slice();
+  while(!rail&&p<=hi+0.6){pos.push(Math.min(p,hi));p+=PF.PANEL;}
   var son=pos[pos.length-1],kalan=hi-son;
   if(kalan>0.6)pos.push(hi);
   var makaslar=pos.map(function(q,i){
@@ -12267,7 +12270,11 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
   // shifted every truss by half a module after a second turn of a half-bay roof.
   const world=candidates.map(x=>zero+sign*x),low=Math.min(zero+sign*lo,zero+sign*hi),high=Math.max(zero+sign*lo,zero+sign*hi);
   const origin=world.length?Math.min(...world):low,end=world.length?Math.max(...world):high;
-  for(let x=origin;x<high-.001;x+=125.5)if(x>=low-.001)positions.push((x-zero)/sign);
+  const across=axis==='x'?'y':'x',sides=poly.map(p=>C.transform(z,p)[across]);
+  const rail=poly.length===4&&Math.abs(origin-low)<.01&&Math.abs(end-high)<.01&&Math.abs(Math.abs(sign)-1)<.00001&&
+   window.SteelTruss?.grid(axis,low,high,Math.min(...sides),Math.max(...sides),z);
+  if(rail)positions.push(...rail.xs.map(v=>(v-zero)/sign));
+  else for(let x=origin;x<high-.001;x+=125.5)if(x>=low-.001)positions.push((x-zero)/sign);
   if(end>=low&&end<=high&&!positions.some(x=>Math.abs(zero+sign*x-end)<.01))positions.push((end-zero)/sign);
   positions.sort((a,b)=>sign*(a-b));
   for(const original of positions){let x=original;const world=C.transform(z,{x,y:0}),defaultPos=world[axis],edit=(G.trussOverrides||[]).find(e=>e.axis===axis&&(!e.zoneId||e.zoneId===z.id)&&Math.abs(e.from-world[axis])<.001&&candidates.length);
@@ -12276,7 +12283,9 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
    for(let i=1;i<cuts.length;i++){if(cuts[i]-cuts[i-1]<.01)continue;const p={x:Math.max(lo+.0001,Math.min(hi-.0001,x)),y:(cuts[i]+cuts[i-1])/2};if(!C.pointIn(poly,p))continue;
     const supports=[];G.segs.filter(s=>s.tip!=='veranda').forEach(s=>{const a=C.untransform(z,getNode(s.n1)),b=C.untransform(z,getNode(s.n2));if(Math.abs(a.x-b.x)<.001)return;const t=(x-a.x)/(b.x-a.x);if(t>=-.001&&t<=1.001)supports.push(a.y+t*(b.y-a.y));});
     const near=v=>supports.filter(y=>Math.abs(y-v)<=15).sort((a,b)=>Math.abs(a-v)-Math.abs(b-v))[0],a=near(cuts[i-1]),b=near(cuts[i]);
-    out.push({p:C.transform(z,{x,y:a??cuts[i-1]}),q:C.transform(z,{x,y:b??cuts[i]}),zoneId:z.id,trussKind:(Math.abs(original-positions[0])<.01||Math.abs(original-positions.at(-1))<.01)?'head':'middle',defaultPos,supported:a!==undefined&&b!==undefined});}
+    const start=C.transform(z,{x,y:a??cuts[i-1]}),finish=C.transform(z,{x,y:b??cuts[i]});
+    const seats=rail?{brackets:[rail.nearEdges(start[axis],start[across]),rail.nearEdges(finish[axis],finish[across])],from:rail.check(start[axis],start[across]),to:rail.check(finish[axis],finish[across]),pay:rail.pay,net:rail.net}:null;
+    out.push({p:start,q:finish,seats,zoneId:z.id,trussKind:(Math.abs(original-positions[0])<.01||Math.abs(original-positions.at(-1))<.01)?'head':'middle',defaultPos,supported:a!==undefined&&b!==undefined});}
   }return out;
  }
  function paint(ctx,project){
@@ -12360,7 +12369,8 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
  const previousAnalysis=window.makasAnaliz;window.makasAnaliz=function(){
   if(!G.roofs.some(z=>!z.autoBay))return previousAnalysis();const makaslar=[];
   G.roofs.forEach(z=>{const axis=z.angle%180<45?'x':'y',cross=axis==='x'?'y':'x',bounds=C.basePolygon(z).map(p=>C.transform(z,p)[axis]);
-   trusses(z).forEach(t=>{const p=t.p,q=t.q;makaslar.push({no:makaslar.length+1,zoneId:z.id,zoneName:z.name,trussKind:t.trussKind,axis,pos:p[axis],a:Math.min(p[cross],q[cross]),b:Math.max(p[cross],q[cross]),acik:Math.abs(q[cross]-p[cross]),aralik:125.5,lo:Math.min(...bounds),hi:Math.max(...bounds),defaultPos:t.defaultPos,manual:Math.abs(p[axis]-t.defaultPos)>.001,nodeId:G.nodes[0]?.id,supported:t.supported});});});
+   let previous=null;
+   trusses(z).forEach(t=>{const p=t.p,q=t.q,gap=previous==null?0:Math.abs(p[axis]-previous);previous=p[axis];makaslar.push({no:makaslar.length+1,zoneId:z.id,zoneName:z.name,trussKind:t.trussKind,axis,pos:p[axis],a:Math.min(p[cross],q[cross]),b:Math.max(p[cross],q[cross]),acik:Math.abs(q[cross]-p[cross]),aralik:gap,lo:Math.min(...bounds),hi:Math.max(...bounds),defaultPos:t.defaultPos,manual:Math.abs(p[axis]-t.defaultPos)>.001,nodeId:G.nodes[0]?.id,supported:t.supported});});});
   return{makaslar,yatay:G.catiYon==='yatay',lo:Math.min(0,...makaslar.map(m=>m.pos)),hi:Math.max(0,...makaslar.map(m=>m.pos)),kalan:0,minD:Math.min(0,...makaslar.map(m=>m.a))};
  };
  const previousMove=Prefab.trussMove;Prefab.trussMove=function(reset=false){if(!G.roofs.length)return previousMove(reset);const m=makasAnaliz().makaslar[+$('trussSelect').value];if(!m?.nodeId)return false;const to=reset?m.defaultPos:Number($('trussPosition').value.replace(',','.'));if(!Number.isFinite(to)||to<m.lo||to>m.hi){Studio.toast('Makas konumu bölüm sınırları içinde olmalı.',true);return false;}if(makasAnaliz().makaslar.some(n=>n!==m&&n.zoneId===m.zoneId&&Math.abs(n.pos-to)<.01)){Studio.toast('Bu bölümde aynı konumda bir makas var.',true);return false;}return Studio.edit(()=>{G.trussOverrides=(G.trussOverrides||[]).filter(e=>!(e.zoneId===m.zoneId&&Math.abs(e.from-m.defaultPos)<.001));if(!reset)G.trussOverrides.push({nodeId:m.nodeId,zoneId:m.zoneId,axis:m.axis,from:m.defaultPos,to});});};

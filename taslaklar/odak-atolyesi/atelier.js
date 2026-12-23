@@ -148,9 +148,13 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
   if(window.RoofMount&&!$('atRoofMount')){
    const b=el('button','atRoofMount','Makas ve aşık paftaları');b.type='button';b.dataset.at='roofMount';
    b.style.cssText='width:100%;justify-content:center;flex:none;margin:2px 0 9px;background:#006b5b;color:white;font-weight:600;border-radius:6px;padding:9px 6px';
-   $('atRow').before(b);
+   const s=el('button','atSteel','Çelik makaslar · 3D');s.type='button';s.title='Makaslar ve aşıklar • İç düzen referans uyarlamasıdır';
+   s.style.cssText='width:100%;justify-content:center;flex:none;margin:0 0 9px;padding:8px 6px;border:1px solid #aec8cb;border-radius:6px;color:#12514d;background:#f0faf8';
+   s.onclick=()=>ProjectReview.open(true);
+   $('atRow').before(b,s);
   }
   if($('atRoofMount'))$('atRoofMount').hidden=mode!=='install';
+  if($('atSteel'))$('atSteel').hidden=mode!=='install';
   if(itemsKey!==k){
    itemsKey=k;
    if(window.ProjectReview&&!$('atAnimate')){

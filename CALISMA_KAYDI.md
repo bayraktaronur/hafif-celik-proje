@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · Plan Studio 5.9.308 · DEV-CELIK-MAKAS-308
+
+İki saçak duvarının köşe payları makas dağılımına alındı. Dış U ve iç profil paftası, H eşleşme kontrolü, ayrı çelik karkas ve tek makas görünümü eklendi. Vekon araştırmasının açık kaynakları kaydedildi. Dört yön, iki bölüm, kaydırılmış aks ve stok seçenekleri sınandı. [Rapor](analizler/2026-12-23-celik-makas-308.md) ve [test](tests/steel-truss-308.cjs). Açık işler DEVAM tablosunda. Çizimler ve kullanıcı çıktıları yerelde. Sıradaki adım mesnet ve ek kararlarını doğrulamak.
+
 ## 23 Aralık 2026 · Plan Studio 5.9.307 · DEV-CATI-MONTAJ-307
 
 Çatı aksları ve gerçek hat uçları konum listesine bağlandı. Makas ve aşık kodları, eğim ile izdüşüm ölçüleri, koşullu saçak kesiti, ek hesabı, üstten ve aksonometrik görünüş, çevrimdışı HTML ile A3 çıktı eklendi. Dört yön, iki bölüm, kaydırılmış aks ve stok seçenekleri sınandı. [Rapor](analizler/2026-12-23-cati-montaj-307.md) ve [test](tests/roof-mount-307.cjs). Açık işler DEVAM tablosunda. Çizimler ve kullanıcı çıktıları yerelde. Sıradaki adım mesnet ve ek kararlarını doğrulamak.
