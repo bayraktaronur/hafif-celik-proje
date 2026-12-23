@@ -152,9 +152,9 @@ window.BuildingStudio=(()=>{
    }
   });
   b.spans.forEach((a,i)=>{
-   if(!a.exteriorStair||!(all||mode==='level'&&[i,i+1].includes(b.active)))return;
+   if(!a.exteriorStair||!(all||mode==='frames'||mode==='level'&&[i,i+1].includes(b.active)))return;
    const lo=base+z[i].base+2*i*split;
-   OutsideStair.model(b,i,lo+split,z[i+1].base-z[i].base,items);
+   OutsideStair.model(b,i,lo+split,z[i+1].base-z[i].base,items,mode==='frames');
    if(mode==='level'&&parts[i].balcony)solid(parts[i].balcony,lo+z[i].next-z[i].base-a.height-a.deck,lo+z[i].next-z[i].base,'#d7d1c4',i+'-balcony','deck');
   });
   if(all||mode==='frames')parts.forEach((m,i)=>{
@@ -285,10 +285,20 @@ window.BuildingStudio=(()=>{
     const s=a.exteriorStair,note='Ön yerleşim · imalat ölçüleri, bağlantılar ve mesnetler teyit bekliyor';
     warn(where,note,'Dış merdiven ve balkon');
     const flight=line(where,'Dış merdiven','Basamak',s.width+' × '+s.tread+' cm','adet',s.count,0,null,note);
-    const landing=line(where,'Dış merdiven','Sahanlık',s.width+' × '+s.landing+' cm','adet',1,0,null,note);
+    const landing=line(where,'Dış merdiven','Sahanlık yüzeyi',s.width+' × '+s.landing+' cm','adet',1,0,null,'Yüzey temsili · kaplama detayı teyit bekliyor');
     const {point,run}=OutsideStair.frame(s);
     flight.position=point(-s.width/2,-run/2);landing.position=point(-s.width/2,s.landing/2);
     for(const row of [flight,landing])row.span=i;
+    const profiles=OutsideStair.landingParts(s,heights[i].next-heights[i].base);
+    const profileNote='Model boyu · et kalınlığı, birleşim ve net kesim teyidi gerekli';
+    for(const key of new Set(profiles.map(p=>p.key))){
+     const parts=profiles.filter(p=>p.key===key),p=parts[0];
+     const size=OutsideStair.section+' · '+p.mm.toLocaleString('tr-TR',{useGrouping:false})+' mm';
+     const ids=parts.map(t=>levels[i+1].id+'/outside/'+t.id);
+     const profile=line(where,'Dış merdiven',p.title,size,'adet',parts.length,0,null,profileNote,ids);
+     profile.span=i;profile.position=point((p.x+p.X)/2,(p.y+p.Y)/2);
+     for(const id of ids)cuts.push({where,id,name:p.title,size,note:profileNote});
+    }
    }
    a.holes.forEach((h,j)=>{
     if(!h.kit)return;

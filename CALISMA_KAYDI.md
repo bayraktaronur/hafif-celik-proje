@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · 5.9.304 · DEV-SAHANLIK-304
+
+Dış merdiven sahanlığı dört direk ve dört çevre profili olarak modellendi. Kesit 100 × 100 mm. [Rapor](analizler/2026-12-23-sahanlik-304.md) ve [yerleşim testi](tests/building-304.cjs) eklendi. Dokuz test, tarayıcı ve metraj kontrolü geçti. Sırada DEV-SASE-TEYIT-303 kapsamında et kalınlığı ve bağlantı teyidi var. Önceki açık işler korundu. Özel proje çıktıları yerel kaldı.
+
 ## 23 Aralık 2026 · 5.9.303 · DEV-ARA-KAT-303
 
 210 Limit yerleşimine göre balkon tarafındaki boyuna şaseler uzatıldı. Şase üstünde 16 mm Betopan veya Fibercement ve opsiyonel taş yünü var. Cephe çevre Betopanı son aşamaya taşındı. Dış merdiven iki plan, 3D ve montajda birleştirildi. Beton, çatı ve diğer ekranlarda açık tema gözden geçirildi. Sekiz test ile kayıt, mobil görünüm, maliyet ve montaj denemeleri geçti. [Rapor](analizler/2026-12-23-ara-kat-303.md) · Sırada DEV-SASE-TEYIT-303 yerleşim ve imalat ölçülerinin doğrulanması var. Önceki DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT işleri sürüyor. Müşteri çıktıları yerel bilgisayarda kaldı.

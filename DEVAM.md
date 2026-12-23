@@ -1,3 +1,16 @@
+## 23 Aralık 2026 · 5.9.304 · Dış merdiven sahanlığı
+
+[Plan Studio 304](taslaklar/odak-atolyesi/prefabrik-304.html) · [Profil ve yerleşim raporu](analizler/2026-12-23-sahanlik-304.md)
+
+| İş | Durum | Sonuç ve sıradaki adım |
+| --- | --- | --- |
+| DEV-SAHANLIK-304 | Tamamlandı | Dört sahanlık direği ve dört çevre profili 100 × 100 mm. [Test](tests/building-304.cjs) |
+| DEV-SASE-TEYIT-303 | Açık | Şase en ve boyları, 5 cm yerleşim farkı, merdiven kotları, sahanlık profillerinin et kalınlığı, kesim, birleşim ve ankrajlar teyit bekliyor. |
+| DEV-CUMBA-MAKAS | Açık | İkinci cumba orta makasının yerleşimde görünmemesi incelenecek. |
+| DEV-IMALAT-TEYIT | Açık | Bölünmüş pano, sipariş kapsamı ve giriş direklerindeki stok boyu ile oturma kotu farkı kontrol edilecek. |
+
+Müşteri çizimi, fiyat listesi ve özel 3D dosyaları yerelde kaldı. Diğer bilgisayardaki çizim durumu doğrulanmadı.
+
 ## 23 Aralık 2026 · 5.9.303 · Ara kat ve dış merdiven
 
 [Plan Studio 303](taslaklar/odak-atolyesi/prefabrik-303.html) · [Yerleşim, montaj, kaynaklar ve testler](analizler/2026-12-23-ara-kat-303.md)

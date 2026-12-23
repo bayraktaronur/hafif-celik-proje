@@ -89,7 +89,7 @@
  function outsidePanel(a,box,rise){
   const s=a.exteriorStair||{x:box?.x||0,y:(box?.y||0)+(box?.h||0),angle:0,width:120,landing:125.5,balcony:0,count:16,tread:25,guard:110,start:0,apron:0};
   return '<details class="outsidePanel" '+(a.exteriorStair?'open':'')+'><summary>Düz dış merdiven ve sahanlık</summary>'+
-   '<p>Ölçüler cm. Başlangıç noktası sahanlığın cephe ve balkonla birleştiği köşedir. Balkon boyu sıfırsa ek şase oluşmaz.</p><div class="fields">'+
+   '<p><b>4 direk ve sahanlık çevre karkası · '+OutsideStair.section+'</b><br>Et kalınlığı ve birleşim detayı teyit bekliyor.</p><p>Ölçüler cm. Başlangıç noktası sahanlığın cephe ve balkonla birleştiği köşedir. Balkon boyu sıfırsa ek şase oluşmaz.</p><div class="fields">'+
    select('out-angle','Balkon yönü',[[0,'Sağa'],[90,'Aşağı'],[180,'Sola'],[270,'Yukarı']],s.angle)+
    Object.entries(outsideFields).map(([k,t])=>field('out-'+k,t,s[k])).join('')+'</div><div class="bt">'+button('saveOutside','Dış merdiveni uygula','go')+
    (a.exteriorStair?button('removeOutside','Kaldır'):'')+'</div><p>Kat farkı '+f(rise)+' cm · Ön yerleşim. Ölçüleri imalattan önce doğrulayın.</p></details>';

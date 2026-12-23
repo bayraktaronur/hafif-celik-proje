@@ -119,11 +119,12 @@ window.BuildingAssembly=(()=>{
   const source=original(steel?'frames':'all'),base=b.levels[0].plan.foundation?.height||0,z=BuildingCore.heights(b);
   const items=[],walls=new Set(['wallPanel','wallJoint','opening','steelDoorSTL','post','rail']),fallback=[];
   for(const s of source.items){
-   if(steel)break;
+   if(steel){if(s.kind==='outsideLanding')items.push(s);continue}
    if(s.kind?.startsWith('outside')){
     const i=b.levels.findIndex(l=>l.id===s.storey)-1;
     if(mode==='stack'||mode==='layers'){
-     const platform=['outsideGuard','outsideLanding'].includes(s.kind);
+     if(s.kind==='outsideLanding'&&!state.chassis||s.kind==='outsideSurface'&&!state.deck)continue;
+     const platform=['outsideGuard','outsideLanding','outsideSurface'].includes(s.kind);
      items.push(lift(s,(i*3+(platform?2.35:0))*gap));
     }
     continue;

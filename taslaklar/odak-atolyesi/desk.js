@@ -86,7 +86,7 @@
     field('Duvar parçası',counts[0])+field('Çatı bölümü',counts[1])+(sel?field('Seçili çatı eğimi','%'+fmt(sel.pitch)):'')+
     '<p>İki nokta arasındaki mesafeyi görmek için Ölç’e basın.</p>')+
     (t?'<div class="ps-warn"><b>Ölçü teyidi</b><p>'+fmt(t.tail)+' cm yatay uzantı ön değerdir. Kesimden önce paftayla doğrulayın.</p></div>'+button('psBoard','Betopan hesabını gör'):'')+
-    spans.map((a,i)=>field('Ara kat '+(i+1),BuildingCore.deckName(a)+' · '+fmt(a.deck*10)+' mm')+field('Taş yünü',a.insulation?fmt(a.insulation)+' cm':'Yok')).join('')+
+    spans.map((a,i)=>field('Ara kat '+(i+1),BuildingCore.deckName(a)+' · '+fmt(a.deck*10)+' mm')+field('Taş yünü',a.insulation?fmt(a.insulation)+' cm':'Yok')+(a.exteriorStair?field('Sahanlık direği ve karkası',OutsideStair.section):'')).join('')+
     (spans.length?button('psSpanSettings','Ara kat ayarları'):'')+button('psReview','İmalat kontrolü');
    if($('psSpanSettings'))$('psSpanSettings').onclick=()=>BuildingStudio.open(1);
    side.querySelector('h2').textContent=gable?'Sağ alın':whole?'Tüm bina':sel?.name||'Aktif kat';
