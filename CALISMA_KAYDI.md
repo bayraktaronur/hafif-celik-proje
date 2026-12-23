@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · 5.9.299 · DEV-SHINGLE-299
+
+Shingle kaplı yüzeylerde düz ve eğik mahya görünüşten ve siparişten çıkarıldı. Shingle için ana çatıdan bağımsız sekiz renk eklendi. Renk değiştirme, geri alma, kayıt, eski proje, CSV, paket, OSB ve metal çatı kontrolleri geçti. Denetimler ve kaynaklar analizler/2026-12-23-shingle-renk-299.md içinde. Proje örnekleri yerel kaldı. DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT açık.
+
 ## 23 Aralık 2026 · 5.9.298 · DEV-ALIN-298 ve DEV-SHINGLE-298
 
 Ana ve bağlı çatı alınlarında eğimli dönüş düzeltildi. Maltepe örneğine alın kaplaması ve iki giriş direği eklendi. Otomatik çıkmalar shingle kaplı ve deresiz. Sekiz sınır kontrolü, önceki kayıt, yüzey toplamı, dere, metraj, ölçü ve not denetimleri geçti. Kaynaklar analizler/2026-12-23-alin-shingle-298.md dosyasında. Müşteri verileri yerel. Sırada DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT var.

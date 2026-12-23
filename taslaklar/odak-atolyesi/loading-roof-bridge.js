@@ -36,7 +36,7 @@
   if(!zones.size)return null;
   const stockMm=2500,shortLimitMm=75,groups=new Map(),runs=[];
   for(const e of model.edges||[]){
-   if(e.type!=='ridge'||!zones.has(e.zoneId))continue;
+   if(e.noRidgeCap||e.type!=='ridge'||!zones.has(e.zoneId))continue;
    const key=e.group??'';
    if(!groups.has(key))groups.set(key,[]);
    groups.get(key).push(e);
@@ -74,7 +74,7 @@
  function specialRidgeEdges(model,zoneId){
   const result=[];
   for(const e of model.edges||[]){
-   if(e.type!=='step'||(zoneId!=null&&e.zoneId!==zoneId))continue;
+   if(e.noRidgeCap||e.type!=='step'||(zoneId!=null&&e.zoneId!==zoneId))continue;
    const h=e.stepBase;
    if(!Array.isArray(h)||h.length!==2||![...h,e.p?.x,e.p?.y,e.p?.z,e.q?.x,e.q?.y,e.q?.z].every(Number.isFinite))continue;
    const a=e.p.z-h[0],b=e.q.z-h[1];
@@ -238,7 +238,8 @@
     z.compound&&f.role?'İzdüşüm ölçüsüdür. Gövde, yatay uzantı ve eğimli profil ayrı ölçülür. Mesnet ve kesim teyidi bekliyor.':'Mevcut makas yerleşiminden aktarıldı. Çatı sınırındaki uçlar, veranda birleşim ucu dahil baş makastır; aradakiler orta makastır. Mesnet açıklığı imalat makas boyu değildir. İmalat ölçüsü ve mesnet uygunluğu teyit bekliyor; sevk adedi verilmedi.');
   }
   for(const [kind,name] of [['ridge','Düz mahya — net uzunluk'],['hip','Eğik mahya — net uzunluk']]){
-   const edges=(data.model.edges||[]).filter(e=>e.type===kind);
+   const edges=(data.model.edges||[]).filter(e=>!e.noRidgeCap&&e.type===kind);
+   if(!edges.length&&!data.model.lengths[kind])continue;
    const stock=kind==='ridge'&&edges.length?ridgeStock(edges):null;
    if(stock&&stock.qty>0&&Math.abs(stock.netMm/1000-data.model.lengths[kind])<.001){
     const explanation=stock.runs.map(r=>`${r.zoneIds.map(id=>zones.get(id)?.name||id).join(' / ')}: ${number(r.lengthMm)} mm → ${r.qty} adet`).join('; ');

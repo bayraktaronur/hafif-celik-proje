@@ -91,7 +91,7 @@ body{background:#0b131e;color:var(--ink);font:12px 'Segoe UI',Arial,sans-serif;m
 #paint3DDialog button{cursor:pointer;border:1px solid #45556a;border-radius:8px;background:#29384b;color:#dce6f2;padding:9px 12px}
 #paint3DDialog button:hover{background:#35485e;border-color:#89b4be}
 #paint3DDialog :focus-visible{outline:2px solid #8cdec3}
-#paintTargets{display:flex;gap:4px;padding:4px;background:#121e2c;border-radius:10px}
+#paintTargets{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:#121e2c;border-radius:10px}
 #paintTargets button{flex:1;white-space:nowrap;border-color:transparent;padding:9px 5px;font-size:13px;background:transparent}
 #paintTargets button[aria-pressed=true]{background:#365e56;color:#c3ffe9;border-color:#70ad99}
 #paintCurrent{padding:13px 12px;margin:16px 0 12px;border-left:3px solid #82cbb0;border-radius:0 7px 7px 0;background:#253548;font-size:13px;color:#eef5fa}
@@ -143,3 +143,13 @@ body{background:#0b131e;color:var(--ink);font:12px 'Segoe UI',Arial,sans-serif;m
 .workflow-enabled .app-header{height:52px;min-height:52px;padding:0 14px;gap:16px}.workflow-enabled .identity strong{font-size:17px}.workflow-enabled .identity small{font-size:7px}.workflow-enabled .brand-mark{width:34px;height:34px;font-size:26px}.workflow-enabled .header-actions .tb{padding:6px 10px}.workflow-enabled .project-tabs{min-height:32px;height:32px;padding:2px 8px;gap:4px}.workflow-enabled .project-tab button{padding:4px 10px;font-size:12px;line-height:18px}.workflow-enabled .project-tab .project-tab-close{padding:2px 6px;min-width:26px;flex-basis:26px;font-size:17px}.workflow-enabled .project-tabs>.tb{padding:4px 10px;font-size:12px}
 #workflowShell{display:grid;grid-template-columns:minmax(0,1fr) auto}.workflow-nav{min-width:0;flex-wrap:nowrap;overflow-x:auto;padding:3px 10px;gap:5px;border:0}.workflow-common{float:none;padding:3px 10px;gap:5px;flex-wrap:nowrap;border:0}.workflow-nav button,.workflow-common>button,.workflow-tools>button{padding:5px 10px;font-size:12px;white-space:nowrap}.workflow-tools{grid-column:1/-1;padding:3px 10px;gap:5px;min-height:34px;border-top:1px solid #45586f}.workflow-tools .tool-ribbon{height:auto;min-height:28px;padding:0;gap:8px;overflow-x:auto;flex-wrap:nowrap}.workflow-tools .tool-group{flex-shrink:0;padding-top:0;padding-bottom:0}.workflow-tools .t{padding:4px 8px;min-height:28px;font-size:12px}.workflow-tools .ss{padding:3px 6px;height:28px}.workflow-common .icon-btn{width:28px;height:28px;padding:3px}.workflow-enabled .context-ribbon{height:34px;min-height:34px;padding:2px 12px}.workflow-enabled .drafting-bar{height:32px;min-height:32px}.workflow-enabled .studio-main{min-height:0}
 @media(max-width:1000px){#workflowShell{grid-template-columns:1fr}.workflow-common{justify-content:flex-end}.workflow-tools{grid-column:1}.workflow-enabled .app-header{height:auto;min-height:52px}}
+
+.shingle-colors{margin:12px 0 0;padding:12px 0 4px;border-top:1px solid #8eaaaf66}
+.shingle-colors[hidden]{display:none!important}
+.shingle-colors>strong{display:block;font-size:13px;margin:0 0 9px}
+.shingle-colors>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:6px}
+#roofDialog .shingle-colors button{display:flex;align-items:center;gap:7px;font:inherit;font-size:12px;line-height:1.2;text-align:left;padding:5px 6px;min-height:42px;height:auto;white-space:normal;background:transparent;color:inherit;border:1px solid #82949f88;border-radius:6px;cursor:pointer}
+#roofDialog .shingle-colors button::before{content:'';display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:4px;background:var(--swatch);border:1px solid #82949f88}
+#roofDialog .shingle-colors button:hover,#roofDialog .shingle-colors button:focus-visible{border-color:#309c8b}
+#roofDialog .shingle-colors button[aria-pressed=true]{border-color:#279482;background:#349e8b22;font-weight:bold}
+#roofDialog .shingle-colors button[aria-pressed=true]::before{content:'✓';color:white;text-shadow:0 1px 3px #000;font-size:17px}

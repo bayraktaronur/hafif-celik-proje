@@ -1,3 +1,15 @@
+## 23 Aralık 2026 · 5.9.299 · Mahyasız shingle ve renk seçimi
+
+[Plan Studio 299](taslaklar/odak-atolyesi/prefabrik-299.html) · [Kapsam ve kaynaklar](analizler/2026-12-23-shingle-renk-299.md) · [Kontroller](tests/shingle-299.cjs)
+
+| İş | Durum | Sonuç ve sıradaki adım |
+| --- | --- | --- |
+| DEV-SHINGLE-299 | Tamamlandı | Shingle çatılara düz veya eğik mahya konmuyor. 3D içinde Malzeme veya Boyacı üzerinden sekiz renk seçilebilir. Antrasit standarttır. Renk projeyle kaydedilir. |
+| DEV-CUMBA-MAKAS | Açık | Sırada yerleşimde bulunmayan ikinci cumba orta makasının açıklanması var. |
+| DEV-IMALAT-TEYIT | Açık | Bölünmüş pano, sipariş kapsamı ve giriş direklerindeki stok boyu ile oturma kotu farkı kontrol edilecek. |
+
+Örnek çıktılar yerel olarak üretildi. Çizimlerin diğer bilgisayardaki kopyaları doğrulanmadı.
+
 ## 23 Aralık 2026 · 5.9.298 · Makas alınları ve shingle
 
 [Plan Studio 298](taslaklar/odak-atolyesi/prefabrik-298.html) · [Bulgular ve kaynaklar](analizler/2026-12-23-alin-shingle-298.md) · [Kontroller](tests/gable-shingle-298.cjs)
