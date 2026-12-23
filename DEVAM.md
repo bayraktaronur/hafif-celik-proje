@@ -1,3 +1,15 @@
+## 23 Aralık 2026 · 5.9.300 · Açılışta eski ekranın kaldırılması
+
+[Plan Studio 300](taslaklar/odak-atolyesi/prefabrik-300.html) · [Uygulama ve kaynaklar](analizler/2026-12-23-acilis-300.md) · [Açılış kontrolleri](tests/studio-opening-300.cjs)
+
+| İş | Durum | Sonuç ve sıradaki adım |
+| --- | --- | --- |
+| DEV-ACILIS-300 | Tamamlandı | 299 ve 300 açılışlarında eski şablon gizlendi. Dosyalar hazırlanırken yalnızca Plan Studio logosu ve yükleme çizgisi gösterilir. |
+| DEV-CUMBA-MAKAS | Açık | Sırada ikinci cumba orta makasının yerleşimde görünmemesinin açıklanması var. |
+| DEV-IMALAT-TEYIT | Açık | Bölünmüş pano, sipariş kapsamı ve giriş direklerindeki stok boyu ile oturma kotu farkı kontrol edilecek. |
+
+Dağıtım paketi yerel outputs klasöründe. Çizim aktarımı yapılmadı. Diğer bilgisayardaki çizim kopyaları doğrulanmadı.
+
 ## 23 Aralık 2026 · 5.9.299 · İlk açılış incelemesi
 
 [Plan Studio 299](taslaklar/odak-atolyesi/prefabrik-299.html) · [İnceleme ve kaynaklar](analizler/2026-12-23-ilk-acilis-299.md)

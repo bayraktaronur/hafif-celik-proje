@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · 5.9.300 · DEV-ACILIS-300
+
+Eski ekranın ilk anda görünmesi engellendi. Aynı koruma 299 girişine de uygulandı. Açık ve klasik görünüm, geciken ve eksik dosya, kurtarma, tekrar deneme ve shingle kontrolleri geçti. Denetimler ve kaynaklar analizler/2026-12-23-acilis-300.md içinde. Çizim aktarımı yapılmadı. Sıradaki işler DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT.
+
 ## 23 Aralık 2026 · 5.9.299 · DEV-ACILIS-299
 
 İlk açılıştaki v5.1 etiketi ve koyu ara ekran yeniden gözlendi. Güncel menülerin ve sürüm bilgisinin aynı sayfada yüklendiği doğrulandı. Bulgular analizler/2026-12-23-ilk-acilis-299.md içinde. Uygulama ve kullanıcı çizimleri değişmedi. DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT açık.
