@@ -1,3 +1,15 @@
+## 23 Aralık 2026 · 5.9.299 · İlk açılış incelemesi
+
+[Plan Studio 299](taslaklar/odak-atolyesi/prefabrik-299.html) · [İnceleme ve kaynaklar](analizler/2026-12-23-ilk-acilis-299.md)
+
+| İş | Durum | Sonuç ve sıradaki adım |
+| --- | --- | --- |
+| DEV-ACILIS-299 | İnceleme tamamlandı | İlk boyamada görünen v5.1 yazısı başlangıç şablonundan geliyor. İki görünümde de yükleme 5.9.299 ile tamamlandı. Uygulama değişmedi. |
+| DEV-CUMBA-MAKAS | Açık | Sırada ikinci cumba orta makasının yerleşimde görünmemesinin açıklanması var. |
+| DEV-IMALAT-TEYIT | Açık | Bölünmüş pano, sipariş kapsamı ve giriş direklerindeki stok boyu ile oturma kotu farkı kontrol edilecek. |
+
+Çizim aktarımı yapılmadı. Diğer bilgisayardaki çizim kopyaları doğrulanmadı.
+
 ## 23 Aralık 2026 · 5.9.299 · Mahyasız shingle ve renk seçimi
 
 [Plan Studio 299](taslaklar/odak-atolyesi/prefabrik-299.html) · [Kapsam ve kaynaklar](analizler/2026-12-23-shingle-renk-299.md) · [Kontroller](tests/shingle-299.cjs)

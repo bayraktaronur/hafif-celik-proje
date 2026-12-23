@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · 5.9.299 · DEV-ACILIS-299
+
+İlk açılıştaki v5.1 etiketi ve koyu ara ekran yeniden gözlendi. Güncel menülerin ve sürüm bilgisinin aynı sayfada yüklendiği doğrulandı. Bulgular analizler/2026-12-23-ilk-acilis-299.md içinde. Uygulama ve kullanıcı çizimleri değişmedi. DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT açık.
+
 ## 23 Aralık 2026 · 5.9.299 · DEV-SHINGLE-299
 
 Shingle kaplı yüzeylerde düz ve eğik mahya görünüşten ve siparişten çıkarıldı. Shingle için ana çatıdan bağımsız sekiz renk eklendi. Renk değiştirme, geri alma, kayıt, eski proje, CSV, paket, OSB ve metal çatı kontrolleri geçti. Denetimler ve kaynaklar analizler/2026-12-23-shingle-renk-299.md içinde. Proje örnekleri yerel kaldı. DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT açık.
