@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · Plan Studio 5.9.307 · DEV-CATI-MONTAJ-307
+
+Çatı aksları ve gerçek hat uçları konum listesine bağlandı. Makas ve aşık kodları, eğim ile izdüşüm ölçüleri, koşullu saçak kesiti, ek hesabı, üstten ve aksonometrik görünüş, çevrimdışı HTML ile A3 çıktı eklendi. Dört yön, iki bölüm, kaydırılmış aks ve stok seçenekleri sınandı. [Rapor](analizler/2026-12-23-cati-montaj-307.md) ve [test](tests/roof-mount-307.cjs). Açık işler DEVAM tablosunda. Çizimler ve kullanıcı çıktıları yerelde. Sıradaki adım mesnet ve ek kararlarını doğrulamak.
+
 ## 23 Aralık 2026 · 5.9.306 · DEV-KAPI-306
 
 Kapı kataloğunda açıklanmayan P kodları kaldırıldı. İki genişlik tek PVC modelinde toplandı. Tek kanatlı sac kapı kaynağıyla RAL 9001 sac modeller ve iki farklı donanım yüzü düzenlendi. [Rapor](analizler/2026-12-23-kapi-306.md) ve [tarayıcı testi](tests/doors-306.cjs) eklendi. 28 model ve yükseklik denemesi, beş yerleştirme, kayıt, eski etiketler, metraj, sunum ve doğrama kontrolleri geçti. Sonraki adım özel modellerin imalat teyidi ve fiyat kontrolü. Açık işler DEVAM tablosunda. Çizimler, referans dosyaları ve örnekler yerel kaldı.

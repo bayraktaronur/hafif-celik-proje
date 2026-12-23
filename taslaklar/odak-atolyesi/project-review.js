@@ -13,6 +13,19 @@
   vergeBottom:[8,'Eğimli saçak altı'],vergeLip:[8,'Alın V'],vergeTrim:[8,'Alın V üst kanadı'],vergeFold:[8,'Alın V dönüşü'],vergeEnd:[8,'Alın V dere ucu'],soffitCorner:[8,'Saçak köşesi'],fascia:[8,'Saçak sacı'],soffit:[8,'Saçak altı'],rainDownpipe:[8,'İniş borusu'],rainGutter:[8,'Oluk'],pipeClamp:[8,'Kelepçe'],gutterHanger:[8,'Oluk askısı']
  };
  function collect(items){
+  const roofLabels=new Map();
+  if(window.RoofMount&&items.some(f=>f.asikId)){
+   for(const z of RoofMount.capture().zones){
+    for(const a of [...z.frames,...z.runs]){
+     const k=z.level+'/'+a.ref,txt=z.code+' / '+a.key;
+     const value=v=>v==null?'—':v.toLocaleString('tr-TR',{maximumFractionDigits:2,useGrouping:false});
+     const note=a.width!=null?a.type+' · M01’den '+value(a.offset)+' mm · Açıklık '+value(a.width)+' mm':
+      'Yüz '+a.face+' · Saçaktan eğimde '+value(a.station)+' mm · Hat '+value(a.length)+' mm';
+     const prior=roofLabels.get(k);
+     roofLabels.set(k,prior?{txt:prior.txt+' + '+a.key,note:'Aynı eksende birden çok hat. Paftaya bakın.'}:{txt,note});
+    }
+   }
+  }
   const levels=G.building?BuildingStudio.current().levels:[],seen=new Map(),counter=new Map();
   const openings=new Map(G.elemanlar.map(e=>[e.id,e]));
   for(const f of items){
@@ -38,7 +51,8 @@
     const n=(counter.get(label)||0)+1;counter.set(label,n);
     const detail=opening?opening.en+' × '+opening.yuk+' cm':(f.kind==='outsidePost'||f.kind==='outsideLanding'?f.profile:'')||f.panelLabel||f.jointType||'';
     const title=f.kind==='chassis'&&f.partId?.includes('-Ş')?'Ara kat şasesi '+f.partId.split('-').at(-1):f.kind==='band'?'Cephe Betopanı '+n:f.kind==='deck'&&f.board?f.board+' · '+n:String(f.partId||'').includes('bayHeader:')?'Çıkma üstü cephe':label+' '+n+(detail?' · '+detail:'');
-    seen.set(key,{title,category,step,phase,faces:[],level:level?.name||''});
+    const code=f.asikId&&roofLabels.get(floor+'/'+f.asikId);
+    seen.set(key,{title:code?code.txt+' · '+label:title,detail:code?.note,category,step,phase,faces:[],level:level?.name||''});
    }
    seen.get(key).faces.push(f);
   }
@@ -393,7 +407,7 @@ dialog{max-width:min(92vw,435px);width:100%;border:0;border-radius:16px;padding:
    selected=i;active=-1;
    const p=list[i],b=info[i].b;
    const lengths=[0,1,2].map(j=>val(b[j+3]-b[j]));
-   pickBar(p.name,'X / Y / Z · '+lengths.join(' × ')+' cm',[btn(alone===i?'Tümü':'Tek göster',()=>{alone=alone===i?-1:i;resetFit();choose(i);})]);
+   pickBar(p.name,p.detail||'X / Y / Z · '+lengths.join(' × ')+' cm',[btn(alone===i?'Tümü':'Tek göster',()=>{alone=alone===i?-1:i;resetFit();choose(i);})]);
    if(tab==='parts')renderRows();redraw();
   }
   function measure(a,b){

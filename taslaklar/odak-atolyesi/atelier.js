@@ -96,6 +96,7 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
   const raw=LoadingList.calculate().rows;
   const multi=G.building?.levels?.length>1;
   data=M.index(G,raw,multi?BuildingStudio.report().rows:null);
+  window.RoofMount?.number(data.rows);
   signature=key;itemsKey='';paintKey='';return data;
  }
  const at=(key,root=document)=>root.querySelector('[data-at="'+key+'"]');
@@ -144,6 +145,12 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
   const terms=M.norm(term).split(/\s+/).filter(Boolean);
   const visible=d.rows.filter(o=>(!group||o.group===group)&&terms.every(t=>o.search.includes(t))&&(mode!=='install'||o.marks.length));
   const k=JSON.stringify([mode,term,group]);
+  if(window.RoofMount&&!$('atRoofMount')){
+   const b=el('button','atRoofMount','Makas ve aşık paftaları');b.type='button';b.dataset.at='roofMount';
+   b.style.cssText='width:100%;justify-content:center;flex:none;margin:2px 0 9px;background:#006b5b;color:white;font-weight:600;border-radius:6px;padding:9px 6px';
+   $('atRow').before(b);
+  }
+  if($('atRoofMount'))$('atRoofMount').hidden=mode!=='install';
   if(itemsKey!==k){
    itemsKey=k;
    if(window.ProjectReview&&!$('atAnimate')){
@@ -170,9 +177,9 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
   section.innerHTML='<h2>'+esc(r.name)+'</h2><p>'+esc(r.size)+'</p>'+
    pair('Hesaplanan',val(r.calculated??r.net))+(r.packing?pair('Stok pano',val(sh.base)):'')+pair('Yedek',val(sh.spare))+pair('Sevk toplamı',label)+
    (marks.length?'<div class="at-status">'+marks.length+' kaynak konumu · cm</div>':'<p>Bu satırda plan koordinatı yok.</p>')+
-   (mode==='install'?'<div class="at-flex">'+button('sheet','Pafta','print')+(tourable()?button('step3d','3D konum','model'):'')+'</div>':'')+
+   (mode==='install'?'<div class="at-flex">'+button('sheet',marks.some(m=>m.roofCode)?'Konum listesi':'Pafta','print')+(tourable()?button('step3d','3D konum','model'):'')+'</div>':'')+
    '<details><summary>Hesap ve konumlar</summary><p>'+esc(note||'Miktarı yükleme listesinde doğrulayın.')+'</p>'+
-   marks.map((m,i)=>button('locate:'+i,(i+1)+'   '+(m.label||'')+'  '+coord(m.p),'focus')).join('')+'</details>';
+   marks.map((m,i)=>button('locate:'+i,(m.roofCode||i+1)+'   '+(m.label||'')+'  '+coord(m.p),'focus')).join('')+'</details>';
   section.scrollTop=0;paint();
  }
  function tourable(){return entry?.marks.length&&entry.marks.every(m=>m.kind!=='source');}
@@ -183,12 +190,12 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
   overlay.innerHTML=markers(entry.marks,p=>toCv(p.x,p.y),w,h,mode==='install');
  }
  function markers(marks,project,w,h,numbered){
-  const spots=M.place(marks,project,w,h);
+  const radius=marks.some(m=>m.roofCode)?16:10,spots=M.place(marks,project,w,h,radius);
   return spots.map((s,i)=>{
    if(!s)return '';
    const {x,y,a,b}=s,m=marks[i],p=m.a&&project(m.a),v=m.b&&project(m.b);
    const line=M.xy(p)&&M.xy(v)?'<path d="M'+p.x+' '+p.y+'L'+v.x+' '+v.y+'" stroke="#1468d9" stroke-width="5" stroke-linecap="round" opacity=".85"/>':'';
-   return line+'<g stroke="white" stroke-width="1.5" fill="#1264d4">'+(numbered?'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="#1264d4" stroke-width="2"/><circle cx="'+a+'" cy="'+b+'" r="10"/><text x="'+a+'" y="'+(b+3.5)+'" fill="white" text-anchor="middle" stroke="none" font-size="11" font-weight="600">'+(i+1)+'</text>':'')+'<circle cx="'+x+'" cy="'+y+'" r="'+(numbered?3.5:5.5)+'"/></g>';
+   return line+'<g stroke="white" stroke-width="1.5" fill="#1264d4">'+(numbered?'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="#1264d4" stroke-width="2"/><circle cx="'+a+'" cy="'+b+'" r="'+radius+'"/><text x="'+a+'" y="'+(b+3.5)+'" fill="white" text-anchor="middle" stroke="none" font-size="11" font-weight="600">'+(m.roofCode||i+1)+'</text>':'')+'<circle cx="'+x+'" cy="'+y+'" r="'+(numbered?3.5:5.5)+'"/></g>';
   }).join('');
  }
  function locate(i){
@@ -300,6 +307,7 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
   if(cmd!=='pan')cancelPan();
   const map={save:'planKaydet()',new:'yeniPlan()',backup:'Studio.showBackups()'};
   const forward={open:'fi',undo:'undoBtn',redo:'redoBtn',docs:'psDocs',levels:'bOpen',search:'commandFind',focus:'psFocus',left:'commandProjectToggle',right:'commandInspectorToggle',foundation:'single-foundation',roof:'single-roof',ceiling:'single-ceiling',model:'psModel',measure:'psMeasure',control:'psChecks',allRows:'psProduction',example:'singleExample',bill:'single-bill',loading:'loadingOpen',outputs:'single-export',reference:'referenceToggle'};
+  if(cmd==='roofMount')return window.RoofMount.open();
   if(cmd==='review')return window.ProjectReview.open();
   if(map[cmd])q('.header-actions [onclick="'+map[cmd]+'"]')?.click();
   else if(forward[cmd]){

@@ -1,3 +1,19 @@
+## 23 Aralık 2026 · Plan Studio 5.9.307 · Ölçülü çatı montaj paftaları
+
+[Plan Studio 307](taslaklar/odak-atolyesi/prefabrik-307.html) · [Kapsam ve testler](analizler/2026-12-23-cati-montaj-307.md)
+
+| İş | Durum | Sonuç veya sıradaki adım |
+| --- | --- | --- |
+| DEV-CATI-MONTAJ-307 | Tamamlandı | Montaj ve Çıktı üzerinden makas ve aşık yerleşimleri, yatay ve eğim ölçüleri, uç koordinatları, HTML ve A3 baskı. [Test](tests/roof-mount-307.cjs) |
+| DEV-CATI-MESNET-307 | Açık | Kısa kapanış aralıkları, aşık ek yerleri ve mesnetler doğrulanmalı. Bağlantı, geçici destek ve makas iç elemanları için onaylı proje gerekiyor. |
+| DEV-JOIN256 | Açık | Çift açılır PVC kapı için profil, cam ve eşik kesimi, özel sac kapılar için üretici çizimi ve donanım teyidi gerekiyor. |
+| DEV-TEST-UYUM-305 | Açık | Eski prefab testlerindeki gizli kontrolleri ve farklı davranış beklentilerini, ayrıca yavru çatı bağlantısını kontrol et. |
+| DEV-SASE-TEYIT-303 | Açık | Şase en ve boyları, 5 cm yerleşim farkı, merdiven kotları, sahanlık profillerinin et kalınlığı, kesim, birleşim ve ankrajlar teyit bekliyor. |
+| DEV-CUMBA-MAKAS | Açık | İkinci cumba orta makasının yerleşimde görünmemesi incelenecek. |
+| DEV-IMALAT-TEYIT | Açık | Bölünmüş pano, sipariş kapsamı ve giriş direklerindeki stok boyu ile oturma kotu farkı kontrol edilecek. |
+
+Bu sürüm genel programı değiştirir. Yerel kullanıcı çizimleri ve örnek paketi aktarılmadı. En son kaydedilen çizim ayrıca kontrol edilmeli.
+
 ## 23 Aralık 2026 · Plan Studio 5.9.306 · Kapı atölyesi
 
 [Plan Studio 306](taslaklar/odak-atolyesi/prefabrik-306.html) · [Kontrol ve kaynaklar](analizler/2026-12-23-kapi-306.md)

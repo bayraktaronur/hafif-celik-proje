@@ -21,6 +21,13 @@
   function position(s){
    const o=openings.get(s.id);
    if(o)return {...o,id:s.id,kind:'opening'};
+   // The generic list only knew point locations. Show both ends of a
+   // roof axis even when the shipment row has no single point.
+   const axis=s.roofTransfer==='frame'?s.frame:s.purlinRule||s.run;
+   if(xy(axis?.p)&&xy(axis?.q)){
+    const a=axis.p,b=axis.q;
+    return {a,b,p:mid(a,b),id:s.id,kind:'source',label:axis.label||(axis.trussKind==='head'?'Baş makas':'Orta makas')};
+   }
    if(!xy(s.point))return null;
    const p={x:s.point.x,y:s.point.y};
    if(s.id?.startsWith('panel:')&&[s.a,s.b,s.ux,s.uy].every(Number.isFinite)){
