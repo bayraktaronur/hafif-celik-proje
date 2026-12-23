@@ -2270,6 +2270,14 @@ function _koseAna(r1,r2,nid){
   var ana=par1?r1:r2;
   return ana;
 }
+// Snapping, placement and validation share the same physical panel reference.
+function pfPanelPriority(a,b,axis){
+  return Number(!!a.cornerExtension)-Number(!!b.cornerExtension)||Number(b.dis)-Number(a.dis)||
+    (axis==='x'?a.ay-b.ay:a.ax-b.ax);
+}
+function pfPanelBase(r,axis){
+  return Number.isFinite(r.panelOrg)?r.panelOrg:(axis==='x'?r.ax:r.ay)+(r.slots[0]?.a||0);
+}
 function pfAnaliz(){
   var runs=pfRuns();
   function kAt(run,pos){var it=run.items.find(function(q){return pos>=q.off-0.01&&pos<=q.off+q.L+0.01;})||run.items[0];return it.seg.k;}
@@ -2422,6 +2430,24 @@ function pfAnaliz(){
   }if(r.makasParalel&&r.items.some(function(it){return it.seg.panelAxisMode==='shared';}))r.panelOrg=r.makasOrg;
   r.slots=pfDizilim(r);r.mx=r.ax+r.ux*r.L/2;r.my=r.ay+r.uy*r.L/2;});
   runs.sort(function(p,q){return (q.dis-p.dis)||(Math.round(p.my)-Math.round(q.my))||(p.mx-q.mx);});
+  // An established layout can start at the wall face instead of the truss
+  // axis. Keep its panels and the truss grid intact. Phase only automatic
+  // shared runs of this connected building, before numbering or counting Hs.
+  if(window.Modular&&Modular.strict()){
+    const axis=Yc?'x':'y',refs=new Map();
+    for(const r of runs){
+      if(Math.abs(Yc?r.ux:r.uy)<=.999)continue;
+      const key=comp[r.nodes[0].nid],prior=refs.get(key);
+      if(!prior||pfPanelPriority(r,prior,axis)<0)refs.set(key,r);
+    }
+    for(const r of runs){
+      if(!r.makasParalel||r.cfg?.dizi?.length||!r.items.some(it=>it.seg.panelAxisMode==='shared'))continue;
+      const ref=refs.get(comp[r.nodes[0].nid]);
+      if(!ref||ref===r)continue;
+      const base=pfPanelBase(ref,axis);
+      if(Math.abs(base-r.panelOrg)>.001){r.panelOrg=base;r.slots=pfDizilim(r);}
+    }
+  }
   var say={T:0,Y:0,K:0,P:0,'Ö':0};
   runs.forEach(function(r){r.slots.forEach(function(p){var k=panelKod(p);say[k]++;p.no=k+say[k];});});
   // 4) bağlantılar
@@ -2543,9 +2569,54 @@ function clientPlan(){
   return screenText()&&isPref()&&v?.architecturalDims&&v.innerDims===false&&v.chains===false&&
     v.rooms!==false&&v.panelColors!==true&&!G.pnlEtiket&&!G.makasGoster;
 }
+// One physical panel can touch multiple segments (or both faces of a spur).
+// Count it once in each adjacent room and keep opening panels separate, as in panelMetraj.
+function pfRoomPanels(A,rooms){
+  const edge=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+  const sides=new Map(),result=new Map();
+  for(const room of rooms){
+    if(room.tip==='veranda')continue;
+    const counts={T:0,Y:0,'Ö':0,K:0,P:0},ids=room.nodeIds;
+    result.set(room.id,counts);
+    ids.forEach((id,i)=>{
+      const key=edge(id,ids[(i+1)%ids.length]);
+      if(!sides.has(key))sides.set(key,new Set());
+      sides.get(key).add(counts);
+    });
+  }
+  for(const run of A.runs){
+    const spans=run.items.map(it=>({a:it.off,b:it.off+it.L,rooms:sides.get(edge(it.seg.n1,it.seg.n2))}));
+    for(const p of run.slots){
+      const adjacent=new Set();
+      for(const span of spans)if(span.rooms&&p.b>span.a+.001&&p.a<span.b-.001){
+        for(const counts of span.rooms)adjacent.add(counts);
+      }
+      for(const counts of adjacent)counts[panelKod(p)]++;
+    }
+  }
+  return result;
+}
+function drawRoomPanoCount(room,pts,center,hit){
+  const c=TH.roomPanelCounts?.get(room.id);
+  if(!c||!hit||!Number.isFinite(hit.h)||!planVisible('rooms'))return;
+  const text=c.T+' tam · '+c.Y+' yarım';
+  ctx.save();
+  ctx.font='600 '+Math.max(10,Math.min(13,11*Math.sqrt(G.zoom)))+'px '+FF;
+  const w=ctx.measureText(text).width+14,y=hit.y+hit.h+10;
+  const ok=[center-w/2,center,center+w/2].every(x=>[y-8,y+8].every(v=>ptInPolygon(x,v,pts)));
+  if(ok){
+    ctx.textBaseline='middle';ctx.textAlign='center';
+    ctx.lineWidth=3.5;ctx.strokeStyle='#ffffffed';ctx.strokeText(text,center,y);
+    ctx.fillStyle='#005e51';ctx.fillText(text,center,y);
+    hit.h+=18;
+  }
+  ctx.restore();
+}
+const PF_PLAN_INK={T:['#b4dacecc','#3c766d'],Y:['#bddbfbdf','#376da8'],'Ö':['#ffdfabdc','#a86618'],K:['#d3dee9cc','#56718a'],P:['#d3dee9cc','#56718a']};
+const PF_METAL_INK={H:'#102e46',H3:'#792d92',X:'#a32551',U:'#b7400a',kose:'#122e44'};
 function drawPanels(){
   if(!isPref())return;
-  var s=sc(),A=pfAnaliz();
+  var s=sc(),A=TH.panelPlan||pfAnaliz();
   const clean=clientPlan();
   G._ekNok=[];G._pnlOrta=[];G._ekT=[];
   A.runs.forEach(function(r){r.slots.forEach(function(p,i){
@@ -2566,7 +2637,15 @@ function drawPanels(){
       var h=p.k/2,wpx=p.k*s;
       // tip tonu
       var col=p.acik?null:(p.tip==='yarim'?TH.pnlYarim:p.tip==='ozel'?TH.pnlOzel:null);
-      if(col&&planVisible('panelColors')){var p1=P(p.a,0),p2=P(p.b,0);ctx.strokeStyle=col;ctx.lineWidth=wpx;ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();}
+      if(TH.panelPlan){
+        const [fill,edge]=PF_PLAN_INK[panelKod(p)],a=P(p.a,0),b=P(p.b,0),L=(p.b-p.a)*s;
+        const selected=r.items.some(it=>p.b>it.off+.001&&p.a<it.off+it.L-.001&&isSegSel(it.seg.id));
+        ctx.save();ctx.translate(a.x,a.y);ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x));
+        const width=Math.max(2,wpx),lw=Math.max(.8,Math.min(1.35,width*.13));
+        ctx.fillStyle=selected?'#81bdff88':fill;ctx.fillRect(0,-width/2,L,width);
+        ctx.strokeStyle=selected?'#125bb8':edge;ctx.lineWidth=lw;
+        ctx.strokeRect(lw/2,(lw-width)/2,Math.max(0,L-lw),width-lw);ctx.restore();
+      }else if(col&&planVisible('panelColors')){var p1=P(p.a,0),p2=P(p.b,0);ctx.strokeStyle=col;ctx.lineWidth=wpx;ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();}
       if(clean)return;
       // numara
       var specialWidth=Math.abs(p.w-125.5)>.01&&Math.abs(p.w-62.75)>.01;
@@ -2576,7 +2655,7 @@ function drawPanels(){
         var fs=Math.max(7,Math.min(11,wpx*0.7)),txt=specialWidth?((G.pnlEtiket&&p.no?p.no+' · ':'')+fmtCm(p.w)+' cm'):p.no;
         ctx.save();ctx.translate(m.x,m.y);ctx.rotate(ang);
         ctx.font='700 '+fs+'px '+FF;ctx.textAlign='center';ctx.textBaseline='middle';
-        ctx.fillStyle=p.tip==='yarim'?TH.pnlTxtY:p.tip==='ozel'?TH.pnlTxtO:TH.pnlTxt;ctx.fillText(txt,0,0.5);
+        ctx.fillStyle=TH.panelPlan?'#102d40':p.tip==='yarim'?TH.pnlTxtY:p.tip==='ozel'?TH.pnlTxtO:TH.pnlTxt;ctx.fillText(txt,0,0.5);
         ctx.restore();
       }
     });
@@ -2588,7 +2667,7 @@ function drawPanels(){
 // analysis. Minimum symbol sizes are visual only, never model coordinates.
 function drawPrefabSections(A){
   if(!isPref())return;
-  const s=sc(),paper=TH.export,minimum=paper?3.2:5;
+  const s=sc(),paper=TH.export,detail=!!TH.panelPlan,minimum=paper?3.2:detail?7.5:5;
   const branches=new Map();
   for(const seg of G.segs){
     if(seg.tip==='veranda')continue;
@@ -2605,14 +2684,14 @@ function drawPrefabSections(A){
     const r=b.run,n=b.nid?getNode(b.nid):r&&{x:r.ax+r.ux*b.pos,y:r.ay+r.uy*b.pos};
     if(!n)continue;
     const c=toCv(n.x,n.y),k=parseFloat(b.k)||10;
-    const lw=paper?.62:Math.max(1,Math.min(1.7,k*s*.105));
-    ctx.lineWidth=lw;ctx.strokeStyle=ink;
+    const lw=paper?.62:detail?Math.max(1.65,Math.min(2.6,k*s*.145)):Math.max(1,Math.min(1.7,k*s*.105));
+    ctx.lineWidth=lw;ctx.strokeStyle=detail?(PF_METAL_INK[b.tip]||ink):ink;
     if(b.tip==='kose'){
       const q=pfKoseRect(b.nid,k),p=toCv(q.x+q.w/2,q.y+q.h/2);
-      const w=Math.max(q.w*s,minimum*.75),h=Math.max(q.h*s,minimum*.75);
-      ctx.fillStyle=paper?'#fff':'#122333';
+      const w=Math.max(q.w*s,minimum*(detail?1.1:.75)),h=Math.max(q.h*s,minimum*(detail?1.1:.75));
+      ctx.fillStyle=paper?'#fff':detail?'#fff': '#122333';
       ctx.fillRect(p.x-w/2,p.y-h/2,w,h);
-      ctx.strokeStyle=paper?'#20364b':'#88c9d7';
+      ctx.strokeStyle=paper?'#20364b':detail?PF_METAL_INK.kose:'#88c9d7';
       ctx.strokeRect(p.x-(w-lw)/2,p.y-(h-lw)/2,w-lw,h-lw);
       continue;
     }
@@ -2621,7 +2700,7 @@ function drawPrefabSections(A){
     if(!axis)continue;
     const perp=a=>Math.abs(axis.x*a.y-axis.y*a.x)>.01;
     const half=(t)=>Math.max(minimum,t*s)/2-lw/2;
-    const lip=Math.max(minimum*.48,2.7*s);
+    const lip=Math.max(minimum*(detail?.59:.48),2.7*s);
     const path=(v,pts)=>{
       ctx.beginPath();
       pts.forEach(([a,t],i)=>{
@@ -2637,7 +2716,7 @@ function drawPrefabSections(A){
       for(const d of [-h,h])path(axis,[[-lip,d],[lip,d]]);
     }
     if(b.tip==='H')continue;
-    if(b.tip==='U')ctx.strokeStyle=channel;
+    if(b.tip==='U'&&!detail)ctx.strokeStyle=channel;
     for(const a of arms){
       if(b.cornerPost){
         if(a.x*b.postUx+a.y*b.postUy<.999)continue;
@@ -2808,7 +2887,8 @@ function pfCizimSnap(sn,mx,my){
   var sg=dx>=0&&yatayCiz||dy>=0&&!yatayCiz?1:-1;
   var paralel=catiYatay()?yatayCiz:!yatayCiz;
   if(paralel){
-    var org=pfCizimMakasOrg(sn),c=yatayCiz?mx:my;
+    var shared=window.Modular&&Modular.strict()&&G.moduleAxisSnap!==false?Modular.reference(sn,yatayCiz?'x':'y',true):null;
+    var org=shared??pfCizimMakasOrg(sn),c=yatayCiz?mx:my;
     G._moduleGuide={start:sn.id,axis:yatayCiz?'x':'y',base:org};
     var sc2=org+Math.round((c-org)/step)*step;
     return yatayCiz?{x:sc2,y:sn.y}:{x:sn.x,y:sc2};
@@ -3873,7 +3953,7 @@ function pfCizimOnizleme(sn,ep){
     var closing=!!b;
     if(!b){b={id:'__preview_end',x:ep.x,y:ep.y};G.nodes.push(b);}
     cizimKoseDuzelt(a,b,closing);
-    var seg={id:'__preview_wall',n1:a.id,n2:b.id,k:G.defaultK};pfSetNewCornerRoot(seg);G.segs.push(seg);
+    var seg={id:'__preview_wall',n1:a.id,n2:b.id,k:G.defaultK,kSabit:true};pfSetNewCornerRoot(seg);G.segs.push(seg);
     // Resolve T connections in the temporary graph so preview and commit use
     // the same building grid and real junction face deductions.
     normalizeGraph();
@@ -3887,6 +3967,14 @@ function pfCizimOnizleme(sn,ep){
     }).sort(function(p,q){return p.a-q.a;});
     return{start:{id:a.id,x:a.x,y:a.y},end:{x:b.x,y:b.y},slots:slots};
   }finally{Object.assign(G,saved);if(TH.atelier)ID=savedId;}
+}
+function pfPreviewCounts(slots){
+  const cnt={t:0,y:0,o:0};
+  for(const p of slots)cnt[({tam:'t',yarim:'y',ozel:'o'})[_pfTip(p.w)]]++;
+  return cnt;
+}
+function pfPreviewLabel(cnt){
+  return [cnt.t?cnt.t+' tam':'',cnt.y?cnt.y+' yarım':'',cnt.o?cnt.o+' özel':''].filter(Boolean).join(' + ');
 }
 function drawPreviewPaneller(sn,ep,preview){
   if(!isPref())return;
@@ -3904,7 +3992,8 @@ function drawPreviewPaneller(sn,ep,preview){
   }
   var ekler=[],cnt={t:0,y:0,o:0};
   if(preview){
-    preview.slots.forEach(function(p,i){cnt[_pfTip(p.w)==='tam'?'t':_pfTip(p.w)==='yarim'?'y':'o']++;if(i)ekler.push(p.a);});
+    cnt=pfPreviewCounts(preview.slots);
+    preview.slots.forEach(function(p,i){if(i)ekler.push(p.a);});
   } else if(paralel){
     var org=pfCizimMakasOrg(sn),st=yat?sn.x:sn.y,dir=yat?ux:uy;
     var a0=st,a1=st+dir*L,lo=Math.min(a0,a1),hi=Math.max(a0,a1);
@@ -3923,12 +4012,13 @@ function drawPreviewPaneller(sn,ep,preview){
     var p=toCv(sn.x+ux*d,sn.y+uy*d);
     ctx.beginPath();ctx.moveTo(p.x-uy*h,p.y+ux*h);ctx.lineTo(p.x+uy*h,p.y-ux*h);ctx.stroke();
   });
-  var txt=[cnt.t?cnt.t+' tam':'',cnt.y?cnt.y+' yarım':'',cnt.o?cnt.o+' özel':''].filter(Boolean).join(' + ');
+  var txt=pfPreviewLabel(cnt);
   if(txt){
     var m=toCv(sn.x+ux*L/2,sn.y+uy*L/2);
     ctx.font='700 12px '+FF;ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.lineWidth=3.5;ctx.strokeStyle='#0d1117';ctx.strokeText(txt,m.x+(dik?-26:0),m.y+(yat?22:0));
-    ctx.fillStyle='#ffa657';ctx.fillText(txt,m.x+(dik?-26:0),m.y+(yat?22:0));
+    const x=m.x-(dik?Math.max(26,ctx.measureText(txt).width/2+h+5):0),y=m.y+(yat?h+10:0);
+    ctx.lineWidth=3.5;ctx.strokeStyle=TH.atelier?'#fff':'#0d1117';ctx.strokeText(txt,x,y);
+    ctx.fillStyle=TH.atelier?'#006450':'#ffa657';ctx.fillText(txt,x,y);
   }
   ctx.restore();
 }
@@ -4630,7 +4720,7 @@ function drawSegs(){
     // Duvar kalınlığını lineWidth olarak kullan
     var lw=Math.max(2, seg.k*sc());
     ctx.save();
-    ctx.strokeStyle=isSel?'#58a6ff':TH.wall;
+    ctx.strokeStyle=isSel?'#58a6ff':TH.panelPlan?'rgba(135,166,174,.17)':TH.wall;
     ctx.lineWidth=lw;
     ctx.lineCap='butt';
     var ux=(p2.x-p1.x)/len,uy=(p2.y-p1.y)/len;
@@ -4798,9 +4888,9 @@ function drawRoomLabel(room,pts,cx,cy,ad,hl){
 
     ctx.font='600 '+fsA+'px '+FF;
     var w=ctx.measureText(ad).width;
-    ctx.fillStyle=hl?'#79c0ff':TH.roomName;ctx.fillText(ad,cx,y1);
+    ctx.fillStyle=hl?(TH.atelier?'#134e83':'#79c0ff'):TH.roomName;ctx.fillText(ad,cx,y1);
     if(alt){ctx.font='400 '+fsB+'px '+FF;ctx.fillStyle=hl?'#79c0ffaa':TH.roomTip;ctx.fillText(alt,cx,yAlt);w=Math.max(w,ctx.measureText(alt).width);}
-    ctx.font='500 '+fsB+'px '+FF;ctx.fillStyle=hl?'#79c0ffcc':TH.roomArea;
+    ctx.font='500 '+fsB+'px '+FF;ctx.fillStyle=hl?(TH.atelier?'#245981':'#79c0ffcc'):TH.roomArea;
     var at=room.area.toFixed(1)+' m²';ctx.fillText(at,cx,yA);w=Math.max(w,ctx.measureText(at).width);
     var top=y1-fsA*0.7,bot=yA+fsB*0.7;
     if(!E){
@@ -4835,6 +4925,7 @@ function drawRooms(){
     if(room.lx===undefined){lp={x:pts.reduce(function(s,p){return s+p.x;},0)/pts.length,y:pts.reduce(function(s,p){return s+p.y;},0)/pts.length};}
     var cx=lp.x,cy=lp.y;
     var hit=drawRoomLabel(room,pts,cx,cy,roomLabel(room),isSel||(G.lblDrag&&G.lblDrag.active&&G.lblDrag.roomId===room.id));
+    if(TH.roomPanelCounts)drawRoomPanoCount(room,pts,cx,hit);
     if(!TH.export&&hit)G._lblHits.push(Object.assign({roomId:room.id},hit));
   });
 }
@@ -5652,7 +5743,7 @@ function drawPreview(){
   if(preview){sn=preview.start;ep=preview.end;}
   var p1=toCv(sn.x,sn.y),p2=toCv(ep.x,ep.y);
   var dx=ep.x-sn.x,dy=ep.y-sn.y,len=Math.hypot(dx,dy);
-  if(TH.atelier)window.PlanAtelier.vector(dx,dy);
+  if(TH.atelier)window.PlanAtelier.vector(dx,dy,preview);
   if(len<1)return;
   var s=sc(),k=G.defaultK*s/2;
   var ux=dx/len,uy=dy/len;
@@ -5668,7 +5759,11 @@ function drawPreview(){
     const ref=FaceDimensions.mode(),r=FaceDimensions.previewRange(sn,ep,G.defaultK,G.nodes,G.segs,ref,G.tool);
     previewLabel=fmtCm(r[1]-r[0])+' cm · '+({axis:'aks',outer:'dıştan dışa',net:'iç net'}[ref]);
   }
-  ctx.fillText(previewLabel+(G.tool==='veranda'?' · veranda':''),(p1.x+p2.x)/2,(p1.y+p2.y)/2-14);
+  const label=previewLabel+(G.tool==='veranda'?' · veranda':'');
+  const vertical=Math.abs(dx)<.01,cx=(p1.x+p2.x)/2,cy=(p1.y+p2.y)/2;
+  const tx=TH.atelier&&vertical?cx+k+10+ctx.measureText(label).width/2:cx,ty=TH.atelier?(vertical?cy:cy-k-12):cy-14;
+  if(TH.atelier){ctx.strokeStyle='#fff';ctx.lineWidth=3.5;ctx.strokeText(label,tx,ty);ctx.fillStyle='#15529b';}
+  ctx.fillText(label,tx,ty);
   if(G.shiftLock){
     ctx.fillStyle='#3fb950cc';
     ctx.fillText(G.lockAxis==='h'?'↔ Yatay':'↕ Dikey',(p1.x+p2.x)/2,(p1.y+p2.y)/2-26);
@@ -6120,6 +6215,86 @@ function selectAligned(){
   updateSidebar();draw();
 }
 
+// During a drag, remember physical seams before the graph changes. One run
+// may become several independent runs. Store values, never undo graph objects.
+function pfReturnGrid(group,ends,nx,ny){
+  if(!window.Modular?.strict()||!ends.some(e=>e.mode==='detach')||group.length!==1)return null;
+  const axis=Math.abs(nx)>.999?'x':Math.abs(ny)>.999?'y':null;
+  if(!axis||group[0].tip==='veranda')return null;
+  const base=Modular.reference(getNode(group[0].n1),axis,true);
+  return base===null?null:{axis,base};
+}
+function pfMoveLayouts(group,ends){
+  if(!isPref())return [];
+  const selected=new Set(group.map(s=>s.id)),touched=new Set(ends.flatMap(e=>e.stretch.map(st=>st.segId)));
+  const plans=[];
+  for(const r of pfAnaliz().runs){
+    const split=r.items.some(it=>selected.has(it.seg.id))&&!r.items.every(it=>selected.has(it.seg.id));
+    const stretch=r.items.some(it=>touched.has(it.seg.id));
+    if(!split&&!stretch||r.cfgHata||!r.slots.length)continue;
+    const axis=Math.abs(r.ux)>.999?'x':Math.abs(r.uy)>.999?'y':null;
+    if(!axis)continue;
+    const base=r.makasParalel?null:r.panelOrg;
+    if(!split&&!r.cfg?.dizi?.length&&!Number.isFinite(base))continue;
+    const origin=axis==='x'?r.ax:r.ay;
+    const pin=x=>{
+      if(!Number.isFinite(base)||!window.Modular?.strict())return x;
+      const seam=base+Math.round((x-base)/PF.YARIM)*PF.YARIM;
+      return Math.abs(x-seam)<=Math.max(r.s0,r.s1)+.001?seam:x;
+    };
+    plans.push({axis,base,startPin:pin(origin+r.s0),endPin:pin(origin+r.L-r.s1),ids:r.items.map(it=>it.seg.id),split,
+      cfg:r.cfg,lo:origin+r.s0,hi:origin+r.L-r.s1,
+      seams:r.slots.slice(1).map(p=>origin+p.a)});
+  }
+  return plans;
+}
+function pfApplyMoveLayouts(W,returns){
+  if(!isPref()||(!W.layouts?.length&&!returns.length))return;
+  const byId=new Map();
+  for(const plan of W.layouts)for(const id of plan.ids){
+    const s=getSeg(id);
+    if(!s)continue;
+    byId.set(id,plan);
+    // Use a node-relative anchor if the component's leading corner moves.
+    if(Number.isFinite(plan.base)&&window.Modular?.strict()){
+      s.panelGridAnchor={axis:plan.axis,offset:plan.base-getNode(s.n1)[plan.axis]};
+    }
+  }
+  if(G.segs.some(s=>_segLen(s)<GRAPH_TOL))normalizeGraph();
+  detectRooms();
+  for(const r of pfAnaliz().runs){
+    if(r.items.length===1&&(returns.includes(r.owner.id)||r.cfg?.moveReturn&&byId.has(r.owner.id))&&r.L-r.s0-r.s1>=.1){
+      // Rebuild an automatic step from its axes. The two corner cuts
+      // belong on the outer panels, never at an intermediate H junction.
+      const widths=[],L=r.L-r.s0-r.s1;
+      const first=r.s0>0&&r.s1>0?PF.PANEL-r.s0:PF.PANEL;
+      let remaining=L;
+      while(remaining>PF.PANEL+.001){
+        const next=widths.length?PF.PANEL:first;
+        widths.push(next);remaining-=next;
+      }
+      widths.push(remaining);
+      if(!r.s0&&r.s1&&r.makasParalel)widths.reverse();
+      if(widths.every(x=>x>=.1))r.owner.pnlCfg={explicit:true,moveReturn:true,dizi:widths};
+      continue;
+    }
+    const plan=r.items.map(it=>byId.get(it.seg.id)).find(Boolean);
+    if(!plan||!r.items.every(it=>byId.get(it.seg.id)===plan||returns.includes(it.seg.id))||(!plan.split&&!plan.cfg?.dizi?.length))continue;
+    const start=plan.axis==='x'?r.ax:r.ay;
+    const lo=start+r.s0,hi=start+r.L-r.s1;
+    if(hi-lo<.1||Math.abs(lo-plan.lo)<.001&&Math.abs(hi-plan.hi)<.001)continue;
+    // Retain existing H positions, trimming only at the new faces. When
+    // extending either end, append modules from the original physical edge.
+    const cuts=plan.seams.filter(x=>x>lo+.001&&x<hi-.001);
+    if(lo<plan.lo-.001)for(let x=plan.startPin;x>lo+.001;x-=PF.PANEL)if(x<hi-.001&&(!cuts.length||x<cuts[0]-.001))cuts.unshift(x);
+    if(hi>plan.hi+.001)for(let x=plan.endPin;x<hi-.001;x+=PF.PANEL)if(x>lo+.001&&(!cuts.length||x>cuts.at(-1)+.001))cuts.push(x);
+    const points=[lo,...cuts,hi],dizi=points.slice(1).map((x,i)=>x-points[i]);
+    if(dizi.some(w=>w<.1))continue;
+    const {anchor,...cfg}=plan.cfg||{};
+    for(const it of r.items)delete it.seg.pnlCfg;
+    r.owner.pnlCfg={...cfg,explicit:true,dizi};
+  }
+}
 function wallDragBegin(seg,cm,px,py){
   var d=segDir(seg);if(!d)return;
   var nx=-d.uy,ny=d.ux,ux=d.ux,uy=d.uy;
@@ -6201,7 +6376,7 @@ function wallDragBegin(seg,cm,px,py){
     return{id:e.id,x:p.x+(q.x-p.x)*e.t,y:p.y+(q.y-p.y)*e.t,onWall:!!S[s.id]};
   });
 
-  G.wallDrag={segId:seg.id,groupIds:group.map(function(s){return s.id;}),makasHedef:makasHedef,
+  G.wallDrag={segId:seg.id,layouts:pfMoveLayouts(group,ends),returnGrid:pfReturnGrid(group,ends,nx,ny),groupIds:group.map(function(s){return s.id;}),makasHedef:makasHedef,
     nx:nx,ny:ny,ux:ux,uy:uy,ends:ends,lo:lo,hi:hi,align:align,elPos:elPos,alignNode:null,
     start:{x:cm.x,y:cm.y},startPx:{x:px,y:py},active:false,off:0,
     snap:JSON.stringify({n:G.nodes,s:G.segs,e:G.elemanlar})};
@@ -6248,14 +6423,14 @@ function wallDragMove(cm,px,py){
 
 function applyWallOffset(off){
   var W=G.wallDrag;
-  var ox=W.nx*off,oy=W.ny*off;
+  var ox=W.nx*off,oy=W.ny*off,returns=[];
   if(Math.abs(off)<0.01)return;
   W.ends.forEach(function(E){
     var n=getNode(E.nid);if(!n)return;
     if(E.mode==='move'){n.x=E.x+ox;n.y=E.y+oy;return;}
     if(E.mode==='slide'){var r=E.rest[0],s=off/r.vn;n.x=E.x+r.vx*s;n.y=E.y+r.vy*s;return;}
     // detach
-    var nid=uid();G.nodes.push({id:nid,x:E.x+ox,y:E.y+oy});
+    var nid=uid();G.nodes.push({id:nid,x:E.x+ox,y:E.y+oy,...(n.koseTers?{koseTers:true}:{})});
     E.own.forEach(function(sid){var s=getSeg(sid);if(!s)return;if(s.n1===E.nid)s.n1=nid;else if(s.n2===E.nid)s.n2=nid;});
     E.stretch.forEach(function(st){
       if(!st.otherMoves&&st.t*off<=0)return;
@@ -6264,8 +6439,16 @@ function applyWallOffset(off){
     });
     var k0=getSeg(E.own[0]);
     var kon={id:uid(),n1:E.nid,n2:nid,k:k0?k0.k:G.defaultK,elemanlar:[]};
+    // If the shared grid runs through the inner face, keep that face
+    // on-grid at the new outer corner, including repeated step extensions.
+    if(W.returnGrid&&k0&&k0.dis){
+      const {axis,base}=W.returnGrid,positive=(axis==='x'?ox:oy)>0;
+      const end=getNode(nid),d=(end[axis]-base)/PF.YARIM;
+      if(Math.abs((d-Math.round(d))*PF.YARIM-(positive?1:-1)*k0.k/2)<.01)
+        end.koseTers=catiYatay()!==(axis==='y');
+    }
     if(k0&&k0.tip)kon.tip=k0.tip; // veranda kaydırılırken kademe de veranda olur
-    G.segs.push(kon);
+    G.segs.push(kon);returns.push(kon.id);
   });
   W.elPos.forEach(function(ep){
     if(!ep)return;
@@ -6277,6 +6460,7 @@ function applyWallOffset(off){
     var t=((qx-p.x)*(q.x-p.x)+(qy-p.y)*(q.y-p.y))/(l*l);
     e.t=Math.max(0,Math.min(Math.max(0,1-e.en/l),t));
   });
+  pfApplyMoveLayouts(W,returns);
 }
 
 function wallDragEnd(){
@@ -6322,7 +6506,14 @@ function drawWallDragInfo(){
   ctx.font='bold 12px '+FF;ctx.textAlign='center';ctx.textBaseline='middle';
   var w=ctx.measureText(txt).width+26;
   var col=W.makasEk?'#f0883e':W.alignNode?'#3fb950':'#58a6ff';
-  ctx.fillStyle='#0d1117ee';ctx.strokeStyle=col;ctx.lineWidth=1;
+  if(TH.atelier){
+    const fmt=window.PSMeasure.fmt;
+    txt=fmt(Math.abs(W.off))+' cm'+(W.makasEk?.label?.includes(' × ')?' · '+W.makasEk.label.replace(/(\d)\.(\d)/g,'$1,$2'):'');
+    w=ctx.measureText(txt).width+32;
+    m.x=Math.max(w/2+4,Math.min(cv.clientWidth-w/2-4,m.x));
+    col='#fff';
+  }
+  ctx.fillStyle=TH.atelier?'#103f3b':'#0d1117ee';ctx.strokeStyle=col;ctx.lineWidth=1;
   ctx.fillRect(m.x-w/2,m.y-10,w,20);ctx.strokeRect(m.x-w/2,m.y-10,w,20);
   ctx.fillStyle=col;ctx.fillText((Math.abs(W.nx)>Math.abs(W.ny)?'↔ ':'↕ ')+txt,m.x,m.y);
 }
@@ -8263,9 +8454,8 @@ window.Prefab={panelRef:ref,moveNeighbor,quick,resolve,linked,swap,swapLocal,spl
     }
     const runs=A.runs.filter(r=>comp[r.nodes[0].nid]===component&&(axis==='x'?Math.abs(r.ux):Math.abs(r.uy))>.999);
     const extension=runs.find(r=>r.cornerExtension&&r.nodes.some(n=>n.nid===sn.id));if(extension&&!sharedAxis)return extension.panelOrg;
-    runs.sort((a,b)=>Number(a.cornerExtension||false)-Number(b.cornerExtension||false));
-    runs.sort((a,b)=>(Number(a.cornerExtension||false)-Number(b.cornerExtension||false))||(Number(b.dis)-Number(a.dis))||((axis==='x'?a.ay:a.ax)-(axis==='x'?b.ay:b.ax)));
-    const r=runs[0];return r?(Number.isFinite(r.panelOrg)?r.panelOrg:(axis==='x'?r.ax:r.ay)+(r.slots[0]?.a||0)):null;
+    runs.sort((a,b)=>pfPanelPriority(a,b,axis));
+    return runs.length?pfPanelBase(runs[0],axis):null;
   }
   function cornerAxis(sn,axis,value){
     const comp=_bilesenler(),cross=axis==='x'?'y':'x';let best=value,dist=Infinity;
@@ -8289,8 +8479,8 @@ window.Prefab={panelRef:ref,moveNeighbor,quick,resolve,linked,swap,swapLocal,spl
     });
     groups.forEach(group=>{
       // One common physical panel reference for parallel walls of each building.
-      group.sort((a,b)=>(Number(a.r.cornerExtension||false)-Number(b.r.cornerExtension||false))||(Number(b.r.dis)-Number(a.r.dis))||((a.axis==='x'?a.r.ay:a.r.ax)-(b.axis==='x'?b.r.ay:b.r.ax)));
-      const ref=group[0],base=Number.isFinite(ref.r.panelOrg)?ref.r.panelOrg:(ref.axis==='x'?ref.r.ax:ref.r.ay)+(ref.r.slots[0]?.a||0);
+      group.sort((a,b)=>pfPanelPriority(a.r,b.r,a.axis));
+      const ref=group[0],base=pfPanelBase(ref.r,ref.axis);
       group.forEach(({r,axis})=>{
         const org=axis==='x'?r.ax:r.ay;
         const sharedAxis=r.makasParalel&&r.items.some(it=>it.seg.panelAxisMode==='shared');
@@ -8315,7 +8505,7 @@ window.Prefab={panelRef:ref,moveNeighbor,quick,resolve,linked,swap,swapLocal,spl
           // corner can temporarily sit at the other end of the panel sequence.
           const freeEnd=atEnd&&[r.nodes[0].nid,r.nodes.at(-1).nid].some(id=>G.segs.filter(s=>s.n1===id||s.n2===id).length===1);
           const valid=deductions.some(d=>[PF.PANEL,PF.YARIM].some(w=>Math.abs(p.w+d-w)<TOL))||(freeEnd&&Math.abs(p.w-G.defaultK/2)<TOL);
-          if(!valid)add('module-width',r.owner.id+':'+p.a.toFixed(2)+':'+p.w.toFixed(2),fmtCm(p.w)+' cm panel, tam/yarım modül ve mevcut birleşim paylarıyla açıklanamıyor. Panel ölçüsünü düzeltin veya Özel durum modunu seçin.');
+          if(!valid)add('module-width',(p.el?.id?'opening:'+p.el.id:r.owner.id+':'+p.a.toFixed(2))+':'+p.w.toFixed(2),fmtCm(p.w)+' cm panel, tam/yarım modül ve mevcut birleşim paylarıyla açıklanamıyor. Panel ölçüsünü düzeltin veya Özel durum modunu seçin.');
           if(i>0&&!aligned(org+p.a))add('module-axis',axis+':'+(org+p.a).toFixed(2),axis.toUpperCase()+' yönünde '+fmtCm(org+p.a)+' cm H noktası 62,75 cm panel aksına uymuyor (bu duvarın referansı '+fmtCm(localBase)+' cm).');
         });
         r.birlesim.forEach(pos=>{if(!aligned(org+pos))add('module-junction',axis+':'+(org+pos).toFixed(2),fmtCm(org+pos)+' cm birleşim ortak tam/yarım panel aksından kaçıyor. U bağlantısı serbest bir yerleşim izni değildir.');});

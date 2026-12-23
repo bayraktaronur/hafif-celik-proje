@@ -182,3 +182,22 @@ body.at-light.at-tools #commandView :is(select,button){color:var(--ink);backgrou
 body.at-light.at-tools #commandView span{display:none}
 @media(max-width:1250px){body.at-light.at-tools #commandView{top:53px;right:12px}#atLength{top:55px}}
 @media(max-width:900px){#atHistory button[data-at=preset]{max-width:115px}body.at-light .view-controls{right:5px}body.at-light .view-controls button.fit-btn{max-width:45px;overflow:hidden}}
+
+body.at-light #cwrap output#atLength.at{color:#fff!important;background:#103f3b!important;font-weight:600;max-width:calc(100% - 26px);text-align:center;line-height:1.45}
+body.at-light #cwrap output#atLength.at.at-bad{background:#902f20!important}
+@media(max-width:1360px){body.at-light #cwrap output#atLength.at{top:55px}}
+
+body.at-light #selectionHost #singleWallMove{background:#f5f9fa!important;border-color:#dae4e8!important;color:#244256!important}
+body.at-light #selectionHost #singleWallMove :is(p,label,h3,output){color:#244256!important}
+body.at-light #selectionHost #singleWallMove .move-error{color:#a13517!important}
+body.at-light #selectionHost #singleWallMove button.primary{background:#0a6956!important;color:#fff!important}
+
+body.at-light #cwrap output#atLength.at{min-width:0;width:max-content}
+#atPanelKey {margin:4px 6px 0;font-size:12px;color:#254759}
+#atPanelKey summary{cursor:pointer;padding:7px 0;font-weight:600;color:#096452}
+#atPanelKey>div{display:grid;grid-template-columns:1fr 1fr;gap:7px 4px;margin-top:6px}
+#atPanelKey span{display:flex;align-items:center;gap:6px}
+#atPanelKey span:last-child{grid-column:span 2}
+#atPanelKey i{display:inline-block;width:18px;height:10px;border:1px solid}
+#atPanelKey svg{width:18px;height:17px}
+#atPanelKey p,#atLink p.at-note{font-size:11.5px;line-height:1.5;margin:9px 0 0;color:#476473}

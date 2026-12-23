@@ -117,7 +117,7 @@
   axisMode.hidden=tool!=='duvar'||!isPref();
   $('wallAxisMode').value=G.panelDrawMode==='exception'?'exception':'shared';
   $('wallAxisModeHelp').textContent=G.panelDrawMode==='exception'?'Özel ölçü açık. Sayı + Enter: santimetre. Aks dışı yerleşimler kontrolde uyarı olarak kalır.':'Yeni H ekleri ortak makas akslarına uyar. Sayı + Enter: panel adedi. Mevcut çizim kendiliğinden taşınmaz.';
-  const info=toolInfo[tool];commandHint.hidden=!info;context.hidden=tool!=='duvar';
+  const info=tool==='duvar'&&isPref()&&G.inputUnit==='panel'?[toolInfo.duvar[0],'Başlangıç ve bitiş noktalarını seç. Pano adedini yazıp Enter’a bas. Örneğin 1,5 bir tam ve bir yarım panodur.']:toolInfo[tool];commandHint.hidden=!info;context.hidden=tool!=='duvar';
   if(info){commandHint.querySelector('strong').textContent=info[0];commandHint.querySelector('p').textContent=info[1];$('selectionEmpty').hidden=true;}
   if(tool!==lastTool){
    const category={duvar:'build',veranda:'build',kapi:'build',pencere:'build',fixture:'furnish',counter:'furnish',text:'annotate',dimension:'annotate','wall-split':'edit','area-select':'edit','plan-paste':'edit'}[tool];

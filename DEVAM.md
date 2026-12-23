@@ -1,3 +1,17 @@
+## 23 Aralık 2026 · 5.9.305 · Duvar çizimi ve pano görünümü
+
+[Plan Studio 305](taslaklar/odak-atolyesi/prefabrik-305.html) · [Test ve durum raporu](analizler/2026-12-23-duvar-aks-305.md)
+
+| İş | Durum | Sonuç ve sıradaki adım |
+| --- | --- | --- |
+| DEV-DUVAR-AKS-305 | Tamamlandı | Ortak aks, taşıma sırasında pano dağılımı, oda sayımı ve metal görünümü. [Tarayıcı testi](tests/wall-axis-305.cjs) |
+| DEV-TEST-UYUM-305 | Açık | Eski prefab testlerindeki gizli kontrolleri ve farklı davranış beklentilerini, ayrıca yavru çatı bağlantısını kontrol et. |
+| DEV-SASE-TEYIT-303 | Açık | Şase en ve boyları, 5 cm yerleşim farkı, merdiven kotları, sahanlık profillerinin et kalınlığı, kesim, birleşim ve ankrajlar teyit bekliyor. |
+| DEV-CUMBA-MAKAS | Açık | İkinci cumba orta makasının yerleşimde görünmemesi incelenecek. |
+| DEV-IMALAT-TEYIT | Açık | Bölünmüş pano, sipariş kapsamı ve giriş direklerindeki stok boyu ile oturma kotu farkı kontrol edilecek. |
+
+Müşteri çizimi, fiyat listesi ve özel 3D dosyaları yerelde kaldı. Diğer bilgisayardaki çizim durumu doğrulanmadı.
+
 ## 23 Aralık 2026 · 5.9.304 · Dış merdiven sahanlığı
 
 [Plan Studio 304](taslaklar/odak-atolyesi/prefabrik-304.html) · [Profil ve yerleşim raporu](analizler/2026-12-23-sahanlik-304.md)

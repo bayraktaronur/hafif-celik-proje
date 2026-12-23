@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · 5.9.305 · DEV-DUVAR-AKS-305
+
+Ortak duvar aksı, pano önizlemesi, kademeli taşıma ve oda sayımı güncellendi. [Rapor](analizler/2026-12-23-duvar-aks-305.md) ve [test](tests/wall-axis-305.cjs) eklendi. İki yön, 12 boş plan, 20 dış duvar hareketi ve 12 ek taşıma denemesi doğrulandı. DEV-TEST-UYUM-305 ve önceki açık işler sürüyor. Özel çizim ve test ekranları yerelde kaldı.
+
 ## 23 Aralık 2026 · 5.9.304 · DEV-SAHANLIK-304
 
 Dış merdiven sahanlığı dört direk ve dört çevre profili olarak modellendi. Kesit 100 × 100 mm. [Rapor](analizler/2026-12-23-sahanlik-304.md) ve [yerleşim testi](tests/building-304.cjs) eklendi. Dokuz test, tarayıcı ve metraj kontrolü geçti. Sırada DEV-SASE-TEYIT-303 kapsamında et kalınlığı ve bağlantı teyidi var. Önceki açık işler korundu. Özel proje çıktıları yerel kaldı.
