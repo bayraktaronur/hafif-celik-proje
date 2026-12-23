@@ -7228,7 +7228,7 @@ updateStatus();
     try{
       resetInteraction();
       G.building=d.building?clone(d.building):null;
-      G.rainDrainage=clone(d.rainDrainage||null);G.cameraViews=clone(d.cameraViews||[]);G.scenePresentation=clone(d.scenePresentation||null);G.image3DLayout=clone(d.image3DLayout||null);G.foundation=clone(d.foundation||null);G.referenceImages=clone(d.referenceImages||[]);G.paint3D=clone(d.paint3D||{});G.loading=clone(d.loading||{adjustments:[],manual:[]});G.dimensionReference=d.dimensionReference||'outer';G.sheetInfo=clone(d.sheetInfo||{});G.sheetLayout=clone(d.sheetLayout||null);G.nodes=clone(d.n);G.segs=clone(d.s);G.elemanlar=clone(d.e);G.rooms=clone(d.r);G.annotations=clone(d.annotations||[]);G.fixtures=clone(d.fixtures||[]);G.counters=clone(d.counters||[]);G.roofs=clone(d.roofs||[]);G.roofMaterials=clone(d.roofMaterials||[]);G.roofAssemblies=clone(d.roofAssemblies||[]);
+      G.rainDrainage=clone(d.rainDrainage||null);G.cameraViews=clone(d.cameraViews||[]);G.scenePresentation=clone(d.scenePresentation||null);G.image3DLayout=clone(d.image3DLayout||null);G.foundation=clone(d.foundation||null);G.referenceImages=clone(d.referenceImages||[]);G.paint3D=clone(d.paint3D||{});G.loading=clone(d.loading||{adjustments:[],manual:[]});G.dimensionReference=d.dimensionReference||'outer';G.sheetInfo=clone(d.sheetInfo||{});G.sheetLayout=clone(d.sheetLayout||null);G.nodes=clone(d.n);G.segs=clone(d.s);G.elemanlar=clone(d.e).map(doorDisplayName);G.rooms=clone(d.r);G.annotations=clone(d.annotations||[]);G.fixtures=clone(d.fixtures||[]);G.counters=clone(d.counters||[]);G.roofs=clone(d.roofs||[]);G.roofMaterials=clone(d.roofMaterials||[]);G.roofAssemblies=clone(d.roofAssemblies||[]);
       G.opt=Object.assign({},PlanProject.DEFAULT_OPTIONS,clone(d.opt||{}));PF.IC=+G.opt.ic;PF.DIS=+G.opt.dis;
       G.catiYon=d.catiYon||'yatay';projectName=d.projectName||'Yeni proje';$('projectName').value=projectName;
       $('katYuk').value=d.ky;$('disYuk').value=d.dy;ALCI.FIRE=d.fire??10;$('fireYuzde').value=ALCI.FIRE;
@@ -8634,6 +8634,15 @@ window.Prefab={panelRef:ref,moveNeighbor,quick,resolve,linked,swap,swapLocal,spl
 
 // src/opening-catalog.js
 /* User-supplied catalogue. Dimensions in centimetres. */
+// Retain the legacy file IDs. Only migrate exact built-in door captions.
+function doorDisplayName(e){
+ if(e.tip_==='kapi'&&['p1-special','p2-special','p2-sliding','double-sheet'].includes(e.catalogId)&&
+   ['P1 Özel · Çift kanat açılır','P2 Özel · Çift kanat açılır','P2 Özel · Sürgülü kapı','P1 · Çift kanatlı cam kapı','P2 · Çift kanatlı cam kapı','Double sac kapı'].includes(e.ad)){
+  const item=window.OpeningCatalog?.find(c=>c.id===e.catalogId);
+  if(item)e.ad=item.ad;
+ }
+ return e
+}
 window.OpeningCatalog=(function(){
  const list=[];
  function win(id,ad,en,yuk,cols,active,opening='side',extra={}){list.push({id,ad,en,yuk,tip_:'pencere',penTip:opening==='fixed'?'sabit':opening==='tilt'?'vasistas':'tek-kanat',cols,active,opening,...extra});}
@@ -8643,9 +8652,9 @@ window.OpeningCatalog=(function(){
  win('p5','P5 · Sabit',50,180,1,-1,'fixed');win('p6','P6',80,125,1,0);win('p7','P7',80,180,1,0);
  win('v','V · Vasistas',60,40,1,0,'tilt');win('v1','V1 · Sabit + vasistas',120,50,2,1,'tilt');
  function door(id,ad,en,yuk,style,hand='sol',extra={}){list.push({id,ad,en,yuk,tip_:'kapi',kapiTip:style==='sliding'?'surme':style==='double'||style==='double-glass'?'cift':['american','melamine'].includes(style)?'ic':'dis',style,hand,...extra});}
- door('p1-special','P1 Özel · Çift kanat açılır',120,200,'double-glass');door('p2-special','P2 Özel · Çift kanat açılır',160,200,'double-glass');door('p2-sliding','P2 Özel · Sürgülü kapı',160,200,'sliding');
+ door('p1-special','Çift açılır tam cam PVC kapı',120,200,'double-glass');door('p2-special','Çift açılır tam cam PVC kapı',160,200,'double-glass');door('p2-sliding','Sürgülü cam kapı',160,200,'sliding');
  for(const hand of ['sol','sag']){const name=hand==='sol'?'Sol':'Sağ';door('al-'+hand,name+' yarım camlı alüminyum kapı',90,205,'al',hand);door('al-full-'+hand,name+' tam camlı alüminyum kapı',90,205,'al-full',hand);door('melamine-'+hand,name+' iç melamin kapı',80,205,'melamine',hand);door('sheet-'+hand,name+' sac kapı',90,205,'sheet',hand);door('steel-'+hand,name+' çelik kapı',90,205,'steel',hand);door('pvc-'+hand,name+' Fıratpen PVC kapı',90,205,'pvc',hand);door('panic-'+hand,name+' panik barlı sac kapı',90,200,'panic',hand);door('american-'+hand,name+' iç Amerikan kapı',80,205,'american',hand);}
- door('double-al','Çift kanatlı alüminyum kapı',160,200,'double','sol',{material:'al'});door('double-sheet','Double sac kapı',160,200,'double');
+ door('double-al','Çift kanatlı alüminyum kapı',160,200,'double','sol',{material:'al'});door('double-sheet','Çift kanatlı sac kapı',160,200,'double');
  for(const hand of ['sol','sag']){door('pvc-full-'+hand,'Fıratpen PVC tam camlı · '+hand,90,205,'pvc-full',hand);door('pvc-half-'+hand,'Fıratpen PVC yarım camlı · '+hand,90,205,'pvc-half',hand);}
  win('p-cift-80100','Çift açılır',80,100,2,null,'side',{penTip:'cift-kanat'});win('p-sliding-160','Sürgülü pencere',160,200,2,0,'sliding',{penTip:'surme'});
  win('p-sliding','PVC sürgülü · iki ray',120,120,2,0,'sliding',{penTip:'surme'});
@@ -8661,9 +8670,10 @@ function pinStations(L,door=false){
  const count=L<1000?2:L<1500?3:4,inset=Math.min(door?165:137.5,L*.29);
  return (count===2?[0,1]:count===3?[0,.5,1]:[0,.4,.79,1]).map(t=>inset+t*(L-2*inset));
 }
-function doorShape(id,W,H,emit,fine=false){
+function doorShape(id,W,H,emit,fine=false,outward=false){
+ const pair=id==='double-glass';
  const american=id==='american',wood=american||id==='melamine',metal=id==='al-full'||id==='al',half=id==='al'||id==='pvc-half'||id==='pvc';
- if(!(wood||metal||half||id==='pvc-full')||W<340||H<700)return null;
+ if(!(wood||metal||half||pair||id==='pvc-full')||W<(pair?560:340)||H<700)return null;
  const x=wood?31:metal?30:35,X=W-x,top=H-x,low=wood?7:metal?9:35,z=wood?20:metal?32:35;
  const grip=[X-(wood?58:metal?37:51),Math.min(990,H*.53),z];
  const stations=wood||metal?[190,H*.5,H-205]:pinStations(top-low,true).map(v=>v+low);
@@ -8682,6 +8692,47 @@ function doorShape(id,W,H,emit,fine=false){
   const ring=(k,a)=>Array.from({length:n},(_,i)=>[cx+a*Math.cos(i*2*Math.PI/n),cy+a*Math.sin(i*2*Math.PI/n),k]);
   const a=ring(d,r),b=ring(D-Math.sign(D-d),r),c=ring(D,r-1);
   sides(m,a,b);sides(m,b,c);for(let i=0;i<n;i++)face(m,c[i],c[(i+1)%n],[cx,cy,D])
+ }
+ // Garnet 70, PDF pp.20–21 and 30. Both leaves share one frame.
+ // Opening faces of the centre joint are 77 + 62 + 77 mm (inward)
+ // or 100 + 6 + 100 mm (outward). No fixed mullion across the passage.
+ if(pair){
+  const mid=W/2,glassEdge=mid-(outward?103:108),edge=outward?135:140;
+  band(0,0,W,0,H,-35,35,32,true);
+  for(const side of [-1,1])band(2,2,W-2,2,H-2,side*35,side*38,28,true);
+  const hingePositions=pinStations(H-70,true).map(y=>y+35);
+  for(const right of [false,true]){
+   moving=false;
+   const pin=right?W-34:34;
+   for(const t of hingePositions){
+    box(6,pin-9,pin+9,t-40,t+40,34,51);
+    const ring=y=>Array.from({length:12},(_,i)=>[pin+9*Math.cos(i*Math.PI/6),y,49+9*Math.sin(i*Math.PI/6)]);
+    sides(5,ring(t-45),ring(t+45));sides(8,ring(t-1),ring(t+1))
+   }
+   moving=true;
+   const l=right?mid+3:35,r=right?W-35:mid-3;
+   const a=right?W-glassEdge:edge,b=right?W-edge:glassEdge;
+   band(7,l-2,r+2,33,H-33,-22,22,1.9,true);
+   box(1,l,a,35,H-35,-35,35);box(1,b,r,35,H-35,-35,35);
+   box(1,a,b,35,edge,-35,35);box(1,a,b,H-edge,H-35,-35,35);
+   for(const dir of [-1,1]){
+    band(2,a-17,b+17,edge-17,H-edge+17,dir*35,dir*37,14,true);
+    band(7,a+.1,b-.1,edge+.1,H-edge-.1,dir*10.1,dir*34.9,3,true)
+   }
+   box(3,a,b,edge,H-edge,-10,10)
+  }
+  const side=outward?-1:1;
+  box(12,mid-31,mid+31,36,H-36,side*35,side*49);
+  box(7,mid-1,mid+1,35,H-35,-34,34);
+  const cx=mid-68,cy=Math.min(990,H*.53);
+  for(const dir of [-1,1]){
+   box(7,cx-15,cx+15,cy-111,cy+26,dir*35,dir*45);
+   disc(5,cx,cy-85,dir*45,dir*49,10);
+   box(7,cx-2,cx+2,cy-91,cy-79,dir*49,dir*51);
+   disc(7,cx,cy,dir*45,dir*84,12);
+   box(7,cx-121,cx+9,cy-10,cy+10,dir*74,dir*94)
+  }
+  return {stations:hingePositions.concat(hingePositions)}
  }
  if(wood){
   band(0,0,W,0,H,-47,47,x-3);band(8,x-4,X+4,0,top+4,-18,18,5);
@@ -8746,7 +8797,7 @@ function doorShape(id,W,H,emit,fine=false){
 
 const lookup=e=>OpeningCatalog.find(c=>c.id===e.catalogId&&c.tip_===e.tip_);
 const pairs=['double','double-glass','double-al'],slides=['sliding','surme'];
-const names={american:'Amerikan panel iç kapı',melamine:'Melamin iç kapı',steel:'Çelik kapı',sheet:'Sac kapı',al:'Yarım camlı alüminyum kapı','al-full':'Tam camlı alüminyum kapı',pvc:'PVC kapı · klasik','pvc-full':'Tam camlı PVC kapı','pvc-half':'Yarım camlı PVC kapı',double:'Çift kanatlı sac kapı','double-al':'Çift kanatlı alüminyum kapı','double-glass':'Çift kanatlı cam kapı',sliding:'Sürgülü cam kapı',panic:'Panik barlı sac kapı',ic:'İç kapı · model seçin',cift:'Çift kapı · model seçin',dis:'Dış kapı · model seçin'};
+const names={american:'Amerikan panel iç kapı',melamine:'Melamin iç kapı',steel:'Çelik kapı',sheet:'Sac kapı',al:'Yarım camlı alüminyum kapı','al-full':'Tam camlı alüminyum kapı',pvc:'PVC kapı · klasik','pvc-full':'Tam camlı PVC kapı','pvc-half':'Yarım camlı PVC kapı',double:'Çift kanatlı sac kapı','double-al':'Çift kanatlı alüminyum kapı','double-glass':'Çift açılır tam cam PVC kapı',sliding:'Sürgülü cam kapı',panic:'Panik barlı sac kapı',ic:'İç kapı · model seçin',cift:'Çift kapı · model seçin',dis:'Dış kapı · model seçin'};
 const hand=e=>e.mentese?((kapiMen(e)==='a')===(kapiYan(e)>0)?'sol':'sag'):(e.hand||lookup(e)?.hand||'sol');
 const style=e=>e.catalogId==='double-al'?'double-al':lookup(e)?.style||e.style||(e.kapiTip==='surme'?'sliding':e.kapiTip||'ic');
 const round=n=>Math.round(n*10000)/10000,mm=(w,h)=>w+' × '+h+' mm',tr=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:4});
@@ -8754,14 +8805,17 @@ const signature=e=>JSON.stringify([e.tip_,e.catalogId?.replace(/-(sol|sag)$/,'')
 function info(e){
  const door=e.tip_==='kapi',cat=lookup(e),kind=door?style(e):cat?.id||e.penTip||'tek-kanat',slide=door?slides.includes(kind):e.penTip==='surme'||cat?.opening==='sliding',pair=door&&(pairs.includes(kind)||kind==='cift');
  const side=door&&!pair&&!slide?(hand(e)==='sol'?'Sol':'Sağ'):!door&&!slide&&!['sabit','vasistas','cift-kanat'].includes(e.penTip)?(windowRight(e,cat)?'Sağ':'Sol'):'';
- const pvc=!door||kind.startsWith('pvc'),family=pvc?'Fıratpen '+(!door&&slide?'Klasik Sürme 70':'Garnet 70'):slide?'Egepen':kind==='melamine'?'Ahşap kasa':'';
- const tone=pvc||['al','al-full','double-al'].includes(kind)?({antrasit:'Antrasit',beyaz:'Beyaz',white:'Beyaz'}[G.opt.windowColor]||G.opt.windowColor||'Beyaz'):'';
+ const sheet=door&&['sheet','double','panic'].includes(kind);
+ const pvc=!door||kind.startsWith('pvc')||kind==='double-glass',family=pvc?'Fıratpen '+(!door&&slide?'Klasik Sürme 70':'Garnet 70'):slide?'Egepen':kind==='melamine'?'Ahşap kasa':'';
+ const tone=sheet?SteelDoor3D.sheetFinish.tone:pvc||['al','al-full','double-al'].includes(kind)?({antrasit:'Antrasit',beyaz:'Beyaz',white:'Beyaz'}[G.opt.windowColor]||G.opt.windowColor||'Beyaz'):'';
  const title=door?(names[kind]||'Kapı · model seçin'):(cat?.id?.match(/^p[1-7]$/)?cat.ad+(['p1','p3'].includes(cat.id)?' · Ortası açılır':['p2','p4'].includes(cat.id)?' · Sabit + açılır':cat.id==='p5'?'':' · Tek kanat'):cat?.ad)||({surme:'Sürgülü pencere','cift-kanat':'Çift açılır pencere','tek-kanat':'Tek açılır pencere',sabit:'Sabit pencere',vasistas:'Vasistas'}[kind]||'Pencere');
  const spec=e.joinery?.basis===signature(e)&&(!e.joinery.w||[e.joinery.w,e.joinery.h].every(v=>Number.isFinite(v)&&v>150&&v<=50000))?e.joinery:null;
  const W=round(+e.en*10),H=round(+e.yuk*10),w=spec?.w||W,h=spec?.h||H;
  const opts=[spec?.blind?'Kör kasa':'',spec?.trim?'Pervaz':'',spec?.net||''].filter(Boolean);
  const label=[title,family,tone,side,...opts].filter(Boolean).join(' · '),size='Açıklık '+mm(W,H)+(spec?.w?' / Ürün '+mm(w,h):'');
- const key=JSON.stringify([kind,label,size,door?'':e.penTip,!!spec?.w]);
+ // Fixed sheet finish does not change existing item/kit rate keys.
+ const priceLabel=sheet?[title,side,...opts].filter(Boolean).join(' · '):label;
+ const key=JSON.stringify([kind,priceLabel,size,door?'':e.penTip,!!spec?.w]);
  return {key,kind,door,pvc,pair,slide,side,family,tone,label,size,w,h,W,H,spec,cat};
 }
 function windowRight(e,c){return e.windowHand?e.windowHand==='sag':c?.cols===2&&c?.active===1}
@@ -8777,7 +8831,7 @@ function recipe(e,d=info(e)){
  const {door,pvc,pair,slide,kind:k,w,h,spec,tone,cat}=d,items=[],notes=[];
  const add=(name,qty=1,unit='adet',source='Takım içeriği',dim='',amount=qty)=>{
   if(!(amount>0&&isFinite(amount)))throw Error('Ölçü kontrolü gerekiyor');
-  const key=JSON.stringify([name,unit,tone,unit==='adet'||unit==='tk'?dim:'']);
+  const key=JSON.stringify([name,unit,tone==='RAL 9001'?'':tone,unit==='adet'||unit==='tk'?dim:'']);
   const x=items.find(i=>i.key===key&&i.dim===dim&&i.source===source);
   if(x){x.qty+=qty;x.amount=round(x.amount+amount)}else items.push({key,name,qty,unit,source,dim,amount:round(amount)});
  };
@@ -8785,7 +8839,7 @@ function recipe(e,d=info(e)){
  const glass=(a,b,q,source)=>{if(a<1||b<1)throw Error('Cam ölçüsü uygun değil');add('Isıcam 4+12+4',q,'m²',source,mm(a,b),a*b*q/1e6)};
  const kit=(n,q=1,source='Takım içeriği')=>add(n,q,'tk',source,'Takım '+mm(w,h));
  if(e.joinery&&!spec)notes.push('Ölçü, model veya yön değişti. Eski ürün bilgisi uygulanmadı.');
- if(door&&cat&&['sheet','steel','al','al-full'].includes(k)&&(cat.en*10!==d.W||cat.yuk*10!==d.H))notes.push('Standart dışı açıklık. Katalog modeli ve özel imalat teyit edilmeli.');
+ if(door&&cat&&['sheet','steel','al','al-full','panic','double','double-glass'].includes(k)&&(cat.en*10!==d.W||cat.yuk*10!==d.H))notes.push('Standart dışı açıklık. Katalog modeli ve özel imalat teyit edilmeli.');
  if(!spec?.w)notes.push('Ürün ölçüsü girilmedi. Hesap açıklık üzerinden.');
  if(w>d.W||h>d.H)notes.push('Ürün açıklığı aşıyor.');
  if(spec?.note)notes.push(String(spec.note));
@@ -8803,6 +8857,18 @@ function recipe(e,d=info(e)){
    if([1000,1500].includes(f.tilt?f.w:f.h))notes.push('Sınır ölçüde menteşe adedini teyit edin.');add('Pencere kolu · '+dir);add('Menteşe · 75 mm',f.stations.length,'adet',check);add(f.tilt?'Vasistas makası':'Çift açılım mekanizması · '+dir,1,'tk',check,mm(f.w,f.h));
   }
   notes.push(...win.pending)
+ }else if(k==='double-glass'){
+  // Count the pair, never apply the single-door cutting formulas per half.
+  const src='Garnet 70 PDF s.30 · ön sayım';
+  kit('Garnet 70 kasa',1,src);
+  add('Garnet 70 kapı kanadı',2,'adet',src);
+  add('Kanat adaptörü',1,'adet',src);
+  add('Kapı camı',2,'adet','Cam ölçüsü bekliyor');
+  add('Kapı cam çıtası',2,'tk','Kesim teyidi');
+  add('PVC kapı kolu',1,'tk',check);add('PVC kilit',1,'adet',check);
+  add('Pasif kanat sürgüsü',1,'tk',check);
+  add('Menteşe · 90 mm',2*pinStations(h-70,true).length,'adet',check);
+  notes.push('İki eşit kanat ve bir aktif kol varsayıldı. Adaptör, eşik, cam ve profil kesim ölçüleri ile donanımı teyit edin.');
  }else if(pvc){
   const half=k!=='pvc-full';
   member('Garnet 70 kasa · yatay',w+6,2,pdf);member('Garnet 70 kasa · düşey',h+6,2,pdf);
@@ -8825,10 +8891,12 @@ function recipe(e,d=info(e)){
  }else if(slide){
   kit('Egepen sürme kasa');kit('Sürme camlı kanat',2);add('Sürme kol ve kilit',1,'tk',check);add('Ray ve tekerlek',1,'tk',check);
   notes.push('Sürgülü kapı için ürün reçetesi ve cam ölçüsü teyidi.')
- }else if(['steel','sheet','double','double-glass','panic'].includes(k)){
+ }else if(['steel','sheet','double','panic'].includes(k)){
   const n=pair?2:1;
   kit(names[k]+' · kasa');kit(names[k]+' · kanat',n);
   add(k==='panic'?'Panik bar':k==='steel'?'Çelik kapı tutamağı':'Kapı kolu',1,'tk',check);add('Kilit takımı · '+names[k],1,'tk',check);add('Menteşe takımı · '+names[k],n,'tk',check);
+  if(k==='panic')notes.push('Dış kol ve panik bar takımının modeli ile ölçüleri teyit edilmeli.');
+  if(k==='double')notes.push('Aktif kanat ve pasif kanat kilitlemesi teyit edilmeli.');
   notes.push('Tedarikçi takım içeriği ve imalat ölçüleri teyit edilmeli.')
  }else notes.push('Ürün modelini seçin.');
  if(spec?.blind)kit('Kör kasa');if(spec?.trim)kit('Pencere pervazı');if(spec?.net)kit(spec.net);
@@ -8869,13 +8937,13 @@ function append({o,r,surfaces,parts,warnings}){
  const e=o.e;if(e.tip_!=='kapi')return false;
  const k=style(e),rev=r.items.find(i=>i.seg.id===e.segId)?.rev,flip=(e.mentese?kapiMen(e)==='b':hand(e)==='sag')!==!!rev;
  const wood=k==='american'||k==='melamine',tone=window.ProjectSpecs?.windowHex()||'#ffffff';
- const colors=[wood?'#f5f4ef':tone,wood?k==='american'?'#faf6f0':'#eef2f3':tone,wood?'#deded9':tone,'#728c9d',tone,'#b6bdc0','#a9b3bb','#24282c','#65676a',tone,tone,'#a3a6a7'];
- const meta={kind:'opening',partId:'opening:'+e.id,openingId:e.id,doorStyle:k,frontSide:kapiYan(e)*(rev?-1:1),schematic:true,productionReady:false};
+ const colors=[wood?'#f5f4ef':tone,wood?k==='american'?'#faf6f0':'#eef2f3':tone,wood?'#deded9':tone,'#728c9d',tone,'#b6bdc0','#a9b3bb','#24282c','#65676a',tone,tone,'#a3a6a7',tone];
+ const meta={kind:'opening',partId:'opening:'+e.id,openingId:e.id,doorStyle:k,...(k==='double-glass'?{system:info(e).family,leaves:2}:{}),frontSide:kapiYan(e)*(rev?-1:1),schematic:true,productionReady:false};
  const doubleAl=k==='double-al';
  const buildLeaf=mirror=>doorShape(doubleAl?'al':k,e.en*(doubleAl?5:10),e.yuk*10,(m,leaf,pts)=>{
   const poly=pts.map(([u,v,d])=>{const x=mirror?o.b-u/10:o.a+u/10,y=d/10*kapiYan(e)*(rev?-1:1);return{x:r.ax+r.ux*x-r.uy*y,y:r.ay+r.uy*x+r.ux*y,z:o.z+v/10}});
-  surfaces.push({...meta,poly,material:m===3?'glass':m>=5?'hardware':wood?(leaf?'doorLeaf':'doorFrame'):['al-full','al','double-al'].includes(k)?'aluminium':'pvc',color:colors[m],alpha:m===3?.32:1})
- });
+  surfaces.push({...meta,poly,material:m===3?'glass':m===12?'pvcAdapter':m>=5?'hardware':wood?(leaf?'doorLeaf':'doorFrame'):['al-full','al','double-al'].includes(k)?'aluminium':'pvc',color:colors[m],alpha:m===3?.32:1})
+ },false,e.kapiYon==='dis');
  const data=buildLeaf(flip);if(!data)return false;if(doubleAl)buildLeaf(!flip);
  parts.push({...meta,widthMm:e.en*10,heightMm:e.yuk*10,hinges:data.stations.length*(doubleAl?2:1),system:info(e).family});
  warnings.add('Kapı donanımı ve profil görünüşleri temsilidir. Kesim öncesi ürün ölçüsünü doğrulayın.');return true
@@ -8918,7 +8986,8 @@ function inspector(node,e){
  const d=info(e),select=document.createElement('select');select.className='si full';select.style.width='100%';
  select.setAttribute('aria-label','Doğrama modeli');
  select.add(new Option('Model seçin',''));
- const ids=OpeningCatalog.filter(c=>c.tip_===e.tip_&&(!c.hand||c.hand==='sol'));
+ const ids=OpeningCatalog.filter(c=>c.tip_===e.tip_&&(!c.hand||c.hand==='sol')&&
+  (c.style!=='double-glass'||c.id===(d.kind==='double-glass'?e.catalogId:(e.en===160?'p2-special':'p1-special'))));
  const id=e.catalogId?.replace(/-sag$/,'-sol');
  for(const c of ids)select.add(new Option(c.ad.replace(/^Sol /,'').replace(/ · sol$/,''),c.id,false,c.id===id));
  select.onchange=()=>{
@@ -9556,7 +9625,7 @@ return {calculate,compare,open,sheets,scenarios,orderFile}
  const $=id=>document.getElementById(id),types={'surme':'Sürgülü','cift-kanat':'Çift kanatlı','tek-kanat':'Tek kanatlı',sabit:'Sabit',vasistas:'Vasistas'},last={};
  let choices=[],selectedId=null,templateId=null;
  const valid=p=>p&&Number.isFinite(p.en)&&p.en>0&&p.en<=5000&&Number.isFinite(p.yuk)&&p.yuk>0&&p.yuk<=5000;
- for(const tip of ['pencere','kapi'])try{const p=JSON.parse(localStorage.getItem(draftStorageKey('odak-tek-kat-opening-last-')+tip)||(tip==='pencere'?localStorage.getItem(draftStorageKey('odak-tek-kat-window-last')):null));if(valid(p))last[tip]=p;}catch{}
+ for(const tip of ['pencere','kapi'])try{const p=JSON.parse(localStorage.getItem(draftStorageKey('odak-tek-kat-opening-last-')+tip)||(tip==='pencere'?localStorage.getItem(draftStorageKey('odak-tek-kat-window-last')):null));if(valid(p))last[tip]=doorDisplayName(p);}catch{}
  const key=p=>[p.catalogId,p.en,p.yuk,p.penTip,p.kapiTip,p.hand].join('|');
  function elevation(p){
   if(!valid(p))return '<p>Önizleme için geçerli ölçüler girin.</p>';
@@ -9582,21 +9651,26 @@ return {calculate,compare,open,sheets,scenarios,orderFile}
      const am=style==='american',n=am?6:5,l=a+(am||reverse?.18*c:0),r=a+c-(am||!reverse?.18*c:0);
      if(l!==a)line(l,3,l,97);if(r!==a+c)line(r,3,r,97);for(let j=1;j<n;j++)line(l,3+94*j/n,r,3+94*j/n);
     }
-    if(style==='al-full'||style==='pvc-full')rect(a+4,6,c-8,88);
+    if(style==='al-full'||style==='pvc-full'||style==='double-glass')rect(a+4,6,c-8,88);
+    if(style==='double-glass'&&i===0)rect(49,3,2,94);
     if(style==='pvc-half'){rect(a+4,6,c-8,40);rect(a+4,50,c-8,44);}
-    if(style==='panic'){line(a,8,a+c,8);line(a+4,53,a+c-4,53);line(a+4,51,a+4,55);line(a+c-4,51,a+c-4,55);}
-    if(style!=='sliding'){swing(a,4,c,92,reverse);if(style!=='panic'){const hx=reverse?a+4:a+c-4;line(hx,49,hx,54);line(hx,50,hx+(reverse?7:-7),50);}}
+    if(style==='panic'){rect(a+1,89,c-2,7);rect(a+5,49,c-10,3);rect(a+3,47,4,7);rect(a+c-7,47,4,7);}
+    if(['double-glass','sheet','panic'].includes(style)||cat?.id==='double-sheet'){
+     const count=style==='double-glass'?4:3;
+     for(let j=0;j<count;j++)rect(reverse?a+c-1:a-1,10+76*j/(count-1),2,3)
+    }
+    if(style!=='sliding'){swing(a,4,c,92,reverse);if(style!=='panic'&&(!(style==='double-glass'||cat?.id==='double-sheet')||i===(Joinery.hand(p)==='sag'?1:0))){const hx=reverse?a+4:a+c-4;line(hx,49,hx,54);line(hx,50,hx+(reverse?7:-7),50);}}
     else{const start=a+c*.3,end=a+c*.7,yy=52+i*4;line(start,yy,end,yy);line(i?start:end,yy,i?start+5:end-5,yy-3);}
    }
   }
-  return `<svg viewBox="0 0 320 225" role="img" aria-label="${p.en} × ${p.yuk} cm ${esc(title)} ${door?'kapı':'pencere'} görünüşü" style="width:100%;max-height:225px"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="-1 -1 102 102" preserveAspectRatio="none"><g fill="none" stroke="${style==='steel'?'#c7a64e':'#c5d4df'}" stroke-width=".8">${drawing}</g></svg><g fill="currentColor" text-anchor="middle" font-size="12"><text x="160" y="20">${p.en} cm</text><text transform="translate(${x+w+16},${y+h/2}) rotate(-90)">${p.yuk} cm</text><text x="160" y="213">${esc(title)} · ${p.en} × ${p.yuk} cm</text></g></svg><p class="panel-help">Katalog görünüşü şematiktir. Plan açıklığı girilen genişliğe göre çizilir.</p>`;
+  return `<svg viewBox="0 0 320 225" role="img" aria-label="${p.en} × ${p.yuk} cm ${esc(title)} ${door?'kapı':'pencere'} görünüşü" style="width:100%;max-height:225px"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="-1 -1 102 102" preserveAspectRatio="none"><g fill="none" stroke="${style==='steel'?'#927245':'#567080'}" stroke-width=".8">${drawing}</g></svg><g fill="currentColor" text-anchor="middle" font-size="12"><text x="160" y="20">${p.en} cm</text><text transform="translate(${x+w+16},${y+h/2}) rotate(-90)">${p.yuk} cm</text><text x="160" y="213">${esc(title)} · ${p.en} × ${p.yuk} cm</text></g></svg><p class="panel-help">Katalog görünüşü şematiktir. Plan açıklığı girilen genişliğe göre çizilir.</p>`;
  }
  const box=document.createElement('div');box.id='windowPicker';box.className='mf';box.innerHTML='<label id="openingPickerLabel" for="windowPreset">Pencere seçimi</label><select id="windowPreset"></select><div id="windowPreview"></div>';$('mAd').closest('.mf').before(box);
- const current=()=>({en:+$('mEn').value,yuk:+$('mYuk').value,penTip:$('mPenTip').value,kapiTip:$('mTip').value,hand:$('mMen').value,mentese:$('mMen').value==='sag'?'b':'a',tip_:_mT,ad:$('mAd').value,catalogId:selectedId});
+ const current=()=>({en:+$('mEn').value,yuk:+$('mYuk').value,penTip:$('mPenTip').value,kapiTip:$('mTip').value,kapiYon:$('mYon').value,hand:$('mMen').value,mentese:$('mMen').value==='sag'?'b':'a',tip_:_mT,ad:$('mAd').value,catalogId:selectedId});
  function preview(){showAssembly($('windowPreview'),current(),false);const center=$('centerWindowSection');if(center)center.hidden=!isPref()||_mT!=='pencere'||Math.abs(+$('mEn').value-160)>.01;}
  function apply(p){selectedId=p.catalogId||null;templateId=selectedId;$('mEn').value=p.en;$('mYuk').value=p.yuk;$('mAd').value=p.ad||(_mT==='kapi'?'Kapı':'Pencere');if(_mT==='kapi'){$('mTip').value=p.kapiTip||'ic';$('mMen').value=p.hand||'sol';mTipDegis();}else $('mPenTip').value=p.penTip||'tek-kanat';preview();}
  $('windowPreset').onchange=()=>{if($('windowPreset').value===''){selectedId=null;templateId=null;preview();return;}const p=choices[+$('windowPreset').value];if(p)apply(p);};
- ['mEn','mYuk','mPenTip','mTip','mMen'].forEach(id=>$(id).addEventListener('input',()=>{
+ ['mEn','mYuk','mPenTip','mTip','mMen','mYon'].forEach(id=>$(id).addEventListener('input',()=>{
   if(_mT==='kapi'&&templateId){const next=templateId.replace(/-(sol|sag)$/,'-'+$('mMen').value);if(OpeningCatalog.some(c=>c.id===next))templateId=next}
   const cat=OpeningCatalog.find(c=>c.id===templateId);
   const matches=cat&&(_mT==='pencere'?cat.penTip===$('mPenTip').value:cat.kapiTip===$('mTip').value&&(!/-(sol|sag)$/.test(templateId)||(cat.hand||'sol')===$('mMen').value));
@@ -9638,7 +9712,7 @@ return {calculate,compare,open,sheets,scenarios,orderFile}
  .join-view .join-stage .panel-help{display:none}
  .join-view button.join-expand{display:grid;place-items:center;position:absolute;top:9px;right:9px;width:30px;height:30px;min-width:0;min-height:0;padding:0;color:#203441;background:#ffffffdb;border:1px solid #263d4b22;border-radius:7px;cursor:pointer}
  .join-view .join-expand:hover{background:#c8f4e5}
- .join-view .join-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#0e1d27;padding:3px;border-radius:8px;margin:8px 0 12px}
+ .join-view .join-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#0e1d27;padding:3px;border-radius:8px;margin:8px 0 12px}
  .join-view .join-modes button{margin:0;font:600 12px/1.3 "Segoe UI",sans-serif;min-width:0;padding:6px 2px;border-radius:6px;color:#b6c9d4;border:1px solid transparent;background:none;cursor:pointer}
  .join-view .join-modes button:hover{color:white;background:#223847}
  .join-view .join-modes button[aria-pressed=true]{background:#26483f;border-color:#487264;color:#a9ead7}
@@ -9653,23 +9727,32 @@ return {calculate,compare,open,sheets,scenarios,orderFile}
  .join-view .join-error{padding:28px;text-align:center;color:#425766}
  `;
  document.head.appendChild(css);
- function renderAssembly(host,p,large){
+ function renderAssembly(host,p,large,mode=view){
    const cv=host.querySelector('canvas');if(!cv||!cv.isConnected||!host.clientWidth)return;
    const w=Math.round(host.clientWidth*(large?1.8:2.5)),h=Math.round(host.clientHeight*(large?1.8:2.5));
-   const key=JSON.stringify([p,view,w,h,G.opt.h,isPref(),window.ProjectSpecs?.windowHex(),p.segId&&getSeg(p.segId)?.k,G.elemanlar.filter(e=>p.segId&&e.segId===p.segId).map(e=>[e.t,e.en])]);
+   const key=JSON.stringify([p,mode,w,h,G.opt.h,isPref(),window.ProjectSpecs?.windowHex(),p.segId&&getSeg(p.segId)?.k,G.elemanlar.filter(e=>p.segId&&e.segId===p.segId).map(e=>[e.t,e.en])]);
    cv.width=w;cv.height=h;
    const ctx=cv.getContext('2d');
-   if(thumbnails.has(key)){ctx.drawImage(thumbnails.get(key),0,0);return}
+   if(thumbnails.has(key)){
+    const cached=thumbnails.get(key);ctx.drawImage(cached,0,0);cv.dataset.model=cached.dataset.model;return
+   }
    const faces=Wall3D.opening(p);
    if(!faces.length){cv.outerHTML='<span class="join-error">Bu ölçü ve duvar için 3B model bulunamadı. Şemayı inceleyebilirsiniz.</span>';return}
-   const cam={projection:'parallel',yaw:view==='iso'?24:0,pitch:view==='iso'?10:0,zoom:1,panX:0,panY:0};
+   const cam={projection:'parallel',yaw:mode==='iso'?24:mode==='back'?180:0,pitch:mode==='iso'?10:0,zoom:1,panX:0,panY:0};
    const proj=Camera3D.project(faces.flatMap(s=>s.poly),w,h,{padding:[0,0],fill:large?.85:.81,minimum:1},cam);
    const items=Paint3D.decorate(faces);
    RoofStudio.raster3D(ctx,w,h,items,[],proj,false,{studio:{light:'day',shadows:view==='iso',textures:true,outlines:32}});
+   // Draw the centre seal at a minimum screen width, even on small previews.
+   const seam=mode!=='back'&&faces.find(f=>f.detail==='joint');
+   if(seam){
+    const a=proj(seam.poly[0]),b=proj(seam.poly[3]);
+    ctx.save();ctx.strokeStyle='#595448';ctx.lineWidth=large?1.7:2.4;
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore()
+   }
    cv.dataset.model=faces[0].system||faces[0].kind;
    if(!large){
      if(thumbnails.size>=6)thumbnails.delete(thumbnails.keys().next().value);
-     thumbnails.set(key,cv);
+     const saved=cv.cloneNode(false);saved.getContext('2d').drawImage(cv,0,0);thumbnails.set(key,saved);
    }
  }
  function gallery(tip,current,onPick,keepSize=false){
@@ -9680,17 +9763,37 @@ return {calculate,compare,open,sheets,scenarios,orderFile}
   const hand=Joinery.hand(current);
   for(const c of OpeningCatalog.filter(c=>c.tip_===tip&&!c.id.endsWith('-sag'))){
    const id=c.id.replace(/-sol$/,'-'+hand);
-   const p={...c,id:'sample-'+id,catalogId:id,hand,mentese:hand==='sag'?'b':'a'};
+   const p={...c,id:'sample-'+id,catalogId:id,kapiYon:current.kapiYon,hand,mentese:hand==='sag'?'b':'a'};
 
+   if(c.style==='double-glass'){
+    if(id!=='p1-special')continue;
+    const presets=OpeningCatalog.filter(v=>v.style==='double-glass');
+    const selected=presets.find(v=>v.id===current.catalogId)||presets.find(v=>v.en===+current.en)||presets[0];
+    const card=document.createElement('section');card.className='pairedDoor';
+    card.innerHTML='<div><canvas></canvas></div><strong>'+esc(Joinery.info(p).label.split(' · ')[0])+'</strong><small>Fıratpen Garnet 70</small><footer></footer>';
+    target.appendChild(card);
+    const host=card.firstChild,show=v=>({...p,catalogId:v.id,en:keepSize?+current.en:v.en,yuk:keepSize?+current.yuk:v.yuk});
+    queue.push([host,show(selected)]);
+    for(const v of keepSize?[selected]:presets){
+     const option=document.createElement('button');option.type='button';option.dataset.product=v.id;
+     option.textContent=keepSize?'Açıklığa uygula':v.en+' × '+v.yuk+' cm';
+     option.title=v.ad;option.setAttribute('aria-pressed',String(current.catalogId===v.id));
+     const preview=()=>{const sample=show(v),pending=queue.find(q=>q[0]===host);if(pending)pending[1]=sample;else renderAssembly(host,sample,false,'iso')};
+     option.onfocus=preview;option.onpointerenter=preview;
+     option.onclick=()=>{modal.close();onPick(v.id)};
+     card.lastChild.appendChild(option)
+    }
+    continue
+   }
    const btn=document.createElement('button');btn.type='button';btn.dataset.product=id;
-   const label=Joinery.info(p),name=(c.id==='p1-special'?'P1 · ':c.id==='p2-special'?'P2 · ':'')+label.label.split(' · ').filter(t=>!['Sol','Sağ',label.family,label.tone].includes(t)).join(' · ');
+   const label=Joinery.info(p),name=label.label.split(' · ').filter(t=>!['Sol','Sağ',label.family,label.tone].includes(t)).join(' · ');
    btn.setAttribute('aria-pressed',String(current.catalogId===id));
-   btn.innerHTML='<div><canvas></canvas></div><strong>'+esc(name)+'</strong><small>'+esc((label.family?label.family+' · ':'')+p.en+' × '+p.yuk+' cm')+'</small>';
+   btn.innerHTML='<div><canvas></canvas></div><strong>'+esc(name)+'</strong><small>'+esc((label.family?label.family+' · ':label.tone==='RAL 9001'?label.tone+' · ':'')+p.en+' × '+p.yuk+' cm')+'</small>';
    btn.onclick=()=>{modal.close();onPick(id)};
    target.appendChild(btn);queue.push([btn.firstChild,p])
   }
   document.body.appendChild(modal);modal.onkeydown=e=>e.stopPropagation();modal.querySelector('button').onclick=()=>modal.close();modal.onclose=()=>modal.remove();modal.showModal();
-  const next=()=>{if(!queue.length||!modal.open)return;const [el,p]=queue.shift();renderAssembly(el,p,false);requestAnimationFrame(next)};
+  const next=()=>{if(!queue.length||!modal.open)return;const [el,p]=queue.shift();renderAssembly(el,p,false,'iso');requestAnimationFrame(next)};
   requestAnimationFrame(next)
  }
  const browse=document.createElement('button');browse.type='button';browse.className='sib';browse.style.cssText='margin:7px 0;width:100%';browse.textContent='Görsel katalog';
@@ -9699,6 +9802,12 @@ return {calculate,compare,open,sheets,scenarios,orderFile}
   const i=choices.findLastIndex(p=>p.catalogId===id);if(i>=0){$('windowPreset').value=String(i);apply(choices[i])}
  });
  const skin=document.createElement('style');skin.textContent=`
+ #joineryGallery .pairedDoor{display:flex;flex-direction:column;min-width:0;padding:7px 7px 10px;border:2px solid #cadae0;border-radius:12px;background:white;color:#182e3e;line-height:1.35}
+ #joineryGallery .products .pairedDoor small{color:#4e677b}
+ #joineryGallery .pairedDoor:has([aria-pressed=true]){border-color:#15826f;background:#ecf8f5}
+ #joineryGallery .pairedDoor footer{display:flex;flex-wrap:wrap;gap:4px;margin:7px 2px 0}
+ #joineryGallery .products .pairedDoor footer button{display:block;flex:1 1 auto;text-align:center;border:1px solid #b6d2ce;padding:5px 2px;background:#f1f8f6;color:#164e43;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap}
+ #joineryGallery .products .pairedDoor footer button:is(:hover,:focus-visible,[aria-pressed=true]){color:white!important;background:#106957!important;border-color:#106957!important}
  #joineryGallery{width:min(1080px,94vw)}
  #joineryGallery .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(182px,100%),1fr));gap:12px}
  #joineryGallery .products button{display:flex;flex-direction:column;align-items:stretch;padding:7px 7px 12px;text-align:left;line-height:1.35;background:#1d2f3e;border:2px solid #2a4153;color:#ecf3f7;border-radius:12px;min-width:0}
@@ -9713,10 +9822,10 @@ return {calculate,compare,open,sheets,scenarios,orderFile}
    if(!valid(p)){host.innerHTML='<p>Önizleme için geçerli ölçüler girin.</p>';return}
    if(!inspect)host.replaceChildren();
    const door=p.tip_==='kapi',cat=OpeningCatalog.find(c=>c.id===p.catalogId);
-   const name=(isPref()&&inspect?Joinery.info(p).label:cat?.ad)||(door?({ic:'İç kapı',dis:'Dış kapı',surme:'Sürgülü kapı',cift:'Çift kanatlı kapı'}[p.kapiTip]||'Kapı'):(types[p.penTip]||'')+' pencere');
+   const name=(isPref()&&(inspect||door&&cat)?Joinery.info(p).label:cat?.ad)||(door?({ic:'İç kapı',dis:'Dış kapı',surme:'Sürgülü kapı',cift:'Çift kanatlı kapı'}[p.kapiTip]||'Kapı'):(types[p.penTip]||'')+' pencere');
    const node=document.createElement('div');node.className='join-view';
    node.innerHTML='<div class="join-label"><strong>'+esc(name)+'</strong><span>'+p.en+' × '+p.yuk+' cm</span></div><div class="join-stage"></div><div class="join-modes" role="group" aria-label="Bakış açısı">'+
-     [['iso','3B'],['front','Ön yüz'],['plan','Şema']].map(([k,v])=>'<button type="button" data-view="'+k+'">'+v+'</button>').join('')+'</div>';
+     [['iso','3B'],['front',cat?.style==='panic'?'Bar':'Ön yüz'],['back',cat?.style==='panic'?'Kol':'Arka yüz'],['plan','Şema']].map(([k,v])=>'<button type="button" data-view="'+k+'">'+v+'</button>').join('')+'</div>';
    if(inspect){
      for(const r of host.querySelectorAll('.sr:has(input[type=number])')){r.classList.add('join-size');r.querySelector('input').setAttribute('aria-label',r.querySelector('.sl').textContent)}
      const n=host.querySelector('div[style*="#3fb950"]');
@@ -11331,7 +11440,7 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
       let shade=item.shade||1;
       let tileAxis=0;
       const mask=item.metalTile?3:['vergeTrim','vergeLip','vergeEnd','vergeFold'].includes(item.kind)?1:
-        item.kind==='wallJoint'?4:item.kind==='opening'||item.kind==='steelDoorSTL'?5:item.kind==='post'?6:item.kind==='wallPanel'||item.kind==='cladding'||item.kind==='foundation'||item.kind==='concrete'?2:0;
+        item.kind==='wallJoint'?4:item.kind==='opening'||item.kind==='steelDoorSTL'||item.kind==='doorSTL'?5:item.kind==='post'?6:item.kind==='wallPanel'||item.kind==='cladding'||item.kind==='foundation'||item.kind==='concrete'?2:0;
       if(cfg&&poly.length>=3){
         const [p,q,r]=item.poly,dx=q.x-p.x,dy=q.y-p.y,dz=q.z-p.z,u=r.x-p.x,v=r.y-p.y,t=r.z-p.z;
         const x=dy*t-dz*v,y=dz*u-dx*t,z=dx*v-dy*u,s=preset.sun;

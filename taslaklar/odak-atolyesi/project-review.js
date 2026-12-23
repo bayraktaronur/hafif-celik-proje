@@ -5,7 +5,7 @@
  const groups={
   foundation:[0,'Temel'],foundationStep:[0,'Basamak'],foundationSide:[0,'Beton kenarı'],foundationLanding:[0,'Sahanlık'],
   wallPanel:[1,'Duvar panosu'],wallJoint:[1,'Birleşim'],hCover:[1,'H kapak'],post:[1,'Dikme'],beam:[1,'Kiriş'],wall:[1,'Duvar'],
-  steelDoorSTL:[2,'Kapı'],opening:[2,'Doğrama'],door:[2,'Kapı'],windowSTL:[2,'Pencere'],
+  steelDoorSTL:[2,'Kapı'],doorSTL:[2,'Kapı'],opening:[2,'Doğrama'],door:[2,'Kapı'],windowSTL:[2,'Pencere'],
   rail:[3,'Korkuluk'],chassis:[3,'Ara kat karkası'],deck:[3,'Döşeme'],band:[3,'Kat bandı'],stair:[3,'Merdiven'],
   insulation:[3,'Ara kat taş yünü'],outsidePost:[3,'Sahanlık direği'],outsideLanding:[3,'Sahanlık karkası'],outsideSurface:[3,'Sahanlık yüzeyi'],outsideFlight:[3,'Dış merdiven taşıyıcısı'],outsideTreads:[3,'Dış merdiven basamakları'],outsideHand:[3,'Merdiven korkuluğu'],outsideGuard:[3,'Balkon korkuluğu'],
   trussU:[4,'Makas üst başlığı'],omegaPurlin:[5,'Omega aşık'],cladding:[6,'Makas alnı'],gableOmega:[6,'Alın omega'],

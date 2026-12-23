@@ -1,3 +1,18 @@
+## 23 Aralık 2026 · Plan Studio 5.9.306 · Kapı atölyesi
+
+[Plan Studio 306](taslaklar/odak-atolyesi/prefabrik-306.html) · [Kontrol ve kaynaklar](analizler/2026-12-23-kapi-306.md)
+
+| İş | Durum | Sonuç veya sıradaki adım |
+| --- | --- | --- |
+| DEV-KAPI-306 | Tamamlandı | P1 ve P2 kapı başlıklarından çıkarıldı. Çift açılır tam cam PVC kapı iki ölçüyle tek kartta. Sac kapılar RAL 9001, panik bar ve çift kanat görünümü eklendi. [Test](tests/doors-306.cjs) |
+| DEV-JOIN256 | Açık | Çift açılır PVC kapı için profil, cam ve eşik kesimi, özel sac kapılar için üretici çizimi ve donanım teyidi gerekiyor. |
+| DEV-TEST-UYUM-305 | Açık | Eski prefab testlerindeki gizli kontrolleri ve farklı davranış beklentilerini, ayrıca yavru çatı bağlantısını kontrol et. |
+| DEV-SASE-TEYIT-303 | Açık | Şase en ve boyları, 5 cm yerleşim farkı, merdiven kotları, sahanlık profillerinin et kalınlığı, kesim, birleşim ve ankrajlar teyit bekliyor. |
+| DEV-CUMBA-MAKAS | Açık | İkinci cumba orta makasının yerleşimde görünmemesi incelenecek. |
+| DEV-IMALAT-TEYIT | Açık | Bölünmüş pano, sipariş kapsamı ve giriş direklerindeki stok boyu ile oturma kotu farkı kontrol edilecek. |
+
+Bu sürüm genel programı değiştirir. Yerel kullanıcı çizimleri ve örnek paketi aktarılmadı. En son kaydedilen çizim ayrıca kontrol edilmeli.
+
 ## 23 Aralık 2026 · 5.9.305 · Duvar çizimi ve pano görünümü
 
 [Plan Studio 305](taslaklar/odak-atolyesi/prefabrik-305.html) · [Test ve durum raporu](analizler/2026-12-23-duvar-aks-305.md)

@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · 5.9.306 · DEV-KAPI-306
+
+Kapı kataloğunda açıklanmayan P kodları kaldırıldı. İki genişlik tek PVC modelinde toplandı. Tek kanatlı sac kapı kaynağıyla RAL 9001 sac modeller ve iki farklı donanım yüzü düzenlendi. [Rapor](analizler/2026-12-23-kapi-306.md) ve [tarayıcı testi](tests/doors-306.cjs) eklendi. 28 model ve yükseklik denemesi, beş yerleştirme, kayıt, eski etiketler, metraj, sunum ve doğrama kontrolleri geçti. Sonraki adım özel modellerin imalat teyidi ve fiyat kontrolü. Açık işler DEVAM tablosunda. Çizimler, referans dosyaları ve örnekler yerel kaldı.
+
 ## 23 Aralık 2026 · 5.9.305 · DEV-DUVAR-AKS-305
 
 Ortak duvar aksı, pano önizlemesi, kademeli taşıma ve oda sayımı güncellendi. [Rapor](analizler/2026-12-23-duvar-aks-305.md) ve [test](tests/wall-axis-305.cjs) eklendi. İki yön, 12 boş plan, 20 dış duvar hareketi ve 12 ek taşıma denemesi doğrulandı. DEV-TEST-UYUM-305 ve önceki açık işler sürüyor. Özel çizim ve test ekranları yerelde kaldı.

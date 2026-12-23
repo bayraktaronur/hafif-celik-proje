@@ -117,7 +117,7 @@ window.BuildingAssembly=(()=>{
  function compose(b,view,original){
   const mode=view.mode,steel=mode==='frames',gap=mode==='layers'?state.gap:0;
   const source=original(steel?'frames':'all'),base=b.levels[0].plan.foundation?.height||0,z=BuildingCore.heights(b);
-  const items=[],walls=new Set(['wallPanel','wallJoint','opening','steelDoorSTL','post','rail']),fallback=[];
+  const items=[],walls=new Set(['wallPanel','wallJoint','opening','steelDoorSTL','doorSTL','windowSTL','post','rail']),fallback=[];
   for(const s of source.items){
    if(steel){if(s.kind==='outsideLanding')items.push(s);continue}
    if(s.kind?.startsWith('outside')){
