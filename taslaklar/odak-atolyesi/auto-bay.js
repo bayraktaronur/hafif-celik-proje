@@ -104,7 +104,11 @@
  function infill(levels,C,height,drawBox){
   for(const {z,k} of levels.caps){
    if(z.h>=height)continue;
-   drawBox([[0,-k],[z.w,-k],[z.w,0],[0,0]].map(([x,y])=>C.transform(z,{x,y})),z.h,height,z.id);
+   // The floor polygon includes the bay below the roof, so a plan point
+   // cannot distinguish the two faces above it. Classify before rotation.
+   const ring=[[0,-k],[z.w,-k],[z.w,0],[0,0]];
+   const sides=['interior',null,'exterior',null]; // y=-k faces the room, y=0 faces the canopy
+   drawBox(ring.map(([x,y])=>C.transform(z,{x,y})),z.h,height,z.id,sides);
   }
  }
  // Split ceiling triangles and their seam lines at the rear of each canopy.

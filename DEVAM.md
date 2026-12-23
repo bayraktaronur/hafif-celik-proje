@@ -1,3 +1,16 @@
+## 23 Aralık 2026 · 5.9.301 · Çıkma üstü duvar ve Alın V
+
+[Plan Studio 301](taslaklar/odak-atolyesi/prefabrik-301.html) · [Denetim ve kaynaklar](analizler/2026-12-23-cikma-cephe-301.md) · [Alın V kesiti](analizler/2026-12-23-alin-v-301.pdf)
+
+| İş | Durum | Sonuç ve sıradaki adım |
+| --- | --- | --- |
+| DEV-CIKMA-CEPHE-301 | Tamamlandı | Çıkma çatısının üstündeki duvarın dış yüzü bina rengine bağlandı. [Dört yön ve iki renkle kontrol](tests/bay-finish-301.cjs) yapıldı. |
+| DEV-ALIN-V-301 | Tamamlandı | Örnekte 0,50 mm boyalı sac, 220 mm alt kanat ve 2800 mm stok doğrulandı. Fotoğraf ve katalog PDF içinde. |
+| DEV-CUMBA-MAKAS | Açık | İkinci cumba orta makasının yerleşimde görünmemesi incelenecek. |
+| DEV-IMALAT-TEYIT | Açık | Bölünmüş pano, sipariş kapsamı ve giriş direklerindeki stok boyu ile oturma kotu farkı kontrol edilecek. |
+
+Dağıtım paketi yerel outputs klasöründe. Müşteri çizimi aktarılmadı. Diğer bilgisayardaki çizim kopyaları doğrulanmadı.
+
 ## 23 Aralık 2026 · 5.9.300 · Açılışta eski ekranın kaldırılması
 
 [Plan Studio 300](taslaklar/odak-atolyesi/prefabrik-300.html) · [Uygulama ve kaynaklar](analizler/2026-12-23-acilis-300.md) · [Açılış kontrolleri](tests/studio-opening-300.cjs)

@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · 5.9.301 · DEV-CIKMA-CEPHE-301 ve DEV-ALIN-V-301
+
+Çıkma üstündeki duvarın cepheye ve içeriye bakan yüzleri ayrı boyanıyor. Sade ve ayrıntılı 3D, dış kaplama, telefon ve bilgisayar boyutlarında çevrimdışı montaj, yükleme listesi, Alın V katalog kesiti ve paket denetlendi. [Kayıt ve kaynaklar](analizler/2026-12-23-cikma-cephe-301.md). Müşteri çizimi aktarılmadı. DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT açık.
+
 ## 23 Aralık 2026 · 5.9.300 · DEV-ACILIS-300
 
 Eski ekranın ilk anda görünmesi engellendi. Aynı koruma 299 girişine de uygulandı. Açık ve klasik görünüm, geciken ve eksik dosya, kurtarma, tekrar deneme ve shingle kontrolleri geçti. Denetimler ve kaynaklar analizler/2026-12-23-acilis-300.md içinde. Çizim aktarımı yapılmadı. Sıradaki işler DEV-CUMBA-MAKAS ve DEV-IMALAT-TEYIT.

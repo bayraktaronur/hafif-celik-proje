@@ -9817,11 +9817,11 @@ function build(preview=null){
   const a=getNode(seg.n1),b=getNode(seg.n2);if(!a||!b)return [];
   const L=Math.hypot(b.x-a.x,b.y-a.y);if(L<.001)return [];
   return [{ax:a.x,ay:a.y,ux:(b.x-a.x)/L,uy:(b.y-a.y)/L,owner:seg,items:[{seg,off:0,L,rev:false}],slots:[{a:0,b:L,w:L,k:Number(seg.k)}]}];})};
- function box(poly,z0,z1,color,meta){if(z1<=z0)return;
+ function box(poly,z0,z1,color,meta,paintSides){if(z1<=z0)return;
  if(meta.kind==='wallJoint'&&!meta.clipped){const center=poly.reduce((a,p)=>({x:a.x+p.x/poly.length,y:a.y+p.y/poly.length}),{x:0,y:0});let ranges=[[z0,z1]];
  for(const e of G.elemanlar){const seg=getSeg(e.segId),a=seg&&getNode(seg.n1),b=seg&&getNode(seg.n2);if(!a||!b)continue;const L=Math.hypot(b.x-a.x,b.y-a.y),ux=(b.x-a.x)/L,uy=(b.y-a.y)/L,t=(center.x-a.x)*ux+(center.y-a.y)*uy,n=-(center.x-a.x)*uy+(center.y-a.y)*ux;if(t<=e.t*L||t>=e.t*L+e.en||Math.abs(n)>seg.k/2+.2)continue;const lo=e.tip_==='kapi'?0:(window.PanelProduction?.sill(e)??(210-e.yuk)),hi=lo+e.yuk;ranges=ranges.flatMap(([x,y])=>[[x,Math.min(y,lo)],[Math.max(x,hi),y]].filter(([x,y])=>y>x));warnings.add('Açıklıkla çakışan birleşim yalnız açıklık dışında gösterilir; plan mesnetlerini kontrol edin.');}
  for(const [a,b] of ranges)box(poly,a,b,color,{...meta,clipped:true});return;}
-if(meta.steelSolid)surfaces.push({...meta,poly:poly.slice().reverse().map(p=>({...p,z:z0})),color,shade:.78});surfaces.push({...meta,poly:poly.map(p=>({...p,z:z1})),color,shade:1});poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length];surfaces.push({...meta,poly:[{...p,z:z0},{...q,z:z0},{...q,z:z1},{...p,z:z1}],color,shade:.78+.18*Math.abs(q.x-p.x)/Math.max(.001,Math.hypot(q.x-p.x,q.y-p.y))});});}
+if(meta.steelSolid)surfaces.push({...meta,poly:poly.slice().reverse().map(p=>({...p,z:z0})),color,shade:.78});surfaces.push({...meta,poly:poly.map(p=>({...p,z:z1})),color,shade:1});poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length];surfaces.push({...meta,...(paintSides?.[i]?{paintSide:paintSides[i]}:{}),poly:[{...p,z:z0},{...q,z:z0},{...q,z:z1},{...p,z:z1}],color,shade:.78+.18*Math.abs(q.x-p.x)/Math.max(.001,Math.hypot(q.x-p.x,q.y-p.y))});});}
  function rect(r,a,b,c,d,z0,z1,color,meta){const P=(x,y)=>({x:r.ax+r.ux*x-r.uy*y,y:r.ay+r.uy*x+r.ux*y});box([P(a,c),P(b,c),P(b,d),P(a,d)],z0,z1,color,meta);}
 
  const steelJoins=prefab?null:SteelWallJoins.build(G.nodes,G.segs);
@@ -9952,7 +9952,7 @@ if(meta.steelSolid)surfaces.push({...meta,poly:poly.slice().reverse().map(p=>({.
   }else warnings.add('Üçlü H, U ve diğer kalınlıkların profil geometrisi henüz detaylandırılmadı.');
  }
  if(window.ProjectSpecs)for(const cover of ProjectSpecs.covers()){const height=bay?.seg.get(cover.segmentId)??(Number(G.opt.h)||280);box(cover.poly,0,height,panelColor,{kind:'hCover',partId:cover.id});parts.push({kind:'hCover',partId:cover.id,widthMm:60,depthMm:20,heightMm:height*10});}
- window.AutoBay?.infill(bay,RoofCore,height,(poly,a,b,id)=>box(poly,a,b,panelColor,{kind:'wallPanel',partId:'bayHeader:'+id}));
+ window.AutoBay?.infill(bay,RoofCore,height,(poly,a,b,id,sides)=>box(poly,a,b,panelColor,{kind:'wallPanel',partId:'bayHeader:'+id},sides));
  const visible=prefab?surfaces:SteelWallJoins.exterior(surfaces);return {surfaces:window.ProjectSpecs?ProjectSpecs.facade(visible):visible,parts,warnings:[...warnings]};
 }
 window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
@@ -10434,8 +10434,10 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
       for(let i=0;i<4;i++){const p=poly[i],q=poly[(i+1)%4];items.push({poly:[{...p,z:0},{...q,z:0},{...q,z:top},{...p,z:top}],color:'#35414d',segmentId:s.id,shade:.85+.15*Math.abs(q.x-p.x)/Math.hypot(q.x-p.x,q.y-p.y)});}
       items.push({poly:poly.map(p=>({...p,z:top})),color:'#718292',segmentId:s.id});
     }
-    window.AutoBay?.infill(bay,C,top,(poly,a,b,id)=>poly.forEach((p,i)=>{
-      const q=poly[(i+1)%poly.length];items.push({poly:[{...p,z:a},{...q,z:a},{...q,z:b},{...p,z:b}],color:betopan,segmentId:id,shade:.92});
+    window.AutoBay?.infill(bay,C,top,(poly,a,b,id,sides)=>poly.forEach((p,i)=>{
+      const q=poly[(i+1)%poly.length];
+      const shade=.85+.15*Math.abs(q.x-p.x)/Math.hypot(q.x-p.x,q.y-p.y);
+      items.push({poly:[{...p,z:a},{...q,z:a},{...q,z:b},{...p,z:b}],color:betopan,segmentId:id,paintSide:sides[i],shade});
     }));
     // Gable infill follows the roof support boundary, independently of floor walls.
     const compoundWing=window.CompoundGable?.valid(G)?G.roofs[1]:null;
@@ -14107,7 +14109,7 @@ function refresh(){const selected=G.paint3D?.[target],roofFinish=target==='roof'
 $('paintSearch').oninput=refresh;$('paintClose').onclick=()=>panel.close();button.onclick=()=>{if(!visible)return;refresh();panel.showModal();};$('paintReset').onclick=()=>{Studio.edit(()=>{if(G.paint3D)delete G.paint3D[target];});refresh();RoofStudio.repaint();window.RoofProjectFinish?.sync();};
 function sync(mode){visible=mode==='3d';button.hidden=!visible;if(!visible&&panel.open)panel.close();}
 function tint(hex,factor){return '#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*factor).toString(16).padStart(2,'0')).join('');}
-function decorate(items){const rooms=G.rooms.filter(r=>r.tip!=='veranda').map(r=>(r.nodeIds||[]).map(getNode)).filter(r=>r.length>=3&&r.every(Boolean));return items.map(item=>{if(item.material==='glass')return {...item,color:'#728083',alpha:.32};let hex;const wall=item.kind==='wallPanel'||item.material==='panel'||item.kind==='wall'||(!item.kind&&item.segmentId);if(wall||item.kind==='wallJoint'){const p=item.poly.reduce((s,v)=>({x:s.x+v.x/item.poly.length,y:s.y+v.y/item.poly.length}),{x:0,y:0}),inside=rooms.some(r=>ptInPolygon(p.x,p.y,r));hex=color(inside?'interior':'exterior');if(item.kind==='wallJoint')hex=item.jointType==='kose'?color('corners'):tint(hex,.94);}else if(['cladding','gableCornerClosure','canopyCladding','hCover'].includes(item.kind))hex=color('exterior');if(hex&&item.facade&&item.courseIndex%2)hex=tint(hex,.96);return hex?{...item,color:hex,painted:true,edgeColor:item.kind==='wallJoint'?tint(hex,.72):undefined}:item;});}
+function decorate(items){const rooms=G.rooms.filter(r=>r.tip!=='veranda').map(r=>(r.nodeIds||[]).map(getNode)).filter(r=>r.length>=3&&r.every(Boolean));return items.map(item=>{if(item.material==='glass')return {...item,color:'#728083',alpha:.32};let hex;const wall=item.kind==='wallPanel'||item.material==='panel'||item.kind==='wall'||(!item.kind&&item.segmentId);if(item.paintSide)hex=color(item.paintSide);else if(wall||item.kind==='wallJoint'){const p=item.poly.reduce((s,v)=>({x:s.x+v.x/item.poly.length,y:s.y+v.y/item.poly.length}),{x:0,y:0}),inside=rooms.some(r=>ptInPolygon(p.x,p.y,r));hex=color(inside?'interior':'exterior');if(item.kind==='wallJoint')hex=item.jointType==='kose'?color('corners'):tint(hex,.94);}else if(['cladding','gableCornerClosure','canopyCladding','hCover'].includes(item.kind))hex=color('exterior');if(hex&&item.facade&&item.courseIndex%2)hex=tint(hex,.96);return hex?{...item,color:hex,painted:true,edgeColor:item.kind==='wallJoint'?tint(hex,.72):undefined}:item;});}
 window.Paint3D={decorate,sync,defaults};
 })();
 
@@ -14140,7 +14142,8 @@ window.Paint3D={decorate,sync,defaults};
   const rooms=G.rooms.filter(r=>r.tip!=='veranda').map(r=>(r.nodeIds||[]).map(getNode)).filter(p=>p.length>=3&&p.every(Boolean));
   const firstWidth=plakaOlcu()?.en||40,step=Math.max(1,firstWidth-(G.opt.cephe==='yalipan'?(+G.opt.bindirme||0):0));
   function clip(poly,z,up){const out=[];poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length],a=up?p.z>=z:p.z<=z,b=up?q.z>=z:q.z<=z;if(a)out.push(p);if(a!==b){const t=(z-p.z)/(q.z-p.z);out.push({x:p.x+t*(q.x-p.x),y:p.y+t*(q.y-p.y),z});}});return out;}
-  return items.flatMap(item=>{if(!item.parapetBand&&!(item.segmentId&&!item.kind)&&item.kind!=='wallPanel'&&item.material!=='panel')return [item];if(item.kind==='ceiling')return [item];const c=item.poly.reduce((a,p)=>({x:a.x+p.x/item.poly.length,y:a.y+p.y/item.poly.length}),{x:0,y:0});if(!item.parapetBand&&(!rooms.length||rooms.some(r=>ptInPolygon(c.x,c.y,r))))return [item];const lo=Math.min(...item.poly.map(p=>p.z)),hi=Math.max(...item.poly.map(p=>p.z));if(hi-lo<.1)return [item];const out=[];const first=lo<firstWidth?0:1+Math.floor((lo-firstWidth)/step);
+  return items.flatMap(item=>{if(!item.parapetBand&&!(item.segmentId&&!item.kind)&&item.kind!=='wallPanel'&&item.material!=='panel')return [item];if(item.kind==='ceiling')return [item];const c=item.poly.reduce((a,p)=>({x:a.x+p.x/item.poly.length,y:a.y+p.y/item.poly.length}),{x:0,y:0});if(item.paintSide==='interior')return [item];
+   if(item.paintSide!=='exterior'&&!item.parapetBand&&(!rooms.length||rooms.some(r=>ptInPolygon(c.x,c.y,r))))return [item];const lo=Math.min(...item.poly.map(p=>p.z)),hi=Math.max(...item.poly.map(p=>p.z));if(hi-lo<.1)return [item];const out=[];const first=lo<firstWidth?0:1+Math.floor((lo-firstWidth)/step);
    for(let course=first;;course++){
     const z=course===0?0:firstWidth+(course-1)*step;
     if(z>=hi)break;
