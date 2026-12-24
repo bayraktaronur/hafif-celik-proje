@@ -1,7 +1,7 @@
 /* Shared project finish controls. Uses existing options, paint record and history. */
 (function(){
  'use strict';const $=id=>document.getElementById(id);
- const palette=[['','Kaplamanın standart rengi',''],['RAL 3009','Kırmızı · RAL 3009','#6d342d'],['RAL 7016','Antrasit · RAL 7016','#383e42'],['RAL 9016','Beyaz · RAL 9016','#f1f0ea'],['GALVANIZ','Galvaniz','#a8afb3']];
+ const palette=[['','Kaplamanın standart rengi',''],['RAL 3009','Kırmızı · RAL 3009','#6d342d'],['RAL 7016','Antrasit · RAL 7016','#383e42'],['RAL 9002','Gri beyaz · RAL 9002','#e7e6d6'],['RAL 9016','Beyaz · RAL 9016','#f1f0ea'],['GALVANIZ','Galvaniz','#a8afb3']];
  function colorLabel(){const c=G.paint3D?.roof;return c?[c.code,c.name].filter(Boolean).join(' · '):'';}
  function description(){
   const materials=RoofCore.MATERIALS.concat(G.roofMaterials||[]);

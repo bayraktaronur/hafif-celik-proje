@@ -104,7 +104,7 @@ window.RoofMount=(()=>{
    if(runs.some(r=>r.returnMm))notes.push('Duvara dönen aşıkların uçlarını kontrol edin.');
    if(![...frames,...runs].every(m=>finite(m.p)&&finite(m.q))||!poly.every(finite))throw Error('Çatı koordinatlarını kontrol edin.');
    const entries=doors.filter(d=>C.pointIn(poly,d));
-   out.push({entries,steel,name:z.name||code,code,floor:name,level:index,frames,axis,runs,slopes,edges,poly,walls,cut,notes,aligned});
+   const ties=(window.JobSpec?.ties(z,notes)||[]).map(t=>({...t,p:point(t.p),q:point(t.q)}));out.push({ties,entries,steel,name:z.name||code,code,floor:name,level:index,frames,axis,runs,slopes,edges,poly,walls,cut,notes,aligned});
   }
  }
  function capture(){
@@ -183,6 +183,21 @@ window.RoofMount=(()=>{
   for(const f of z.frames)s+=line(pos(f.p),pos(f.q),'#8ba1ac',isM?1.2:2,'5 4');
   for(const r of z.runs)if(!isM)s+=line(pos(r.p),pos(r.q),'#bacbd2',1.5);
   for(const e of z.edges)if(e.kind==='ridge')s+=line(pos(e.p),pos(e.q),'#a55b02',2,'9 5');
+  if(isM&&z.ties?.length){
+   if(!items.length){
+    const keys=new Set(z.ties.flatMap(t=>t.pair.split('–')));
+    for(const f of z.frames.filter(f=>keys.has(f.key))){
+     const a=pos(f.p),b=pos(f.q),p=vertical?P(a.x,T-22):P(L-28,a.y);
+     s+=text(p,f.key,navy,13,0);
+    }
+   }
+   for(const t of z.ties){
+    const a=pos(t.p),b=pos(t.q),c='#a35c30',len=Math.hypot(a.x-b.x,a.y-b.y);
+    const label=vertical?P((a.x+b.x)/2,a.y-10):P(a.x-12,(a.y+b.y)/2);
+    const lines=line(a,b,c,3)+dot(a,c,3.6)+dot(b,c,3.6);
+    s+=items.length?lines:mark(t.code,lines+line(a,b,'transparent',11)+(len>40?text(label,t.code,'#87471e',11,vertical?0:-90):''));
+   }
+  }
   const label=spread(items.map(co),vertical?42:50,vertical?808:565,vertical?52:28);
   const dimSide=hi+28;
   items.forEach((f,i)=>{
@@ -428,6 +443,12 @@ window.RoofMount=(()=>{
     frameHint+(part.some(f=>!f.support)?note('* Mesnet kontrolü','İki uçta duvar eşleşmesi doğrulanamadı. Uç tablosuna bakın.',true):''),part,'frames');
   }
   if(!A.length&&!F.length)push(z,'Yerleşim bekliyor','Hesaplanabilir hat bulunamadı',plot(z,[],true),'Çatı izdüşümü',note('Eksik veri',msg,true));
+  for(const ts of cut(z.ties||[],10)){
+   if(!ts.length)continue;
+   const rows=ts.map(t=>[t.code,esc(t.pair),fmt(t.offset*10),fmt(t.mm),fmt(t.z*10)]);
+   const profile=[...new Set(ts.map(t=>t.code.split('-')[0]+' · '+t.profile+' · '+t.w+' × '+t.h+' mm'))].join(' / ');
+   push(z,'Makas arası travers','Konum, aks boyu ve alt kot · mm',plot({...z,ties:ts},[],true),legend('#a35c30','Travers')+legend(soft,'Makas aksı'),table(['Kod','Makas','Konum','Aks','Kot'],rows)+note('Profil',profile)+note('Yerleşim','Konum en küçük '+ts[0].span.toUpperCase()+' makas ucu koordinatından, alt kot kat tabanından. Aks boyundan kesim yapmayın. Bağlantı payı ayrıca teyit edilmelidir.',true),ts.map(t=>({...t,key:t.code})));
+  }
   jointPages(z);
   profile(z);
   for(const s of z.slopes){
@@ -524,7 +545,7 @@ window.RoofMount=(()=>{
   const sheet=$('sheets').children[page];
   sheet.querySelectorAll('[data-key]').forEach(t=>t.classList.toggle('hot',t.dataset.key===k));
   $('part').value=k;
-  $('readout').textContent=f?f.key+'   •   '+(f.width!=null?f.type+' makas   ·   M01’den '+fmt(f.offset)+'   ·   Açıklık '+fmt(f.width):'Yüz '+f.face+'   ·   Saçaktan eğimde '+fmt(f.station)+'   ·   Hat '+fmt(f.length))+' mm   |   X / Y   '+pt(f.p)+'  →  '+pt(f.q):'Çizimde veya tabloda bir hat seçin.';
+  $('readout').textContent=f?f.key+'   •   '+(f.pair?f.pair+'   ·   Konum '+fmt(f.offset*10)+'   ·   Alt kot '+fmt(f.z*10)+'   ·   Aks '+fmt(f.mm):f.width!=null?f.type+' makas   ·   M01’den '+fmt(f.offset)+'   ·   Açıklık '+fmt(f.width):'Yüz '+f.face+'   ·   Saçaktan eğimde '+fmt(f.station)+'   ·   Hat '+fmt(f.length))+' mm   |   X / Y   '+pt(f.p)+'  →  '+pt(f.q):'Çizimde veya tabloda bir hat seçin.';
  }
  function show(i){
   page=i;$('page').value=i;$('prev').disabled=!i;$('next').disabled=i===plans.length-1;

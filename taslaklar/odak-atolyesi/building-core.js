@@ -78,6 +78,7 @@
  function add(b,{kind='shell',roof='keep',panel='Belirlenmedi'}={}){
   const i=b.levels.length;ensure(i<3,'En fazla üç kat destekleniyor.');
   const prev=b.levels[i-1],src=prev.plan,d=bare(src);
+  if(d.opt){delete d.opt.jobCosts;if(kind!=='all')delete d.opt.frameLines;if(roof!=='move'||!src.roofs.length)delete d.opt.tieLines;else delete src.opt.tieLines;}
   // Local IDs form a namespace with level.id. References inside a copied plan stay valid.
   for(const k of ['foundation','cameraViews','sheetLayout','image3DLayout','referenceImages','rainDrainage'])delete d[k];
   d.loading={adjustments:[],manual:[]};d.roofs=[];d.roofAssemblies=[];

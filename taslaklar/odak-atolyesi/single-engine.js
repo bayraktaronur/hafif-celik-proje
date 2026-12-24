@@ -1551,7 +1551,7 @@ PlanLibraryCore.install(FurnitureCatalog);
    if(bar&&item.group==='Metal'){
     item={...item,name:bar.stockMm===omegaStockMm?'Duvar omegası':'Duvar omegası · 60 mm özel boy',size:'60 × '+bar.stockMm+' mm'};
    }
-   if(item.source.stockRule)item={...item,name:'Dolu stok pano',size:`${item.source.stockRule.thicknessMm} × 1250 × ${item.source.stockRule.heightMm} mm`,warning:'Özel parça ölçüleri çizimde korunur; stok pano sahada kesilir. Kesim planı büyükten küçüğe sığdırılır; en az pano garantisi verilmez. Katalog dışı ölçülerde çizim eni esas alınır; H payı düşülmez. Testere payı ayrıca tanımlanmadı.'};const key=JSON.stringify([item.group,item.name,item.size]);if(!groups.has(key))groups.set(key,{key,group:item.group,name:item.name,size:item.size,unit:'adet',calculated:0,sources:[],warning:item.warning});const r=groups.get(key);r.calculated++;r.sources.push(item.source);}
+   if(item.source.stockRule)item={...item,name:item.source.jobShell?'Dolu stok pano · dolgu hariç':'Dolu stok pano',size:`${item.source.stockRule.thicknessMm} × 1250 × ${item.source.stockRule.heightMm} mm`,warning:'Özel parça ölçüleri çizimde korunur; stok pano sahada kesilir. Kesim planı büyükten küçüğe sığdırılır; en az pano garantisi verilmez. Katalog dışı ölçülerde çizim eni esas alınır; H payı düşülmez. Testere payı ayrıca tanımlanmadı.'};const key=JSON.stringify([item.group,item.name,item.size]);if(!groups.has(key))groups.set(key,{key,group:item.group,name:item.name,size:item.size,unit:'adet',calculated:0,sources:[],warning:item.warning});const r=groups.get(key);r.calculated++;r.sources.push(item.source);}
   const rows=[...groups.values()].sort((a,b)=>(['Panel','Metal','Kapı / PVC','Kaplama'].indexOf(a.group)-['Panel','Metal','Kapı / PVC','Kaplama'].indexOf(b.group))||a.key.localeCompare(b.key,'tr'));for(const r of rows){r.basis=fingerprint(JSON.stringify(r.sources.slice().sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))));const a=c.adjustments.find(a=>a.key===r.key);r.stale=!!a&&a.basis!==r.basis;const auto=r.sources.length&&r.sources.every(s=>(s.hRule&&s.hRule.ear!==null)||!!s.cornerRule||!!s.uRule||!!s.stockRule||!!s.postRule||!!s.joineryRule||s.openPanelRule?.rule==='opening-panel-position-v1');r.packing=r.sources.some(s=>s.stockRule?.shortMm)?BalconyWall.pack(r.sources,packPanels):r.sources.every(s=>s.stockRule)?packPanels(r.sources.map(s=>({id:s.id,label:s.panelLabel||s.id,cutMm:s.stockRule.cutMm}))):null;r.cutting=r.packing?r.packing.map((b,i)=>`P${i+1}: ${b.parts.map(p=>p.cutMm+" ["+p.label+"]").join(" + ")} mm; artık ${b.leftoverMm} mm`).join(" | "):"";r.leftoverMm=r.packing?r.packing.reduce((n,b)=>n+b.leftoverMm,0):null;const fixedU=r.sources.every(s=>s.uRule?.widthMm===60);r.spare=fixedU?1:r.sources.every(s=>s.uRule)?Math.ceil(r.calculated/5):0;r.qty=a?(r.stale?null:a.qty):auto?(r.packing?r.packing.length:r.calculated+r.spare):null;r.reason=a?.reason||(r.sources[0].openPanelRule?PanelProduction.explain(r):r.sources[0].joineryRule?'Açıklık başına bir takım. '+r.warning:r.packing?'1250 mm stoktan saha kesimi; çizim parça ölçüleri korunur. Katalog dışı parçada çizim eni kullanılır, H payı düşülmez. Testere payı tanımlanmadı.':fixedU?r.calculated+' montaj + 1 yedek. Her 60 mm U boyuna bir yedek eklenir.':r.spare?`${r.calculated} çizim + ${r.spare} yedek; her başlayan 5 adede 1 yedek, ölçü bazında.`:'');r.referenceId=a?a.referenceId:(r.sources[0]?.referenceId||'');r.status=r.stale?'Çizim değişti':a?'Manuel doğrulandı':auto?(r.packing?'Otomatik stok pano':r.sources[0].uRule?'Otomatik U + yedek':r.sources[0].openPanelRule?'Otomatik açıklıklı pano':r.sources[0].joineryRule?'Otomatik doğrama':r.sources[0].postRule?'Otomatik veranda direği':r.sources[0].cornerRule?'Otomatik köşe direği':'Otomatik H adedi'):'Kural bekliyor';}
   for(const r of rows){if(!r.sources.length||!r.sources.every(s=>s.frameRule))continue;
    const lengthCm=r.sources.reduce((n,s)=>n+s.frameRule.lengthCm,0),base=Math.ceil(Math.round(lengthCm*1000000)/1000000/250),a=c.adjustments.find(a=>a.key===r.key);
@@ -1689,6 +1689,7 @@ PlanLibraryCore.install(FurnitureCatalog);
    r.calculated>0&&r.sources?.length===r.calculated&&r.sources.every(s=>typeof s.hRule?.ear==='boolean');
  }
  function shipment(r){
+  if(r.job)return {base:r.qty,spare:0,label:r.reason};
   if(r.hSpare>0&&!r.stale&&r.qty===r.calculated+r.hSpare)
    return {base:r.calculated,spare:r.hSpare,label:'Projeye özel H yedeği toplam sevke dahil'};
   if(r.angleKind)return {base:r.qty,spare:0,label:'Müşteri talebi · elle girilen toplam'};
@@ -1703,8 +1704,8 @@ PlanLibraryCore.install(FurnitureCatalog);
  function csv(rows,meta={}){const cell=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';return '\ufeff'+[['TASLAK YÜKLEME LİSTESİ — imalat/sevkiyat onayı değildir'],['Proje',meta.project||'','Sürüm',meta.version||'','Tarih',meta.date||''],['Kapsam','Panel, bağlantı ve açıklık sayımları; desteklenen çatı kalemleri ve geçici vida oranları dahildir; diğer sarf kalemleri manuel.'],['Çizimde karşılığı kalmayan düzeltme',meta.orphan||0],['Grup','Malzeme','Ölçü','Birim','Çizim adedi','Toplam sevk (yedek dahil)' ,'Durum','Gerekçe','Excel referans satırı','Kaynak kimlikler','Yedek','Kesim dağılımı (mm)','Artık toplamı (mm)','Adet','Yedek açıklaması','Net boy (mm)','Kesim payı (mm)','Sevk boyu (mm)','Aşık sıra / kombinasyon / bindirme'],...rows.map(r=>[r.group,r.name,r.size,r.unit,r.calculated,r.qty,r.status,r.reason,r.referenceId,(r.sources||[]).map(s=>s.id).join(', '),shipment(r).spare,r.cutting||'',r.leftoverMm??'',shipment(r).base,shipment(r).label,r.netMm??'',r.cutAllowanceMm??'',r.shipLengthMm??'',r.purlinPlan||''])].map(r=>r.map(cell).join(';')).join('\r\n');}
  function classifyH(point,trusses,exterior,eaveAxes=[],joint={}){
   if(joint.tip==='X'&&joint.returnCross===true)return {rule:'h4-return-100-v1',ear:false,dowel:false,label:'Kulaksız',matches:[]};
-  // Current manufacturing rule: every interior H is earless and without dowels.
-  // Keep this separate from exterior support detection for a future explicit revision.
+  // Default manufacturing rule: every interior H is earless and without dowels.
+  // Keep this separate from exterior support detection when project overrides are applied in JobSpec.prepare.
   if(!exterior)return {rule:'h-interior-earless-no-dowel-v2',ear:false,dowel:false,label:'Kulaksız · dübelsiz',matches:[]};
   const tol=.6;
   const aligned=trusses.filter(m=>['x','y'].includes(m.axis)&&Math.abs(point[m.axis]-m.pos)<tol);
@@ -1841,6 +1842,7 @@ PlanLibraryCore.install(FurnitureCatalog);
       if(typeof d.opt[k]!==typeof v)fail('Geçersiz seçenek: '+k);
       if(typeof v==='number'&&!finite(d.opt[k],0,10000))fail('Geçersiz seçenek değeri: '+k);
     }
+    window.JobSpec?.validate(d,fail);
     if(![0,1,2].includes(d.opt.roofBlanketLayers))fail('Çatı şiltesi kat sayısı geçersiz.');
     if(d.opt.purlinLap20!==undefined&&typeof d.opt.purlinLap20!=='boolean')fail('Aşık bindirme seçimi geçersiz.');
     if(d.opt.galvanizedVerge!==undefined&&typeof d.opt.galvanizedVerge!=='boolean')fail('Alın V malzemesi geçersiz.');
@@ -4775,6 +4777,7 @@ function draw(){
   drawNodes();
   drawPanels();
   drawAlciGorsel();
+  if(isPref())window.JobSpec?.plan(ctx,sc(),toCv);
   drawElemanlar();
   drawDims();
   if(G.dimDrag?.lock && ctx.canvas===cv && !TH.export){
@@ -5079,10 +5082,12 @@ function drawKapi(e,ex,ey,aci,k,sel){
 function drawPencere(e,ex,ey,aci,k,sel){
   var s=sc(),p=toCv(ex,ey),w=e.en*s,h2=k*s/2;
   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(aci);
+  if(e.service){JobSpec.windowMark(ctx,e,s,k,sel);ctx.restore();return;}
   var col=sel?(TH.atelier?'#1169df':'#FFD700'):TH.win;
   ctx.fillStyle=TH.winFill;ctx.fillRect(0,-h2,w,2*h2);
   ctx.strokeStyle=col;ctx.lineWidth=sel?2:1.4;
   ctx.strokeRect(0,-h2,w,2*h2);
+  if(e.guard)JobSpec.windowMark(ctx,e,s,k,sel);
   // cam çizgileri
   ctx.lineWidth=1;ctx.strokeStyle=col+'aa';
   ctx.beginPath();ctx.moveTo(0,-h2*0.25);ctx.lineTo(w,-h2*0.25);ctx.moveTo(0,h2*0.25);ctx.lineTo(w,h2*0.25);ctx.stroke();
@@ -7092,7 +7097,7 @@ function hafifCeligeAktar(){
         var nextNid=room.nodeIds[(idx+1)%room.nodeIds.length];
         return (seg.n1===nid&&seg.n2===nextNid)||(seg.n1===nextNid&&seg.n2===nid);
       });
-      if(!onRoomSeg)return;
+      if(!onRoomSeg||e.service)return;
       if(e.tip_==='pencere')pens.push({id:pens.length+1,ad:e.ad,en:Math.round(e.en)/100,yuk:Math.round(e.yuk)/100,adet:1,cepheId:null});
       else kaps.push({id:kaps.length+1,ad:e.ad,en:Math.round(e.en)/100,yuk:Math.round(e.yuk)/100,adet:1});
     });
@@ -8814,7 +8819,7 @@ function info(e){
  const title=door?(names[kind]||'Kapı · model seçin'):(cat?.id?.match(/^p[1-7]$/)?cat.ad+(['p1','p3'].includes(cat.id)?' · Ortası açılır':['p2','p4'].includes(cat.id)?' · Sabit + açılır':cat.id==='p5'?'':' · Tek kanat'):cat?.ad)||({surme:'Sürgülü pencere','cift-kanat':'Çift açılır pencere','tek-kanat':'Tek açılır pencere',sabit:'Sabit pencere',vasistas:'Vasistas'}[kind]||'Pencere');
  const spec=e.joinery?.basis===signature(e)&&(!e.joinery.w||[e.joinery.w,e.joinery.h].every(v=>Number.isFinite(v)&&v>150&&v<=50000))?e.joinery:null;
  const W=round(+e.en*10),H=round(+e.yuk*10),w=spec?.w||W,h=spec?.h||H;
- const opts=[spec?.blind?'Kör kasa':'',spec?.trim?'Pervaz':'',spec?.net||''].filter(Boolean);
+ const opts=[door&&['american','melamine'].includes(kind)&&G.opt.jobSpec?.lock?'Barelli':'',spec?.blind?'Kör kasa':'',spec?.trim?'Pervaz':'',spec?.net||''].filter(Boolean);
  const label=[title,family,tone,side,...opts].filter(Boolean).join(' · '),size='Açıklık '+mm(W,H)+(spec?.w?' / Ürün '+mm(w,h):'');
  // Fixed sheet finish does not change existing item/kit rate keys.
  const priceLabel=sheet?[title,side,...opts].filter(Boolean).join(' · '):label;
@@ -8883,7 +8888,7 @@ function recipe(e,d=info(e)){
  }else if(['american','melamine'].includes(k)){
   const a=k==='american';
   kit('Ahşap kasa');kit(a?'Amerikan panel kanat · 6 bölme':'Melamin kanat · 5 bölme');kit(a?'Profilli pervaz':'Düz pervaz');
-  add(a?'Saten kol · kare rozet':'Siyah kol · yuvarlak rozet',1,'tk');add('İç kapı kilidi');add('İç kapı menteşesi',3,'adet',plan);
+  add(a?'Saten kol · kare rozet':'Siyah kol · yuvarlak rozet',1,'tk');add(d.label.includes('Barelli')?'Barelli iç kapı kilidi ve silindir':'İç kapı kilidi');add('İç kapı menteşesi',3,'adet',plan);
   notes.push('Kanat net ölçüsü, kasa derinliği, menteşe ve kanal işleme ölçüleri teyit edilmeli.')
  }else if(['al','al-full','double-al'].includes(k)){
   const n=pair?2:1;
@@ -8914,7 +8919,7 @@ function quoteRates(){
 function calculate(rates=quoteRates()){
  const map=new Map();
  for(const e of G.elemanlar){
-  if(isPref()&&window.PanelProduction?.buyer(e))continue;
+  if(e.service||isPref()&&window.PanelProduction?.buyer(e))continue;
   const d=info(e);
   if(!map.has(d.key))map.set(d.key,{...d,...recipe(e,d),ids:[]});
   const r=map.get(d.key);r.ids.push(e.id);
@@ -9284,6 +9289,7 @@ const money=n=>n==null?'—':n.toLocaleString('tr-TR',{style:'currency',currency
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sum=(arr,f)=>arr.reduce((t,x)=>t+f(x),0);
 function basis(r,products){
+ if(r.job||r.sources?.some(s=>s.hRule?.custom||s.jobShell||s.jobFinish))return {id:'',a:[],scale:1,unit:r.unit,note:r.warning||r.reason||'Proje birim fiyatı'};
  const n=r.name,s=r.size,d=s.match(/\d+(?:\.\d+)?/g)?.map(Number)||[],a=[],m=d[1]/1000;
  let id='',factor='',note='',scale=1,unit=r.unit;
  const add=(key,count=1)=>a.push({key,count});
@@ -9360,8 +9366,8 @@ function calculate(settings=G.opt.factory||{},stock=LoadingList.calculate().rows
   for(const p of list)parts.push({label,size,mode,...p,subtotal:p.value===null?null:round(p.amount*p.value)})
  }
  for(const r of stock){
-  if(r.group==='Kapı / PVC'||r.sources?.some(s=>s.joineryRule))continue;
-  const rule=basis(r,products),provisional=!positive(r.qty),q=provisional?r.calculated:r.qty;
+  if(r.buyer||r.group==='Kapı / PVC'||r.sources?.some(s=>s.joineryRule))continue;
+  const rule=basis(r,products),provisional=!r.jobCost&&!positive(r.qty),q=r.jobCost||provisional?r.calculated:r.qty;
   if(!positive(q)||q===0)continue;
   const qty=+(q*rule.scale).toFixed(6);
   const manual=JSON.stringify(['stock',r.name,r.size,r.unit]);
@@ -9383,7 +9389,7 @@ function calculate(settings=G.opt.factory||{},stock=LoadingList.calculate().rows
   const minutes=read('min:'+r.key,r.label+' · '+r.size,'dk/takım','İşçilik'),hour=read('hour','Atölye işçiliği','TL/saat','İşçilik');
   const wood=['melamine','american'].includes(r.kind);
   const input=r.items.filter(p=>!(wood&&p.name==='İç kapı kilidi')).map(p=>{
-   const key=wood&&p.name.includes('rozet')?'woodLock':wood&&p.name==='İç kapı menteşesi'?'woodHinge':'';
+   const key=wood&&!r.label.includes("Barelli")&&p.name.includes('rozet')?'woodLock':wood&&p.name==='İç kapı menteşesi'?'woodHinge':'';
    if(key)return {name:defaults[key][0],unit:p.unit,source:settings.labels?.[key]?.[2]||p.source,amount:p.amount,value:read(key,null,null,'Doğrama parçaları')};
    return ({name:p.name,unit:p.unit,source:p.dim+' · '+p.source,amount:p.amount,value:read('part:'+p.key,p.name+' '+(r.tone||'')+(['tk','adet'].includes(p.unit)?' '+p.dim:''),'TL/'+p.unit,'Doğrama parçaları')})});
   const kit=read(tag,r.label+' · '+r.size,'TL/takım','Hazır takım');
@@ -9684,7 +9690,11 @@ return {calculate,compare,open,sheets,scenarios,orderFile}
  const open=openModal;
  window.openModal=function(...args){
   open(...args);box.hidden=false;selectedId=null;templateId=null;const tip=args[0];$('openingPickerLabel').textContent=tip==='kapi'?'Kapı seçimi':'Pencere seçimi';const seen=new Set();choices=[];const labels=[];
-  [last[tip],...G.elemanlar.filter(e=>e.tip_===tip)].forEach((p,i)=>{if(valid(p)&&!seen.has(key(p))){seen.add(key(p));choices.push({...p});labels.push((i===0&&last[tip]?'Son kullanılan · ':'Projede · ')+p.en+' × '+p.yuk+' cm · '+(tip==='pencere'?types[p.penTip]||'Pencere':p.ad||'Kapı'));}});
+  [last[tip],...G.elemanlar.filter(e=>e.tip_===tip&&!e.service)].forEach((p,i)=>{if(valid(p)&&!seen.has(key(p))){seen.add(key(p));choices.push({...p});labels.push((i===0&&last[tip]?'Son kullanılan · ':'Projede · ')+p.en+' × '+p.yuk+' cm · '+(tip==='pencere'?types[p.penTip]||'Pencere':p.ad||'Kapı'));}});
+  for(const [id,en,yuk,label] of [['american-sol',72,198,'WC / duş · Amerikan'],['american-sol',80,200,'Amerikan'],['american-sol',80,210,'Amerikan'],['double-al',160,220,'Çift alüminyum'],['p5',60,180,'Sabit pencere']]){
+   const c=OpeningCatalog.find(c=>c.id===id&&c.tip_===tip);if(!c)continue;
+   choices.push({...c,catalogId:id,en,yuk});labels.push(label+' · '+en+' × '+yuk+' cm');
+  }
   OpeningCatalog.filter(p=>p.tip_===tip).forEach(p=>{choices.push({...p,catalogId:p.id});labels.push(p.ad+' · '+p.en+' × '+p.yuk+' cm');});
   $('windowPreset').replaceChildren(new Option('Özel ölçü gir',''),...choices.map((p,i)=>new Option(labels[i],String(i))));
   if(last[tip]){$('windowPreset').value='0';apply(last[tip]);}else preview();
@@ -9822,6 +9832,10 @@ return {calculate,compare,open,sheets,scenarios,orderFile}
  `;document.head.appendChild(skin);
 
  function showAssembly(host,p,inspect,large=false){
+   if(p.service){
+    const info=document.createElement('div');info.className='join-view';info.textContent='Servis boşluğu · '+p.en+' × '+p.yuk+' cm · alt kot '+PanelProduction.sill(p)+' cm · Doğramasız';
+    const edit=document.createElement('button');edit.type='button';edit.textContent='Proje seçenekleri';edit.onclick=()=>JobSpec.open(1);info.append(edit);host.replaceChildren(info);return;
+   }
    if(!valid(p)){host.innerHTML='<p>Önizleme için geçerli ölçüler girin.</p>';return}
    if(!inspect)host.replaceChildren();
    const door=p.tip_==='kapi',cat=OpeningCatalog.find(c=>c.id===p.catalogId);
@@ -10148,7 +10162,7 @@ if(meta.steelSolid)surfaces.push({...meta,poly:poly.slice().reverse().map(p=>({.
   const holes=sample?[{e:preview,a:50,b:50+preview.en,z,top:z+preview.yuk}]:openings(r),models=[];
   if(preview)basis=r;
   SteelDoor3D.append({r,holes,models,height,prefab,surfaces,parts,warnings,panelColor});
-  for(const o of holes){if(!prefab||o.e.tip_!=='pencere'||window.Firatpen3D||(o.e.penTip==='surme'&&o.e.yuk>60))continue;
+  for(const o of holes){if(o.e.service||!prefab||o.e.tip_!=='pencere'||window.Firatpen3D||(o.e.penTip==='surme'&&o.e.yuk>60))continue;
    const label=Number(o.e.en)+'×'+Number(o.e.yuk)+' cm';
    const mesh=window.PvcOpening3D?.resolve(o.e)||(window.WindowSTLModels||[]).find(m=>m.key===Number(o.e.en)+'x'+Number(o.e.yuk));
    if(!mesh){warnings.add(label+': gerçek STL henüz bağlı değil; şematik pencere.');continue;}
@@ -10177,17 +10191,17 @@ if(meta.steelSolid)surfaces.push({...meta,poly:poly.slice().reverse().map(p=>({.
   const cuts=prefab&&window.PanelProduction?holes.map(PanelProduction.cut):holes;
   if(!preview)for(const p of r.slots){
    const core=prefab?({6:4,10:8,15:13})[p.k]:null,cut=prefab?LoadingCore.stockWidth(p.w,Modular.cutMm(p.w))?.cutMm:null;
-   const id='panel:'+r.owner.id+':'+p.a+':'+p.b,meta={kind:'wallPanel',partId:id,panelLabel:p.no||'',segmentId:r.owner.id};
+   const id='panel:'+r.owner.id+':'+p.a+':'+p.b,meta={kind:'wallPanel',partId:id,panelLabel:p.no||'',segmentId:r.owner.id,...(p.el?.service?{jobLabel:"Servis boşluklu panel",jobDetail:p.el.en+" × "+p.el.yuk+" cm · alt kot "+PanelProduction.sill(p.el)+" cm"}:G.opt.jobSpec?.wool?{jobDetail:"Duvar taş yünü"}:{})};
    const schematic=core==null||!cut;if(schematic&&prefab)warnings.add('Kesimi tanımsız panonun dış ölçüsü yerleşim aralığından gösterilir.');
    const w=cut?cut/10:p.b-p.a,a=(p.a+p.b-w)/2,b=a+w,t=core==null?p.k:core+1.6;
    parts.push({...meta,widthMm:cut||w*10,thicknessMm:t*10,heightMm:height*10,schematic});
    const xs=[a,b],zs=[0,height];for(const m of models){if(m.b>a&&m.a<b)xs.push(Math.max(a,m.a),Math.min(b,m.b));}for(const o of cuts){if(o.b<=a||o.a>=b)continue;xs.push(Math.max(a,o.a),Math.min(b,o.b));zs.push(Math.max(0,Math.min(height,o.z)),Math.max(0,Math.min(height,o.top)));}
    xs.sort((a,b)=>a-b);zs.sort((a,b)=>a-b);
    for(let i=1;i<xs.length;i++)for(let j=1;j<zs.length;j++){const l=xs[i-1],u=xs[i],lo=zs[j-1],hi=zs[j];if(u-l<.001||hi-lo<.001||models.some(m=>(l+u)/2>m.a&&(l+u)/2<m.b)||cuts.some(o=>(l+u)/2>o.a&&(l+u)/2<o.b&&(lo+hi)/2>o.z&&(lo+hi)/2<o.top))continue;
-    if(!prefab){const footprint=SteelWallJoins.cell(steelJoins.get(r.owner.id),r,l,u,p.b);if(footprint.length>=3)box(footprint,lo,hi,panelColor,{...meta,steelSolid:true});}else if(core==null)rect(r,l,u,-t/2,t/2,lo,hi,panelColor,meta);else{rect(r,l,u,-core/2,core/2,lo,hi,'#d8d4bd',{...meta,layer:'eps'});rect(r,l,u,-t/2,-core/2,lo,hi,panelColor,{...meta,layer:'betopan'});rect(r,l,u,core/2,t/2,lo,hi,panelColor,{...meta,layer:'betopan'});}
+    if(!prefab){const footprint=SteelWallJoins.cell(steelJoins.get(r.owner.id),r,l,u,p.b);if(footprint.length>=3)box(footprint,lo,hi,panelColor,{...meta,steelSolid:true});}else if(core==null)rect(r,l,u,-t/2,t/2,lo,hi,panelColor,meta);else{rect(r,l,u,-core/2,core/2,lo,hi,G.opt.jobSpec?.wool?'#c4b979':'#d8d4bd',{...meta,layer:G.opt.jobSpec?.wool?'wallWool':'eps'});rect(r,l,u,-t/2,-core/2,lo,hi,panelColor,{...meta,layer:'betopan'});rect(r,l,u,core/2,t/2,lo,hi,panelColor,{...meta,layer:'betopan'});}
    }
   }
-  for(const o of holes){if((preview&&o.e.id!==preview.id)||models.some(m=>m.o===o))continue;const e=o.e,door=e.tip_==='kapi',cat=OpeningCatalog.find(c=>c.id===e.catalogId),style=cat?.style||e.kapiTip,cols=cat?.cols||((door?['cift','double','double-glass','sliding','surme'].includes(style):['surme','cift-kanat'].includes(e.penTip))?2:1),meta={kind:'opening',partId:'opening:'+e.id,openingId:e.id,schematic:true};
+  for(const o of holes){if(o.e.service)continue;if((preview&&o.e.id!==preview.id)||models.some(m=>m.o===o))continue;const e=o.e,door=e.tip_==='kapi',cat=OpeningCatalog.find(c=>c.id===e.catalogId),style=cat?.style||e.kapiTip,cols=cat?.cols||((door?['cift','double','double-glass','sliding','surme'].includes(style):['surme','cift-kanat'].includes(e.penTip))?2:1),meta={kind:'opening',partId:'opening:'+e.id,openingId:e.id,schematic:true};
    if(window.Firatpen3D&&Firatpen3D.append({o,r,surfaces,parts,warnings}))continue;
    if(isPref()&&Joinery.append({o,r,surfaces,parts,warnings}))continue;
    if(window.PvcOpening3D&&PvcOpening3D.append({o,r,surfaces,parts,warnings}))continue;
@@ -10246,9 +10260,10 @@ if(meta.steelSolid)surfaces.push({...meta,poly:poly.slice().reverse().map(p=>({.
   const id='joint:'+(j.nid||j.run.owner.id+':'+j.pos)+':'+j.tip,meta={kind:'wallJoint',partId:id,jointType:j.tip};
   if(['H','H3','X','U'].includes(j.tip)){
  const k=parseFloat(j.k)||10,n=j.nid?getNode(j.nid):{x:j.run.ax+j.run.ux*j.pos,y:j.run.ay+j.run.uy*j.pos},r=j.run||{ax:n.x,ay:n.y,ux:1,uy:0},a=j.run?j.pos:0;
- const schematic=j.tip!=='H'||k!==10;parts.push({...meta,sheetMm:1,schematic});if(schematic)warnings.add('Üçlü H/U/dörtlü ve diğer kalınlık profilleri temsilî kesittir; büküm ölçüleri bekleniyor.');
- if(j.tip!=='U'){rect(r,a-.05,a+.05,-k/2,k/2,0,height,'#657786',meta);for(const side of [-1,1])rect(r,a-2.7,a+2.7,side*k/2-.05,side*k/2+.05,0,height,'#657786',meta);}
- if(j.tip!=='H')for(const seg of G.segs.filter(s=>s.tip!=='veranda'&&(s.n1===j.nid||s.n2===j.nid))){const v=getNode(seg.n1===j.nid?seg.n2:seg.n1),L=Math.hypot(v.x-n.x,v.y-n.y);if(!L)continue;const arm={ax:n.x,ay:n.y,ux:(v.x-n.x)/L,uy:(v.y-n.y)/L};if(j.run&&Math.abs(arm.ux*r.uy-arm.uy*r.ux)<.01)continue;const start=j.uc?0:k/2;rect(arm,start,start+.1,-seg.k/2,seg.k/2,0,height,'#657786',meta);for(const side of [-1,1])rect(arm,start,start+2.7,side*seg.k/2-.05,side*seg.k/2+.05,0,height,'#657786',meta);}
+ const sheetMm=j.tip!=='U'&&G.opt.jobSpec?.h12?1.2:1,half=sheetMm/20;if(j.tip!=='U'&&(G.opt.jobSpec?.allAnchored||G.opt.jobSpec?.h12))meta.jobDetail=[j.tip,G.opt.jobSpec.h12?'1,2 mm':'',G.opt.jobSpec.allAnchored?'Dübelli':''].filter(Boolean).join(' · ');
+ const schematic=j.tip!=='H'||k!==10;parts.push({...meta,sheetMm,schematic});if(schematic)warnings.add('Üçlü H/U/dörtlü ve diğer kalınlık profilleri temsilî kesittir; büküm ölçüleri bekleniyor.');
+ if(j.tip!=='U'){rect(r,a-half,a+half,-k/2,k/2,0,height,'#657786',meta);for(const side of [-1,1])rect(r,a-2.7,a+2.7,side*k/2-half,side*k/2+half,0,height,'#657786',meta);}
+ if(j.tip!=='H')for(const seg of G.segs.filter(s=>s.tip!=='veranda'&&(s.n1===j.nid||s.n2===j.nid))){const v=getNode(seg.n1===j.nid?seg.n2:seg.n1),L=Math.hypot(v.x-n.x,v.y-n.y);if(!L)continue;const arm={ax:n.x,ay:n.y,ux:(v.x-n.x)/L,uy:(v.y-n.y)/L};if(j.run&&Math.abs(arm.ux*r.uy-arm.uy*r.ux)<.01)continue;const start=j.uc?0:k/2;rect(arm,start,start+2*half,-seg.k/2,seg.k/2,0,height,'#657786',meta);for(const side of [-1,1])rect(arm,start,start+2.7,side*seg.k/2-half,side*seg.k/2+half,0,height,'#657786',meta);}
  }
   else if(j.tip==='kose'){const k=parseFloat(j.k)||10;if(k!==10)warnings.add('6/15lik köşe kesiti nominal ölçüye göre temsilîdir.');const q=pfKoseRect(j.nid,k),r={ax:q.x,ay:q.y,ux:1,uy:0};parts.push({...meta,sheetMm:1,rect:q});for(const [a,b,c,d] of [[0,q.w,0,.1],[0,q.w,q.h-.1,q.h],[0,.1,0,q.h],[q.w-.1,q.w,0,q.h]])rect(r,a,b,c,d,0,height,'#657786',meta);
    const n=getNode(j.nid),dirs=G.segs.filter(s=>s.tip!=='veranda'&&(s.n1===j.nid||s.n2===j.nid)).map(s=>{const v=getNode(s.n1===j.nid?s.n2:s.n1),L=Math.hypot(v.x-n.x,v.y-n.y);return {x:(v.x-n.x)/L,y:(v.y-n.y)/L}});
@@ -10260,6 +10275,7 @@ if(meta.steelSolid)surfaces.push({...meta,poly:poly.slice().reverse().map(p=>({.
  }
  if(window.ProjectSpecs)for(const cover of ProjectSpecs.covers()){const height=bay?.seg.get(cover.segmentId)??(Number(G.opt.h)||280);box(cover.poly,0,height,panelColor,{kind:'hCover',partId:cover.id});parts.push({kind:'hCover',partId:cover.id,widthMm:60,depthMm:20,heightMm:height*10});}
  window.AutoBay?.infill(bay,RoofCore,height,(poly,a,b,id,sides)=>box(poly,a,b,panelColor,{kind:'wallPanel',partId:'bayHeader:'+id},sides));
+ if(!preview&&prefab)window.JobSpec?.model(rect,box,parts,warnings);
  const visible=prefab?surfaces:SteelWallJoins.exterior(surfaces);return {surfaces:window.ProjectSpecs?ProjectSpecs.facade(visible):visible,parts,warnings:[...warnings]};
 }
 window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
@@ -10956,7 +10972,7 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
     }return out;
   }
   function floorScene(m,inspection){
-      const wallModel=(showWallDetails||!isPref())?Wall3D.build():null;const items=wallModel?[...wallModel.surfaces,...planStructure().filter(s=>!hideRoof&&['cladding','gableOmega'].includes(s.kind))]:ProjectSpecs.facade(planStructure());items.push(...planVerandaPosts(),...BalconyWall.surfaces());if(window.PlanVerandaBeams)items.push(...PlanVerandaBeams.build(G));if(wallModel)$('roofHint').textContent='Orta tuşla döndür · Shift + orta tuşla kaydır · Tekerlekle yakınlaş · Sağ tıkla menüyü aç · '+(wallModel.warnings.join(' ')||'Plan ölçülerinden üretilir; sürgü ile döndürün.');G.roofs.forEach(z=>{if(hideRoof)return;if(z.sourceRoomId)items.push(...verandaStructure(z));
+      const wallModel=(showWallDetails||!isPref())?Wall3D.build():null;const items=wallModel?[...wallModel.surfaces.filter(f=>!hideRoof||f.kind!=='jobTie'),...planStructure().filter(s=>!hideRoof&&['cladding','gableOmega'].includes(s.kind))]:ProjectSpecs.facade(planStructure());items.push(...planVerandaPosts(),...BalconyWall.surfaces());if(window.PlanVerandaBeams)items.push(...PlanVerandaBeams.build(G));if(wallModel)$('roofHint').textContent='Orta tuşla döndür · Shift + orta tuşla kaydır · Tekerlekle yakınlaş · Sağ tıkla menüyü aç · '+(wallModel.warnings.join(' ')||'Plan ölçülerinden üretilir; sürgü ile döndürün.');G.roofs.forEach(z=>{if(hideRoof)return;if(z.sourceRoomId)items.push(...verandaStructure(z));
         if(z.parapet)items.push(...ParapetOptions.band(z,G.roofs,C,m.parapetLayout));
       });
       const ceiling=CeilingPanels.build();if(!hideRoof)items.push(...ceiling.surfaces);
@@ -11619,7 +11635,7 @@ window.Wall3D={build:()=>build(),opening:p=>build(p),panelColor};
     if(mode==='3d'){
 
       const inspection=window.PurlinAssembly?.current();
-      const sceneKey=JSON.stringify([G.building,window.BuildingStudio?.sceneKey(),inspection?.key,G.trussOverrides,G.sistem,G.nodes,G.segs,G.elemanlar,G.rooms,G.opt,G.catiYon,G.roofs,G.roofMaterials,G.foundation,G.paint3D,G.rainDrainage,G.loading,showWallDetails,hideRoof,cutaway,showStrips,selected,$('roofLayoutLayer').value]);
+      const sceneKey=JSON.stringify([G.building,window.BuildingStudio?.sceneKey(),inspection?.key,G.trussOverrides,G.sistem,G.nodes,G.segs,G.elemanlar,G.fixtures,G.rooms,G.opt,G.catiYon,G.roofs,G.roofMaterials,G.foundation,G.paint3D,G.rainDrainage,G.loading,showWallDetails,hideRoof,cutaway,showStrips,selected,$('roofLayoutLayer').value]);
       let scene;if(sceneCache&&sceneKey===sceneKeyCache){scene=sceneCache;sceneStats.hits++;}else{
       const osb=!hideRoof&&!inspection&&!cutaway&&showStrips&&$('roofLayoutLayer').value==='osb'&&m.layerTotals.find(t=>t.zoneId===selected&&t.layer==='osb'&&t.pieces);
       const tile=!hideRoof&&!inspection&&!cutaway&&showStrips&&$('roofLayoutLayer').value==='top'&&m.tilePlans.find(t=>t.zoneId===selected);
@@ -13574,6 +13590,7 @@ LoadingReference.rows.push({id:"tuna-92",row:92,group:"Metal",name:"Yeşil alç�
   const groups=new Map(),cfg=core.validate(config),zones=new Map(data.zones.map(z=>[z.id,z]));
   function add(name,size,unit,amount,source,reason){
    if(!Number.isFinite(amount)||amount<0||(amount===0&&source.roofTransfer!=='blanket'))return;
+   if(data.paint==='RAL 9002'&&['cut','tile'].includes(source.roofTransfer)&&source.cut?.material!=='shingle'){size+=' · RAL 9002';source.jobFinish=true;}
    const key=JSON.stringify(['Çatı',name,size]);
    if(!groups.has(key))groups.set(key,{key,group:'Çatı',name,size,unit,calculated:0,sources:[],warning:reason,reason});
    const row=groups.get(key);row.calculated+=amount;row.sources.push(source);
@@ -13695,7 +13712,7 @@ LoadingReference.rows.push({id:"tuna-92",row:92,group:"Metal",name:"Yeşil alç�
  'use strict';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const dlg=document.createElement('dialog');dlg.id='loadingDialog';dlg.style.cssText='margin:auto;box-sizing:border-box;width:1200px;max-width:94vw;max-height:90vh;overflow:auto;background:#152131;color:#deebf5;border:1px solid #40576b;border-radius:12px;padding:24px';
- dlg.innerHTML='<h2>Malzeme yükleme listesi <small>· Taslak</small></h2><details id="loadRules"><summary>Hesaplama kuralları ve kapsam</summary><p>Çizim adedi parçaları, sevk miktarı stok panoları gösterir. Net kesimi bilinen dolu parçalar aynı kalınlık ve yükseklikteki1250mm stoklara sığdırılır. Kesim/artık ayrıntısı listede ve Excel’dedir. Testere payı henüz tanımlanmadı. Kulak makası sabitlemek için kullanılır. Saçak duvarında makasın oturduğu H kulaklı ve dübellidir. Dış duvarın döndüğü iç köşede iç duvar dış hattı devam ettiriyor ve makas diğer kol boyunca oturum yapmadan geçiyorsa üçlü H kulaksız ve dübelsizdir. Diğer dış H’ler dübellidir. Orta makas verandaya bakan dış duvarı pano ekinde dik kesiyorsa o akstaki düz H veya üçlü H kulaklı ve dübellidir. Baş makas boyunca ara noktadaki üçlü H kulaksızdır. İç duvar H’leri makas konumundan bağımsız kulaksız ve dübelsizdir. H ve 10’luk/6’lık köşe direği adetleri otomatik hesaplanır. Köşe direği Excel ölçüsü 98×98 veya 58×58 ve bina yüksekliğidir. Çektirme U boyu bina yüksekliğinden 60 mm kısadır. 60 mm U için ölçü başına bir, 100 mm U için başlayan her beş adede bir yedek eklenir. Alt çerçevede kapı ve pencereler dahil duvar aksları aynı kalınlıkta toplanır. Her 250 cm bir boydur. Her kalınlığa bir yedek eklenir. Açık veranda kirişleri bu toplama girmez. 100 mm iç duvar omegasında pano boyları kapı ve pencere üstleri dahil toplanır. Toplam her 250 cm için yukarı yuvarlanır. Verandaya bakan duvarlarda duvar omegası kullanılır. Açık kirişlerde saçak ve alın kenarları çatıdan kontrol edilir. Baş makas Z ayrı satırda omega adedine geçici bağlıdır. Veranda kirişinde net boy+100mm kesim payı listelenir. Bu liste imalat veya sevkiyat onayı değildir.</p><p>Omega ve veranda profilleri hesaplanır; Tek dikdörtgen beşik trapez çatıda iki vida kalemi Tuna oranıyla geçici hesaplanır. Çatı kesimleri, makas yerleşimleri ve alt katman hesabı Çatı grubuna aktarılır. Düz mahya 2800 mm stok ve en az 200 mm bindirmeyle otomatik sayılır. OSB kaplı düz mahyalarda ayrıca 2500 mm OSB mahyası hesaplanır. Her sürekli hatta en fazla 75 mm kısalık kabul edilir. Saçak dönüşü, bindirme ve yedek eklenmez. OSB için aynı stok ölçüsündeki kesimler birleştirilir ve bir yedek eklenir. Membran seçilen bölümlerde net OSB alanı %5 fireyle aynı ölçüdeki rulolara bölünür ve toplam bir kez yukarı yuvarlanır. Özel mahya, cumbadaki kot farkının alt birleşiminde (B) 2500 mm boylardan hesaplanır. Ek gereken hatlarda sevk öncesi bindirmeyi doğrulayın. 100 mm çatı şiltesinde verandalar dahil dıştan dışa brüt alan kat sayısıyla çarpılır. Toplam 9,6 m²’ye bölünür ve en yakın tam pakete yuvarlanır. Fire ve yedek eklenmez. Diğer çatı kalemlerinde kesin sevk kuralları ayrıca doğrulanır. Tesisat, elektrik ve sarf kalemleri için gerekçeli manuel ek yapılabilir.</p></details><p id="loadSummary"></p><div style="display:flex;gap:12px;flex-wrap:wrap"><label id="loadBlanketControl">Çatı şiltesi <select id="loadBlanketLayers"><option value="0">Yok</option><option value="1">Tek kat · 100 mm</option><option value="2">Çift kat · 2 × 100 mm</option></select></label><label id="loadLapControl"><input type="checkbox" id="loadLap20"> Omega aşık · her ek 20 cm</label><label id="loadOmegaControl">Saçak omegası <select id="loadOmegaMm"><option value="2500">Standart · 100 × 2500 mm</option><option value="2800">Özel · 100 × 2800 mm</option></select></label><label id="loadEaveControl">Saçak sacı <select id="loadEaveWidth"><option value="200">Eski makas · 200 × 2800 mm</option><option value="300">Yeni makas · 300 × 2800 mm</option><option value="special">Özel · 2800 mm · Esnek bindirme</option></select></label><input id="loadSearch" placeholder="Malzeme / ölçü ara"><select id="loadGroup"><option value="">Tüm gruplar</option><option>Panel</option><option>Metal</option><option>Kaplama</option><option>Çatı</option><option>Kapı / PVC</option><option>Manuel</option></select><select id="loadStatus"><option value="">Tüm durumlar</option><option>Kural bekliyor</option><option>Çatı hesabı · sevk kuralı bekliyor</option><option>Otomatik düz mahya</option><option>Brüt alandan şilte</option><option>Otomatik özel mahya</option><option>Otomatik OSB mahyası</option><option>OSB yüzeyinden membran</option><option>Otomatik H adedi</option><option>Otomatik köşe direği</option><option>Otomatik U + yedek</option><option>Otomatik stok pano</option><option>Otomatik alt çerçeve</option><option>Otomatik duvar omegası</option><option>Otomatik 60 mm omega</option><option>Otomatik omega</option><option>Otomatik saçak sacı</option><option>Bindirme kontrolü</option><option>Otomatik alın V</option><option>Sipariş adedi</option><option>Sipariş adedi bekliyor</option><option>Otomatik aşık kapama U</option><option>Otomatik omega aşık</option><option>Geçici vida oranı</option><option>Otomatik alçıpan</option><option>Otomatik Z eşlemesi</option><option>Otomatik veranda kirişi</option><option>Otomatik veranda direği</option><option>Manuel doğrulandı</option><option>Çizim değişti</option><option>Otomatik doğrama</option><option>Manuel ek</option></select><button id="loadJoinery">Doğrama · İmalat ve fiyat</button><button id="loadRefresh">Yeniden hesapla</button><button id="loadAdd">Manuel malzeme ekle</button><button id="loadExcel">Excel indir (.xlsx)</button><label><input type="checkbox" id="loadHLabels"> Planda H etiketleri (K: kulaklı · KS: kulaksız · D: dübelli · DS: dübelsiz)</label><button id="loadCsv">Tüm taslağı indir (CSV)</button><button id="loadClose">Kapat</button></div><p id="loadAlert" role="status"></p><div style="overflow:auto;max-height:42vh"><table style="width:100%;border-collapse:collapse" id="loadTable"></table></div><section id="loadEditor"></section><details id="loadOrphans" hidden><summary>Çizimde karşılığı kalmayan düzeltmeler</summary><div id="loadOrphanRows"></div></details><details><summary>Tuna Excel ile karşılaştır · referans, güncel projenin hedef miktarı değildir</summary><p id="loadRefTitle"></p><table style="width:100%" id="loadRefTable"></table></details>';
+ dlg.innerHTML='<h2>Malzeme yükleme listesi <small>· Taslak</small></h2><details id="loadRules"><summary>Hesaplama kuralları ve kapsam</summary><p>Çizim adedi parçaları, sevk miktarı stok panoları gösterir. Net kesimi bilinen dolu parçalar aynı kalınlık ve yükseklikteki1250mm stoklara sığdırılır. Kesim/artık ayrıntısı listede ve Excel’dedir. Testere payı henüz tanımlanmadı. Varsayılan H kuralları aşağıdadır. Proje seçeneklerinde tüm H’ler dübelli seçilirse iç ve dış H’lere dübel uygulanır. Kulak makası sabitlemek için kullanılır. Saçak duvarında makasın oturduğu H kulaklı ve dübellidir. Dış duvarın döndüğü iç köşede iç duvar dış hattı devam ettiriyor ve makas diğer kol boyunca oturum yapmadan geçiyorsa üçlü H kulaksız ve dübelsizdir. Diğer dış H’ler dübellidir. Orta makas verandaya bakan dış duvarı pano ekinde dik kesiyorsa o akstaki düz H veya üçlü H kulaklı ve dübellidir. Baş makas boyunca ara noktadaki üçlü H kulaksızdır. İç duvar H’leri makas konumundan bağımsız kulaksız ve dübelsizdir. H ve 10’luk/6’lık köşe direği adetleri otomatik hesaplanır. Köşe direği Excel ölçüsü 98×98 veya 58×58 ve bina yüksekliğidir. Çektirme U boyu bina yüksekliğinden 60 mm kısadır. 60 mm U için ölçü başına bir, 100 mm U için başlayan her beş adede bir yedek eklenir. Alt çerçevede kapı ve pencereler dahil duvar aksları aynı kalınlıkta toplanır. Her 250 cm bir boydur. Her kalınlığa bir yedek eklenir. Açık veranda kirişleri bu toplama girmez. 100 mm iç duvar omegasında pano boyları kapı ve pencere üstleri dahil toplanır. Toplam her 250 cm için yukarı yuvarlanır. Verandaya bakan duvarlarda duvar omegası kullanılır. Açık kirişlerde saçak ve alın kenarları çatıdan kontrol edilir. Baş makas Z ayrı satırda omega adedine geçici bağlıdır. Veranda kirişinde net boy+100mm kesim payı listelenir. Bu liste imalat veya sevkiyat onayı değildir.</p><p>Omega ve veranda profilleri hesaplanır; Tek dikdörtgen beşik trapez çatıda iki vida kalemi Tuna oranıyla geçici hesaplanır. Çatı kesimleri, makas yerleşimleri ve alt katman hesabı Çatı grubuna aktarılır. Düz mahya 2800 mm stok ve en az 200 mm bindirmeyle otomatik sayılır. OSB kaplı düz mahyalarda ayrıca 2500 mm OSB mahyası hesaplanır. Her sürekli hatta en fazla 75 mm kısalık kabul edilir. Saçak dönüşü, bindirme ve yedek eklenmez. OSB için aynı stok ölçüsündeki kesimler birleştirilir ve bir yedek eklenir. Membran seçilen bölümlerde net OSB alanı %5 fireyle aynı ölçüdeki rulolara bölünür ve toplam bir kez yukarı yuvarlanır. Özel mahya, cumbadaki kot farkının alt birleşiminde (B) 2500 mm boylardan hesaplanır. Ek gereken hatlarda sevk öncesi bindirmeyi doğrulayın. 100 mm çatı şiltesinde verandalar dahil dıştan dışa brüt alan kat sayısıyla çarpılır. Toplam 9,6 m²’ye bölünür ve en yakın tam pakete yuvarlanır. Fire ve yedek eklenmez. Diğer çatı kalemlerinde kesin sevk kuralları ayrıca doğrulanır. Tesisat, elektrik ve sarf kalemleri için gerekçeli manuel ek yapılabilir.</p></details><p id="loadSummary"></p><div style="display:flex;gap:12px;flex-wrap:wrap"><label id="loadBlanketControl">Çatı şiltesi <select id="loadBlanketLayers"><option value="0">Yok</option><option value="1">Tek kat · 100 mm</option><option value="2">Çift kat · 2 × 100 mm</option></select></label><label id="loadLapControl"><input type="checkbox" id="loadLap20"> Omega aşık · her ek 20 cm</label><label id="loadOmegaControl">Saçak omegası <select id="loadOmegaMm"><option value="2500">Standart · 100 × 2500 mm</option><option value="2800">Özel · 100 × 2800 mm</option></select></label><label id="loadEaveControl">Saçak sacı <select id="loadEaveWidth"><option value="200">Eski makas · 200 × 2800 mm</option><option value="300">Yeni makas · 300 × 2800 mm</option><option value="special">Özel · 2800 mm · Esnek bindirme</option></select></label><input id="loadSearch" placeholder="Malzeme / ölçü ara"><select id="loadGroup"><option value="">Tüm gruplar</option><option>Panel</option><option>Metal</option><option>Kaplama</option><option>Çatı</option><option>Kapı / PVC</option><option>Proje</option><option>Alıcı</option><option>Saha işi</option><option>Manuel</option></select><select id="loadStatus"><option value="">Tüm durumlar</option><option>Alıcıya ait</option><option>Hizmet</option><option>Proje seçimi</option><option>Kural bekliyor</option><option>Çatı hesabı · sevk kuralı bekliyor</option><option>Otomatik düz mahya</option><option>Brüt alandan şilte</option><option>Otomatik özel mahya</option><option>Otomatik OSB mahyası</option><option>OSB yüzeyinden membran</option><option>Otomatik H adedi</option><option>Otomatik köşe direği</option><option>Otomatik U + yedek</option><option>Otomatik stok pano</option><option>Otomatik alt çerçeve</option><option>Otomatik duvar omegası</option><option>Otomatik 60 mm omega</option><option>Otomatik omega</option><option>Otomatik saçak sacı</option><option>Bindirme kontrolü</option><option>Otomatik alın V</option><option>Sipariş adedi</option><option>Sipariş adedi bekliyor</option><option>Otomatik aşık kapama U</option><option>Otomatik omega aşık</option><option>Geçici vida oranı</option><option>Otomatik alçıpan</option><option>Otomatik Z eşlemesi</option><option>Otomatik veranda kirişi</option><option>Otomatik veranda direği</option><option>Manuel doğrulandı</option><option>Çizim değişti</option><option>Otomatik doğrama</option><option>Manuel ek</option></select><button id="loadJoinery">Doğrama · İmalat ve fiyat</button><button id="loadRefresh">Yeniden hesapla</button><button id="loadAdd">Manuel malzeme ekle</button><button id="loadExcel">Excel indir (.xlsx)</button><label><input type="checkbox" id="loadHLabels"> Planda H etiketleri (K: kulaklı · KS: kulaksız · D: dübelli · DS: dübelsiz)</label><button id="loadCsv">Tüm taslağı indir (CSV)</button><button id="loadClose">Kapat</button></div><p id="loadAlert" role="status"></p><div style="overflow:auto;max-height:42vh"><table style="width:100%;border-collapse:collapse" id="loadTable"></table></div><section id="loadEditor"></section><details id="loadOrphans" hidden><summary>Çizimde karşılığı kalmayan düzeltmeler</summary><div id="loadOrphanRows"></div></details><details><summary>Tuna Excel ile karşılaştır · referans, güncel projenin hedef miktarı değildir</summary><p id="loadRefTitle"></p><table style="width:100%" id="loadRefTable"></table></details>';
  document.body.append(dlg);const $=id=>document.getElementById(id);let current=[],selected=null;
  const style=document.createElement('style');style.textContent='#loadingDialog h2{font-size:23px;margin:0 0 14px}#loadingDialog h2 small{color:#e4bc75}#loadingDialog p{font-size:13px;line-height:1.6;margin:10px 0 16px}#loadingDialog details{margin-top:20px}#loadingDialog summary{cursor:pointer;padding:10px 0;color:#7dd9c1}#loadingDialog th{position:sticky;top:0;background:#1c3043}#loadSummary{color:#7dd9c1;font-weight:600}#loadAlert{color:#e4bc75}#loadingDialog::backdrop{background:#0008}#loadingDialog th,#loadingDialog td{padding:9px;border-bottom:1px solid #304357;text-align:left;font-size:13px}#loadingDialog input,#loadingDialog select,#loadingDialog textarea,#loadingDialog button{background:#0e1927;color:#deebf5;border:1px solid #496178;border-radius:5px;padding:8px}#loadingDialog button{cursor:pointer}#loadEditor{margin-top:18px}#loadEditor form{display:flex;gap:12px;flex-wrap:wrap;align-items:end}#loadEditor label{display:flex;flex-direction:column;gap:5px}#loadEditor textarea{width:300px}';document.head.append(style);
  const button=document.createElement('button');button.id='loadingOpen';button.className='tb';button.textContent='Yükleme listesi';button.onclick=open;document.querySelector('.header-actions').append(button);
@@ -13913,7 +13930,7 @@ LoadingReference.rows.push({id:"tuna-92",row:92,group:"Metal",name:"Yeşil alç�
   }
   for(const e of G.elemanlar){
    const s=getSeg(e.segId);if(!s)continue;
-   if(isPref()&&window.PanelProduction?.buyer(e))continue;
+   if(e.service||isPref()&&window.PanelProduction?.buyer(e))continue;
    const a=getNode(s.n1),b=getNode(s.n2),d=isPref()?Joinery.loading(e):null;
    out.push({group:'Kapı / PVC',name:d?.name||(e.tip_==='pencere'?'PVC pencere':s.dis?'Dış kapı':'İç kapı'),
     size:d?.size||('Açıklık '+e.en+'/'+e.yuk+' cm'),warning:d?.warning||'Sipariş/kasa ölçüsü açıklık ölçüsünden ayrı doğrulanmalı.',
@@ -13926,15 +13943,17 @@ LoadingReference.rows.push({id:"tuna-92",row:92,group:"Metal",name:"Yeşil alç�
   const ceiling=CeilingPanels.build();if(ceiling.miniH>0)out.push({group:'Metal',name:'Mini H tavan birleşim profili',size:'60 × 120 cm standart montaj',warning:'Net birleşim uzunluğu; stok boyu ve kesim firesi dahil değildir.',source:source('ceiling-mini-h',[],null,{ceilingProfileRule:{length:ceiling.miniH}})});
   if(al.yesilDuvar>0)out.push({group:'Metal',name:'Yeşil duvar alçıpan vidası',size:'3.5 × 35 mm',warning:'Yalnız net yeşil duvar alanı. Standart geçme tavanlar ve veranda tavanı vidasız; levha firesi eklenmez. Tuna kontrol taslağına göre geçici sevk oranı.',source:source('gypsum-wall-screw',[],null,{screwRule:{rule:'tuna-green-wall500-v1',amount:al.yesilDuvar,referenceAmount:19.3425,referenceQty:500,unit:'m² net yeşil duvar'},referenceId:'tuna-92'})});
   if(al.beyazDuvar>0)out.push({group:'Metal',name:'Beyaz duvar alçıpan vidası — kural bekliyor',size:'Vida türü / tüketimi doğrulanmalı',warning:'Yeşil duvar katsayısı beyaz duvarlara varsayımla uygulanmaz. Tavanlar hariç.',source:source('gypsum-white-wall-screw',[],null,{whiteWallArea:al.beyazDuvar})});
+  if(isPref())window.JobSpec?.prepare(out);
   return window.PanelProduction?out.map(PanelProduction.prepare):out;
  }
- function calculate(){const result={...LoadingRoofBridge.append(LoadingCore.build(items(),G.loading,G.opt.eaveSheetWidthMm,G.opt.omega60Stock??'mixed',G.opt.specialEaveSheet),{blanket:LoadingRoofBridge.blanketOrder(G),betopan:isPref()?RoofStudio.betopanTakeoff():null,model:RoofStudio.model(),zones:G.roofs,frames:window.RoofWorkflow?G.roofs.flatMap(RoofWorkflow.trusses):[]},G.loading,LoadingCore),roofFinish:window.RoofProjectFinish?.description()||''};
+ function calculate(){const result={...LoadingRoofBridge.append(LoadingCore.build(items(),G.loading,G.opt.eaveSheetWidthMm,G.opt.omega60Stock??'mixed',G.opt.specialEaveSheet),{paint:G.paint3D?.roof?.code,blanket:LoadingRoofBridge.blanketOrder(G),betopan:isPref()?RoofStudio.betopanTakeoff():null,model:RoofStudio.model(),zones:G.roofs,frames:window.RoofWorkflow?G.roofs.flatMap(RoofWorkflow.trusses):[]},G.loading,LoadingCore),roofFinish:window.RoofProjectFinish?.description()||''};
   if(window.PanelProduction&&isPref()){
    const system=PanelProduction.system();
    for(const row of result.rows)if(row.packing&&row.group==='Panel'&&system!=='Belirlenmedi'){
     row.reason='Pano sistemi · '+system+'. '+(row.reason||'');
    }
   }
+  if(isPref())window.JobSpec?.append(result);
   return result;
  }
  function commit(change,preserveLayout=false){const cfg=LoadingCore.validate(G.loading);change(cfg);const next=LoadingCore.validate(cfg);if(!Studio.edit(()=>{G.loading=next;},{preserveLayout}))throw Error('Yükleme değişikliği kaydedilemedi.');render();}
@@ -13951,7 +13970,7 @@ LoadingReference.rows.push({id:"tuna-92",row:92,group:"Metal",name:"Yeşil alç�
   $('loadOmegaMm').value=String(G.opt.eaveOmegaMm??2500);
   $('loadEaveControl').hidden=!isPref();
   $('loadEaveWidth').value=G.opt.specialEaveSheet?'special':String(G.opt.eaveSheetWidthMm??300);
-  $('loadSummary').textContent=`${Studio.state().projectName} · ${current.filter(r=>r.group==='Panel').reduce((n,r)=>n+r.calculated,0)} panel yuvası · ${current.length} malzeme satırı · ${current.filter(r=>r.qty===null).length} satır kontrol bekliyor`;
+  $('loadSummary').textContent=`${Studio.state().projectName} · ${current.filter(r=>r.group==='Panel').reduce((n,r)=>n+r.calculated,0)} panel yuvası · ${current.length} malzeme satırı · ${current.filter(r=>r.qty===null&&!r.job).length} satır kontrol bekliyor`;
   $('loadSummary').textContent+=' · Çatı: '+report.roofFinish;
   // A single run can consume both stocks. Count its geometry just once.
   const asik=new Map();
@@ -13973,7 +13992,8 @@ LoadingReference.rows.push({id:"tuna-92",row:92,group:"Metal",name:"Yeşil alç�
     $('loadSummary').textContent+=' · Aşık kesim denemesi'+(layout.pending.length||sum.invalid?' (kısmi)':'')+' · '+sum.joints+' ek × 20 cm · bindirmeli '+metres('requiredMm')+' m · ayrı stok '+metres('totalMm')+' m · artan '+metres('offcutMm')+' m';
   }
   $('loadAlert').textContent=(!isPref()?'Hafif çelikte panel/metal hesabı henüz kapsam dışı. ':'')+(report.orphan.length?`${report.orphan.length} eski düzeltmenin çizimde karşılığı kalmadı; sevk taslağına dahil edilmedi. `:'')+(!G.roofs.length?'Alın V hesabı için çatı bölümü çizilmeli. ':'')+'Bu ayarlar JSON proje kaydıyla taşınır. Bilgisayar değiştirmeden önce Kaydet kullanın.';
-  $('loadTable').innerHTML='<thead><tr><th>Grup / malzeme</th><th>Ölçü</th><th>Çizim</th><th>Adet</th><th>Yedek</th><th>Toplam sevk</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>'+filtered.map(r=>'<tr><td>'+esc(r.group)+'<br><b>'+esc(r.name)+'</b></td><td>'+esc(r.size)+(r.purlinPlan?'<details><summary>Sıra / kombinasyon / bindirme</summary>'+esc(r.purlinPlan)+'</details>':'')+(r.boardexMm!=null?'<br><small>Model kenarı '+esc(r.boardexMm/1000)+' m'+(r.qty!=null&&r.qty*2800<r.boardexMm?' · ortak kesimi kontrol edin':'')+'</small>':'')+(r.vergeLengthMm!=null?'<br><small>Kapama toplamı '+(r.vergeLengthMm/1000).toFixed(3)+' m / 2,5 → '+r.calculated+' adet</small>':'')+(r.netMm!=null?'<br><small>Net '+r.netMm+' mm + '+r.cutAllowanceMm+' mm kesim payı = '+r.shipLengthMm+' mm sevk</small>':'')+(r.omegaLong?'<br><small>'+r.omegaLong.direct+' tam boy + '+r.omegaLong.stockCount+' kesim boyu ('+r.omegaLong.cutCount+' parça)</small>':r.omegaStock?'<br><small>Duvar üstü '+r.omegaStock.wallCount+' boy + '+r.omegaStock.cutCount+' kesim için '+r.omegaStock.stockCount+' boy'+(r.omegaStock.sharedCount?' ('+r.omegaStock.sharedCount+' boy ortak)':'')+'</small>':r.eavePlan?'<br><small>'+esc(r.lengthCm)+' cm · '+r.eavePlan.full+' tam boy + '+r.eavePlan.bins.length+' kesim boyu'+(r.eavePlan.joints!=null?'<br>'+r.eavePlan.joints+' ek · '+r.eavePlan.lapTotalMm+' mm bindirme · '+r.leftoverMm+' mm artık'+(r.eavePlan.review?'<br>'+esc(r.warning):''):'')+'</small>':r.lengthCm!=null?'<br><small>'+esc(Math.round(r.lengthCm*1000)/1000)+' cm / 250 → '+r.calculated+' adet</small>':'')+(r.sources[0]?.roofTransfer==='blanket'?'<br><small>'+esc(r.warning)+'</small>':'')+(r.sources[0]?.joineryRule?'<details><summary>Takım içeriği ve kontrol</summary>'+esc(r.warning)+'</details>':'')+(r.cutting?'<details><summary>Kesim / artık</summary>'+esc(r.cutting)+'</details>':'')+'</td><td>'+esc(r.calculated??'—')+' '+esc(r.unit)+'</td><td>'+esc(LoadingCore.shipment(r).base??'—')+'</td><td>'+esc(LoadingCore.shipment(r).spare??'Belirsiz')+'</td><td><b>'+esc(r.qty??'—')+' '+esc(r.unit)+'</b><br><small>'+esc(LoadingCore.shipment(r).label)+'</small>'+'</td><td>'+esc(r.status)+'</td><td><button data-edit="'+esc(r.key)+'">Düzenle</button> '+(r.sources.length&&r.sources.every(s=>s.point)?'<button data-show="'+esc(r.key)+'">Planda göster</button>':'')+'</td></tr>').join('')+'</tbody>';
+  if(report.jobIssues?.length)$('loadAlert').textContent=report.jobIssues.join(' ')+' '+$('loadAlert').textContent;
+  $('loadTable').innerHTML='<thead><tr><th>Grup / malzeme</th><th>Ölçü</th><th>Çizim</th><th>Adet</th><th>Yedek</th><th>Toplam sevk</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>'+filtered.map(r=>'<tr><td>'+esc(r.group)+'<br><b>'+esc(r.name)+'</b></td><td>'+esc(r.size)+(r.purlinPlan?'<details><summary>Sıra / kombinasyon / bindirme</summary>'+esc(r.purlinPlan)+'</details>':'')+(r.boardexMm!=null?'<br><small>Model kenarı '+esc(r.boardexMm/1000)+' m'+(r.qty!=null&&r.qty*2800<r.boardexMm?' · ortak kesimi kontrol edin':'')+'</small>':'')+(r.vergeLengthMm!=null?'<br><small>Kapama toplamı '+(r.vergeLengthMm/1000).toFixed(3)+' m / 2,5 → '+r.calculated+' adet</small>':'')+(r.netMm!=null?'<br><small>Net '+r.netMm+' mm + '+r.cutAllowanceMm+' mm kesim payı = '+r.shipLengthMm+' mm sevk</small>':'')+(r.omegaLong?'<br><small>'+r.omegaLong.direct+' tam boy + '+r.omegaLong.stockCount+' kesim boyu ('+r.omegaLong.cutCount+' parça)</small>':r.omegaStock?'<br><small>Duvar üstü '+r.omegaStock.wallCount+' boy + '+r.omegaStock.cutCount+' kesim için '+r.omegaStock.stockCount+' boy'+(r.omegaStock.sharedCount?' ('+r.omegaStock.sharedCount+' boy ortak)':'')+'</small>':r.eavePlan?'<br><small>'+esc(r.lengthCm)+' cm · '+r.eavePlan.full+' tam boy + '+r.eavePlan.bins.length+' kesim boyu'+(r.eavePlan.joints!=null?'<br>'+r.eavePlan.joints+' ek · '+r.eavePlan.lapTotalMm+' mm bindirme · '+r.leftoverMm+' mm artık'+(r.eavePlan.review?'<br>'+esc(r.warning):''):'')+'</small>':r.lengthCm!=null?'<br><small>'+esc(Math.round(r.lengthCm*1000)/1000)+' cm / 250 → '+r.calculated+' adet</small>':'')+(r.sources[0]?.roofTransfer==='blanket'?'<br><small>'+esc(r.warning)+'</small>':'')+(r.sources[0]?.joineryRule?'<details><summary>Takım içeriği ve kontrol</summary>'+esc(r.warning)+'</details>':'')+(r.cutting?'<details><summary>Kesim / artık</summary>'+esc(r.cutting)+'</details>':'')+'</td><td>'+esc(r.calculated??'—')+' '+esc(r.unit)+'</td><td>'+esc(LoadingCore.shipment(r).base??'—')+'</td><td>'+esc(LoadingCore.shipment(r).spare??'Belirsiz')+'</td><td><b>'+esc(r.qty??'—')+' '+esc(r.unit)+'</b><br><small>'+esc(LoadingCore.shipment(r).label)+'</small>'+'</td><td>'+esc(r.status)+'</td><td>'+(r.job?'Proje seçenekleri ':'<button data-edit="'+esc(r.key)+'">Düzenle</button> ')+(r.sources.length&&r.sources.every(s=>s.point)?'<button data-show="'+esc(r.key)+'">Planda göster</button>':'')+'</td></tr>').join('')+'</tbody>';
   $('loadRefTitle').textContent=LoadingReference.file+' · '+LoadingReference.sheet+' · Panel grubu: 47 ürün. 49 geometrik yuva ile farkı henüz açıklanmadı.';
   $('loadRefTable').innerHTML='<tr><th>Excel satırı</th><th>Malzeme / ölçü</th><th>Excel adet</th><th>Eşlenen taslak</th><th>Fark</th></tr>'+LoadingReference.rows.map(ref=>{const links=current.filter(r=>r.referenceId===ref.id),pending=links.some(r=>r.qty===null),qty=links.reduce((n,r)=>n+(r.qty||0),0);return '<tr><td>'+ref.row+'</td><td>'+esc(ref.name)+'<br>'+esc(ref.size)+(LoadingReference.productLinks||[]).filter(l=>l.referenceId===ref.id).map(l=>'<br><small>'+esc(l.note)+'</small>').join('')+'</td><td>'+ref.qty+'</td><td>'+(pending?'Kontrol gerekli':links.length?qty:'Eşleme yok')+'</td><td>'+(!pending&&links.length?qty-ref.qty:'—')+'</td></tr>';}).join('');
   $('loadOrphans').hidden=!report.orphan.length;
@@ -14448,7 +14468,7 @@ const defaults={interior:'#e3e0d3',exterior:'#e3e0d3',corners:'#f4f1e8'},$=id=>d
 const button=document.createElement('button');button.id='paint3DOpen';button.textContent='Boyacı';button.hidden=true;$('roofWallDetails').after(button);
 const panel=document.createElement('dialog');panel.id='paint3DDialog';panel.innerHTML='<h3>Boyacı · 3B</h3><div id="paintTargets"></div><p id="paintCurrent"></p><input id="paintSearch" placeholder="Renk adı veya kodu" aria-label="Renk ara"><div id="paintSwatches"></div><p>Ekrandaki renkler gerçek boya tonundan farklı görünebilir.</p><a id="paintSource" target="_blank" rel="noopener">DYO resmî kartelasını aç ↗</a><p>Dış renk baş makasa da uygulanır. Köşeler bağımsızdır.</p><button id="paintReset">Standart renge dön</button> <button id="paintClose">Kapat</button>';
 panel.setAttribute('aria-label','Boyacı · 3B');document.body.append(panel);
-const roofColors=[{code:'RAL 3009',name:'KIRMIZI',hex:'#6d342d'},{code:'RAL 7016',name:'ANTRASİT',hex:'#383e42'},{code:'RAL 9016',name:'BEYAZ',hex:'#f1f0ea'},{code:'GALVANIZ',name:'GALVANİZ',hex:'#a8afb3'}];
+const roofColors=[{code:'RAL 3009',name:'KIRMIZI',hex:'#6d342d'},{code:'RAL 7016',name:'ANTRASİT',hex:'#383e42'},{code:'RAL 9002',name:'GRİ BEYAZ',hex:'#e7e6d6'},{code:'RAL 9016',name:'BEYAZ',hex:'#f1f0ea'},{code:'GALVANIZ',name:'GALVANİZ',hex:'#a8afb3'}];
 const labels={interior:'İç renk',exterior:'Dış renk',corners:'Köşe renkleri',roof:'Çatı',shingle:'Shingle'};
 for(const [key,label]of Object.entries(labels)){const b=document.createElement('button');b.textContent=label;b.dataset.paintTarget=key;b.onclick=()=>{target=key;$('paintSearch').value='';refresh();};$('paintTargets').append(b);}
 const color=key=>G.paint3D?.[key]?.hex||defaults[key];

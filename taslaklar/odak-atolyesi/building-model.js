@@ -238,6 +238,7 @@ window.BuildingStudio=(()=>{
    if(+l.plan.ky!==+l.plan.opt.h)warn(l.name,'Pano ve kat yüksekliği farklı. Kesiti doğrulayın.');
    for(const x of PlanProject.analyze(l.plan))if(x.level==='error')warn(l.name,x.message,x.id);
    const data=LoadingList.calculate(),stock=[];
+   for(const text of data.jobIssues||[])warn(l.name,text);
    for(const o of data.orphan||[])warn(l.name,'Eşleşmeyen manuel satır. '+(o.name||o.key||''));
    for(const r of data.rows){
     const sh=LoadingCore.shipment(r),refs=r.sources||[],panel=r.group==='Panel';
@@ -247,8 +248,8 @@ window.BuildingStudio=(()=>{
     if(openingRule&&r.warning&&refs.some(s=>s.openPanelRule?.check))warn(l.name,r.warning,r.size);
     const item=line(l.name,r.group,(panel&&!openingRule?l.panel+' · ':'')+r.name,r.size,r.unit,r.calculated??null,sh.spare??null,
      r.stale||support||panel&&l.panel==='Belirlenmedi'&&!refs[0]?.openPanelRule?null:r.qty??null,note,refs.map(s=>l.id+'/'+s.id));
-    if(item.qty==null)warn(l.name,r.name+' · '+note,r.size);
-    if(item.qty!=null)stock.push({...r});
+    if(item.qty==null&&!r.buyer&&!r.jobCost)warn(l.name,r.name+' · '+note,r.size);
+    if(item.qty!=null||r.jobCost||refs.some(s=>s.hRule?.custom||s.jobShell||s.jobFinish))stock.push({...r});
     for(const s of refs)if(s.point&&(s.postRule||s.cornerRule)){
      const key=postKey(s,r);
      if(!postGroups.has(key))postGroups.set(key,[]);
@@ -351,7 +352,7 @@ window.BuildingStudio=(()=>{
    if(!groups.has(key))groups.set(key,{...r,where:'Bina',ids:[],net:0,spare:0,qty:0,origins:[]});
    const t=groups.get(key);
    for(const k of ['net','spare','qty'])t[k]=t[k]==null||r[k]==null?null:round(t[k]+r[k]);
-   t.ids.push(...r.ids);t.origins.push(r.where);t.msg=[...new Set(t.origins)].join(' · ')+(t.qty==null?' · Kontrol':'');
+   t.ids.push(...r.ids);t.origins.push(r.where);t.msg=[...new Set(t.origins)].join(' · ')+(r.group==='Alıcı'?' · Alıcıya ait':r.group==='Saha işi'?' · Hizmet':t.qty==null?' · Kontrol':'');
   }
   if(b.posts.length){cost.length=0;warn('Maliyet','Sürekli direklerin fiyat ve işçilik reçetesi eksik. Kat maliyetleri birleştirilmedi.')}
   return {b,assemblies,heights,issues,connections,rows,totals:[...groups.values()],cuts,cost};

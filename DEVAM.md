@@ -1,3 +1,14 @@
+## 24 Aralık 2026 · Plan Studio 5.9.309 · Proje seçenekleri
+
+[Plan Studio 309](taslaklar/odak-atolyesi/prefabrik-309.html) · [Kapsam ve testler](analizler/2026-12-24-proje-secenekleri-309.md)
+
+| İş | Durum | Sonuç veya sıradaki adım |
+| --- | --- | --- |
+| DEV-PROJE-SECENEK-309 | Tamamlandı | H ve barel, servis ve ferforje, duvar yalıtımı, kolon, kiriş, travers, tefriş, özel ölçüler, RAL 9002, iş kapsamı, sevk ve birim fiyatlar projeye bağlandı. [Test](tests/job-options-309.cjs) |
+| DEV-PROJE-DETAY-309 | Açık | İşe ait onaylı dübel, kesim ve mesnet tarifleri, şömine geçişi ve ferforje motifi geldikçe şematik verileri doğrula. DWG çakışmaları ve ölçü uyuşmazlıkları için [incelemeye](analizler/2026-12-24-projeler-dwg-karsilastirma.md) bak. |
+
+Önceki açık işler 5.9.308 tablosunda sürüyor. Müşteri çizimleri ve deneme fiyatları aktarılmadı. Sonraki çalışmada 309 giriş dosyasını kullan.
+
 ## 24 Aralık 2026 · PROJELER.dwg incelemesi · Plan Studio 5.9.308
 
 | İş | Durum | Sonuç veya sıradaki adım |

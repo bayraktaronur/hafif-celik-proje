@@ -88,7 +88,7 @@
     '<p>Ölçüler mm. İmalat boşluğu için eni ve yüksekliği birlikte girin. Boş alanlarda 3D model doğrama boyutunu ve pencere için 2.100 mm üst kotu kullanır. Bu varsayımlar imalat teyidi sayılmaz.</p>'+
     list.map(({e,i,panels})=>{
      const p=e.production||{},door=e.tip_==='kapi',tag=esc(panelLabel({panels}));
-     return '<fieldset data-index="'+i+'"><legend>'+tag+' &nbsp;·&nbsp; '+(door?'Kapı':'Pencere')+' '+(e.en*10)+' × '+(e.yuk*10)+' mm</legend><div class="pp-line">'+
+     return '<fieldset data-index="'+i+'"><legend>'+tag+' &nbsp;·&nbsp; '+(door?'Kapı':e.service?'Servis boşluğu':'Pencere')+' '+(e.en*10)+' × '+(e.yuk*10)+' mm</legend><div class="pp-line">'+
       field('kind','Pano imalatı',p.kind||'',[['','Kat seçimi'],...kinds.map(t=>[t,t])])+
       (door?field('supply','Kapı takımı',p.supply||'',[['','Kat seçimi'],...supplyChoices]):measure('sillMm','Alt kot',p.sillMm,Math.round((210-e.yuk)*10)))+
       measure('widthMm','Boşluk eni',p.widthMm,'Teyit yok')+measure('heightMm','Boşluk yüksekliği',p.heightMm,'Teyit yok')+'</div><small>'+esc(panels.map(x=>x.size.split(' · ')[0]).join(' + '))+'</small>'+

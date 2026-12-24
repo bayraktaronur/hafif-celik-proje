@@ -1,3 +1,7 @@
+## 24 Aralık 2026 · DEV-PROJE-SECENEK-309 · 5.9.309
+
+PROJELER.dwg incelemesindeki tanımlı ürünler proje seçimine eklendi. Tüm H’lere dübel uygulaması başlangıçta kapalı. İmalat, sevk, montaj, yazdırma ve maliyet birlikte kontrol edildi. [Kullanım ve sınırlar](analizler/2026-12-24-proje-secenekleri-309.md) ve [deneme](tests/job-options-309.cjs). Yerel paket müşteri verisi içermez. Eski projelerde yeni seçimler zorunlu tutulmaz. Taşıyıcı bağlantı ve kesin kesim detayı için DEV-PROJE-DETAY-309 açık.
+
 ## 24 Aralık 2026 · DEV-PROJELER-308 · Karşılaştırma
 
 PROJELER.dwg için antetler, planlar ve cepheler 5.9.308 ile karşılaştırıldı. H seçimi, sekiz doğrama ölçüsü ve çatı paleti kontrol edildi. [Rapor](analizler/2026-12-24-projeler-dwg-karsilastirma.md). Uygulama ve orijinal çizim değişmedi. Müşteri dosyaları yerelde. Önerilen ilk konu proje bazında H ve kapı donanımı şartlarının siparişe aktarılması. Mevcut açık işler DEVAM kaydında devam ediyor.

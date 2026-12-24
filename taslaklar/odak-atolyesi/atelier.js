@@ -28,7 +28,7 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
  const sidebar=el('section','atNavigation','<div class="at-heading">Görünümler'+button('levels','','plus','Kat ekle ve katları yönet')+'</div><div id="atFloors"></div>'+
   button('foundation','Zemin betonu','layers')+button('roof','Çatı planı','roof')+button('ceiling','Tavan planı','grid')+button('joints','Metal birleşimler','joint')+
   '<div class="at-heading">Katmanlar'+button('filters','','gear','Tüm görünüm ayarları')+'</div><div id="atLayers"></div>'+
-  '<div class="at-heading">Proje</div><div id="atCounts"></div>'+(window.PanelProduction?button('pano','Pano ve kapı tedariki','build'):'')+button('control','İmalat kontrolü','check'));
+  '<div class="at-heading">Proje</div><div id="atCounts"></div>'+button('job','Proje seçenekleri','build')+(window.PanelProduction?button('pano','Pano ve kapı tedariki','build'):'')+button('control','İmalat kontrolü','check'));
  left.prepend(sidebar);
  const layers=[['outerDims','Ölçüler','#8c9fae'],['rooms','Mahal isimleri','#2c4653'],['panos','Pano detayları','#449b86'],['tints','Mahal renkleri','#94c9bd'],['openings','Açıklık ölçüleri','#8aabc9'],['trusses','Makas aksları','#df993f'],['grid','Izgara','#c5d2db']];
  $('atLayers').innerHTML=layers.map(([id,label,color])=>'<button data-at="layer:'+id+'"><i style="background:'+color+'"></i>'+label+'<span></span></button>').join('');
@@ -89,7 +89,7 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
   }
   ctx.restore();
  }
- const docKey=()=>JSON.stringify([G.building?.active,G.nodes.map(n=>[n.id,n.x,n.y]),G.segs,G.elemanlar,G.rooms,G.opt,G.roofs,G.trussOverrides,G.loading,G.catiYon,G.building,G.foundation,G.rainDrainage]);
+ const docKey=()=>JSON.stringify([G.building?.active,G.nodes.map(n=>[n.id,n.x,n.y]),G.segs,G.elemanlar,G.rooms,G.fixtures,G.opt,G.roofs,G.trussOverrides,G.loading,G.catiYon,G.building,G.foundation,G.rainDrainage]);
  function materials(){
   const key=docKey();
   if(data&&signature===key)return data;
@@ -143,7 +143,7 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
   if(sel.dataset.atOptions!==options){sel.innerHTML=options;sel.dataset.atOptions=options;}
   sel.value=group;
   const terms=M.norm(term).split(/\s+/).filter(Boolean);
-  const visible=d.rows.filter(o=>(!group||o.group===group)&&terms.every(t=>o.search.includes(t))&&(mode!=='install'||o.marks.length));
+  const visible=d.rows.filter(o=>(!group||o.group===group)&&terms.every(t=>o.search.includes(t))&&(mode!=='install'||o.marks.length||['Saha işi','Alıcı'].includes(o.r.group)));
   const k=JSON.stringify([mode,term,group]);
   if(window.RoofMount&&!$('atRoofMount')){
    const b=el('button','atRoofMount','Makas ve aşık paftaları');b.type='button';b.dataset.at='roofMount';
@@ -151,6 +151,7 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
    const s=el('button','atSteel','Çelik makaslar · 3D');s.type='button';s.title='Makaslar ve aşıklar • İç düzen referans uyarlamasıdır';
    s.style.cssText='width:100%;justify-content:center;flex:none;margin:0 0 9px;padding:8px 6px;border:1px solid #aec8cb;border-radius:6px;color:#12514d;background:#f0faf8';
    s.onclick=()=>ProjectReview.open(true);
+   const job=el('button','atJob','Proje seçenekleri');job.type='button';job.onclick=()=>JobSpec.open();job.style.cssText='margin:0 0 8px;padding:8px;color:#075b50;background:#e5f4ee;border:1px solid #b2d4ca;border-radius:6px';$('atRow').before(job);
    $('atRow').before(b,s);
   }
   if($('atRoofMount'))$('atRoofMount').hidden=mode!=='install';
@@ -163,8 +164,8 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
    }
    if($('atAnimate'))$('atAnimate').hidden=mode!=='install';
    card.querySelector('strong').textContent=mode==='install'?'Montaj planı':'Malzeme listesi';
-   $('atTotal').textContent=(G.building?.levels[G.building.active].name||'Aktif kat')+' · '+visible.length+(mode==='install'?' konumlu satır':' satır');
-   host.innerHTML=visible.map(o=>'<button data-row="'+d.rows.indexOf(o)+'"><span>'+esc(o.r.name)+'<small>'+esc(o.r.size)+'</small></span><b>'+esc(mode==='install'?o.marks.length:val(o.r.qty))+'</b></button>').join('');
+   $('atTotal').textContent=(G.building?.levels[G.building.active].name||'Aktif kat')+' · '+visible.length+(mode==='install'?' montaj satırı':' satır');
+   host.innerHTML=visible.map(o=>'<button data-row="'+d.rows.indexOf(o)+'"><span>'+esc(o.r.name)+'<small>'+esc(o.r.size)+'</small></span><b>'+esc(o.r.group==='Alıcı'?'Alıcı':o.r.group==='Saha işi'?'Hizmet':mode==='install'&&o.r.unit!=='m²'?o.marks.length:val(o.r.qty)+(o.r.unit==='m²'?' m²':''))+'</b></button>').join('');
    host.scrollTop=0;
   }
   const selected=visible.find(o=>o.key===key)||visible[0]||null;
@@ -176,12 +177,12 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
   for(const b of $('atItems').children)b.setAttribute('aria-pressed',String(data.rows[b.dataset.row]===o));
   if(!o){section.innerHTML='<p>Bu filtrede kayıt yok.</p>'+button('reset','Filtreyi temizle');overlay.replaceChildren();return;}
   const {r,marks}=o,sh=r.sources?LoadingCore.shipment(r):{base:r.net,spare:r.spare};
-  const label=r.qty==null||r.stale?'Teyit gerekli':val(r.qty)+' '+r.unit;
+  const label=r.group==='Alıcı'?'Alıcıya ait':r.group==='Saha işi'?'Sevk dışı':r.qty==null||r.stale?'Teyit gerekli':val(r.qty)+' '+r.unit;
   const note=[r.status||r.msg,r.warning,r.reason].filter(Boolean).join(' · ');
   section.innerHTML='<h2>'+esc(r.name)+'</h2><p>'+esc(r.size)+'</p>'+
    pair('Hesaplanan',val(r.calculated??r.net))+(r.packing?pair('Stok pano',val(sh.base)):'')+pair('Yedek',val(sh.spare))+pair('Sevk toplamı',label)+
    (marks.length?'<div class="at-status">'+marks.length+' kaynak konumu · cm</div>':'<p>Bu satırda plan koordinatı yok.</p>')+
-   (mode==='install'?'<div class="at-flex">'+button('sheet',marks.some(m=>m.roofCode)?'Konum listesi':'Pafta','print')+(tourable()?button('step3d','3D konum','model'):'')+'</div>':'')+
+   (mode==='install'&&marks.length?'<div class="at-flex">'+button('sheet',marks.some(m=>m.roofCode)?'Konum listesi':'Pafta','print')+(tourable()?button('step3d','3D konum','model'):'')+'</div>':'')+
    '<details><summary>Hesap ve konumlar</summary><p>'+esc(note||'Miktarı yükleme listesinde doğrulayın.')+'</p>'+
    marks.map((m,i)=>button('locate:'+i,(m.roofCode||i+1)+'   '+(m.label||'')+'  '+coord(m.p),'focus')).join('')+'</details>';
   section.scrollTop=0;paint();
@@ -235,7 +236,7 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
   const el=d.geo.openings.get(item.id),s=d.geo.walls.get(item.segId||item.id),a=s&&d.geo.nodes.get(s.n1),b=s&&d.geo.nodes.get(s.n2);
   const walls=G.segs.filter(s=>G.selSegs?.includes(s.id)),many=type==='seg'&&walls.length>1;
   const thickness=many?[...new Set(walls.map(w=>w.k))]:[s?.k];
-  const title=many?walls.length+' duvar parçası':type==='node'?'Birleşim':type==='seg'?(item.tip==='veranda'?'Veranda':'Duvar'):el?(el.o.tip_==='kapi'?'Kapı':'Pencere')+' · '+fmt(item.en)+'/'+fmt(item.yuk):'Açıklık';
+  const title=many?walls.length+' duvar parçası':type==='node'?'Birleşim':type==='seg'?(item.tip==='veranda'?'Veranda':'Duvar'):el?(item.service?'Servis boşluğu':el.o.tip_==='kapi'?'Kapı':'Pencere')+' · '+fmt(item.en)+'/'+fmt(item.yuk):'Açıklık';
   const endpoints=el||{a,b};
   link.innerHTML='<h2>'+esc(title)+'</h2>'+
    (type==='eleman'&&best?'<p>'+esc(best.r.name)+'</p>':'')+
@@ -244,16 +245,17 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
     pair('Başlangıç · cm',coord(endpoints.a))+pair('Bitiş · cm',coord(endpoints.b))+
     (el?pair('Aks uçlarına · cm',fmt(el.start)+' / '+fmt(el.end)):pair('Aks boyu',fmt(Math.hypot(b.x-a.x,b.y-a.y))+' cm')):'')+
    (s?pair('Kalınlık',thickness.length===1?fmt(s.k)+' cm':'Farklı · '+thickness.map(fmt).join(' / ')+' cm'):'')+
+   (type==='eleman'&&item.tip_==='pencere'?button('jobWindow','Servis / ferforje','build'):'')+
    (type==='eleman'&&window.PanelProduction?button('pano','Pano ve kapı tedariki','build'):'')+
    (best&&!many?button('related','Listede göster','prod'):'')+
    (type==='eleman'?'<small>Açıklık ölçüsü · Kasa ve kesimi siparişten doğrulayın.</small>':'');
   q('.inspector-scroll').scrollTop=0;
  }
  function tally(){
-  const nums=[G.segs.filter(s=>s.tip!=='veranda').length,...['pencere','kapi'].map(k=>G.elemanlar.filter(e=>e.tip_===k).length)];
+  const nums=[G.segs.filter(s=>s.tip!=='veranda').length,...['pencere','kapi'].map(k=>G.elemanlar.filter(e=>e.tip_===k&&!e.service).length),G.elemanlar.filter(e=>e.service).length];
   const key=nums.join();if($('atCounts').dataset.key===key)return;
   $('atCounts').dataset.key=key;
-  $('atCounts').innerHTML=['Duvar parçası','Pencere','Kapı'].map((n,i)=>'<div>'+ic(['wall','opening','door'][i])+n+'<b>'+nums[i]+'</b></div>').join('');
+  $('atCounts').innerHTML=['Duvar parçası','Pencere','Kapı',...(nums[3]?['Servis boşluğu']:[])].map((n,i)=>'<div>'+ic(['wall','opening','door','opening'][i])+n+'<b>'+nums[i]+'</b></div>').join('');
  }
  function sync(){
   queued=false;if(!enabled())return;
@@ -326,6 +328,7 @@ const ic=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+ic
    tap(forward[cmd]);
   }else switch(cmd){
    case 'files':showMenu(button('new','Yeni proje','plus')+button('open','Dosya aç','plan')+button('docs',$('psDocs').textContent,'layers')+button('backup','Yedekler','save')+button('example','Örnek plan','room')+'<hr>'+button('levels','Katları yönet','layers')+button('bill','Ayrıntılı metraj','prod')+button('loading','Yükleme listesi','build')+button('control','İmalat kontrolü','check')+'<hr>'+button('left','Sol panel','plan')+button('right','Sağ panel','gear')+button('classic','Klasik görünüm','grid')+'<small>Plan Studio · '+('5.9.'+(document.documentElement.dataset.release||'305'))+'</small>',anchor);break;
+   case 'jobWindow':JobSpec.open(1);break;case 'job':JobSpec.open();break;
    case 'pano':PanelProduction.open(G.seciliTip==='eleman'?G.secili?.id:null);break;
    case 'classic':theme(false);if(body.classList.contains('ps-simple'))tap('psClassic');break;
    case 'views':showMenu(button('plan','Kat planı','plan')+button('foundation','Zemin betonu','layers')+button('roof','Çatı planı','roof')+button('ceiling','Tavan planı','grid'),anchor);break;

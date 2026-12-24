@@ -8,6 +8,7 @@
   steelDoorSTL:[2,'Kapı'],doorSTL:[2,'Kapı'],opening:[2,'Doğrama'],door:[2,'Kapı'],windowSTL:[2,'Pencere'],
   rail:[3,'Korkuluk'],chassis:[3,'Ara kat karkası'],deck:[3,'Döşeme'],band:[3,'Kat bandı'],stair:[3,'Merdiven'],
   insulation:[3,'Ara kat taş yünü'],outsidePost:[3,'Sahanlık direği'],outsideLanding:[3,'Sahanlık karkası'],outsideSurface:[3,'Sahanlık yüzeyi'],outsideFlight:[3,'Dış merdiven taşıyıcısı'],outsideTreads:[3,'Dış merdiven basamakları'],outsideHand:[3,'Merdiven korkuluğu'],outsideGuard:[3,'Balkon korkuluğu'],
+  jobFrame:[1,'İç taşıyıcı'],jobTie:[4,'Travers'],jobGuard:[2,'Ferforje'],jobFixture:[8,'Tefriş'],
   trussU:[4,'Makas üst başlığı'],omegaPurlin:[5,'Omega aşık'],cladding:[6,'Makas alnı'],gableOmega:[6,'Alın omega'],
   shingle:[6,'Shingle'],roofLayer:[6,'Çatı alt katmanı'],roofLayerEdge:[6,'Katman kenarı'],trapezProfile:[6,'Trapez sac'],ceiling:[7,'Tavan'],
   vergeBottom:[8,'Eğimli saçak altı'],vergeLip:[8,'Alın V'],vergeTrim:[8,'Alın V üst kanadı'],vergeFold:[8,'Alın V dönüşü'],vergeEnd:[8,'Alın V dere ucu'],soffitCorner:[8,'Saçak köşesi'],fascia:[8,'Saçak sacı'],soffit:[8,'Saçak altı'],rainDownpipe:[8,'İniş borusu'],rainGutter:[8,'Oluk'],pipeClamp:[8,'Kelepçe'],gutterHanger:[8,'Oluk askısı']
@@ -52,7 +53,8 @@
     const detail=opening?opening.en+' × '+opening.yuk+' cm':(f.kind==='outsidePost'||f.kind==='outsideLanding'?f.profile:'')||f.panelLabel||f.jointType||'';
     const title=f.kind==='chassis'&&f.partId?.includes('-Ş')?'Ara kat şasesi '+f.partId.split('-').at(-1):f.kind==='band'?'Cephe Betopanı '+n:f.kind==='deck'&&f.board?f.board+' · '+n:String(f.partId||'').includes('bayHeader:')?'Çıkma üstü cephe':label+' '+n+(detail?' · '+detail:'');
     const code=f.asikId&&roofLabels.get(floor+'/'+f.asikId);
-    seen.set(key,{title:code?code.txt+' · '+(f.kind==='trussU'&&code.note.includes('İç düzen')?'Çelik makas':label):title,detail:code?.note,category,step,phase,faces:[],level:level?.name||''});
+   const barel=opening&&opening.tip_==='kapi'&&(level?.plan?.opt||G.opt).jobSpec?.lock&&['american','melamine'].includes(OpeningCatalog.find(c=>c.id===opening.catalogId)?.style);
+    seen.set(key,{title:f.jobLabel||(code?code.txt+' · '+(f.kind==='trussU'&&code.note.includes('İç düzen')?'Çelik makas':label):title),detail:f.jobDetail||(barel?"Barelli iç kapı kilidi ve silindir":code?.note),category,step,phase,faces:[],level:level?.name||''});
    }
    seen.get(key).faces.push(f);
   }

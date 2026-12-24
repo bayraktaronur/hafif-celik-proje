@@ -2,6 +2,10 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.PlanLibraryCore=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
  const categories={bath:'Banyo',kitchen:'Mutfak',living:'Oturma',dining:'Masa ve sandalye',bedroom:'Yatak ve depolama',office:'İş yeri',decor:'Aksesuar',outdoor:'Bahçe',openings:'Kapı ve pencere'};
  const entries=[
+ ['squat','Alaturka WC taşı','bath','squat',[[60,50]],'tuvalet yer taşı'],
+ ['hearth','Şömine ve baca','living','hearth',[[120,50]],'tuğla ısıtma'],
+ ['dining8','8 kişilik masa','dining','dining',[[220,170]],'sekiz yemek sandalye'],
+ ['dining10','10 kişilik masa','dining','dining',[[280,170]],'on yemek sandalye'],
  ['basin','Lavabo','bath','basin',[[44.52,38.97]],'vitrifiye el yıkama'],['vanity','Lavabolu dolap','bath','vanity',[[60,50],[80,50],[120,50]],'banyo tezgah musluk'],['wc','Klozet','bath','wc',[[36.07,65.98]],'tuvalet vitrifiye'],['wallwc','Asma klozet','bath','wc',[[36.07,57.61]],'tuvalet vitrifiye'],['shower','Duş teknesi','bath','shower',[[90,90],[80,100],[90,120]],'duşakabin banyo'],['bathtub','Oval küvet','bath','bathtub',[[80,170],[80,180]],'banyo vitrifiye'],['bathDouble','Çift lavabolu dolap','bath','vanity',[[140,50],[160,55]],'lavabo musluk banyo'],['bathScreen','Duş camı','bath','screen',[[100,3],[120,3]],'bölme cam'],['towelRail','Havlupan','bath','radiator',[[60,10],[50,10]],'radyatör banyo'],['tap','Batarya / musluk','bath','tap',[[14,22]],'lavabo eviye aksesuar'],
  ['sink','Evye','kitchen','sink',[[46,46]],'eviye lavabo mutfak'],['hob','Ocak','kitchen','hob',[[60,50]],'ankastre pişirme'],['fridge','Buzdolabı','kitchen','fridge',[[75,70]],'beyaz eşya'],['washer','Çamaşır makinesi','kitchen','washer',[[60,60]],'beyaz eşya banyo'],['dishwasher','Bulaşık makinesi','kitchen','appliance',[[60,60],[45,60]],'beyaz eşya'],['oven','Fırın modülü','kitchen','oven',[[60,60]],'ankastre'],['kitchenIsland','Mutfak adası','kitchen','island',[[160,90],[200,100]],'tezgah hazırlık'],['sinkDouble','Çift gözlü evye','kitchen','sink',[[80,50]],'eviye'],['kitchenCabinet','Dolap modülü','kitchen','cabinet',[[60,60],[80,60],[120,60]],'mutfak depolama'],['coffeeMachine','Kahve makinesi','kitchen','coffee',[[30,38]],'aksesuar çay'],
  ['sofa2','İkili koltuk','living','sofa',[[190,95],[170,90]],'oturma kanepe'],['sofa3','Üçlü koltuk','living','sofa',[[228,95],[210,90]],'oturma kanepe'],['armchair','Berjer','living','sofa',[[80,85],[90,90]],'tekli koltuk'],['sofaCorner','Köşe koltuk','living','sectional',[[280,180],[300,200]],'L kanepe oturma'],['coffeeTable','Orta sehpa','living','table',[[90,55],[110,60],[80,80]],'salon'],['coffeeRound','Yuvarlak sehpa','living','roundTable',[[75,75],[90,90]],'salon daire'],['tvUnit','TV ünitesi','living','tv',[[180,40],[150,40],[200,40]],'televizyon'],['ottoman','Puf','living','ottoman',[[55,55],[70,70]],'oturma'],
@@ -48,7 +52,13 @@
   const tap=(x,y,size=1)=>{ellipse(x,y,2*size,2*size,wood);line(x,y,x,y+9*size);line(x-6*size,y,x+6*size,y);};
   const chair=(x,y,a,b)=>{rect(x,y,a,b,7,fabric);rect(x+2,y+1,a-4,b*.23,4,fabric);};
   const shell=(fn)=>{if(p.shadow&&!item.underlay){c.save();c.shadowColor='#25231e35';c.shadowBlur=5;c.shadowOffsetX=2;c.shadowOffsetY=3;fn();c.restore();}else fn();};
-  if(shape==='bed'||shape==='bunk'){
+  if(shape==='squat'){
+   rect(0,0,w,d,5,white);ellipse(w/2,d/2,w*.15,d*.37,fabric);
+   for(const a of [.18,.82])for(let i=0;i<7;i++)line((a-.09)*w,d*(.2+i*.1),(a+.09)*w,d*(.2+i*.1));
+  }else if(shape==='hearth'){
+   rect(0,0,w,d,2,wood);rect(w*.14,d*.35,w*.72,d*.65,2,fabric);ellipse(w/2,d*.17,w*.08,d*.12,white);
+   for(let i=0;i<5;i++)line(w*(.23+.11*i),d*.88,w*(.33+.11*i),d*.48);
+  }else if(shape==='bed'||shape==='bunk'){
    shell(()=>rect(0,0,w,d,3,wood));rect(3,7,w-6,d-10,4,fabric);rect(4,3,w-8,8,1,wood);
    const count=f.kind==='bedSingle'||shape==='bunk'?1:2;
    for(let j=0;j<count;j++){const x=8+j*(w-16)/count,pw=(w-16)/count-4;poly([[x,16],[x+pw*.5,14],[x+pw,17],[x+pw-2,43],[x+pw*.5,41],[x,43],[x+2,29]],white);}
@@ -68,7 +78,7 @@
    shell(()=>shape==='roundTable'?ellipse(w/2,d/2,w/2,d/2,wood):rect(0,0,w,d,shape==='ottoman'?12:8,shape==='ottoman'?fabric:wood));
    if(shape==='island'){rect(4,4,w-8,d-8,6,white);line(w*.7,4,w*.7,d-4);}else if(shape==='table')rect(3,3,w-6,d-6,6,null);
   }else if(shape==='dining'||shape==='meeting'){
-   const n=shape==='meeting'?3:f.kind==='dining6'?3:2,cw=Math.min(44,w/(n+1)),ch=Math.min(42,d*.23);
+   const n=f.kind==='dining8'?4:f.kind==='dining10'?5:shape==='meeting'?3:f.kind==='dining6'?3:2,cw=Math.min(44,w/(n+1)),ch=Math.min(42,d*.23);
    for(let j=0;j<n;j++){const x=(j+.5)*w/n-cw/2;chair(x,0,cw,ch);c.save();c.translate(x+cw,d);c.rotate(Math.PI);chair(0,0,cw,ch);c.restore();}
    shell(()=>rect(3,ch*.75,w-6,d-ch*1.5,shape==='meeting'?20:8,wood));
   }else if(shape==='chair'||shape==='officeChair'||shape==='stool'){
