@@ -1,3 +1,7 @@
+## 24 Aralık 2026 · DEV-RIZE-309 · Beş proje
+
+[PROJELER.dwg aktarım kontrolü](analizler/2026-12-24-projeler-bes-yapi-309.md) · Beş kaydı yeniden yükleme, 675 pano konumu, 203 açıklık, 15 müşteri sunum sayfası, mobil önizleme ve ön maliyet kaydı denendi. Uygulama değişmedi. Ticari dosyalar yerel teslimde. Açık kalemler ve kesin imalat kontrolü DEV-RIZE-FIYAT-309 kaydında izlenecek.
+
 ## 24 Aralık 2026 · DEV-PROJE-SECENEK-309 · 5.9.309
 
 PROJELER.dwg incelemesindeki tanımlı ürünler proje seçimine eklendi. Tüm H’lere dübel uygulaması başlangıçta kapalı. İmalat, sevk, montaj, yazdırma ve maliyet birlikte kontrol edildi. [Kullanım ve sınırlar](analizler/2026-12-24-proje-secenekleri-309.md) ve [deneme](tests/job-options-309.cjs). Yerel paket müşteri verisi içermez. Eski projelerde yeni seçimler zorunlu tutulmaz. Taşıyıcı bağlantı ve kesin kesim detayı için DEV-PROJE-DETAY-309 açık.

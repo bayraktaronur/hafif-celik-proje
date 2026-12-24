@@ -1,3 +1,10 @@
+## 24 Aralık 2026 · Beş prefabrik proje · Plan Studio 5.9.309
+
+| İş | Durum | Sonuç veya sıradaki adım |
+| --- | --- | --- |
+| DEV-RIZE-309 | Yerelde tamamlandı | PROJELER.dwg içindeki beş yapı düzenlenebilir proje, müşteri sunumu ve imalat ön hesabına aktarıldı. [Kontroller ve teslim bilgileri](analizler/2026-12-24-projeler-bes-yapi-309.md) |
+| DEV-RIZE-FIYAT-309 | Açık | 14,4325 m makas, travers ve açık fiyatların teyidi ile varsayımların güncellenmesi. Proje ve maliyet arşivleri yerelde. Diğer bilgisayarda doğrulanmadı. |
+
 ## 24 Aralık 2026 · Plan Studio 5.9.309 · Proje seçenekleri
 
 [Plan Studio 309](taslaklar/odak-atolyesi/prefabrik-309.html) · [Kapsam ve testler](analizler/2026-12-24-proje-secenekleri-309.md)
