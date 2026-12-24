@@ -1,3 +1,11 @@
+## 24 Aralık 2026 · PROJELER.dwg incelemesi · Plan Studio 5.9.308
+
+| İş | Durum | Sonuç veya sıradaki adım |
+| --- | --- | --- |
+| DEV-PROJELER-308 | Tamamlandı | [Beş projede ürün ve özellik karşılaştırması](analizler/2026-12-24-projeler-dwg-karsilastirma.md). H kalınlığı ve dübel şartı, barel, makas arası travers, servis boşluğu, duvar dolgusu ve çatı RAL 9002 incelendi. Analiz teslim edildi. Uygulama değişmedi. |
+
+Önceki açık işler aşağıdaki 5.9.308 tablosunda sürüyor. Çizim ve görsel çıktılar yerelde.
+
 ## 23 Aralık 2026 · Plan Studio 5.9.308 · Çelik makas ve köşe payları
 
 [Plan Studio 308](taslaklar/odak-atolyesi/prefabrik-308.html) · [Kapsam ve testler](analizler/2026-12-23-celik-makas-308.md)

@@ -1,3 +1,7 @@
+## 24 Aralık 2026 · DEV-PROJELER-308 · Karşılaştırma
+
+PROJELER.dwg için antetler, planlar ve cepheler 5.9.308 ile karşılaştırıldı. H seçimi, sekiz doğrama ölçüsü ve çatı paleti kontrol edildi. [Rapor](analizler/2026-12-24-projeler-dwg-karsilastirma.md). Uygulama ve orijinal çizim değişmedi. Müşteri dosyaları yerelde. Önerilen ilk konu proje bazında H ve kapı donanımı şartlarının siparişe aktarılması. Mevcut açık işler DEVAM kaydında devam ediyor.
+
 ## 23 Aralık 2026 · Plan Studio 5.9.308 · DEV-CELIK-MAKAS-308
 
 İki saçak duvarının köşe payları makas dağılımına alındı. Dış U ve iç profil paftası, H eşleşme kontrolü, ayrı çelik karkas ve tek makas görünümü eklendi. Vekon araştırmasının açık kaynakları kaydedildi. Dört yön, iki bölüm, kaydırılmış aks ve stok seçenekleri sınandı. [Rapor](analizler/2026-12-23-celik-makas-308.md) ve [test](tests/steel-truss-308.cjs). Açık işler DEVAM tablosunda. Çizimler ve kullanıcı çıktıları yerelde. Sıradaki adım mesnet ve ek kararlarını doğrulamak.
