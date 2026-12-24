@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan Studio · Proje takımı</title>
+<style>*{box-sizing:border-box}
+:root{font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:#172f40;background:#f5f8fa;--ink:#172f40;--soft:#506b7b;--line:#d4e1e6;--green:#086854;--tint:#def3eb}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+button,input{color:inherit;font:inherit}button{background:#fff;border:1px solid #ccdde2;border-radius:6px;min-height:36px;padding:7px 12px;cursor:pointer;line-height:1.2}button:hover{background:#eaf5f2;border-color:#66a495}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid #148870;outline-offset:-2px}
+button,svg{flex-shrink:0}button svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+#bar{display:flex;align-items:stretch;min-width:0;background:#edf3f5;border-bottom:1px solid #cad9df;height:43px;flex:none;gap:1px;padding-right:6px}
+#bar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;border:none;min-height:32px;padding:0 11px;background:transparent;font-size:13px}
+#bar button:hover{background:#d6e7eb}
+#bar #team{background:#123f40;color:white;padding:0 13px;gap:9px;border-radius:0}
+#label{max-width:clamp(75px,12vw,200px);overflow:hidden;text-overflow:ellipsis;font-size:14px}
+#team .down{width:14px}
+#tabs{display:flex;align-items:stretch;overflow:auto hidden;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+#tabs [role=tab]{position:relative;max-width:240px;border-radius:0;gap:7px;border-right:1px solid #d4e0e5;padding-inline:15px;color:#304d5b}
+#tabs [role=tab] span{overflow:hidden;text-overflow:ellipsis}
+#tabs [role=tab] small{color:#557080;font-size:12px}
+#tabs [role=tab][aria-selected=true]{background:white;color:#075e4d;font-weight:650;box-shadow:inset 0 3px var(--green)}
+#tabs [role=tab][aria-selected=true] small{color:#256b61}
+#tabs button[data-dirty=true]:after{content:"";background:#bf601e;width:6px;height:6px;border-radius:50%;position:absolute;top:9px;right:4px}
+#bar #add{color:var(--green);font-weight:650;align-self:center}
+#bar #saveMenu{margin-left:auto;align-self:center}
+#bar #points{margin-left:6px;background:#fff5df;color:#814712;border:1px solid #ebcd96;align-self:center;font-size:12px}
+#bar .turn{padding:0 3px;border-radius:0}
+#editors{flex:1;position:relative;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;pointer-events:none}
+iframe.active{visibility:visible;pointer-events:auto}
+#pending{display:grid;position:absolute;inset:0;place-content:center;justify-items:center;gap:10px;text-align:center;padding:32px;background:#f5f8fa;z-index:1;color:var(--soft)}#pending strong{color:var(--green);font-size:22px}#waiting{max-width:520px}
+dialog{border:1px solid var(--line);border-radius:13px;padding:22px 24px;width:min(520px,96vw);max-width:96vw;max-height:91dvh;color:var(--ink);box-shadow:0 16px 80px #122a4330}
+dialog::backdrop{background:#0b223754}
+dialog.wide{width:min(715px,96vw)}
+.head,.row,.foot,.item,.btns{display:flex;align-items:center;gap:9px}
+h2{margin:0;font-size:21px;line-height:1.25}h3{margin:17px 0 7px;font-size:14px}
+.close{font-size:25px;background:none;border:0;color:var(--soft);margin-left:auto;min-width:32px;padding:0 4px}
+#content{margin-top:12px}
+.item{padding:9px 0;border-top:1px solid #e2eaef;gap:6px}
+.item button:first-child,.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.item button:first-child{border:0;text-align:left;padding:7px}
+.item.selected button:first-child{background:var(--tint);color:var(--green);font-weight:650}
+.item button:not(:first-child){padding:0 9px}
+.btns,.foot{flex-wrap:wrap;gap:7px}.foot{justify-content:flex-end;margin-top:16px}label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=text]{padding:9px 11px;min-width:0;border:1px solid #acc2cd;border-radius:6px;width:100%;font-weight:400;background:white}
+.primary,.primary:hover{background:var(--green);color:white;border-color:var(--green);font-weight:600}
+.primary:hover{background:#074f40}
+.danger{color:#9a3420}
+p{margin:8px 0 14px;color:var(--soft);line-height:1.5;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line);margin:19px 0}
+.choice{display:block;width:100%;padding:13px;text-align:left;margin-top:8px}
+.choice b,.choice small{display:block}.choice small{font-size:13px;margin-top:4px;color:var(--soft);line-height:1.4}
+#error,.warning{background:#fff5e1;color:#764217;border-left:3px solid #d79836;padding:10px 12px;font-size:13px;margin:13px 0 2px}
+#toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#123f40;color:#fff;padding:12px 18px;border-radius:8px;max-width:90vw;z-index:5;box-shadow:0 5px 26px #1234}
+#map{display:block;width:100%;margin:10px 0;border-radius:6px;background:#f4f8fa;border:1px solid var(--line)}
+#map [tabindex]{cursor:pointer}#map [tabindex]:focus-visible{outline:none}#map [tabindex]:is(:focus,:hover) rect{stroke:#122f40;stroke-width:2}
+.key{display:flex;align-items:center;gap:15px;flex-wrap:wrap;font-size:13px}
+.key span:before{content:'';display:inline-block;height:10px;width:10px;background:var(--sw);margin-right:6px}
+#pos{font-size:13px;min-height:20px;margin:7px 0 14px}
+@media(max-width:1250px){#bar #saveMenu span{display:none}#tabs [role=tab]{padding-inline:11px}}
+@media(max-width:780px){#bar{height:42px;padding-right:1px}#bar button,#bar #team{padding-inline:7px;gap:3px}#bar #add span,#team svg.down,#team strong{display:none}#bar #points{margin-left:0;padding-inline:6px}#tabs [role=tab]{max-width:clamp(94px,34vw,213px);padding-inline:8px}#tabs small{display:none}dialog{padding:14px}.item{flex-wrap:wrap;gap:3px}.item button:not(:first-child){padding:0 6px}}
+#commands,#projects{display:flex;align-items:center;flex:none;gap:2px}
+#projects{padding:0 8px;border-right:1px solid #cbdce0;margin-right:4px}
+#bar #projects button{gap:6px;padding:0 10px;color:#0c574f;font-weight:600}
+#bar #projects #newProject{background:#096854;color:white;border:1px solid #08634e}
+#bar #projects #newProject:hover{background:#064e41}
+#bar #projects #newProject:focus-visible{outline-color:#fff;outline-offset:-4px}
+#bar #projects #add,#bar #projects #openProject{background:#fff;border:1px solid #ccdde2}
+#bar #projects #add:hover,#bar #projects #openProject:hover{background:#e3f5ed;border-color:#8ab5ab}
+#bar #projects{gap:5px}
+#tabs{min-width:0}
+#bar #saveMenu span{display:inline}
+#bar #commands>button{padding-inline:8px}
+#bar #commands #points{margin-left:0}
+#content .open-info{display:grid;gap:5px;margin:16px 0}
+#content .open-info strong{font-size:16px;overflow-wrap:anywhere}
+#content .open-info small{color:#486576;font-size:13px}
+#content button.choice{overflow-wrap:anywhere}
+#content .draft-list{max-height:48vh;overflow:auto}
+@media(min-width:1641px) and (max-width:1840px){
+ #tabs [role=tab]{padding-inline:10px}#bar #projects button{padding-inline:7px}#bar #commands>button{padding-inline:6px}
+}
+@media(max-width:1640px){
+ #bar{height:auto;flex-wrap:wrap;gap:0;padding:0}
+ #bar #team,#tabs,#back,#forward,#bar #saveMenu{height:39px}
+ #bar #saveMenu{margin-inline:3px}
+ #tabs{flex:1 1 0%}
+ #commands{flex:0 0 100%;min-width:0;order:10;overflow:auto hidden;border-top:1px solid #d6e3e7;padding-block:4px;background:#f5f8fa;scrollbar-width:thin}
+ #projects{padding-inline:9px;margin-right:auto;border:0}
+ #bar #commands>button:last-child{margin-right:6px}
+}
+@media(max-width:780px){
+ #bar #saveMenu span{display:none}
+ #bar #team strong,#bar #add span{display:inline}
+ #bar #projects button{padding-inline:7px;font-size:12px;gap:4px}
+ #projects{padding-inline:4px;gap:3px}
+ #bar #commands>button{font-size:12px;padding-inline:6px}
+}
+@media(max-width:410px){#projects svg{display:none}}
+
+@media print{#bar,#pending,#toast{display:none!important}iframe:not(.active){display:none}}
+#bar #homeBtn{order:-1;align-self:stretch;border-radius:0;padding:0 12px;background:#123f40;color:white;border-right:1px solid #ffffff38}
+#bar #homeBtn:hover{background:#096854}
+#home{position:fixed;inset:0;z-index:4;background:#f4f7f8;color:#172f40;overflow:auto;--border:#d6e1e6;--fg:#153b47;--hint:#536d7a;--green:#086854;font:14px/1.45 'Segoe UI',system-ui,sans-serif}
+#home svg:not(.preview){width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#home button{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:38px;font-weight:600;transition:background .14s,border-color .14s,box-shadow .14s}
+#home .homebar,.titlebar,.filterbar,.wordmark,.settitle,#home footer,.finder,#homeEmpty,#homeFilters{display:flex;align-items:center;gap:10px}
+#home .homebar{position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid var(--border);padding:16px max(4.5vw,calc((100vw - 1500px)/2))}
+#home .wordmark{font-weight:800;letter-spacing:-.7px;font-size:19px;white-space:nowrap}
+.markP{display:grid;place-items:center;background:var(--green);width:34px;height:34px;font-weight:800;letter-spacing:0;color:white;border-radius:9px;position:relative;font-size:23px;line-height:1;padding-right:2px}
+.markP:after{content:'';position:absolute;background:#fff;width:6px;height:6px;right:6px;bottom:6px}
+#home .release{font-size:12px;letter-spacing:.2px;color:var(--hint);margin:3px 0 0 3px}
+.spacer{flex:1}
+#home .homebar button{padding:10px 16px;white-space:nowrap;border-radius:7px}
+#home #homeBack{border:0;color:var(--green)}
+.homebody{width:min(91%,1500px);margin:0 auto;padding:clamp(28px,4vw,62px) 0 28px}
+#home h1,#home h2{padding:0;margin:0;color:var(--fg);line-height:1.22;font-weight:670}
+#home h1{font-size:clamp(24px,2.35vw,34px);letter-spacing:-1px}
+#home h2{font-size:23px;letter-spacing:-.4px}
+.titlebar{justify-content:space-between;gap:18px;flex-wrap:wrap}
+.finder{background:#fff;border:1px solid #cbdae0;border-radius:8px;padding:10px 13px;margin:0;width:min(315px,100%);font-size:14px;color:#56717f}
+.finder:focus-within{outline:2px solid var(--green)}
+#home .finder input{font:400 14px 'Segoe UI',sans-serif;outline:0;border:0;min-width:0;width:100%;padding:0;background:transparent;color:var(--fg)}
+.filterbar{margin:21px 0 21px;border-bottom:1px solid var(--border);gap:2px}
+#home .filterbar button{border:0;background:transparent;border-radius:5px;color:#536b79;padding:8px;min-height:32px;margin-bottom:6px}
+#home .filterbar button:is([aria-pressed=true],:hover){background:#e0efec;color:#00634e}
+#homeFilters{gap:clamp(12px,2.3vw,32px)}
+#home #homeFilters button{padding:11px 1px 14px;margin:0 0 -1px;border-bottom:3px solid transparent;border-radius:0;background:transparent}
+#home #homeFilters [aria-pressed=true]{border-color:var(--green)}
+.homegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(247px,100%),1fr));gap:18px}
+#home .workcard{background:#fff;border:1px solid var(--border);border-radius:11px;overflow:hidden;position:relative;box-shadow:0 2px 5px #16344205;min-width:0}
+#home .workcard:hover,#home .workcard:focus-within{border-color:#7db4a7;box-shadow:0 5px 14px #0e3e4210}
+#home .goCard{display:block;background:white;width:100%;padding:0;text-align:left;border:none;min-height:0;color:var(--fg);font-weight:400}
+#home .plate{display:flex;justify-content:center;align-items:center;width:100%;aspect-ratio:1.9;overflow:hidden;background:#f7fafb;border-bottom:1px solid #e1eaed}
+#home .plate svg.preview{width:87%;height:81%}
+#home .plate .blankIcon{width:50px;height:50px;color:#80a4ae;stroke-width:1.25}
+#home .plate img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+#home .cinfo{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px 16px 15px}
+#home .cinfo>*{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block;line-height:1.35}
+#home .cinfo strong{font-size:16px;font-weight:650;letter-spacing:-.16px}
+#home .cinfo small,#home #setMeta{font-size:13px;color:var(--hint)}
+#home .cinfo .stamp{font-size:12px;color:#58707e}
+#home .stamp b{font-weight:600;color:var(--green)}
+#home .stamp .draft{color:#95530a}
+#home .mini{display:flex;position:absolute;right:9px;top:8px;gap:6px}
+#home .mini button{background:#ffffffed;border:1px solid #dee7ea;min-height:29px;width:29px;padding:4px;border-radius:6px;color:#52717d}
+#home .mini button:hover,#home .mini [aria-pressed=true]{background:#d9efe8;color:#066350;border-color:#a4d7c6}
+#home .mini [aria-pressed=true] svg{fill:currentColor}
+#home .mini svg{width:15px;height:15px}
+#homeEmpty{gap:16px;padding:26px 28px;min-height:122px;border-radius:10px;border:1px dashed #b7cdd3;background:#fff}
+#home #homeEmpty svg{color:#13816d;width:42px;height:42px}
+#homeEmpty strong{font-size:16px;color:var(--fg)}
+#homeEmpty p{margin:4px 0 0;font-size:14px}
+#homeSet{margin-top:40px}
+.settitle{margin-bottom:15px}
+#home #homeTeam{margin-left:auto;color:var(--green);background:transparent;border:none;padding-inline:8px;gap:6px}
+#home #homeTeam:hover{background:#e0efec}
+#home #setGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+#home #setGrid .plate{aspect-ratio:1.6}
+#home footer{margin-top:38px;padding:17px 0;border-top:1px solid var(--border);color:var(--hint);font-size:13px}
+#home .asRows{grid-template-columns:1fr;gap:7px}
+#home .asRows .goCard{display:flex;justify-content:start;gap:0}
+#home .asRows .plate{width:122px;height:72px;border-bottom:0;border-right:1px solid var(--border)}
+#home .asRows .cinfo{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding-right:92px;gap:12px}
+#home .asRows .mini{top:50%;transform:translateY(-50%);right:16px}
+@media(max-width:1230px){#home #setGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:880px){#home #setGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#home .asRows .cinfo{display:flex;gap:3px}#home .asRows .cinfo>*{width:100%}#home .asRows .plate{height:94px}.homegrid{gap:12px}}
+@media(max-width:680px){#home .release{display:none}#home .homebar{flex-wrap:wrap;gap:8px;padding-block:11px}#home .homebar button{font-size:13px;padding:7px 10px}#home .wordmark{font-size:16px}.finder{width:100%}#home .filterbar button{font-size:12px;padding:5px}#homeFilters{gap:11px}#homeEmpty{padding:16px}#home .asRows .plate{display:none}#home .cinfo{padding:11px}#home .cinfo strong{font-size:14px}#home #setGrid .plate{aspect-ratio:1.5}}
+@media(max-width:494px){#home .wordmark{width:100%}#home .homebar .spacer{display:none}#home .homebar{position:static}#home #setGrid{grid-template-columns:1fr}#home .filterbar svg{width:16px}#home #homeFilters button{font-size:11px}#home #homeFilters{gap:7px}#home #homeBack svg{display:none}}
+@media print{#home{display:none!important}}
+
+</style>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAC0ElEQVR4nGNgGAmAPStUhSMjpIEjPfgoR0bwI86M4He0wBzpIQ+B5h8C4mqOlFBFih3OmeUvC3T4EiD+y5kR8p+eGGQn0CPzOVOCZMhyPEdaUBQwxD/S2+EYOD3kA2d6UDhpjk8Pbhxwh2PGSC2xju8YaMfi8UQDfsdnhEQPtCMJJ6ngSOyuT/KTAob+lwF3IOFY+MyQFiSJLeksHWjHEe2J9ODFKI5nSwvWIKWolC1J+l+9bjHRuHjlvP9pC6f8d+qu+S9eEEeNWPjLnhagjJT2g9tJMcCkqeg/ueDP3z//D9y4/D98Rtd/rsxQCmIhqBXZA0fo5QFkcO7h3f/69XlkxkLwIaT0H3JvIDwAAu+/fgGbR3oMhFxC9sDDgfIACDx48/K/UG7U4PDAzedP/p99cAcFP3n35v+/f//weqJu/dLB4QFQSYNNj1J52v85h3bh1Afy5KD2AAwvOrYPp149EjL0gHkA5EhcIGJG9+D3AKjs//XnN1a9uUtnDX4PgPDXnz+GrgdAzRBcIGHuhMHvgewlM3Dqte+sGtwecOiq+v/h2xes+t5++fSfJyts4D3Qt3MDOJSRccmqef83nT/5/+/fvzj1zTywg2j7aeoBcsDn79/+q1VlDE0PgGIlnoTMO6g88OXH9/9h07tIdvyAe+D3nz//15099l+3Lpcsx9PUA8/ev/1/79ULFHz+0T1wL2zekT3/k+ZN+i9fmky2w2nuAWJqYmrgAfWAILDzUrpqPs5BAIOG/MHtAXy1MQgsP3locHsA1GjDB1aMemAIeoBqwyoD4wEqDmzRzQMoA1tUHFqkXwwgDS2SOrgLGyLBhrVrcwjqlwP2ymYd3IHTDNfeOgKhjza4C8kHQ3h4HQyG+gQHJC8M5SkmRFIaupN8SJ4YutOscE8M5YluGBjSSw2QAXyxR0bIAWCs3AQafJc2OOQG0Px9VFvsMRQAAOudXdcOoqCVAAAAAElFTkSuQmCC">
+</head>
+<body>
+<header id="bar" aria-label="Proje takımı">
+ <button id="homeBtn" title="Başlangıç · Son kullanılanlar" aria-label="Başlangıç"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg></button>
+ <button id="team" title="Takım dosyası ve projeler" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2zM2 11h20"/></svg><strong id="label">Takım</strong><svg class="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+ <button class="turn" id="back" aria-label="Önceki sekmeleri göster" hidden><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+ <nav id="tabs" role="tablist" aria-label="Bağlantılı projeler"></nav>
+ <button class="turn" id="forward" aria-label="Sonraki sekmeleri göster" hidden><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+ <div id="commands">
+  <div id="projects" role="group" aria-label="Proje işlemleri">
+   <button id="newProject" aria-haspopup="dialog" title="Bağımsız çizimi yeni sekmede oluştur"><svg viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M9 14h6m-3-3v6"/></svg><span>Yeni Proje</span></button>
+   <button id="add" aria-haspopup="dialog" title="Bu takıma boş proje, kayıtlı çizim veya kopya ekle"><svg viewBox="0 0 24 24"><path d="M3 3h12v12H3zM6 9h6m-3-3v6m10-5h2v14H7v-2"/></svg><span>Takıma Proje Ekle</span></button>
+   <button id="openProject" title="Kayıtlı proje veya takımı yeni sekmede aç · Ctrl + O"><svg viewBox="0 0 24 24"><path d="M2 19V5h7l2 3h9v3M2 19h17l3-8H5z"/></svg><span>Proje Aç</span></button>
+  </div>
+ <button id="posts" aria-haspopup="dialog" title="Planda direk ekle ve taşı, baş makası hizala">Direkler</button>
+ <button id="wood" aria-haspopup="dialog" title="Ahşap desenli Betopan, H latası ve söveler">Dış cephe</button>
+ <button id="vents" aria-haspopup="dialog" title="Baş makas menfezlerinin yerleşimi ve rengi">Menfez</button>
+ <button id="points" hidden aria-haspopup="dialog">DWG kontrolü</button>
+ </div>
+ <button id="saveMenu" title="Dosyayı aç veya kaydet" aria-label="Dosyayı aç veya kaydet" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 3h12l4 4v14H4zM8 3v7h8V3M8 21v-6h8v6"/></svg><span>Dosya</span></button>
+</header>
+<main id="editors">
+ <div id="pending" role="status"><strong>Plan Studio</strong><span id="waiting">Takım açılıyor…</span></div>
+</main>
+<section id="home" hidden aria-label="Plan Studio başlangıç">
+ <header class="homebar">
+  <div class="wordmark"><span class="markP" aria-hidden="true">P</span> PLAN STUDIO</div>
+  <span class="release">5.9.321</span>
+  <div class="spacer"></div>
+  <button id="homeBack" hidden><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Çizime dön</button>
+  <button id="homeOpen"><svg viewBox="0 0 24 24"><path d="M2 19V5h7l2 3h9v3M2 19h17l3-8H5z"/></svg>Proje Aç</button>
+  <button id="homeNew" class="primary"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Yeni Proje</button>
+ </header>
+ <div class="homebody">
+  <div class="titlebar">
+   <h1>Son kullanılanlar</h1>
+   <label class="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="homeQuery" type="search" aria-label="Proje veya takım ara" placeholder="Proje veya takım ara"></label>
+  </div>
+  <div class="filterbar">
+   <nav id="homeFilters" aria-label="Son çalışmaları filtrele">
+    <button data-filter="all" aria-pressed="true">Tümü</button>
+    <button data-filter="pin" aria-pressed="false">Sabitlenenler</button>
+    <button data-filter="edit" aria-pressed="false">Taslaklar</button>
+   </nav>
+   <div class="spacer"></div>
+   <button id="gridMode" aria-label="Kart görünümü" aria-pressed="true" title="Kart görünümü"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+   <button id="rowMode" aria-label="Liste görünümü" aria-pressed="false" title="Liste görünümü"><svg viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg></button>
+  </div>
+  <p id="homeWarning" class="warning" role="status" hidden></p>
+  <div id="recentGrid" class="homegrid"></div>
+  <div id="homeEmpty" hidden>
+   <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 35V8h13l4 5h17v8M7 35h30l7-14H14z"/><path d="M20 29h9M25 25v8"/></svg>
+   <div><strong id="emptyTitle"></strong><p id="emptyInfo"></p></div>
+  </div>
+  <section id="homeSet" hidden>
+   <div class="settitle"><h2 id="homeSetTitle">Proje takımı</h2><span id="setMeta"></span><button id="homeSite" style="margin-left:auto">Su basmanı taslağı</button><button id="homeTeam" style="margin-left:0">Takımı aç <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+   <div id="setGrid" class="homegrid"></div>
+  </section>
+  <footer><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg><span>Son çalışmalar bu tarayıcıda saklanır. Dosyanın başka bir yerde güncellenmiş halini açmak için <b>Proje Aç</b>’ı kullanın.</span></footer>
+ </div>
+</section>
+
+<dialog id="sheet" aria-labelledby="heading"><div class="head"><h2 id="heading"></h2><button class="close" title="Kapat" aria-label="Kapat" id="close">×</button></div><div id="content"></div><p role="alert" id="error" hidden></p></dialog>
+<input id="file" type="file" hidden accept=".html,.htm,.json">
+<input id="addFiles" type="file" hidden accept=".html,.htm,.json" multiple>
+<div id="toast" role="status" hidden></div>
+<script id="homeCatalog" type="application/json">{}</script>
+<script id="data" type="application/json">null</script>
+<script id="program" type="application/octet-stream">@@PROGRAM@@</script>
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id),stage=$('editors'),sheet=$('sheet'),content=$('content');
+const initial=JSON.parse($('data').textContent),packed=$('program').textContent.trim();
+const catalog=$('homeCatalog')?JSON.parse($('homeCatalog').textContent):null;
+$('homeCatalog')?.remove();
+// Keep only the program for portable saves. Never copy live frames, dialogs or another team's seed data.
+$('data').textContent='__TEAM_PAYLOAD_321__';
+$('program').textContent='__EDITOR_PAYLOAD_321__';
+const template='<!doctype html>\n'+document.documentElement.outerHTML;
+const clone=v=>JSON.parse(JSON.stringify(v)),str=JSON.stringify;
+const id=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(36)).join('');
+const title=v=>String(v??'').trim().slice(0,100),key=v=>title(v).toLocaleLowerCase('tr-TR');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2});
+const uid=v=>typeof v==='string'&&/^[a-z0-9_-]{1,90}$/i.test(v);
+let team,tabs=[],active,editor,validator,db,saveTimer,toastTimer,revision=0,dirty=false,persisting=false,ready=false,recoveryKey,epoch=0,queue=false;
+const view=t=>t?.frame?.contentWindow,from=w=>tabs.find(t=>view(t)===w);
+function tell(s){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,4100)}
+function modal(label,html,wide=false){
+ $('toast').hidden=true;$('error').hidden=true;$('heading').textContent=label;content.innerHTML=html;sheet.classList.toggle('wide',wide);
+ if(!sheet.open)sheet.showModal();sheet.scrollTop=0;
+}
+function fail(e){const msg=e?.message||String(e);if(!sheet.open)modal('İşlem tamamlanamadı','');$('error').textContent=msg;$('error').hidden=false}
+function action(f){return (...a)=>{try{const r=f(...a);if(r?.catch)r.catch(fail);return r}catch(e){fail(e)}}}
+const on=(s,f)=>$(s).onclick=action(f),close=()=>sheet.close();
+on('close',close);
+function waiting(msg){$('waiting').textContent=msg;$('pending').hidden=!msg}
+function download(name,body,type){
+ const b=new Blob([body],{type}),a=document.createElement('a');
+ a.href=URL.createObjectURL(b);a.download=name.replace(/[\\/:*?"<>|\x00-\x1f]/g,'-');
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function initDB(){
+ return new Promise(resolve=>{
+  try{
+   const r=indexedDB.open('PlanStudioTakim321',1);r.onupgradeneeded=()=>r.result.createObjectStore('drafts');
+   r.onsuccess=()=>resolve(r.result);r.onerror=r.onblocked=()=>resolve(null);
+  }catch{resolve(null)}
+ })
+}
+function store(method,value,storageKey=recoveryKey){
+ return new Promise((resolve,reject)=>{
+  if(!db)return reject(Error('Tarayıcı yedeği kullanılamıyor.'));
+  const tx=db.transaction('drafts',method==='get'?'readonly':'readwrite'),s=tx.objectStore('drafts');
+  const op=method==='put'?s.put(value,storageKey):s.get(storageKey);
+  tx.oncomplete=()=>resolve(op.result);tx.onabort=tx.onerror=()=>reject(Error('Tarayıcı yedeği yazılamadı.'));
+ })
+}
+function status(s){
+ for(const t of tabs)if(t.ok){
+  const el=view(t).document.getElementById('saveState');if(el&&el.textContent!==s)el.textContent=s;
+ }
+}
+function check(p){
+ if(!p||p.sistem!=='prefabrik'||!['5','5.1','5.2'].includes(String(p.v))||!['s','e','n','r'].every(k=>Array.isArray(p[k])))throw Error('Plan Studio prefabrik proje dosyası seçin.');
+ if(typeof p.projectName!=='string'||!title(p.projectName)||p.projectName.length>100)throw Error('Geçersiz proje adı.');
+ if(!validator)throw Error('Çizim programı hazırlanıyor.');
+ validator.validate(p);
+ return p
+}
+function unique(name,list=tabs){
+ const used=new Set(list.map(t=>key(t.project.projectName)));name=title(name)||'Proje';
+ if(!used.has(key(name)))return name;
+ for(let i=2;;i++){const n=name.slice(0,92)+' ('+i+')';if(!used.has(key(n)))return n}
+}
+function verify(data){
+ if(data?.format!=='plan-studio-team'||data.version!==1||!uid(data.id)||!title(data.name)||!Array.isArray(data.projects)||!data.projects.length)throw Error('Takım dosyası okunamadı.');
+ const ids=new Set(),names=new Set();
+ for(const r of data.projects){
+  if(!r||!uid(r.id)||ids.has(r.id))throw Error('Takımda geçersiz veya tekrar eden proje kimliği var.');
+  ids.add(r.id);check(r.project);const n=key(r.project.projectName);
+  if(names.has(n))throw Error('Takımda aynı adlı iki proje var.');names.add(n)
+ }
+ if(!ids.has(data.active))throw Error('Takımın etkin projesi bulunamadı.');
+ return data
+}
+function collect(){
+ for(const t of tabs)capture(t);
+ return {format:'plan-studio-team',version:1,id:team.id,...(team.standalone?{standalone:true}:{}),name:team.name,active:active.id,projects:tabs.map(t=>({id:t.id,project:t.project}))}
+}
+function change(t){
+ dirty=true;revision++;if(t)t.dirty=true;
+ clearTimeout(saveTimer);saveTimer=setTimeout(backup,850);
+}
+function capture(t){
+ if(!t?.ok||t.applying)return;
+ const p=view(t).Studio.state(),raw=str(p);
+ if(raw===t.last)return;
+ const label=unique(p.projectName,tabs.filter(k=>k!==t));
+ if(label!==p.projectName){
+  view(t).Studio.rename(label);p.projectName=label;
+ }
+ t.last=str(p);t.project=p;change(t);update(t);
+}
+async function backup(){
+ clearTimeout(saveTimer);
+ if(!active||!ready||homeStart)return;
+ if(persisting){queue=true;return}
+ persisting=true;
+ try{
+  const data=collect(),v=revision,gen=epoch;
+  if(!dirty)return;
+  remember('edit',data);
+  await store('put',{data,time:Date.now(),unsaved:true});
+  if(gen===epoch&&revision===v)status((team.standalone?'Proje yedeği · ':'Takım yedeği · ')+new Date().toLocaleTimeString('tr-TR'));
+ }catch{status('Yerel yedek yok · Dosyayı kaydedin')}
+ finally{persisting=false;if(queue){queue=false;backup()}}
+}
+function update(t){
+ if(!t?.button)return;
+ const n=t.project.projectName,parts=n.match(/^(.*)\s+·\s+([\d.,]+\s*m²)$/);
+ if(t.button.dataset.name!==n){
+  t.button.dataset.name=n;t.button.replaceChildren();const label=document.createElement('span');label.textContent=parts?parts[1]:n;t.button.append(label);
+  if(parts){const a=document.createElement('small');a.textContent=parts[2];t.button.append(a)}
+  t.button.title=n+' · Adını değiştirmek için çift tıklayın';t.button.setAttribute('aria-label',n);
+  if(t.frame)t.frame.title=n;
+ }
+ t.button.dataset.dirty=String(!!t.dirty);t.button.setAttribute('aria-selected',String(t===active));t.button.tabIndex=t===active?0:-1;
+ if(t===active){
+  if(team.standalone)team.name=n;
+  $('team').toggleAttribute('data-alone',!!team.standalone);
+  $('label').textContent=team.standalone?'Bağımsız':team.name;
+  $('team').title=team.standalone?'Bağımsız proje · Projeleri yönet':team.name+' · '+tabs.length+' proje';
+  document.title=(team.standalone?'':team.name+' / ')+n+' · Plan Studio 321';
+  const nref=t.project.opt?.dwgPoints?.length||0;
+  const posts=t.project.roofs?.some(z=>z.endPostSeat);
+  $('wood').style.color=t.project.opt?.woodFacade?'#006650':'#233e52';
+  $('points').hidden=!nref&&!posts;$('points').textContent=posts?'Baş makaslar':'DWG · '+nref;$('points').title=posts?'Direk aksları ve çatı montajı':'Etiketsiz kareleri incele';
+ }
+}
+function scroll(){
+ const list=$('tabs'),over=list.scrollWidth>list.clientWidth+1;
+ const a=$('back'),b=$('forward');
+ if(!over||(a.hidden===false&&list.scrollWidth<=list.clientWidth+49))a.hidden=b.hidden=true;
+ else a.hidden=b.hidden=false;
+ a.disabled=list.scrollLeft<2;b.disabled=list.scrollLeft+list.clientWidth>=list.scrollWidth-2
+}
+function render(){
+ const nav=$('tabs');nav.replaceChildren();
+ for(const t of tabs){
+  const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='tab-'+t.id;
+  b.onclick=action(()=>switchTo(t));b.ondblclick=action(()=>rename(t));b.onkeydown=action(e=>{
+   const offset={ArrowRight:1,ArrowLeft:-1}[e.key];
+   if(offset){e.preventDefault();const next=tabs[(tabs.indexOf(t)+offset+tabs.length)%tabs.length];switchTo(next);next.button.focus()}
+   if(e.key==='F2'){e.preventDefault();rename(t)}
+  });
+  t.button=b;nav.append(b);update(t)
+ }
+ requestAnimationFrame(()=>{scroll();active?.button.scrollIntoView({block:'nearest',inline:'nearest'})})
+}
+on('back',()=>$('tabs').scrollBy({left:-230}));on('forward',()=>$('tabs').scrollBy({left:230}));
+$('tabs').onscroll=scroll;$('tabs').addEventListener('wheel',e=>{if(!e.deltaX&&e.deltaY&&$('tabs').scrollWidth>$('tabs').clientWidth){e.preventDefault();$('tabs').scrollLeft+=e.deltaY}},{passive:false});
+new ResizeObserver(scroll).observe($('bar'));
+function switchTo(t){
+ if(!tabs.includes(t))return;
+ if(active!==t){
+  capture(active);if(active?.frame){active.frame.classList.remove('active');active.frame.inert=true}
+  active=t;observeTab();
+ }
+ for(const item of tabs)update(item);
+ t.button.scrollIntoView({block:'nearest',inline:'nearest'});
+ if(!t.frame){
+  const frame=document.createElement('iframe');frame.title=t.project.projectName;frame.setAttribute('allowfullscreen','');
+  frame.setAttribute('role','tabpanel');frame.setAttribute('aria-labelledby','tab-'+t.id);
+  t.frame=frame;frame.srcdoc=editor;stage.append(frame);
+ }
+ if(t.error){waiting(t.error);return}
+ if(!t.ok){waiting(t.project.projectName+' açılıyor…');return}
+ waiting('');t.frame.inert=false;t.frame.classList.add('active');
+ if(!t.fitted){t.fitted=true;view(t).Studio.fit()}
+}
+function setTeam(data,fresh=false){
+ if(validator)verify(data);
+ epoch++;clearTimeout(saveTimer);
+ for(const t of tabs)t.frame?.remove();
+ team={name:title(data.name),id:data.id,standalone:data.standalone===true&&data.projects.length===1};tabs=data.projects.map(({id,project})=>({id,project:clone(project)}));
+ active=tabs.find(t=>t.id===data.active)||tabs[0];dirty=false;
+ render();switchTo(active);if(fresh)change()
+}
+function blank(name){
+ return {v:'5',revision:'5.9.321',sistem:'prefabrik',projectName:name,n:[],s:[],e:[],r:[],ky:250,dy:320,fire:10,catiYon:'yatay',opt:{h:250,ic:6,dis:10},settings:{}}
+}
+function emptyTeam(name){const first=id();return {format:'plan-studio-team',version:1,id:id(),name,active:first,projects:[{id:first,project:blank('Proje 1')}]}}
+function append(arr){
+ capture(active);
+ const batch=[];
+ for(const input of arr){
+  const p=clone(input);p.projectName=unique(p.projectName,tabs.concat(batch));check(p);
+  batch.push({id:id(),project:p,dirty:true})
+ }
+ if(!batch.length)return;
+ if(team.standalone)group(team.name);
+ tabs.push(...batch);close();render();switchTo(batch[0]);change(batch[0]);
+}
+function start(w){
+ const t=from(w);if(!t)return;
+ try{
+  if(!w.PlanProject||!w.Studio||!w.JobSpec||!w.PlanAtelier||!w.ProjectReview)throw Error('Çizim bileşenleri yüklenemedi.');
+  validator=w.PlanProject;
+  if(!ready)verify(collect());
+  check(t.project);
+  w.Studio.loadProject(clone(t.project));w.Studio.fit();w.Studio.flush();
+  const d=w.document;
+  // Viewing a roof or previewing a colour is not a pending form edit.
+  for(const event of ['input','change'])d.addEventListener(event,e=>{
+   if(!e.isTrusted)return;
+   const field=e.target.closest?.('#roofForm,#roofNewMaterial');if(field)field.dataset.pending='1'
+  },true);
+  d.getElementById('psDocs').onclick=action(manage);
+  d.getElementById('fi').multiple=false;d.getElementById('fi').accept='.html,.htm,.json';refreshSave(t);
+  const name=d.getElementById('projectName');
+  name.onchange=()=>{const v=unique(name.value,tabs.filter(k=>k!==t));w.Studio.rename(v);capture(t)};
+  d.getElementById('saveState').textContent=(db?(team.standalone?'Bağımsız proje':'Takım · '+team.name):'Yerel yedek yok · Dosyayı kaydedin');
+  t.last=str(w.Studio.state());t.ok=true;
+  w.requestAnimationFrame(()=>w.requestAnimationFrame(()=>{
+   if(!tabs.includes(t))return;
+   if(w.document.getElementById('studioOpening')){t.error='Program açılamadı. Dosyayı yeniden açın.';t.ok=false}
+   if(t===active)switchTo(t);
+   if(!ready){
+    ready=true;
+    if(homeStart){showHome();return}
+    recordOpening();
+    if(!sessionMode)offerDraft();else if(dirty)backup()
+   }else if(t===active)observeTab()
+  }));
+ }catch(e){t.error=t.project.projectName+' açılamadı. '+e.message;if(t===active)waiting(t.error);console.error(e)}
+}
+function requireActive(){
+ if(!active?.ok)throw Error('Önce etkin projenin açılmasını bekleyin.');
+ const w=view(active);
+ if(w.document.activeElement?.id==='projectName')w.document.activeElement.blur();
+ capture(active);return w
+}
+function save(kind='html'){
+ requireActive();
+ for(const t of tabs){
+  if(t.error)throw Error(t.error);
+  if(!t.ok)continue;
+  const d=view(t).document;
+  if(d.querySelector('#foundationWorkspace:not([hidden]),.mbg.open,dialog[open]:not(#roofDialog):has(form),#roofDialog[open] form[data-pending="1"],#postPlan')){
+   throw Error(t.project.projectName+' içinde açık bir düzenleme var. Uygulayın veya kapatın, sonra kaydedin.');
+  }
+ }
+ const data=verify(collect());
+ if(kind==='project'){
+  remember(dirty?'edit':'save',data);
+  download(active.project.projectName+'.json',str(active.project),'application/json');
+  close();tell('Etkin projenin JSON dosyası indiriliyor.');return
+ }
+ if(kind==='html'){
+  const payload=str(data).replace(/</g,'\\u003c');
+  const source=template.replace('__EDITOR_PAYLOAD_321__',()=>packed).replace('__TEAM_PAYLOAD_321__',()=>payload);
+  download(team.name+' - Plan Studio.html',source,'text/html;charset=utf-8')
+ }else download(team.name+'.takim.json',str(data),'application/json');
+ clearTimeout(recordTimer);remember('save',data);
+ close();dirty=false;for(const t of tabs){t.dirty=false;update(t)}
+ status((team.standalone?'Proje dosyası':'Takım dosyası')+' · '+new Date().toLocaleTimeString('tr-TR'));
+ tell(team.name+(team.standalone?' · Proje dosyası indiriliyor.':' · '+tabs.length+' proje tek dosyada indiriliyor.'));
+ if(db)store('put',{data,unsaved:false,manual:true,time:Date.now()}).catch(()=>status('Yerel yedek yok · İndirilen dosyayı kontrol edin'));
+}
+function filesMenu(){
+ requireActive();
+ const one=team.standalone;
+ modal(one?'Proje dosyası':'Takım dosyası','<p>'+esc(team.name)+(one?' · Bağımsız proje':' · '+tabs.length+' proje')+'</p>'+
+ '<button class="choice" id="html"><b>'+(one?'Projeyi kaydet':'Takımı kaydet')+' · HTML</b><small>Program ve '+(one?'çiziminiz':'tüm çizimler')+' tek dosyada. Çift tıklayarak açın. Ctrl + S</small></button>'+
+ (one?'':'<button class="choice" id="json"><b>Takım verisini indir · JSON</b><small>Takımdaki tüm projeleri içerir.</small></button>')+
+ '<button class="choice" id="single"><b>'+(one?'Projeyi indir':'Yalnızca etkin projeyi indir')+' · JSON</b><small>'+esc(active.project.projectName)+'</small></button>'+
+ '<hr><div class="btns"><button id="open">Proje Aç</button><button id="set">Projeleri yönet</button><button id="newTeam">Yeni takım</button><button id="recent">Yerel yedekler</button></div><p class="warning">Çizim dosyaları dahili maliyet bilgilerini içerir. Müşteri için Sunum bölümünü kullanın.</p>');
+ on('html',()=>save());if(!one)on('json',()=>save('json'));on('single',()=>save('project'));on('open',browse);on('set',manage);on('newTeam',newTeam);on('recent',recentDrafts)
+}
+function refreshSave(t){
+ const b=view(t)?.document.querySelector('#atActions [data-at="save"]');if(!b)return;
+ b.querySelector('span').textContent=team.standalone?'Projeyi kaydet':'Takımı kaydet';
+ b.title=(team.standalone?'Projeyi':'Tüm projeleri')+' tek HTML dosyasına kaydet · Ctrl S';b.setAttribute('aria-label',b.title)
+}
+function group(name){
+ team.standalone=false;
+ team.name=name;
+ for(const t of tabs)if(t.ok)refreshSave(t)
+}
+function manage(){
+ requireActive();
+ modal('Projeleri yönet','<form id="nameForm"><label for="teamText">Takım adı</label><div class="row"><input type="text" id="teamText" maxlength="100" required><button>Uygula</button></div></form><h3>Bağlantılı projeler</h3><section id="items"></section><div class="foot"><button id="moreFiles">Dosya işlemleri</button><button id="plus" class="primary">Takıma Proje Ekle</button></div>',true);
+ if(team.standalone){$('nameForm').hidden=true;content.querySelector('h3').textContent='Bağımsız proje'}
+ $('teamText').value=team.name;$('nameForm').onsubmit=action(e=>{e.preventDefault();const n=title($('teamText').value);if(!n)throw Error('Takım adı boş olamaz.');team.name=n;change();render();close()});
+ tabs.forEach((t,i)=>{
+  const r=document.createElement('div');r.className='item'+(t===active?' selected':'');$('items').append(r);
+  const btn=(txt,hint,fn,off=false)=>{const b=document.createElement('button');b.textContent=txt;b.title=hint;b.setAttribute('aria-label',hint);b.onclick=action(fn);b.disabled=off;r.append(b);return b};
+  const move=k=>{tabs.splice(i,1);tabs.splice(i+k,0,t);change();render();manage()};
+  btn(t.project.projectName,t.project.projectName,()=>{close();switchTo(t)});
+  btn('↑','Yukarı taşı',()=>move(-1),!i);btn('↓','Aşağı taşı',()=>move(1),i===tabs.length-1);
+  btn('Adı','Proje adını değiştir',()=>rename(t));btn('Kopyala','Takıma kopya ekle',()=>{capture(t);append([t.project])});
+  btn('Çıkar','Takımdan çıkar',()=>{
+   modal('Takımdan çıkar','<p><b>'+esc(t.project.projectName)+'</b> bu takımdan çıkarılacak. İndirilen dosyalar korunur. Bu işlem geri alınamaz.</p><div class="foot"><button id="no">Vazgeç</button><button class="danger" id="yes">Takımdan çıkar</button></div>');
+   on('no',manage);on('yes',()=>{
+    validator=view(active).PlanProject;
+    const was=t===active;
+    tabs.splice(i,1);t.frame?.remove();if(was)active=tabs[Math.min(i,tabs.length-1)];
+    render();switchTo(active);if(active.ok)validator=view(active).PlanProject;change();close()
+   })
+  },tabs.length===1).className='danger'
+ });
+ on('plus',addDialog);on('moreFiles',filesMenu)
+}
+function nameForm(label,value,submit,cb,extra=''){
+ modal(label,'<form id="rename"><label for="nameBox">'+(label==='Yeni takım'?'Takım adı':'Proje adı')+'</label><input id="nameBox" type="text" maxlength="100" required><div class="foot"><button type="button" id="cancel">Vazgeç</button><button class="primary" type="submit">'+submit+'</button></div></form>'+extra);
+ const input=$('nameBox');input.value=value;input.focus();input.select();on('cancel',close);
+ $('rename').onsubmit=action(e=>{e.preventDefault();const n=title(input.value);if(!n)throw Error('Ad boş olamaz.');cb(n)})
+}
+function rename(t){
+ nameForm('Proje adını değiştir',t.project.projectName,'Uygula',name=>{
+  if(tabs.some(k=>k!==t&&key(k.project.projectName)===key(name)))throw Error('Bu ad takımda kullanılıyor.');
+  if(t.ok){view(t).Studio.rename(name);capture(t)}
+  else if(!t.frame){t.project.projectName=name;change(t);update(t)}
+  else throw Error('Proje açılana kadar bekleyin.');
+  close()
+ })
+}
+function addDialog(){
+ requireActive();let n=tabs.length+1;
+ while(tabs.some(t=>key(t.project.projectName)===key('Proje '+n)))n++;
+ nameForm('Takıma Proje Ekle','Proje '+n,'Boş proje oluştur',name=>{
+  if(tabs.some(t=>key(t.project.projectName)===key(name)))throw Error('Bu ad takımda kullanılıyor.');
+  append([blank(name)])
+ },'<hr><button class="choice" id="choose"><b>Mevcut çizimleri ekle</b><small>Proje veya takım dosyalarını seçin. HTML ve JSON desteklenir.</small></button><button id="copy" class="choice"><b>Etkin projenin kopyasını oluştur</b><small>'+esc(active.project.projectName)+'</small></button>');
+ on('choose',browseAdd);on('copy',()=>{capture(active);append([active.project])})
+}
+// A new browser tab runs the very same offline program. Only the requested
+// drawing crosses tabs. Keep file contents out of URLs and never run imported HTML.
+const sessionMatch=location.hash.match(/^#ps-work-([a-z0-9]{4,32})$/);
+const workspaceKey=token=>location.pathname+'|work|'+token;
+function single(project){
+ const first=id();
+ return {format:'plan-studio-team',version:1,standalone:true,id:id(),name:project.projectName,active:first,projects:[{id:first,project}]}
+}
+function launch(data,unsaved=false){
+ verify(data);
+ if(homeStart){
+  const token=id();
+  recoveryKey=workspaceKey(token);
+  try{history.replaceState(null,'','#ps-work-'+token)}catch{}
+  if(sheet.open)close();
+  homeStart=false;firstVisit=true;hideHome();ready=false;
+  setTeam(clone(data),unsaved);
+  if(unsaved){active.dirty=true;update(active)}
+  if(db)store('put',{data,unsaved:!!unsaved,time:Date.now()}).catch(()=>status('Yerel yedek yok · Dosyayı kaydedin'));
+  return
+ }
+ const token=id(),url=new URL(location.href);
+ url.hash='ps-work-'+token;
+ const child=window.open(url.href,'_blank');
+ if(!child)throw Error('Tarayıcı yeni sekmeyi engelledi. Bu dosya için açılır pencerelere izin verip yeniden deneyin.');
+ function finish(){clearTimeout(timer);window.removeEventListener('message',send)}
+ function send(e){
+  if(e.source!==child||e.data?.token!==token||e.data?.type!=='ps-ready')return;
+  finish();
+  child.postMessage({type:'ps-start',token,data,unsaved},'*')
+ }
+ const timer=setTimeout(finish,60000);
+ window.addEventListener('message',send);
+ if(sheet.open)close()
+}
+function receive(token){
+ const source=window.opener;
+ if(!source)return Promise.resolve(null);
+ return new Promise(resolve=>{
+  function finish(value){clearTimeout(timer);window.removeEventListener('message',listen);window.opener=null;resolve(value)}
+  function listen(e){
+   if(e.source===source&&e.data?.type==='ps-start'&&e.data.token===token)finish(e.data)
+  }
+  const timer=setTimeout(()=>finish(null),5000);
+  window.addEventListener('message',listen);
+  source.postMessage({type:'ps-ready',token},'*')
+ })
+}
+const incoming=sessionMatch?receive(sessionMatch[1]):null;
+let sessionMode=false;
+// The launcher and all project documents share the recent-work index.
+// No filesystem access is needed to reopen a local snapshot.
+let historyDB,homeStart=!initial&&!sessionMatch,firstVisit=true;
+let homeFilter='all',asRows=false,homeRecords=[],recentKey='',historyOwner='';
+let historyReady,recordTimer,scanNo=0;
+const home=$('home');
+function homeWarn(text){
+ $('homeWarning').textContent=text;$('homeWarning').hidden=!text
+}
+function connectHistory(){
+ if(historyReady)return historyReady;
+ historyReady=new Promise(resolve=>{
+  try{
+   const r=indexedDB.open('PlanStudioRecent',1);
+   r.onupgradeneeded=()=>r.result.createObjectStore('items',{keyPath:'key'});
+   r.onsuccess=()=>{historyDB=r.result;resolve(historyDB)};
+   r.onblocked=r.onerror=()=>resolve(null)
+  }catch{resolve(null)}
+ });
+ return historyReady
+}
+async function indexWork(mode,fn){
+ const history=await connectHistory();
+ if(!history)throw Error('Son çalışmalar kaydedilemiyor. Tarayıcı depolama ayarlarını kontrol edin.');
+ return new Promise((resolve,reject)=>{
+  const tx=history.transaction('items',mode);
+  tx.onabort=tx.onerror=()=>reject(Error('Yerel kayıt alanı kullanılamıyor. Çiziminizi dosyaya kaydedin.'));
+  const req=fn(tx.objectStore('items'));tx.oncomplete=()=>resolve(req?.result)
+ })
+}
+function activePart(data){return data.projects.find(r=>r.id===data.active)||data.projects[0]}
+function remember(kind,data){
+ if(homeStart||!active?.ok||!ready)return;
+ if(!data)data=collect();
+ const time=Date.now(),owner=recoveryKey;
+ if(historyOwner!==owner){recentKey=data.id;historyOwner=owner}
+ const k=recentKey;
+ const record={key:k,time,kind,data:clone(data),owner};
+ indexWork('readwrite',store=>{
+  const get=store.getAll();
+  get.onsuccess=()=>{
+   const rows=get.result;
+   let prev=rows.find(r=>r.key===k);
+   if(prev&&prev.owner!==owner){
+    // Keep another window's modified drawing, even if the original file was reopened.
+    const same=rows.find(r=>r.data.id===record.data.id&&r.data.name===record.data.name&&str(r.data.projects)===str(record.data.projects));
+    if(same){prev=same;record.key=same.key}
+    else if(prev.kind==='edit'||prev.kind==='save'||prev.pin){
+     record.key=record.data.id+'_'+owner.split('|').pop();prev=rows.find(r=>r.key===record.key)
+    }
+    if(historyOwner===owner)recentKey=record.key
+   }
+   if(kind==='resume')record.kind='edit';
+   record.pin=!!prev?.pin;
+   store.put(record);
+   rows.filter(r=>r.key!==record.key&&!r.pin).sort((a,b)=>b.time-a.time).slice(record.pin?24:23).forEach(r=>store.delete(r.key))
+  }
+ }).then(()=>{if(!home.hidden)refreshHistory()}).catch(e=>homeWarn(e.message))
+}
+function recordOpening(){
+ clearTimeout(recordTimer);
+ if(homeStart||!ready||!active?.ok)return;
+ const was=firstVisit;firstVisit=false;
+ remember(dirty?(was?'resume':'edit'):'open')
+}
+function observeTab(){
+ clearTimeout(recordTimer);recordTimer=setTimeout(recordOpening,300)
+}
+async function refreshHistory(){
+ const seq=++scanNo;
+ try{
+  const rows=await indexWork('readonly',s=>s.getAll());
+  if(seq!==scanNo)return;
+  homeRecords=rows.filter(r=>r?.data?.projects?.length&&activePart(r.data)?.project).sort((a,b)=>b.time-a.time)
+ }catch(e){homeWarn(e.message)}
+ renderHome()
+}
+async function changeHistory(row,remove){
+ await indexWork('readwrite',store=>{
+  if(remove)return store.delete(row.key);
+  const req=store.get(row.key);req.onsuccess=()=>{if(req.result)store.put({...req.result,pin:!req.result.pin})}
+ });
+ await refreshHistory()
+}
+function forget(row){
+ modal('Son kullanılanlardan kaldır','<p>“'+esc(row.data.name)+'” için başlangıç ekranındaki yerel kopya kaldırılacak. Bilgisayarınızdaki dosyalar ve otomatik yedekler korunur.</p><div class="foot"><button id="cancelForget">Vazgeç</button><button id="forget" class="danger">Listeden kaldır</button></div>');
+ on('cancelForget',close);on('forget',async()=>{await changeHistory(row,true);close()})
+}
+function previewPlan(project){
+ const f=project.n?.length?project:(project.building?.levels?.[0]?.plan||project);
+ const nodes=new Map((f.n||[]).filter(n=>Number.isFinite(n.x)&&Number.isFinite(n.y)).map(n=>[n.id,n]));
+ const segments=(f.s||[]).filter(s=>nodes.has(s.n1)&&nodes.has(s.n2));
+ if(!segments.length)return '<svg class="blankIcon" viewBox="0 0 48 48"><path d="M10 4h19l10 10v30H10ZM29 4v11h10M16 21h17v15H16zm9 0v7h8m-8 3v5"/></svg>';
+ const xs=[],ys=[],walls=new Map();
+ for(const s of segments){
+  const a=nodes.get(s.n1),b=nodes.get(s.n2);
+  xs.push(a.x,b.x);ys.push(a.y,b.y);walls.set(s.id,[a,b])
+ }
+ const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
+ const pen=Math.max(4,w/155,h/90),pad=pen*2.5;
+ const parts=['<svg class="preview" aria-hidden="true" viewBox="'+[x-pad,y-pad,w+2*pad,h+2*pad].join(' ')+'">'];
+ const tint={banyo:'#d4e8ef',wc:'#d4e8ef',mutfak:'#efe5d3',salon:'#d8e9df',hol:'#f6eddf',oda:'#e9e7dd'};
+ for(const room of f.r||[]){
+  const poly=(room.nodeIds||[]).map(k=>nodes.get(k)).filter(Boolean);
+  if(poly.length>2)parts.push('<polygon points="'+poly.map(n=>n.x+','+n.y).join(' ')+'" fill="'+(Object.hasOwn(tint,room.tip)?tint[room.tip]:'#e3edeb')+'"/>')
+ }
+ for(const item of f.fixtures||[]){
+  const {x,y,w,d}=item;
+  if(![x,y,w,d].every(Number.isFinite))continue;
+  parts.push('<rect x="'+(x-w/2)+'" y="'+(y-d/2)+'" width="'+w+'" height="'+d+'" rx="5" fill="#fff" stroke="#8ba5a7" stroke-width="'+(pen*.42)+'" transform="rotate('+(Number(item.angle)||0)+' '+x+' '+y+')"/>')
+ }
+ for(const s of segments){
+  const [a,b]=walls.get(s.id);
+  parts.push('<path d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" stroke="'+(s.dis?'#234651':'#4f7078')+'" stroke-width="'+(s.dis?pen*1.32:pen*.83)+'" stroke-linecap="square"/>')
+ }
+ for(const o of f.e||[]){
+  const wall=walls.get(o.segId);if(!wall||!Number.isFinite(o.t)||!(o.en>0))continue;
+  const [a,b]=wall,dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,r=o.en*.5/len;
+  const ax=a.x+dx*o.t,ay=a.y+dy*o.t;
+  parts.push('<path d="M'+(ax-dx*r)+' '+(ay-dy*r)+'L'+(ax+dx*r)+' '+(ay+dy*r)+'" stroke="'+(o.tip_==='pencere'?'#91c4cf':'#fff')+'" stroke-width="'+(pen*1.4)+'"/>')
+ }
+ return parts.join('')+'</svg>'
+}
+function formatRecent(time){
+ const t=new Date(time),now=new Date(),date=t.toDateString()===now.toDateString()?'Bugün':t.toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:t.getFullYear()!==now.getFullYear()?'numeric':undefined});
+ return date+' · '+t.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})
+}
+function hasQuery(data,q){return !q||key(data.name).includes(q)||data.projects.some(p=>key(p.project.projectName).includes(q))}
+function recentTile(row){
+ const d=row.data,q=key($('homeQuery').value),last=activePart(d);
+ const part=(!q||key(d.name).includes(q)||key(last.project.projectName).includes(q))?last:(d.projects.find(p=>key(p.project.projectName).includes(q))||last);
+ const p=part.project,one=d.standalone&&d.projects.length===1;
+ const line=one?'Bağımsız proje':d.name+' · '+d.projects.length+' proje';
+ const tile=document.createElement('article');tile.className='workcard';
+ const verb={edit:'Taslak',save:'Son kayıt',open:'Açıldı'}[row.kind]||'Açıldı';
+ tile.innerHTML='<button class="goCard"><span class="plate">'+previewPlan(p)+'</span><span class="cinfo"><strong>'+esc(p.projectName)+'</strong><small>'+esc(line)+'</small><span class="stamp"><b class="'+(row.kind==='edit'?'draft':'')+'">'+verb+'</b> · '+formatRecent(row.time)+'</span></span></button><div class="mini"><button class="pin" aria-pressed="'+!!row.pin+'"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 2v5l4 4v2H6v-2l4-4V5zM12 16v6" transform="rotate(35 12 12)"/></svg></button><button class="forget"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>';
+ const go=tile.querySelector('.goCard'),pin=tile.querySelector('.pin'),del=tile.querySelector('.forget');
+ go.title=p.projectName+' · '+line+' · '+new Date(row.time).toLocaleString('tr-TR');
+ go.onclick=action(()=>{
+  if(!homeStart&&recoveryKey===row.owner){
+   hideHome();const next=tabs.find(t=>t.id===part.id);if(next)switchTo(next);return
+  }
+  launch({...clone(d),active:part.id},row.kind==='edit')
+ });
+ pin.title=row.pin?'Sabitlemeyi kaldır':'Sabitle';del.title='Listeden kaldır';
+ for(const b of [pin,del])b.setAttribute('aria-label',b.title+' · '+p.projectName);
+ pin.onclick=action(()=>changeHistory(row,false));del.onclick=action(()=>forget(row));
+ return tile
+}
+function renderHome(){
+ const q=key($('homeQuery').value),grid=$('recentGrid');
+ const items=homeRecords.filter(r=>hasQuery(r.data,q)&&(homeFilter==='all'||(homeFilter==='pin'?r.pin:r.kind==='edit')));
+ grid.replaceChildren(...items.map(recentTile));grid.classList.toggle('asRows',asRows);
+ $('homeEmpty').hidden=items.length>0;
+ $('emptyTitle').textContent=q?'Eşleşen son çalışma yok':homeFilter==='pin'?'Henüz sabitlenmiş proje yok':homeFilter==='edit'?'Taslak yok':'Henüz açılmış bir proje yok';
+ $('emptyInfo').textContent=q?'Başka bir proje veya takım adı deneyin.':homeFilter==='pin'?'Bir çalışma kartındaki raptiye ile buraya ekleyin.':homeFilter==='edit'?'Dosyaya kaydetmediğiniz değişiklikler burada görünür.':'Yeni çizim oluşturun veya bir dosya açın. Kaldığınız yere buradan dönebilirsiniz.';
+ const matched=catalog?.team?.projects?.filter(r=>!q||key(r.project.projectName).includes(q)||key(catalog.team.name).includes(q))||[];
+ $('homeSet').hidden=!matched.length;
+ if(!matched.length)return;
+ $('homeSetTitle').textContent=catalog.team.name;
+ $('setMeta').textContent=catalog.team.projects.length+' proje · İlk çizimler';
+ const set=$('setGrid');set.replaceChildren();
+ for(const part of matched){
+  const title=part.project.projectName.split(' · ');
+  const tile=document.createElement('article');tile.className='workcard';
+  tile.innerHTML='<button class="goCard"><span class="plate"><img alt="" loading="lazy" decoding="async"></span><span class="cinfo"><strong>'+esc(title[0])+'</strong><small>'+esc(title.slice(1).join(' · '))+'</small></span></button>';
+  tile.querySelector('img').src=catalog.views[part.id];
+  const b=tile.firstElementChild;b.title='Takımda aç · '+part.project.projectName;
+  b.onclick=action(()=>launch({...clone(catalog.team),active:part.id}));
+  set.append(tile)
+ }
+}
+function hideHome(){
+ home.hidden=true;
+ for(const e of [$('bar'),stage])e.inert=false;
+ $('homeBtn').focus()
+}
+function showHome(){
+ if(!homeStart)requireActive();
+ home.hidden=false;$('homeBack').hidden=homeStart;
+ $('homeQuery').value='';homeFilter='all';
+ for(const b of $('homeFilters').children)b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));
+ for(const e of [$('bar'),stage])e.inert=true;
+ home.scrollTop=0;
+ if(homeStart)document.title='Plan Studio 321 · Başlangıç';
+ refreshHistory()
+}
+function chooseView(rows){
+ asRows=rows;$('gridMode').setAttribute('aria-pressed',String(!rows));$('rowMode').setAttribute('aria-pressed',String(rows));
+ try{localStorage.setItem('PlanStudioStartView',rows?'list':'grid')}catch{}
+ renderHome()
+}
+try{asRows=localStorage.getItem('PlanStudioStartView')==='list'}catch{}
+$('gridMode').setAttribute('aria-pressed',String(!asRows));$('rowMode').setAttribute('aria-pressed',String(asRows));
+on('homeBtn',showHome);on('homeBack',hideHome);on('homeNew',newProject);on('homeOpen',browse);
+on('homeSite',()=>launch(clone(catalog.foundation)));on('homeTeam',()=>launch(clone(catalog.team)));
+on('gridMode',()=>chooseView(false));on('rowMode',()=>chooseView(true));
+$('homeQuery').oninput=renderHome;
+for(const btn of $('homeFilters').children)btn.onclick=()=>{
+ homeFilter=btn.dataset.filter;
+ for(const b of $('homeFilters').children)b.setAttribute('aria-pressed',String(b===btn));renderHome()
+};
+document.addEventListener('keydown',e=>{
+ if(home.hidden||sheet.open)return;
+ if(e.key==='Escape'){if($('homeQuery').value){$('homeQuery').value='';renderHome()}else if(!homeStart)hideHome()}
+ if(e.ctrlKey||e.metaKey){
+  if(e.key.toLowerCase()==='s'){e.preventDefault();e.stopImmediatePropagation()}
+  if(e.key.toLowerCase()==='o'){e.preventDefault();e.stopImmediatePropagation();browse()}
+ }
+},true);
+window.addEventListener('focus',()=>{if(!home.hidden)refreshHistory()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!home.hidden)refreshHistory()});
+
+async function loadWorkspace(){
+ db=await initDB();
+ if(!sessionMatch&&initial){
+  // Directly opening the same saved HTML twice must not share autosaves.
+  // A history entry survives a normal reload, and starts clean on a fresh open.
+  const prior=history.state?.planStudioDraft;
+  const key=uid(prior)&&performance.getEntriesByType('navigation')[0]?.type==='reload'?prior:id();
+  try{history.replaceState({planStudioDraft:key},'')}catch{}
+  recoveryKey=location.pathname+'|file|'+initial.id+'|'+key;
+  setTeam(initial);return
+ }
+ sessionMode=true;
+ const token=sessionMatch?.[1]||id();
+ recoveryKey=workspaceKey(token);
+ if(!sessionMatch){
+  setTeam(single(blank('Yeni proje')));return
+ }
+ const incomingData=await incoming;
+ const record=incomingData||await store('get').catch(()=>null);
+ if(!record?.data){
+  waiting('Bu sekmenin yerel kaydı bulunamadı. Proje Aç ile kaydettiğiniz dosyayı seçin.');
+  const fallback=single(blank('Yeni proje'));
+  setTeam(fallback);
+  tell('Yerel kayıt bulunamadı. Kaydettiğiniz dosyayı Proje Aç ile seçin.');return
+ }
+ // Initial loading validates in start() as soon as the first editor is ready.
+ setTeam(record.data,!!record.unsaved);
+ if(record.unsaved){active.dirty=true;update(active)}
+ if(incomingData&&db)await store('put',{data:record.data,unsaved:!!record.unsaved,time:Date.now()}).catch(()=>status('Yerel yedek yok · Dosyayı kaydedin'))
+}
+function newProject(){
+ requireActive();
+ nameForm('Yeni Proje','Yeni proje',homeStart?'Çizime başla':'Yeni sekmede aç',name=>launch(single(blank(name)),true),
+ homeStart?'':'<p>Bağımsız bir çizim açılır. Buradaki projeler açık kalır ve dosyalar ayrı kaydedilir.</p>')
+}
+function newTeam(){
+ nameForm('Yeni takım','Yeni takım','Yeni sekmede aç',n=>launch(emptyTeam(n),true))
+}
+function browse(){
+ const f=$('file');f.value='';f.click()
+}
+function browseAdd(){
+ const f=$('addFiles');f.value='';f.click()
+}
+async function fileData(file){
+ const source=(await file.text()).replace(/^\uFEFF/,'').trim();
+ let text=source;
+ if(source.startsWith('<')){
+  const begin=/<script\b[^>]*\bid=["']data["'][^>]*>/i.exec(source);
+  if(!begin)throw Error('Bu HTML dosyasında Plan Studio çizimi bulunamadı.');
+  const from=begin.index+begin[0].length,end=source.indexOf('<'+'/script>',from);
+  if(end<0)throw Error('Dosya eksik veya okunamıyor.');
+  text=source.slice(from,end)
+ }
+ let d;
+ try{d=JSON.parse(text)}catch{throw Error('Plan Studio çizim verisi okunamadı. HTML veya JSON dosyanızı kontrol edin.')}
+ if(!d)throw Error('Bu dosya boş programı içeriyor. Boş bir çizim için Yeni Proje’yi seçin.');
+ if(d.format==='plan-studio-team')return verify(d);
+ if(!d.projectName&&d.v)d.projectName=file.name.replace(/\.json$/i,'').slice(0,100);
+ return single(check(d))
+}
+async function readFiles(input,add=false){
+ const files=Array.from(input.files);input.value='';if(!files.length)return;
+ requireActive();
+ const batch=[],gen=epoch;
+ for(const f of files){
+  try{
+   const d=await fileData(f);
+   if(gen!==epoch)throw Error('Takım değişti. Dosyayı yeniden seçin.');
+   if(add){batch.push(...d.projects.map(r=>r.project));continue}
+   if(homeStart){launch(d);return}
+   const one=d.standalone===true&&d.projects.length===1;
+   modal('Proje Aç','<div class="open-info"><strong>'+esc(one?d.projects[0].project.projectName:d.name)+'</strong><small>'+(one?'Bağımsız proje':'Takım · '+d.projects.length+' proje')+'</small></div><p>Dosyanız yeni bir sekmede açılır. Buradaki projeler açık kalır.</p><div class="foot"><button id="pickAgain">Başka dosya seç</button><button class="primary" id="launchFile">Yeni sekmede aç</button></div>');
+   on('pickAgain',browse);on('launchFile',()=>launch(d));$('launchFile').focus();return
+  }catch(e){throw Error(f.name+' — '+e.message)}
+ }
+ append(batch)
+}
+$('file').onchange=action(()=>readFiles($('file')));
+$('addFiles').onchange=action(()=>readFiles($('addFiles'),true));
+async function recentDrafts(){
+ if(!db)throw Error('Tarayıcı yedeği kullanılamıyor.');
+ const found=await new Promise((resolve,reject)=>{
+  const items=[],tx=db.transaction('drafts','readonly'),op=tx.objectStore('drafts').openCursor();
+  op.onsuccess=()=>{
+   const c=op.result;if(!c)return;
+   if(c.value?.data&&(c.value.unsaved!==false||c.value.manual)&&String(c.key).startsWith(location.pathname+'|')){
+    const {data,time}=c.value;
+    items.push({name:data.name,count:data.projects.length,time,key:c.key,manual:c.value.manual})
+   }
+   c.continue()
+  };
+  tx.oncomplete=()=>resolve(items.sort((a,b)=>b.time-a.time));tx.onabort=tx.onerror=()=>reject(Error('Yedekler okunamadı.'))
+ });
+ modal('Yerel yedekler','<p>'+(found.length?'Son yerel kayıtları yeni sekmede açabilirsiniz. Her çalışmanın en son hali bu tarayıcıda tutulur.':'Bu dosya için tarayıcıda yerel yedek bulunamadı.')+'</p><section class="draft-list">'+found.map((r,i)=>'<button class="choice" id="draft'+i+'"><b>'+esc(r.name)+'</b><small>'+(r.manual?'Kayıt sırasında':'Otomatik')+' · '+r.count+' proje · '+new Date(r.time).toLocaleString('tr-TR')+'</small></button>').join('')+'</section><div class="foot"><button id="goBack">Dosyaya dön</button></div>');
+ found.forEach((r,i)=>on('draft'+i,async()=>{
+  const item=await store('get',null,r.key);
+  if(!item?.data)throw Error('Yedek bulunamadı.');
+  launch(item.data,true)
+ }));
+ on('goBack',filesMenu)
+}
+async function offerDraft(){
+ if(!db){status('Yerel yedek yok · Dosyayı kaydedin');return}
+ const d=await store('get').catch(()=>null);
+ if(!d?.data||d.unsaved===false||dirty||sheet.open)return;
+ try{verify(d.data)}catch{return}
+ modal('Yerel yedek bulundu','<p>'+esc(d.data.name)+' · '+d.data.projects.length+' proje<br>'+new Date(d.time).toLocaleString('tr-TR')+'</p><div class="foot"><button id="original">Dosyadan devam et</button><button class="primary" id="restore">Yedeği aç</button></div>');
+ on('original',()=>{close();store('put',null).catch(()=>{})});on('restore',()=>{close();setTeam(d.data,true);firstVisit=true;ready=false})
+}
+function points(dwg=false){
+ const w=requireActive(),p=w.Studio.state(),marks=p.opt.dwgPoints||[],lines=p.opt.frameLines||[];
+ if(!dwg&&p.roofs?.some(z=>z.endPostSeat))return w.RoofMount.open();
+ if(!marks.length)return;
+ if(w.document.querySelector('dialog[open],.mbg.open,#foundationWorkspace:not([hidden])'))throw Error('Önce açık düzenlemeyi tamamlayıp plan görünümüne dönün.');
+ const hit=(l,m)=>l.count===1&&!l.beam&&l.x===m.x&&l.y===m.y;
+ const linked=l=>marks.some(m=>hit(l,m)&&l.dwgRef===m.handle);
+ const fixed=lines.filter(l=>!linked(l));
+ const originals=new Map(lines.filter(linked).map(l=>[l.dwgRef,l]));
+ const chosen=new Set(originals.keys()),locked=new Set(marks.filter(m=>fixed.some(l=>hit(l,m))).map(m=>m.handle));
+ const nodes=new Map(p.n.map(n=>[n.id,n]));
+ const all=marks.concat(p.n),left=Math.min(...all.map(n=>n.x)),top=Math.min(...all.map(n=>n.y)),right=Math.max(...all.map(n=>n.x)),bottom=Math.max(...all.map(n=>n.y));
+ const k=Math.min(605/(right-left||1),300/(bottom-top||1)),X=n=>26+(n.x-left)*k,Y=n=>26+(n.y-top)*k;
+ const walls=p.s.map(s=>{const a=nodes.get(s.n1),b=nodes.get(s.n2);return '<line x1="'+X(a)+'" y1="'+Y(a)+'" x2="'+X(b)+'" y2="'+Y(b)+'" stroke="#78919e" stroke-width="'+Math.max(1.3,s.k*k)+'"/>'}).join('');
+ modal('DWG işaretleri · '+p.projectName,'<p>Planda '+marks.length+' adet 10 × 10 cm kare var. DWG bu noktaları kolon olarak adlandırmıyor. Bir kareye basarak o noktayı deneme hesabına ekleyip çıkarabilirsiniz.</p>'+
+ '<div class="key"><span style="--sw:#183f50">Mevcut kolon</span><span style="--sw:#dc9b44">Referans</span><span style="--sw:#027964">Deneme direği</span></div>'+
+ '<svg id="map" role="group" aria-label="Duvarlar ve DWG noktaları" viewBox="0 0 657 '+(52+(bottom-top)*k)+'">'+walls+
+ fixed.map(l=>'<rect x="'+(X(l)-5)+'" y="'+(Y(l)-5)+'" width="10" height="10" fill="#183f50"/>').join('')+
+ marks.map((m,i)=>'<g role="checkbox" aria-label="Nokta '+(i+1)+'" tabindex="0" transform="translate('+X(m)+' '+Y(m)+')"><circle r="13" fill="transparent"/><rect x="-6" y="-6" width="12" height="12" rx="1"/></g>').join('')+'</svg>'+
+ '<p id="pos"></p><div class="row"><b class="grow" id="picked"></b><button id="allMarks">Tümünü seç</button><button id="none">Seçimi kaldır</button></div>'+
+ '<p class="warning">Seçilenler 100 × 100 mm, 3 m boy varsayımıyla 3D, imalat, montaj ve ön maliyete girer. Bağlantı ve et kalınlığı teyit bekliyor. Bu görünüm imalat onayı vermez.</p><div class="foot"><button id="cancel">Vazgeç</button><button id="apply" class="primary">Projeye uygula</button></div>',true);
+ const dots=Array.from($('map').querySelectorAll('g'));
+ function refresh(){
+  dots.forEach((g,i)=>{
+   const m=marks[i],on=chosen.has(m.handle),lock=locked.has(m.handle);
+   g.querySelector('rect').setAttribute('fill',lock?'#183f50':on?'#027964':'#dc9b44');
+   g.setAttribute('aria-checked',String(on||lock));g.setAttribute('aria-disabled',String(lock))
+  });
+  $('picked').textContent=chosen.size+' / '+marks.length+' deneme direği';
+ }
+ $('pos').textContent='Üstten görünüş · Nokta konumları cm olarak gösterilir.';
+ dots.forEach((g,i)=>{
+  const m=marks[i];
+  g.onpointerenter=g.onfocus=()=>$('pos').textContent='Nokta '+(i+1)+' · X '+fmt(m.x)+' / Y '+fmt(m.y)+' cm · DWG '+m.handle+(locked.has(m.handle)?' · Bu konumda kolon var.':'');
+  g.onclick=()=>{if(locked.has(m.handle))return;if(chosen.has(m.handle))chosen.delete(m.handle);else chosen.add(m.handle);refresh()};
+  g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}}
+ });
+ on('allMarks',()=>{marks.forEach(m=>{if(!locked.has(m.handle))chosen.add(m.handle)});refresh()});
+ on('none',()=>{chosen.clear();refresh()});on('cancel',close);refresh();
+ on('apply',()=>{
+  if(w!==view(active)||str(w.Studio.state().opt.frameLines)!==str(lines))throw Error('Proje değişti. Kontrolü yeniden açın.');
+  const next=fixed.concat(marks.filter(m=>chosen.has(m.handle)&&!locked.has(m.handle)).map(m=>originals.get(m.handle)||{
+   dwgRef:m.handle,x:m.x,y:m.y,x2:m.x,y2:m.y,count:1,side:100,w:100,h:100,z:300,beam:false,post:'Kutu · et teyidi',profile:'Kutu · et teyidi'
+  }));
+  if(str(next)!==str(lines)){
+   w.SingleStorey.show('plan');p.opt.frameLines=next;
+   if(!w.Studio.applyTransaction(p))throw Error('Yerleşim uygulanamadı. Kolonları kontrol edin.');
+   capture(active);w.Studio.flush();
+  }
+  close();tell(chosen.size?chosen.size+' deneme direği hesaba eklendi.':'Etiketsiz kareler yalnızca referans olarak saklanıyor.')
+ })
+}
+function prefabEditor(){
+ const w=requireActive();
+ if(!w.isPref())throw Error('Direk, menfez ve Betopan araçları prefabrik planda kullanılabilir. Bu yapı tipinin imalat ve maliyet hesabı farklıdır.');
+ return w
+}
+on('wood',()=>prefabEditor().FacadeWood.open());
+on('vents',()=>prefabEditor().GableVents.open());
+on('posts',()=>prefabEditor().PostPlan.open(()=>points(true)));
+on('points',()=>points());on('team',manage);on('newProject',newProject);on('add',addDialog);on('openProject',browse);on('saveMenu',filesMenu);
+document.addEventListener('keydown',e=>{
+ if(!e.ctrlKey&&!e.metaKey)return;
+ const k=e.key.toLowerCase();if(!['o','s'].includes(k))return;e.preventDefault();
+ if(!sheet.open&&!e.repeat)action(k==='s'?()=>save():browse)()
+});
+window.teamBridge={
+ start,changed:w=>{const t=from(w);if(t?.ok)capture(t)},
+ save:action(w=>{if(w===view(active))save()}),
+ newProject:action(w=>{if(w===view(active))newProject()}),
+ addDialog:action(w=>{if(w===view(active))addDialog()}),
+ files:action((w,input)=>{if(w===view(active))return readFiles(input)}),
+ browse:w=>{if(w===view(active))browse()},
+ add:action((w,p)=>{if(w===view(active))append([p])})
+};
+window.addEventListener('beforeunload',e=>{
+ if(!ready||homeStart)return;capture(active);
+ if(dirty){backup();e.preventDefault();e.returnValue=''}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)backup()});
+setInterval(()=>{if(ready&&!homeStart&&active?.ok&&!sheet.open)capture(active)},1600);
+async function init(){
+ const buf=Uint8Array.from(atob(packed),c=>c.charCodeAt(0));
+ const stream=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const data=await new Response(stream).json();
+ const urls=new Map();
+ function links(html){return html.replace(/(src|href)="([\w.-]+\.(?:js|css))\?v=\d+"/g,(_,key,name)=>{
+  if(!Object.hasOwn(data.assets,name))throw Error('Eksik dosya '+name);
+  if(!urls.has(name))urls.set(name,URL.createObjectURL(new Blob([data.assets[name]],{type:name.endsWith('.js')?'text/javascript;charset=utf-8':'text/css;charset=utf-8'})));
+  return key+'="'+urls.get(name)+'"'
+ })}
+ editor=links(data.editor);window.teamBridge.stair=links(data.assets['stair-editor.html']);
+ await loadWorkspace()
+}
+init().catch(e=>{waiting('Dosya açılamadı. '+e.message);console.error(e)})
+})();
+</script>
+</body></html>

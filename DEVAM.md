@@ -1,3 +1,12 @@
+## 24 Aralık 2026 · Plan Studio 5.9.321
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-321.html) · [Kurulum ve kontroller](analizler/2026-12-24-plan-studio-321.md)
+
+| İş | Durum | Sonuç veya sıradaki adım |
+| --- | --- | --- |
+| DEV-DUVAR-321 | Tamamlandı | İki parçayı art arda taşıma ve birleşimde pano dizilimi düzeltildi. [32 senaryo](tests/wall-rejoin-321.cjs) geçti. |
+| DEV-AKTARIM-321 | Hazır | Uygulama, değişen kaynaklar ve testler paketlendi. Başka bilgisayarda açılış doğrulanmadı. Müşteri kayıtları ve yerel Rayon arşivi aktarım kapsamı dışında. |
+
 ## 24 Aralık 2026 · Beş prefabrik proje · Plan Studio 5.9.309
 
 | İş | Durum | Sonuç veya sıradaki adım |

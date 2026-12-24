@@ -1,3 +1,7 @@
+## 24 Aralık 2026 · DEV-DUVAR-321 ve DEV-AKTARIM-321 · 5.9.321
+
+Sağ duvarın parçaları sırayla taşınırken birleşim payının ara panoda kalması düzeltildi. Temiz başlangıç, iki taşıma sırası ve 32 deneme kontrol edildi. [Dağıtım, kaynak ve kontrol notları](analizler/2026-12-24-plan-studio-321.md). Önceki açık işler korunuyor. Diğer bilgisayarda son sürümün açılışı henüz doğrulanmadı.
+
 ## 24 Aralık 2026 · DEV-RIZE-309 · Beş proje
 
 [PROJELER.dwg aktarım kontrolü](analizler/2026-12-24-projeler-bes-yapi-309.md) · Beş kaydı yeniden yükleme, 675 pano konumu, 203 açıklık, 15 müşteri sunum sayfası, mobil önizleme ve ön maliyet kaydı denendi. Uygulama değişmedi. Ticari dosyalar yerel teslimde. Açık kalemler ve kesin imalat kontrolü DEV-RIZE-FIYAT-309 kaydında izlenecek.

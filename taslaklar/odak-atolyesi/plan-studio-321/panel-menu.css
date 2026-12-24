@@ -1,0 +1,5 @@
+#openingActions{position:fixed;z-index:2147483600;width:min(265px,95vw);max-height:65vh;overflow:auto;background:#142435;color:#eff6ff;border:1px solid #42607a;border-radius:12px;box-shadow:0 12px 32px #0006;padding:6px;font:14px/1.4 "Segoe UI",sans-serif}
+#openingActions strong{display:block;color:#71e0c2;border-bottom:1px solid #35485d;padding:9px}
+#openingActions button{display:block;text-align:left;width:100%;background:none;color:inherit;border:0;border-radius:6px;font:inherit;padding:9px;cursor:pointer}
+#openingActions button:hover,#openingActions button:focus-visible{background:#27445b}
+#openingActions button:disabled{opacity:.45;cursor:default}

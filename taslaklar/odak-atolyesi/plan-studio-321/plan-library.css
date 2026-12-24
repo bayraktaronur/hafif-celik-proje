@@ -1,0 +1,72 @@
+#toast:not(:has(button,a)){pointer-events:none!important}
+#planLibrary{--green:#096853;--text:#19354a;--line:#d5e1e5;position:fixed;z-index:2350;top:62px;bottom:12px;right:12px;width:clamp(428px,33vw,510px);max-width:calc(100vw - 18px);display:flex;flex-direction:column;background:white;color:var(--text);border:1px solid #cedede;border-radius:15px;box-shadow:0 10px 42px #15353f26;overflow:auto;font:13px/1.38 'Segoe UI',sans-serif;isolation:isolate}
+#planLibrary[hidden],#planLibrary [hidden]{display:none!important}
+#planLibrary.lib-drag{pointer-events:none;opacity:.08}
+#planLibrary *{box-sizing:border-box;min-width:0}
+#planLibrary button,#planLibrary input,#planLibrary select{position:static;display:block;appearance:auto;margin:0;padding:0 9px;height:34px;min-height:0;width:auto;border:1px solid var(--line);border-radius:7px;background:white;color:var(--text);font:inherit;line-height:1.2;box-shadow:none;cursor:pointer;white-space:nowrap;letter-spacing:normal;text-transform:none}
+#planLibrary button:hover,#planLibrary select:hover{background:#eff8f6;border-color:#8bb7af}
+#planLibrary button:focus-visible,#planLibrary select:focus,#planLibrary input:focus{outline:2px solid #148574;outline-offset:-2px}
+#planLibrary button[aria-pressed=true]{background:#e2f4ed;color:var(--green);font-weight:600}
+#planLibrary .lib-head,#planLibrary .lib-row,#planLibrary .lib-tabs,#planLibrary .lib-title,#planLibrary #libOptions,#planLibrary #libOptions label{display:flex;align-items:center;gap:8px}
+#planLibrary .lib-head{padding:13px 16px 12px}
+#planLibrary h2{font-size:18px;line-height:1.2;letter-spacing:-.45px;color:var(--text);font-weight:680;margin:0;flex:1}
+#planLibrary #libClose{font-size:22px;line-height:1;width:33px}
+#planLibrary #libAuto{color:var(--green);font-size:12px;font-weight:600}
+#planLibrary .lib-filters{padding:0 16px 7px}
+#planLibrary .lib-query{display:block;position:relative;margin:0 0 9px}
+#planLibrary .lib-query svg{position:absolute;left:12px;top:11px;color:#57747c}
+#planLibrary #libSearch{padding-left:37px;width:100%;height:38px;background:#f6f9fa;cursor:text;font-size:14px}
+#planLibrary #libCategory{flex:1}
+#planLibrary #libSource{width:31%}
+#planLibrary .lib-row select{font-size:12px;padding:0 6px}
+#planLibrary .lib-tabs{padding:0 14px 8px;gap:3px;border-bottom:1px solid var(--line)}
+#planLibrary .lib-tabs button{font-size:12px;height:31px;border:none}
+#planLibrary #libCount{margin-left:auto;font-size:12px;color:#526e7d;font-variant-numeric:tabular-nums}
+#planLibrary #libGrid{flex:1 1 auto;min-height:132px;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start;padding:12px 14px;background:#f5f8f9;scrollbar-width:thin;scrollbar-color:#a4bcc0 transparent}
+#planLibrary .lib-card{position:relative;margin:0;display:block}
+#planLibrary .lib-object{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;height:134px;text-align:left;white-space:normal;border-radius:9px;padding:7px 9px;gap:4px}
+#planLibrary .lib-object[draggable=true]{cursor:grab}
+#planLibrary .selected .lib-object{border-color:#08735e;box-shadow:inset 0 0 0 1px #08735e;background:#eefaf5;color:var(--text)}
+#planLibrary .lib-object canvas{display:block;width:100%;height:65px;object-fit:contain;pointer-events:none}
+#planLibrary .lib-object strong{font-weight:600;font-size:12px;line-height:15px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;pointer-events:none}
+#planLibrary .lib-object small{color:#48657a;font-size:11.5px;line-height:15px;margin-top:auto;pointer-events:none}
+#planLibrary .lib-star{position:absolute;right:4px;top:4px;background:#ffffffdc;border:0;border-radius:50%;font:18px/1 'Segoe UI Symbol',sans-serif;color:#557484;width:24px;height:24px;padding:0}
+#planLibrary .lib-star[aria-pressed=true]{color:#a96700;background:#fff6d9}
+#planLibrary .lib-card>span{position:absolute;top:5px;left:5px;font:600 10px/15px 'Segoe UI',sans-serif;color:#075f50;background:#e4f5ef;border-radius:5px;padding:1px 4px;pointer-events:none}
+#planLibrary .lib-empty{grid-column:1/-1;text-align:center;padding:21px 8px;color:#48657a}
+#planLibrary .lib-empty button{display:block;margin:10px auto 0}
+#planLibrary #libDetail{padding:12px 16px 14px;border-top:1px solid var(--line);background:white}
+#planLibrary .lib-title{justify-content:space-between;margin:0 0 10px}
+#planLibrary #libName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:670}
+#planLibrary #libUse{font-size:12px;color:var(--green);white-space:nowrap;flex:none}
+#planLibrary .lib-settings{display:grid;grid-template-columns:42% minmax(0,1fr);gap:13px}
+#planLibrary #libPreview{display:block;background:radial-gradient(#d0dfdd .7px,transparent .9px) 0 0/12px 12px,#f7faf9;border:1px solid #dce8e5;border-radius:9px;width:100%;height:136px}
+#planLibrary #libPreview.solo{grid-column:1/-1}
+#planLibrary #libControls{display:flex;flex-direction:column;gap:7px}
+#planLibrary #libSize{width:100%;font-size:12.5px}
+#planLibrary .lib-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#planLibrary .lib-pair label{font-size:11.5px;color:#4a6778;font-weight:500}
+#planLibrary .lib-pair input{margin-top:3px;width:100%;height:33px;font-size:14px;font-weight:600;cursor:text}
+#planLibrary .lib-pair input:read-only,#planLibrary select:disabled{color:#425c66;background:#edf2f3}
+#planLibrary .lib-pair button{height:32px;font-size:12.5px}
+#planLibrary #libNote{font-size:12px;line-height:1.4;margin:8px 0;color:#4a6778}
+#planLibrary #libNote.error{color:#a22b13}
+#planLibrary #libOptions{gap:14px;flex-wrap:wrap;margin:8px 0 11px}
+#planLibrary #libOptions label{cursor:pointer;font-size:13px;margin:0;font-weight:500}
+#planLibrary #libOptions input{width:16px;height:16px;padding:0;accent-color:var(--green)}
+#planLibrary #libPlace{width:100%;color:white;background:var(--green);height:39px;font-size:14px;font-weight:600;border:none}
+#planLibrary #libPlace:hover{background:#045445}
+#planLibrary #libPlace:disabled{opacity:.5}
+@media(max-height:800px){
+ #planLibrary{top:5px;bottom:5px}
+ #planLibrary .lib-head,#planLibrary #libDetail{padding-block:7px}
+ #planLibrary .lib-filters{padding-bottom:5px}
+ #planLibrary .lib-tabs{padding-bottom:5px}
+ #planLibrary #libNote,#planLibrary #libOptions{margin:5px 0}
+ #planLibrary #libPreview{height:125px}
+ #planLibrary #libControls{gap:3px}
+ #planLibrary .lib-object{height:118px;padding:6px}
+ #planLibrary .lib-object canvas{height:52px}
+}
+@media(max-width:460px){#planLibrary{right:8px;top:6px;bottom:6px}#planLibrary #libGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#planLibrary .lib-tabs button{padding:0 5px}#planLibrary .lib-row{flex-wrap:wrap}#planLibrary h2{font-size:16px}}
+@media print{#planLibrary{display:none!important}}
