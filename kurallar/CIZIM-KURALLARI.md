@@ -1,8 +1,15 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.341** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-341.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-341.html)
+**26 Aralık 2026 · 5.9.342** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-342.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-342.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 342 · 3B panoya kapı veya pencere ekleme ve balkon duvarı
+
+- Prefabrik modelde uygun bir dolu panoya 3B’den eklenen açıklık, seçili katın planına tek kayıt olarak işlenir. Merkez seçili panoda kalır. Dolu açıklığa ikinci doğrama ekleme. T birleşimini, uç payını, kat yüksekliğini ve H sınırlarını kontrol et. 160 cm pencere için 166 cm pano gerekiyorsa komşu dağılımındaki değişikliği önceden bildir. Açıklık üstündeki makas mesnedini ayrıca incele.
+- Yeni kısa duvar için **125 cm** yüksekliği öner. Kullanıcı yüksekliği değiştirebilir. Önceden çizilmiş duvarın yüksekliği ve parça sırası korunur. 125 cm yükseklik ile 125,50 cm pano aksını ayır. Balkon iç birleşimlerinde kısa, kulaksız ve dübelli H kullan.
+- Planda veranda hattını, 3D’de veranda hattını veya baş makasa bağlı kiriş açıklığını seç. Ön açıklıkları ve iki dönüşü ayrı ele al. Direk yüzlerinde biten net hatta ikinci kez uç payı düşme. Giriş için A ve B uçlarında ayrı boşluk bırakılabilir. Aynı hatta duvar veya direk çoğaltma. Plan, montaj ve malzeme hesabını aynı kayıttan üret.
+- Eski veranda hattının alt çerçeve aksı ile net pano hattını ayrı göster. Kirişe bağlı ek duvarda net hat üzerinden hesapla. Tanımsız kesimleri, serbest uç profilini, flanş ve çerçeve birleşimini atölye teyidine bırak. Yüksekliği güvenlik hesabı veya imalat onayı sayma.
 
 ## 341 · 3B modelde parçayı doğrudan seçme
 

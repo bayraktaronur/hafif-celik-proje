@@ -1,8 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.341
+# Prefabrikten Plan Studio · 5.9.342
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-341.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-341.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-342.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-342.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**3D → boş duvar panosu → Kapı ekle / Pencere ekle** ile modeli ve ölçüyü seçin. **Panoya ekle** ile aynı açıklığı planda, 3B görünümde ve montajda kullanın. Geniş pencere pano dağılımını değiştirecekse uygulamadan önce uyarıyı okuyun.
+
+**3D → Model → Balkon duvarı** üzerinden veranda veya baş makas kirişinin açıklığını seçin. Yeni duvar 125 cm ile başlar. Bir balkon panosuna tıklayarak yüksekliği güncelleyin. Planda **Veranda** ile çizgiyi çizin, seçin ve **Balkon duvarı** düğmesini kullanın.
 
 **3D** sekmesinde imleci bir parçaya götürün. Görünen yüzeyi turuncu olur. Tıklayınca seçili parça maviye döner ve sağda özellikleri açılır. Odaklan düğmesi parçayı yaklaştırır. Göz düğmesi seçim rengini gizler. Bir duvar panosu, kapı veya pencere seçtiğinizde **Plan** sekmesi aynı öğeyi seçili açar. Seçim rengi kayda ve müşteri sunumuna girmez.
 

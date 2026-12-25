@@ -1,0 +1,39 @@
+dialog.pt-sheet{width:min(436px,94vw);padding:0;background:white;border:1px solid #c5d5db;border-radius:15px;box-shadow:0 15px 65px #11363e35;max-height:94dvh;overflow:auto;color:#143345;font:14px/1.45 "Segoe UI",sans-serif}
+dialog.pt-sheet::backdrop{background:#081f303d}
+.pt-sheet *, .pt-sheet *::before{box-sizing:border-box}
+.pt-sheet [hidden]{display:none!important}
+.pt-sheet header,.pt-sheet footer,.pt-sheet .pt-row,.pt-summary,#roofDialog #modelInspector .pt-quick{display:flex;align-items:center;gap:10px}
+.pt-sheet header{padding:13px 20px;border-bottom:1px solid #dfebec;justify-content:space-between}
+.pt-sheet h2{font-size:18px;font-weight:650;margin:0;color:#123247}
+.pt-sheet form{padding:17px 20px 20px;display:grid;gap:13px}
+.pt-sheet label{display:grid;gap:5px;font-weight:550;color:#365566;font-size:13px}
+.pt-sheet input:not([type=checkbox]),.pt-sheet select,.pt-sheet button{border:1px solid #bfd1da;min-width:0;background:white;border-radius:7px;color:#19374a;font:500 14px "Segoe UI",sans-serif;padding:9px 11px;width:100%;min-height:39px}
+.pt-sheet input[type=checkbox]{width:16px;height:16px;accent-color:#087662}
+.pt-sheet button{cursor:pointer;font-weight:600;width:auto}
+.pt-sheet header button{padding:0 9px;min-height:31px;font-size:20px;border:0}
+.pt-sheet button:hover{background:#f1f8fb;border-color:#769caf}
+.pt-sheet .pt-main,#roofDialog #modelInspector .pt-quick button{flex:1;background:#076b59;color:white;border-color:#076b59}
+.pt-sheet .pt-main:hover,#roofDialog #modelInspector .pt-quick button:hover{background:#034b40}
+.pt-sheet .pt-main:disabled{opacity:.45;cursor:not-allowed}
+.pt-sheet #pt-delete{color:#a13c2a}
+.pt-sheet .pt-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.pt-sheet .pt-pair>*{min-width:0}
+.pt-sheet footer{padding-top:12px;border-top:1px solid #dfebec}
+.pt-sheet p,.pt-summary,.pt-map{margin:0;padding:12px;border-radius:9px;color:#135e52;background:#eaf7f2;font-size:13px}
+.pt-sheet .pt-error{background:#fff0df;color:#8d4005}
+.pt-map,.pt-summary{background:#f3f8fa;color:#143345}
+.pt-map{padding:4px 6px 9px;text-align:center}
+.pt-map svg{display:block;width:100%;max-height:139px}
+.pt-sheet small{color:#516d7e;font-size:12px;display:block}
+.pt-summary strong{display:block;font-size:16px;margin-top:3px}
+.pt-summary>div:first-child{background:white;border-radius:6px;padding:6px;display:grid;place-items:center;min-width:82px}
+#roofDialog #modelInspector .pt-quick{gap:7px;margin-bottom:7px;flex-wrap:wrap}
+#roofDialog #modelInspector .pt-quick button{min-width:104px;margin:0;padding-inline:5px}
+
+body dialog.pt-sheet[open]{position:fixed!important;inset:0!important;margin:auto!important;height:max-content!important;max-height:94dvh!important;z-index:20001}
+.pt-sheet button.pt-main:hover{--pt-confirm:#01493d}
+.pt-sheet #pt-delete:hover{--pt-remove:#fef1e8}
+body dialog.pt-sheet label input[type=checkbox]{margin:0;width:17px!important}
+body dialog.pt-sheet input:focus,body dialog.pt-sheet select:focus{outline:2px solid #1f877b;outline-offset:1px}
+body dialog.pt-sheet .pt-error{color:#8d4005!important}
+@media(min-width:1100px){body dialog.pt-sheet#pt-balcony[open]{margin-left:max(16px,calc((100vw - 1260px)/2))!important}}

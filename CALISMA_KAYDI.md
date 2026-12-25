@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.342 · DEV-3B-342
+
+3B modelden plandaki panoya kapı ve pencere ekleme, veranda ve baş makas kirişleri için balkon duvarı düzenleme eklendi. Montaj yenilenirken eski malzeme sıra numaralarının tekrar kullanılması düzeltildi. [Kontroller](analizler/2026-12-26-plan-studio-342.md).
+
 ## 26 Aralık 2026 · 5.9.341 · DEV-3B-341
 
 3B modelde parçanın görünen yüzeyleri doğrudan seçilir. Nokta ve yüzen etiket kaldırıldı. Özellikler, odaklanma ve plana geçiş seçilen öğeye bağlıdır. [Kapsam ve kontroller](analizler/2026-12-26-plan-studio-341.md).

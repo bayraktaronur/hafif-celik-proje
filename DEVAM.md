@@ -1,9 +1,10 @@
-## 26 Aralık 2026 · Plan Studio 5.9.341
+## 26 Aralık 2026 · Plan Studio 5.9.342
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-341.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-341.md) · [Test](tests/plan-studio-341.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-342.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-342.md) · [Test](tests/plan-studio-342.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-3B-342 | Genel özellik | Dolu prefabrik panoya yeni doğrama ekle. Veranda veya baş makas kiriş açıklığına kısa duvar çiz. Yeni yükseklik önerisi 125 cm. Eski dosyada mevcut değeri koru. Serbest uç ve alt çerçeve detayları, katalog dışı kesimler ve makas mesnedi ayrıca teyit edilir. |
 | DEV-3B-341 | Genel özellik | 3D sekmesinde doğrudan parçayı seç. Turuncu imlecin altındaki, mavi seçili parçadır. Plan sekmesinde aynı pano, kapı veya pencere seçili açılır. Kat, kamera ve komşu parça örtüşmelerini denetle. |
 | DEV-3B-340 | Genel özellik | 3D sekmesinde kapı, pencere ve yüzeylere tıklayın. Ürün modeli plandaki açıklığa bağlıdır. Ortak renk ve örtü kapsamını kontrol edin. Çatı biçimi ve eğim için mevcut çatı düzenleyicisi açılır. Aşık dizilimini kaybettiren hızlı örtü değişimleri engellenir. |
 | DEV-BETOPAN-339 | Genel kural | Baş makas Betopanı, omega bulunan noktalarda alt kıvrıma 19 mm geçer. Levha 8 mm, yuva 11 mm. Düşey kesiti Montaj → Alın kaplaması adımında aç. Levha altı, taşıyıcı üst kotunun 29 mm altındadır. Model payları imalat toleransı sayılmaz. |
