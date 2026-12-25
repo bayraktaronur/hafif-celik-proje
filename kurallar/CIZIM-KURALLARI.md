@@ -1,8 +1,14 @@
 # Plan Studio çizim kuralları
 
-**25 Aralık 2026 · 5.9.339** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-339.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-339.html)
+**25 Aralık 2026 · 5.9.340** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-340.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-340.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 340 · 3B üzerinden proje düzenleme
+
+- 3D sekmesinde Döndür veya Seç açıkken kısa tıklamayla görünen parçayı seç. Sürükleme, ölçüm, yağmur düzenleme ve müşteri sunumunu ayrı tut. Seçim kayda ve geri alma listesine girmez. Başka kattaki parçayı düzenlemeden önce o kata geç.
+- Prefabrik kapı ve pencere modelinde plandaki kataloğu ve açıklık kontrolünü kullan. Konumu, açıklığın en ve boyunu, kapı yönünü ve özel adı koru. Yeni ürünle eşleşmeyen özel ölçü ve donanımı yeniden kontrol ettir. Açıklık ölçüsünü değiştirmek için **Planda göster** yolunu kullan. Ortak doğrama renginin o kattaki diğer doğramalara etkisini belirt.
+- Çatı rengi, kaplama tipi ve eni proje ayarlarıyla ortaktır. Uygulamadan önce etkilenecek bölümleri göster. Mevcut katmanlarla aşık dizilimi kaybolacaksa hızlı değişimi durdur. Biçim ve eğimi mevcut çatı düzenleyicisinde değiştir. Montajda makasları, hesaplanan örtü parçalarını, malzeme bağlantılarını ve katta aynı numaralı açıklığı kontrol et. Hesaplanan miktarı kendiliğinden sevk adedine çevirme.
 
 ## 339 · Baş makas Betopanı ve omega yuvası
 

@@ -1,0 +1,114 @@
+// Run with Node and Playwright. Set BROWSER_PATH to use a system Chromium build.
+const {chromium} = require('playwright');
+const {pathToFileURL} = require('node:url');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_PATH||undefined});
+ try{
+ const page=await browser.newPage({viewport:{width:1450,height:905}});
+ page.setDefaultTimeout(5500);const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ const url=pathToFileURL(path.join(__dirname,'../taslaklar/odak-atolyesi/prefabrik-340.html')).href;
+ await page.goto(url);
+ await page.click('#homeNew');
+ await page.fill('#nameBox','Modül testi');
+ await page.click('#rename .primary');
+ await page.waitForSelector('iframe.active');
+ await page.waitForFunction(()=>document.querySelector('iframe.active')?.contentWindow?.Studio?.state()?.projectName==='Modül testi');
+ page.on('dialog',d=>d.accept());
+ const frame=page.locator('iframe.active').contentFrame(), L=s=>frame.locator(s), click=s=>L(s).click();
+ const run=fn=>page.evaluate('('+fn+')(document.querySelector("iframe.active").contentWindow)');
+ await run(w=>{
+  const d=w.Studio.state();
+  d.sistem='prefabrik';d.catiYon='dikey';d.opt.frameLines=[];d.roofs=[];d.opt.osb=false;
+  const v=[[0,0],[637.5,0],[637.5,690.25],[0,690.25]];
+  d.n=v.map(([x,y],i)=>({id:'n'+i,x,y}));
+  d.s=v.map((_,i)=>({id:'s'+i,n1:'n'+i,n2:'n'+((i+1)%4),k:10,elemanlar:[],kSabit:true,dis:true,pfSnap:true}));
+  d.e=[{id:'w1',tip_:'pencere',segId:'s2',t:0.12,en:120,yuk:120,ad:'Özel',kapiYon:'ic',penTip:'surme',hand:'sol'},
+       {id:'d1',tip_:'kapi',segId:'s2',t:0.64,en:90,yuk:205,ad:'Sol çelik kapı',kapiYon:'ic',yan:1,mentese:'a',kapiTip:'dis',catalogId:'steel-sol',hand:'sol'}];
+  w.Studio.loadProject(d);w.SingleStorey.show('roof');
+  const pts=[[-5,-5],[642.5,-5],[642.5,695.25],[-5,695.25]].map(([x,y])=>({x,y}));
+  w.RoofStudio.add(w.RoofWorkflow.makeOutline(pts,{eave:30,eaveRule:{gableMm:220,sideMm:300},type:'besik',pitch:33,h:250}));
+  w.SingleStorey.show('model');
+ });
+ const view=async pitch=>{
+  await run('w=>w.RoofStudio.setCamera({yaw:0,pitch:'+pitch+',projection:"parallel",zoom:1,panX:0,panY:0})');
+  await page.waitForTimeout(280);
+ };
+ const target=async index=>{
+  const pts=await run(w=>w.G.elemanlar.map(o=>w.PSMeasure.scenePoint({
+   x:637.5*(1-o.t)-o.en/2,y:695.25,z:o.tip_==='pencere'?150:110
+  })).concat(w.PSMeasure.scenePoint({x:470,y:410,z:300})));
+  const b=await L('#roofCanvas').boundingBox();
+  return [pts[index].x+b.x,pts[index].y+b.y];
+ };
+ const pick=async i=>page.mouse.click(...await target(i));
+ const state=()=>run(w=>({h:w.G.hist.length,builds:w.RoofStudio.sceneStats.builds,
+   model:w.G.elemanlar.map(o=>o.catalogId||null),color:w.G.paint3D?.roof?.code,material:w.G.roofs[0].material,
+   plan:w.G.elemanlar.map(o=>[o.id,o.segId,o.en,o.yuk,o.t,o.hand,o.mentese,o.kapiYon])}));
+ await page.waitForTimeout(300);
+ await view(16);
+ const start=await state(),[x,y]=await target(0);
+ await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+32,y+5,{steps:5});await page.mouse.up();
+ assert.equal(await L('#modelInspector').count(),0);
+ await view(16);
+ const prior=await state();
+ await pick(0);
+ assert.match(await L('#modelInspector').innerText(),/Pencere 1/);
+ assert.deepEqual(await state(),prior,'Selecting alone must not change the project or rebuild the scene');
+ await page.keyboard.press('Escape');
+ assert.equal(await L('#modelInspector').count(),0);
+ assert(await L('#roofDialog').isVisible());
+ await run(w=>w.document.getElementById('psMeasure').click());
+ assert(await run(w=>w.document.body.classList.contains('ps-measuring')));
+ await page.keyboard.press('Escape');
+ assert(!await run(w=>w.document.body.classList.contains('ps-measuring')));
+ assert(await L('#roofDialog').isVisible());
+ await pick(0);await click('#mi-catalog');await click('[data-product=p2]');
+ const first=await state();
+ assert.equal(first.h,start.h+1);assert.equal(first.model[0],'p2');
+ assert.equal(await run(w=>w.G.elemanlar[0].ad),'Özel');
+ await click('#roofUndo');assert.deepEqual((await state()).model,start.model);
+ await click('#roofRedo');assert.deepEqual((await state()).model,first.model);
+ await L('#mi-windowColor').selectOption('antrasit');
+ await pick(1);assert.match(await L('#modelInspector').innerText(),/Kapı 1/);
+ await click('#mi-catalog');await click('[data-product=al-full-sol]');
+ const door=await state();
+ assert.deepEqual(door.plan,start.plan);
+ assert.deepEqual(door.model,['p2','al-full-sol']);
+ await view(80);await pick(2);await click('#mi-paint-roof');
+ await click('#paintSwatches button:nth-child(2)');await click('#paintClose');
+ const painted=await state();
+ assert(painted.color&&painted.color!==start.color);assert.equal(painted.h,door.h+1);
+ await L('#mi-cover').selectOption('shingle');
+ assert(await L('#mi-apply').isDisabled());assert(await L('.mi-warn').isVisible());
+ assert.equal((await state()).material,start.material);
+ const assembly=()=>run(w=>{
+  const d=w.ProjectReview.current(),r=d.materials.find(x=>/Sandviç/.test(x.name));
+  return {trusses:d.list.filter(x=>x.kind==='trussU').length,calc:r?.calc,links:r?.steps.length,qty:r?.qty,
+   products:d.list.filter(x=>/Pencere 1|Kapı 1/.test(x.name)).map(x=>[x.name,x.detail])};
+ });
+ const old=await assembly();
+ await L('#mi-cover').selectOption('sandvic');await click('#mi-apply');
+ const now=await state(),review=await assembly();
+ assert.equal(review.qty,null,'Calculated sheets must not become confirmed stock');
+ assert.equal(now.h,painted.h+1);assert.equal(now.material,'sandvic');
+ assert(review.trusses>0);assert.equal(review.trusses,old.trusses);
+ assert(review.calc>0);assert.equal(review.links,review.calc);
+ assert.match(JSON.stringify(review.products),/Antrasit/);
+ assert.match(JSON.stringify(review.products),/Pencere 1.*P2/);
+ assert.match(JSON.stringify(review.products),/Kapı 1.*alüminyum/);
+ await click('#roofUndo');assert.equal((await state()).material,start.material);
+ await click('#roofRedo');assert.equal((await state()).material,'sandvic');
+ await view(16);await pick(1);await click('#mi-plan');
+ assert.equal(await run(w=>w.G.secili?.id),'d1');
+ await run(w=>w.Studio.loadProject(JSON.parse(JSON.stringify(w.Studio.state()))));
+ const reload=await state();
+ for(const key of ['plan','model','color','material'])assert.deepEqual(reload[key],now[key]);
+ assert.equal(await run(w=>w.G.opt.windowColor),'antrasit');
+ assert.deepEqual(await assembly(),review);
+ assert.deepEqual(errors,[]);
+ console.log('3D selection, project data and assembly OK');
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

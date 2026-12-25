@@ -1,9 +1,10 @@
-## 25 Aralık 2026 · Plan Studio 5.9.339
+## 25 Aralık 2026 · Plan Studio 5.9.340
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-339.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-339.md) · [Test](tests/plan-studio-339.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-340.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-340.md) · [Test](tests/plan-studio-340.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-3B-340 | Genel özellik | 3D sekmesinde kapı, pencere ve yüzeylere tıklayın. Ürün modeli plandaki açıklığa bağlıdır. Ortak renk ve örtü kapsamını kontrol edin. Çatı biçimi ve eğim için mevcut çatı düzenleyicisi açılır. Aşık dizilimini kaybettiren hızlı örtü değişimleri engellenir. |
 | DEV-BETOPAN-339 | Genel kural | Baş makas Betopanı, omega bulunan noktalarda alt kıvrıma 19 mm geçer. Levha 8 mm, yuva 11 mm. Düşey kesiti Montaj → Alın kaplaması adımında aç. Levha altı, taşıyıcı üst kotunun 29 mm altındadır. Model payları imalat toleransı sayılmaz. |
 | DEV-U-338 | Bağlı sıra ve detay | Direkler tam kotta. Ön kirişler direk yüzleri arasında ayrı kutu profiller. Her direğe bir 200 × 200 × 5 mm taban flanşı eklenir. 3D → Direk bağlantısı ile ara direği ve köşeleri denetle. 337’deki tek gövde kararı kaldırıldı. |
 | DEV-U-TEYIT-338 | Açık | U, profil eti, delik ölçüsü ve yeri, ankraj, duvar ucu, atölye kesimi ve gerçek geçme sırasını teyit et. Statik hesap ve imalat onayı yok. |

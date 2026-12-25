@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.340 · DEV-3B-340
+
+3B modelde tıklanan parçanın düzenleme seçenekleri açılır. Kapı, pencere, cephe ve çatı düzenlemeleri aynı proje kaydını kullanır. Montaj adımları açıklık numaralarını ve çatı malzeme bağlantılarını izler. [Kapsam ve kontroller](analizler/2026-12-25-plan-studio-340.md).
+
 ## 25 Aralık 2026 · 5.9.339 · DEV-BETOPAN-339
 
 Baş makas Betopanı alt kıvrıma kadar oturuyor. Montaj adımları alın yönlerini ve ölçülü kesiti gösteriyor. Metraj aynı alt kenarı izliyor. [Kural, ölçüler ve kontroller](analizler/2026-12-25-plan-studio-339.md).

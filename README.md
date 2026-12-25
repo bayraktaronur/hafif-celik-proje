@@ -1,8 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.339
+# Prefabrikten Plan Studio · 5.9.340
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-339.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-339.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-340.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-340.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**3D** sekmesinde pencere veya kapıya tıklayın. **Görsel katalogdan değiştir** ile seçtiğiniz ürün açıklığın yerini ve boyutunu korur. **Planda göster** aynı parçayı planda seçer. Çatıya tıklayarak renk, kaplama ve en seçin. Ortak renk ve kaplamaların hangi yüzeyleri etkileyeceğini sağ panelde inceleyin. Görüşü döndürmek için sürükleyin. Esc ile seçimden çıkın.
 
 **Montaj → Alın kaplaması** bölümünde baş makas Betopanı adımını seçin. Alın yönü ve levhanın omega yuvasına nasıl girdiği ayrıntı panelinde görünür. Düşey kesite tıklayarak büyütün. 19 mm geçme dış dudağın üstünden alt kıvrımın iç yüzüne kadar ölçülür. Levhanın alt payı metraja dahildir.
 
