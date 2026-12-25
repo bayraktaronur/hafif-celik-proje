@@ -1,15 +1,17 @@
 # Plan Studio çizim kuralları
 
-**25 Aralık 2026 · 5.9.337** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-337.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-337.html)
+**25 Aralık 2026 · 5.9.338** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-338.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-338.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
-## 337 · Baş makas kirişi ve uç direk birleşimi
+## 338 · Flanşlı direk, geçme U ve ayrı kutu kirişler
 
-- Açık alın çıkmasında bağlı direk sırasının sürekli üst kirişini, iki uç direğin dış yüzlerine kadar tek gövde olarak çiz. İlk ve son direk merkezlerini, ara direkleri, makas açıklığını ve temel izlerini koru. Bu çizim varsayımını ilgili alın yönünde uygula. Serbest kirişlerin iki ucunu kullanıcı belirler.
-- Aks boyu ile modeldeki dıştan dışa boyu ayrı yaz. Her uçta o sıranın kare direk eninin yarısı kadar ilerle. Yan kirişler kapatıldığında üst kirişi kısaltma. Bu uzatma bir stok payı oluşturmaz. Kesin kesim ve birleşim detayını ayrıca teyit et.
-- Yan kirişi aynı yükseklikte karşılaştığı en yakın yüze kadar getir. Daha aşağıda biten direğe göre erken kesme. Kısmi temas ve aynı düzlemde iki parçaya temas durumlarını ayır. Kesitler farklı yükseklikteyse üst kotu koru, alt yüzdeki basamağı kesit değiştirerek gizleme.
-- İki uçta da üç boyutlu model ve montaj yüzlerini ölç. Çatı planı, montaj paftası ve metrajı karşılaştır. Önceki kesitler veya tek projedeki adetler varsayılan imalat reçetesi sayılmaz.
+- Bu kayıt, 337’deki tek gövde varsayımı ile 334’teki üst üste yerleşimi geçersiz kılar. Açık alın çıkmasındaki bağlı sırada direkler baş makas alt kotuna kadar devam eder. Ön ve yan kirişlerin üst yüzleri direğin üst yüzüyle aynı kottadır. Yeni sırada direk ile iki kiriş türü 100 × 100 mm kutu profildir. Serbest hatları veya özel kesitleri topluca değiştirme.
+- Her direğin altına merkezli 200 × 200 × 5 mm flanş çiz. Dört delik temsili. Flanşı beton üstünden başlat. Flanş dahil üst kot ile direk gövdesinin model boyunu ayır. Direk ve flanş dış yüzlerinden beton payını ayrı ölç. Taşma ve çakışmaları kontrol et.
+- Her iki komşu direk yüzü arasında bir ön kiriş kullan. Bir kirişin iki ucuna iki ayrı U düşer. Ara direğin karşılıklı iki yüzünde birer U vardır. Köşe direğinin duvara bakan yüzünde, yan kiriş varsa ön U’ya dik ikinci bir U kullan. U sırtı direk yüzünde, iki düşey kanadı kutunun içinde kalır. Duvar tarafı için doğrulanmamış U veya ankraj ekleme.
+- n direk ve iki açık yan kiriş için n flanş, n direk, n−1 ön kiriş, iki yan kiriş ve 2n adet direk yüzü U’su bulunur. Yan kirişleri kapatınca yalnız iki yan kiriş, iki U ve ilgili yan omega hatları çıkar. Ön hat üzerinde yeni direk için sıra adedini değiştir. Tekil direği kirişin içinden geçirme.
+- Ön kirişte komşu direk yüzleri arasını, yan kirişte duvar dış yüzü ile uç direğin yakın yüzü arasını ölç. Bu veranda kirişlerinde sevk için net açıklığa her parçada yalnız bir kez 100 mm ekle. Geçme U payını ve kesin atölye kesimini teyitsiz hesaplama. Flanş dahil direğin model kotu ile gövde boyunu ayrı göster. Flanşın bedeli direğe dahilse tekrar fiyatlandırma.
+- 3D ve montajdaki **Direk bağlantısı** ekranında köşe, ara direk ve tabanı kontrol et. Turuncu U’lar görünürlük için vurgulanır. Yerel geçme hareketi tüm taşıyıcıların sahada aynı anda birleştirilebileceğini doğrulamaz. Profil etlerini, U ölçülerini, ankrajı, delik yerlerini, duvar ucunu ve gerçek montaj sırasını ayrıca doğrula. Statik hesap ve imalat onayı verilmedi.
 
 ## 336 · Modelden adım adım montaj ve malzeme kontrolü
 
@@ -23,7 +25,7 @@ Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesin
 
 - Açık alın çıkmasında ana çatının baş makas sırasına bağlı iki uç direği, saçak doğrultusunda gövdenin aynı taraftaki iki köşesine bağla. Orta direk üçüncü yan kiriş oluşturmaz. Alın V payını, baş makas aksını ve gövdeyi koru. Mahya yönü değişirse yan kiriş yönü de değişir.
 - Çatı planı → Kenarlar altında İki yan kiriş · saçak yönü seçeneği bağlı sırada başlangıçta açıktır. Elle kapatma tercihini sakla. Bağımsız kiriş ve direkleri dönüştürme. Üst üste gelen aynı hattı iki kez sayma. Farklı yükseklikteki kirişleri ayır. Direk kiriş gövdesine giriyorsa çakışmayı göster.
-- Yan kirişin plandaki net boyunu duvar dış yüzünden karşıdaki direk veya kirişin yakın yüzüne kadar hesapla. Aks aralığını ayrıca yaz. Mevcut veranda taslağı 100 × 100 mm kullanır. Sevk boyunda net ölçüye 100 mm payı bir kez ekle. Saçak omegasını iki net hat üzerinden say. Yerleşim, sevk ve kesin atölye ölçülerini ayır.
+- Yan kirişin plandaki net boyunu duvar dış yüzünden uç direğin yakın yüzüne kadar hesapla. Aks aralığını ayrıca yaz. Mevcut veranda taslağı 100 × 100 mm kullanır. Sevk boyunda net ölçüye 100 mm payı bir kez ekle. Saçak omegasını iki net hat üzerinden say. Yerleşim, sevk ve kesin atölye ölçülerini ayır.
 - 200 cm toplam çıkma ve 22 cm alın V payı örneğinde dış yüzden 178 cm, 10 cm duvarda akstan aksa 183 cm, 10 cm uç direkte net 173 cm olur. Sevk örneği 1730 + 100 = 1830 mm. Bu örnekte sevk boyu ve aks aralığı sayısal olarak aynı çıkıyor. Farklı kalınlıklarda her birini kendi kuralıyla hesapla.
 - Makasların yatay alt başlıklarını ve eğimli üst başlıklarını yan kirişlerden ayrı izle. Uç birleşimini doğrulanmış detaya göre çiz. Kesitler ve birleşimler için statik ve imalat onayı verilmedi.
 
@@ -32,7 +34,7 @@ Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesin
 - Açık alın yönünde uzayan prefabrik beşik çatıda baş makası, alın kaplamasını ve baş makas omegasını kirişin yeni aksına taşı. Çıkma tarafındaki eski duvar makası ara makas olur. Karşı baş makasın ve gövdenin yerini koru. Uygulama yönü mahyaya bağlıdır. Eğim yönündeki saçak için bu kuralı kullanma.
 - Dış yüzden toplam 200 cm çıkma ve 22 cm alın V payı örneğinde baş makas aksı dış yüzden 178 cm, 10 cm duvarın aksından 183 cm ileridedir. Toplam çıkma ile eklemeyi karıştırma. 200 cm yalnızca bu örneğin ölçüsüdür.
 - Otomatik sıralarda uç direk aksları arasındaki mesafe 600 cm veya daha azsa yalnız iki uç direk kullan. 600 cm aşılırsa ortaya bir direk daha ekle. Elle iki veya üç direk seçimi ve özel adet korunur. Sırayı taşırken ve kaldırırken desteğin kaybını denetle.
-- Kiriş üst kotu, direk üst kotuna kiriş yüksekliği eklenerek bulunur. Baş makas altı aynı kota gelmeli. Sürekli kirişi bir kez say. Omega boyunu her aralıkta komşu direk yüzleri arasında hesapla. Gerçek ayrı kiriş ve direkleri koru.
+- Bağlı alın sırasında kiriş ve direk aynı üst kotta biter. Baş makas altı bu kota gelir. Her aralığı ayrı say. 338 kuralını uygula. Omega boyunu her aralıkta komşu direk yüzleri arasında hesapla. Gerçek ayrı kiriş ve direkleri koru.
 - 334 otomatik hesabı dikdörtgen ana çatının dış duvarı tanımlı açık alınları için çalışır. Standart taşmaların yerini korumak için program 40 cm ve alın V payının ikisini de aşan toplam çıkmada yeni aksı kullanır. Bu bir yazılım seçimidir. Özel uç mesnetleri tanımlı çift alın, bileşik çatı, yavru çatı ve bağlı kenarlar kendi yerleşimlerini korur. Mevcut ayrı sıralar kendiliğinden değişmez. Gerektiğinde kenardaki otomatik seçeneğini kullan.
 - 6 m tercihi yalnız yerleşim içindir. Çizimin, modelin, metrajın ve montaj şemasının uyuşması statik yeterlilik göstermez. Yükler, kesitler, birleşimler, ankrajlar ve temel doğrulanmadan imalata uygunluk bildirme.
 

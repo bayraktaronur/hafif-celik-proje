@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.338 · DEV-U-338
+
+Bağlı sıradaki köşe direkleri ve orta direkler kiriş üst kotuna uzatıldı. Her açıklığın kendi kutu kirişi ve direk yüzlerinde ayrı geçme U’ları var. Beton paftası direk ile flanş paylarını ayırır. [3B detay, kontroller ve açık işler](analizler/2026-12-25-plan-studio-338.md).
+
 ## 25 Aralık 2026 · 5.9.337 · DEV-KOSE-337
 
 Ön kirişin iki ucundaki yarım temas, bağlı sıra hesabında giderildi. Serbest uçlar korunuyor. 3D modelden yan kiriş ayarlarına kısayol eklendi. [Denetim ve açık işler](analizler/2026-12-25-plan-studio-337.md).

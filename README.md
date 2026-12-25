@@ -1,10 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.337
+# Prefabrikten Plan Studio · 5.9.338
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-337.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-337.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-338.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-338.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
 
-**3D → Yan kirişleri düzenle** açık alın çıkması olan çatıda ilgili kenarı açar. Birden fazla çıkma varsa kenarı kontrol edin. **Baş makas altı** bölümünde direk sırasını seçin, **İki yan kiriş · saçak yönü** kutusunu ayarlayıp **Uygula** düğmesine basın. Baş makas kirişinin aks boyu ve dıştan dışa model boyu ayrı gösterilir.
+**3D → Direk bağlantısı** ile bağlı baş makas sırasından bir direk seçin. **Taban** dört delikli flanşı gösterir. **Ayrık**, **Yan kiriş** ve **Birleşik** görünüşleri arasında geçiş yapın veya **Oynat** düğmesini kullanın. Orta direkte iki ön kiriş karşılıklı iki U’ya geçer. Yakın görünüm montaj HTML dosyasındaki **Direk bağlantısı** düğmesinden de açılır. Turuncu renk U’ları ayırır. Bağlantı ölçülerini ve gerçek montaj sırasını uygulama projesinden doğrulayın.
+
+**3D → Yan kirişleri düzenle** açık alın çıkması olan çatıda ilgili kenarı açar. Birden fazla çıkma varsa kenarı kontrol edin. **Baş makas altı** bölümünde direk sırasını seçin, **İki yan kiriş · saçak yönü** kutusunu ayarlayıp **Uygula** düğmesine basın. Uç direklerin aks aralığı ve komşu direkler arasındaki net kiriş boyları ayrı gösterilir.
 
 **Montaj → 3D montajı izle** ile kendi modelinizi açın. ↺ baştan başlatır. Bölüm adını seçince o bölümün ilk adımına gidersiniz. **Birleşimlerde dur** ile profilleri sırayla inceleyin. Kesite dokunarak büyütün. **Teyit gerekenlerde dur** eksikleri incelerken oynatmayı durdurur.
 
