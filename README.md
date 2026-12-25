@@ -1,8 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.328
+# Prefabrikten Plan Studio · 5.9.329
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-328.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-328.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-329.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-329.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Plan → Ölç** ile iki köşe veya yüz seçin. Yakın hedefleri **Tab** ile değiştirin. **Net aralık** için paralel iki panoya tıklayın. Aks aralığı net değerin altında görünür. **Tek pano** ve **Kapı / pencere** tek tıkla çalışır. Aynı araca **Tümü → Ölçü ve not → Net ölçü** ile ulaşabilirsiniz. **Plana ölçü ekle** sabit ölçü oluşturur. Duvarı değiştirince yeniden kontrol edin.
+
+[328 sürüm kaydı](analizler/2026-12-25-plan-studio-328.md)
 
 **Seç → Duvara sağ tık → Özel duvar** ile iç yüzler arası net boşluğu santimetre olarak girin. Sabit ucu seçip yeşil önizlemeyi kontrol edin. **Proje özellikleri → Duvarlar** bölümünden önce kalınlığı belirleyin. Kalınlığı sonradan değiştirirseniz akslar korunur ve net boşluk değişebilir.
 

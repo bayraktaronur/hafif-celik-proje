@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**25 Aralık 2026 · 5.9.328** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-328.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-328.html)
+**25 Aralık 2026 · 5.9.329** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-329.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-329.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 329 · Planda net ölçü
+
+- Bütün katlarda ve projelerde A ve B noktalarını çizimin gerçek koordinatlarından al. Ekran ölçeği yalnızca yakalama toleransını belirler. Tam veya yarım modüle yuvarlama yapma. Pano yüzünü, pano ucunu, köşe direğinin çizilmiş köşesini ve açıklığın kenarını birbirinden ayır. Aks modunda H, üçlü H, dörtlü H ve çektirme U merkezlerini gerçek birleşim kaydından oku. Çizim ara düğümüne H ekleme.
+- İki paralel panonun karşılıklı yüzleri arasındaki neti hesaplarken iki kalınlığın yarısını kendi tarafında düş. Aks aralığını ayrıca göster. Yüzler aynı hizada bitmiyorsa yatay veya düşey izdüşümü belirt. Aradan başka dolu pano geçiyorsa arada duvar olduğunu bildir. Kapı ve pencere boşluğunu veya açık veranda sınırını dolu yüz olarak ölçme.
+- İki 10 cm duvar arasında 95 cm aks aralığı 85 cm net verir. Aynı net için 6 ve 10 cm duvarlarda aks 93 cm, iki 6 cm duvarda 91 cm olur. Bunlar ölçü örnekleridir. Kalınlık değişikliği mevcut duvar akslarını hareket ettirmez.
+- Tek panonun çizimde kapladığı boy, net boşluk, doğrama açıklığı ve atölye kesimi ayrı değerlerdir. Katalogda olmayan kesimi türetme. Ölçmek, pano dizilimini veya malzeme listesini değiştirmez.
+- Yalnızca açıkça plana eklenen ölçü kaydedilir. Geçici işaret, seçilen yüz vurgusu ve zincir bilgisi sunum ve teslim paftasına aktarılmaz. Sabit ölçü kaynağındaki değişiklikleri kontrol et. İzdüşümü, çapraz uzunluğa çevirmeden aynı doğrultuda karşılaştır. Değişiklikten sonra yeniden ölç.
 
 ## 328 · Kalınlık ve özel duvar ölçüsü
 

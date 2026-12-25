@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.329 · DEV-OLCU-329
+
+Planda yüz, köşe ve aks yakalama ile net aralık, tek pano, açıklık ve zincir ölçümleri eklendi. Birden fazla duvarı kesen aralık ve değişen ölçü kaynağı için uyarılar denetlendi. [Değişiklik ve testler](analizler/2026-12-25-plan-studio-329.md). Müşteri çizimleri ve tarayıcı yedekleri yerel kaldı.
+
 ## 25 Aralık 2026 · 5.9.328 · DEV-KALINLIK-328 ve DEV-OZEL-328
 
 Windows çalışma alanında 6/10/15 cm kalınlık değişiminde aksları koruma ve sağ tıkla net ölçülü özel duvar eklendi. [Kontroller](analizler/2026-12-25-plan-studio-328.md) boş başlangıç, 16 yerleşim, 32 taşıma, 12 özel duvar denemesi ve yerel altı zemin katını kapsıyor. Açık işler DEV-KESIM-328, DEV-PENCERE-328 ve ikinci bilgisayar için DEV-AKTARIM-328. Önceki açık işler korunuyor.

@@ -1,3 +1,14 @@
+## 25 Aralık 2026 · Plan Studio 5.9.329
+
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-329.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-329.md) · [Test](tests/plan-studio-329.cjs)
+
+| İş | Durum | Kanıt ve sonraki adım |
+| --- | --- | --- |
+| DEV-OLCU-329 | Tamamlandı | Plan ölçümü, yatay ve düşey izdüşüm, net aralık, köşe, aks, tek pano ve açıklık. Altı zemin katı ve anonim senaryolar denetlendi. |
+| DEV-SABIT-329 | Kontrol gerekli | Plana eklenen ölçüler sabittir. Kaynağı değişen ölçüyü yeniden alın. Serbest ve elle girilen noktalar bir duvara bağlı değildir. |
+| DEV-KESIM-328 ve DEV-PENCERE-328 | Açık | Katalog dışı kesimler, 15 cm profil ve kalınlık değişince pencere sınırları teyit bekliyor. Eski pano eni uyarıları korunuyor. |
+| DEV-AKTARIM-329 | Yerel denetim tamamlandı | Diğer bilgisayarda açılış henüz sınanmadı. Çizimleri ayrıca kaydedip Proje Aç ile taşıyın. |
+
 ## 25 Aralık 2026 · Plan Studio 5.9.328
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-328.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Sürüm ve kontroller](analizler/2026-12-25-plan-studio-328.md) · [Deneme](tests/plan-studio-328.cjs)
