@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.339 · DEV-BETOPAN-339
+
+Baş makas Betopanı alt kıvrıma kadar oturuyor. Montaj adımları alın yönlerini ve ölçülü kesiti gösteriyor. Metraj aynı alt kenarı izliyor. [Kural, ölçüler ve kontroller](analizler/2026-12-25-plan-studio-339.md).
+
 ## 25 Aralık 2026 · 5.9.338 · DEV-U-338
 
 Bağlı sıradaki köşe direkleri ve orta direkler kiriş üst kotuna uzatıldı. Her açıklığın kendi kutu kirişi ve direk yüzlerinde ayrı geçme U’ları var. Beton paftası direk ile flanş paylarını ayırır. [3B detay, kontroller ve açık işler](analizler/2026-12-25-plan-studio-338.md).

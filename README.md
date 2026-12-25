@@ -1,8 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.338
+# Prefabrikten Plan Studio · 5.9.339
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-338.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-338.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-339.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-339.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Montaj → Alın kaplaması** bölümünde baş makas Betopanı adımını seçin. Alın yönü ve levhanın omega yuvasına nasıl girdiği ayrıntı panelinde görünür. Düşey kesite tıklayarak büyütün. 19 mm geçme dış dudağın üstünden alt kıvrımın iç yüzüne kadar ölçülür. Levhanın alt payı metraja dahildir.
 
 **3D → Direk bağlantısı** ile bağlı baş makas sırasından bir direk seçin. **Taban** dört delikli flanşı gösterir. **Ayrık**, **Yan kiriş** ve **Birleşik** görünüşleri arasında geçiş yapın veya **Oynat** düğmesini kullanın. Orta direkte iki ön kiriş karşılıklı iki U’ya geçer. Yakın görünüm montaj HTML dosyasındaki **Direk bağlantısı** düğmesinden de açılır. Turuncu renk U’ları ayırır. Bağlantı ölçülerini ve gerçek montaj sırasını uygulama projesinden doğrulayın.
 

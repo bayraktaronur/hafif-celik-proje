@@ -1,8 +1,15 @@
 # Plan Studio çizim kuralları
 
-**25 Aralık 2026 · 5.9.338** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-338.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-338.html)
+**25 Aralık 2026 · 5.9.339** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-339.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-339.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 339 · Baş makas Betopanı ve omega yuvası
+
+- Baş makas omegasının olduğu yerde 8 mm Betopan’ı dış yanak ile kıvrılmış dudak arasındaki 11 mm temiz yuvaya ortala. Alt kenarı alt kıvrımın iç yüzüne kadar indir. Sac 1 mm ve dış dudak 20 mm olduğundan dudak üstünden oturma yüzüne düşey geçme **19 mm**. Modelde yanlarda 1,5’er mm kalır. Tolerans ve bağlantı elemanları ayrıca doğrulanır.
+- 30 mm yanakta levha altı, taşıyıcı üst kotunun 29 mm altında kalır. Bu birleşimde 84 sürümündeki 15 mm görsel örtüşme geçersizdir. 19 mm geçme ile 29 mm düşümü üst üste ekleme. Duvar dış yüzü ve kiriş aksı farklı referanslardır. Gerçek omega konumundan çalış. Ön, arka, sağ ve sol alında aynı kuralı uygula.
+- Kaplama düzlemini aynı alın boyunca koru. Direk hizalarına ve saçak uçlarına fazladan omega ekleme. Çakışan farklı yuva düzlemlerini kontrol için bildir. Omega olmayan yüzlere ve yavru çatı birleşim kapamasına bu geçmeyi uygulama.
+- Kıvrıma oturan alt kenarı metraj ve kesim taslağına tek yüz olarak dahil et. Montajda alınları yönleriyle ayrı göster. Büyütülebilir düşey kesiti omega bulunan noktadan al. Profil, Z sacı ve levha birbirinden ayrı kalemlerdir. Geometri denetimi statik veya imalat onayı sağlamaz.
 
 ## 338 · Flanşlı direk, geçme U ve ayrı kutu kirişler
 

@@ -1,0 +1,37 @@
+"""Build the offline Plan Studio 339 application from this checkout (Python 3.10+)."""
+import base64
+import gzip
+import hashlib
+import json
+import re
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+read = lambda file: file.read_text(encoding="utf-8-sig")
+files = json.loads(read(here / "assets.json"))
+payload = {}
+for name, meta in files.items():
+    if Path(name).name != name or name == "rayon-local.js":
+        raise ValueError(name)
+    roots = {"common": here.parent, "321": here.parent / "plan-studio-321", "335": here.parent / "plan-studio-335", "336": here.parent / "plan-studio-336", "337": here.parent / "plan-studio-337", "338": here.parent / "plan-studio-338", "339": here}
+    source = roots[meta["source"]] / name
+    data = read(source)
+    if hashlib.sha256(data.encode()).hexdigest() != meta["sha256"]:
+        raise ValueError(f"Source differs from Plan Studio 339: {name}")
+    payload[name] = data
+
+editor = read(here / "editor.html")
+template = read(here / "shell.html")
+for name in re.findall(r'(?:src|href)="([\w.-]+\.(?:css|js))\?v=\d+"', editor + payload["stair-editor.html"]):
+    if name not in payload:
+        raise ValueError(f"Missing dependency: {name}")
+for name in ("homeCatalog", "data"):
+    value = json.loads(re.search(r'<script id="' + name + r'" type="application/json">(.*?)</script>', template)[1])
+    if value not in [None, {}]:
+        raise ValueError("The distribution must not contain project records.")
+program = json.dumps({"editor": editor, "assets": payload}, ensure_ascii=False, separators=(",", ":"))
+packed = base64.b64encode(gzip.compress(program.encode(), compresslevel=5, mtime=0)).decode()
+assert template.count("@@PROGRAM@@") == 1
+target = here.parent / "prefabrik-339.html"
+target.write_text(template.replace("@@PROGRAM@@", packed), encoding="utf-8", newline="\n")
+print(f"{target.name}  {hashlib.sha256(target.read_bytes()).hexdigest()}")
