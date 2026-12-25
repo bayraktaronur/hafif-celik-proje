@@ -1,8 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.331
+# Prefabrikten Plan Studio · 5.9.332
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-331.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-331.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-332.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-332.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Plan → Seç → Duvar** ile tek panolu düz duvarın mavi alanından sürükleyin. Aradaki çizim noktası panoyu bölmez. Birden fazla çizgiden oluşan tek panonun boyunu veya net boşluğunu **Özellikler** üzerinden düzenleyebilirsiniz. Önceki sürümdeki taslağı aynı tarayıcı profilinde **Son kullanılanlar → Taslaklar** altında bulabilirsiniz.
+
+[331 sürüm kaydı](analizler/2026-12-25-plan-studio-331.md)
 
 **Plan → Panel seçimi → Özellikler** yolunda tek panolu iç duvarın **Panel boyu** veya **Net boşluk** değerine tıklayın. Sabit ucu seçip önizlemeyi kontrol edin. Çok panolu hatlarda **Tüm duvarı düzenle** hattın tamamı için geçerlidir.
 

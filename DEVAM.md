@@ -1,3 +1,16 @@
+## 25 Aralık 2026 · Plan Studio 5.9.332
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-332.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-332.md) · [Test](tests/plan-studio-332.cjs)
+
+| İş | Durum | Sonuç ve sonraki adım |
+| --- | --- | --- |
+| DEV-PANO-332 | Tamamlandı | Tek panolu düz duvar seçimi ve taşıması pano içi çizim noktalarında bölünmüyor. Komşu özel kesimler yeniden hesaplanıyor. |
+| DEV-KESIM-331 | Atölye teyidi | Katalog dışı yerleşim enlerini net kesim yerine kullanma. |
+| DEV-MESNET-330 | Teknik kontrol açık | Açıklıklarda makas mesnedi ve üst taşıyıcı ayrıca doğrulanmalı. |
+| DEV-PENCERE-328 | Açık | 254 ve 316 m² örneklerinde eski açıklık taşmaları ve önceki 8 pano eni uyarısı sürüyor. |
+| DEV-ETIKET-332 | Görsel inceleme | Küçük ölçekte dört zeminde ıslak hacim adları ve tefriş çakışabiliyor. |
+| DEV-AKTARIM-332 | Yerel denetim tamamlandı | Aynı tarayıcı profilinde 330 deneme taslağı 332’de açıldı. Başka bilgisayarda veya profilde taslak aktarımı denenmedi. |
+
 ## 25 Aralık 2026 · Plan Studio 5.9.331
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-331.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-331.md) · [Test](tests/plan-studio-331.cjs)

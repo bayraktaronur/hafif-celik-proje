@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.332 · DEV-PANO-332
+
+Tek panolu duvarda iki ayrı vurgunun ve sürüklemede oluşan kademenin kaynağı ara çizim noktasıydı. Duvar ve panel seçimi aynı sınırları kullanıyor. Komşu özel duvarlar sabit uçtan hesaplanıyor. [Ölçüler, tekrar denemeleri ve açık işler](analizler/2026-12-25-plan-studio-332.md). Altı zemin ve önceki sürüm taslağı denetlendi. Müşteri verileri yerelde kaldı.
+
 ## 25 Aralık 2026 · 5.9.331 · DEV-PANO-331
 
 Panel boyu ile iç yüzler arasındaki net boşluk, seçilen ölçüyle aynı düzenleyiciyi açar. İki çizim parçasından tek panoya geçiş, bağlı dönüş, U, metraj, iptal, klavye, geri alma ve yeniden açma denetlendi. [Kontrol ve açık işler](analizler/2026-12-25-plan-studio-331.md). Müşteri dosyaları ve masaüstü başlatıcısı yerel kaldı. Diğer bilgisayardaki eski projeyi yeni sürümde Proje Aç ile sınayın.

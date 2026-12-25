@@ -1,8 +1,15 @@
 # Plan Studio çizim kuralları
 
-**25 Aralık 2026 · 5.9.331** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-331.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-331.html)
+**25 Aralık 2026 · 5.9.332** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-332.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-332.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 332 · Tek panolu düz duvarın seçimi ve taşınması
+
+- Aynı tür, kalınlık ve iç veya dış niteliğe sahip, tek panolu düz bir duvar birden fazla çizgiden oluşabilir. Sadece iki çizginin uçlarının buluştuğu pano içi noktayı taşıma tutamacı, H, köşe veya kademe sayma. Gerçek birleşimleri, pano eklerini ve nitelik değişimlerini koru. Eski dosyadaki bağlantı kimliklerini sakla.
+- Aynı panonun iki yanından veya ara noktasından sürükleyince aynı uçları taşı. Seçim tek renktir. Aks, panel boyu ve net açıklık değerlerini hattın gerçek uçlarından hesapla. 62,75 ve 32,25 cm çizgilerden oluşan örnekte panel 95 cm, iki 10 cm duvar arasında net 85 cm'dir. Kalınlıklar değiştiğinde yüzler arasını yeniden hesapla.
+- Bağlı özel kesimli duvarın doğrulanmış yerleşimini sabit uçtan yeniden hesapla. Dönüşün eski ucuna kendiliğinden H koyma. Gerekli yeni ekleri ortak aksa getir. Kilidi ve açıklıkları koru. U oturduğu ana panoyu bölmez. Standart panonun kurallarını kaldırma, katalogda bulunmayan net kesimi türetme.
+- Taşıma denemesinde panonun kendisi ile boyu değişen komşuyu ayrı say. Bir özel pano bütün kalırken uzayan komşusu yeni bir H ve pano gerektirebilir. Geçerli bir kademeyi eski çizimden kendiliğinden silme.
 
 ## 331 · Panel seçiminde ölçü düzenleme
 
