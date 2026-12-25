@@ -1,0 +1,162 @@
+/* Sade and Klasik use the same controls and canvases. */
+.ps-simple{--command-left:210px;--command-right:272px}
+body.ps-simple .app-header{gap:14px;padding:5px 15px;background:#111e26}
+body.ps-simple .app-header .identity{min-width:auto}
+body.ps-simple .identity small,body.ps-simple .draft-badge,body.ps-simple:not(.ps-documents) #projectTabs,body.ps-simple #single-model,body.ps-simple #single-bill,body.ps-simple #single-export{display:none}
+body.ps-simple .app-header .project-title{min-width:95px;flex:0 1 243px}
+body.ps-simple .app-header #projectName{width:100%;text-overflow:ellipsis}
+body.ps-simple .app-header .header-actions{margin-left:0;white-space:nowrap}
+body.ps-simple .workspace-bar{padding:0 13px;gap:9px;overflow:visible}
+.ps-box,.ps-switch{font:13px/1.45 "Segoe UI",sans-serif;color:#e0ebef}
+.ps-box button,.ps-switch,#psBack{background:transparent;font:inherit;color:inherit;border:1px solid #45606d;border-radius:5px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.ps-box button:hover,.ps-switch:hover,#psBack:hover{background:#304853;color:white}
+.ps-box button:focus-visible,.ps-box tr:focus-visible,.ps-switch:focus-visible{outline:2px solid #5ed5bd;outline-offset:-2px}
+.ps-box button:disabled{opacity:.5;cursor:default}
+.ps-box button[aria-pressed=true]{background:#294941;color:#c0ffea;border-color:#78bca6}
+.ps-box h3{font-size:10.5px;letter-spacing:1.4px;color:#aac3cd;text-transform:uppercase;margin:18px 0 12px}
+.ps-box h2{font-size:18px;line-height:1.3;margin:8px 0 16px;color:#f6fcff}
+.ps-box p,.ps-box details{font-size:12.5px;color:#bcd0d9;line-height:1.65;overflow-wrap:anywhere;margin:13px 0}
+.ps-box summary{cursor:pointer;color:#a4dbce}
+.ps-top,.ps-tools{display:flex;gap:5px;align-items:center;margin:0 auto}
+.ps-top button{border-color:transparent;padding:8px 17px;font-weight:600}
+.ps-tools{margin:0 0 0 auto}
+.ps-tools button,.ps-switch{padding:5px 10px;font-size:12px}
+.ps-switch{margin-left:0}
+.ps-simple .command-pane-toggles{margin-left:0!important}
+.ps-simple #projectSpecs>details:not([open]){background:transparent}
+.ps-simple .roof-head small,.ps-simple[data-single-view=model] #roofHint{display:none!important}
+body:not(.ps-simple) :is(.ps-tools,.ps-top),body:not(.ps-simple[data-single-view=model]) :is(.ps-info,.ps-views,.ps-details,#psGable){display:none!important}
+.ps-simple[data-single-view=model]:not(.ps-edit) .roof-left>:not(.ps-views),
+.ps-simple[data-single-view=model]:not(.ps-full) #roofDialog[data-roof-task=model] .roof-right>:not(.ps-info),
+#roofDialog:not([data-roof-task=model]) .ps-info{display:none!important}
+.ps-simple[data-single-view=model] .roof-left{padding:0 12px 14px;background:#17242c}
+.ps-simple[data-single-view=model] .roof-right{background:#1c2b34}
+.ps-simple[data-single-view=model] #roofDialog .roof-center{display:flex;flex-direction:column}
+.ps-simple[data-single-view=model] #roofStage{flex:1;min-height:0}
+.ps-simple[data-single-view=model] .roof-legend,.ps-simple[data-single-view=model] #roofStats{display:none}
+.ps-simple[data-single-view=model].ps-full :is(.roof-legend,#roofStats){display:flex}
+.ps-views button,#psGroups button{display:flex;align-items:center;width:100%;gap:10px;margin:3px 0;border-color:transparent;padding:9px 10px;text-align:left;white-space:normal}
+.ps-views svg{width:38px;height:30px;flex-shrink:0;stroke:#a6d4cd;stroke-width:1.6;fill:#2b444c;stroke-linejoin:round}
+.ps-views button[aria-pressed=true],#psGroups button[aria-pressed=true]{border-color:transparent;box-shadow:inset 3px 0 #99e3ca}
+.ps-views #psAdvanced{margin-top:12px;border-top-color:#405661;color:#99e3ca}
+.ps-info{padding:0 16px 18px}
+.ps-info button,#psExplanation button{display:block;width:100%;margin-top:12px;white-space:normal}
+.ps-info #psBoard,#psExplanation button{background:#9be2c9;color:#102931;border-color:#9be2c9;font-weight:600}
+.ps-info #psBoard:hover,#psExplanation button:hover{background:#bcf0e0}
+.ps-pair{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #324850;padding:11px 0;font-size:12px;color:#bfd3de}
+.ps-pair b{color:white}
+.ps-box .ps-warn{border-left:3px solid #f3b770;color:#ffcf92;padding:3px 0 3px 12px;margin:17px 0}
+.ps-warn p{margin:6px 0 0}
+.ps-details{margin:0 0 0 auto;position:relative}
+.ps-details>div{position:absolute;top:28px;right:0;background:#14232c;z-index:18;padding:15px;border:1px solid #3b5663;border-radius:6px;width:min(470px,75vw);line-height:1.6}
+#psRuler,#psSources,#psGable{position:fixed;pointer-events:none;z-index:120;overflow:hidden}
+#psGable{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#psRuler text,#psSources text,#psGable text{font:700 13px "Segoe UI",sans-serif;stroke:white;stroke-width:4px;paint-order:stroke fill}
+.ps-meter{position:fixed;right:12px;top:calc(var(--single-top,100px) + 12px);z-index:125;max-height:calc(100dvh - var(--single-top,100px) - 28px);overflow:auto;width:272px;background:#15252f;color:#e2edf3;box-shadow:0 8px 25px #09111855;padding:14px;border:1px solid #4f716f;border-radius:8px;font-variant-numeric:tabular-nums}
+.ps-meter.other{left:12px;right:auto}
+.ps-meter header,.ps-meter label,#psReviewDialog header,#psReviewDialog footer,.ps-filter{display:flex;align-items:center;gap:7px}
+.ps-meter header b,#psReviewDialog footer span{margin-right:auto}
+.ps-meter small{display:block;margin:5px 0 10px;color:#afc8d4;font-size:11px}
+.ps-meter button{padding:5px 8px;font-size:12px}
+.ps-meter input,.ps-filter input{min-width:0;width:100%;background:#0e1a23;border:1px solid #46606c;color:#e6f2fb;padding:7px;border-radius:4px;margin:4px 0}
+#psDistance{display:block;color:#a4f2d5;font-size:18px;margin:14px 0 3px}
+#psDelta{white-space:pre-wrap;font-size:12px}
+#psHover{color:#ffcf90;font-size:12px;margin:10px 0}
+.ps-measuring :is(#cv,#roofCanvas,#foundationCanvas){cursor:crosshair!important}
+#psBack{position:fixed;top:calc(var(--single-top,100px) + 12px);right:18px;z-index:122;background:#185846;color:white}
+#psReviewDialog{margin:auto;width:min(1470px,97vw);height:92dvh;max-height:none;max-width:none;padding:0;border:1px solid #455d68;border-radius:10px;background:#192831;color:#dcebef;overflow:hidden}
+#psReviewDialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+#psReviewDialog::backdrop{background:#081319b8}
+#psReviewDialog header,#psReviewDialog footer{padding:12px 18px;background:#111e26}
+#psReviewDialog header b{font-size:16px;margin-right:24px}
+#psReturn,.ps-filter button{margin-left:auto}
+.ps-summary{padding:10px 18px;border-bottom:1px solid #31464f;font-size:12px}
+.ps-content{display:grid;grid-template-columns:185px minmax(0,1fr) 286px;min-height:0}
+.ps-content>aside{overflow:auto;padding:0 15px 16px}
+.ps-content>main{display:flex;min-height:0;flex-direction:column;background:#f5f8fa;color:#1c3443}
+.ps-filter{padding:10px 14px;gap:16px}
+.ps-filter input{background:#fff;color:#17313e;border-color:#b9cbd2;max-width:280px}
+.ps-filter span{white-space:nowrap}
+#psList{overflow:auto;font-variant-numeric:tabular-nums}
+#psList table{width:100%;border-collapse:collapse;text-align:left;font-size:12.5px;line-height:1.45;color:#192e3d}
+#psList th{position:sticky;top:0;z-index:1;background:#e2ebf0;color:#375669}
+#psList td,#psList th{border:0;border-bottom:1px solid #dee6ea;padding:11px 10px;vertical-align:top;overflow-wrap:anywhere}
+#psList tbody tr{cursor:pointer}
+#psList tbody tr:hover{background:#e5f1f4}
+#psList .ps-table-issues td:first-child,#psList .ps-table-issues td:nth-child(2){min-width:76px;overflow-wrap:normal}
+#psList .ps-table-issues td:nth-child(3){min-width:115px}
+#psList tr.on{background:#d1efe5;box-shadow:inset 3px 0 #21806c}
+#psExplanation h2{overflow-wrap:anywhere}
+#roofDialog .ps-box button{font-size:12.5px;line-height:1.5;padding:8px 10px}
+#roofDialog .ps-views button:not([aria-pressed=true]){background:transparent;border-color:transparent}
+#roofDialog .ps-views button[aria-pressed=true],#roofDialog .ps-views button:hover{background:#294941;border-color:#294941}
+#roofDialog .ps-info label{display:flex;align-items:center;gap:8px}
+#roofDialog .ps-info input{width:auto;margin:0}
+#roofDialog .ps-info p{font-size:12px;line-height:1.65}
+@media(max-width:1270px){
+ .ps-simple .header-actions kbd,.ps-simple .identity strong{display:none}
+ .ps-simple .app-header .header-actions .tb{padding:6px}
+ .ps-simple .ps-top button{padding:7px 9px}
+ .ps-simple .ps-tools button,.ps-switch{padding:5px 7px}
+ .ps-simple .workspace-bar .single-views button{padding:0 8px}
+ .ps-content{grid-template-columns:145px minmax(0,1fr) 240px}
+}
+@media(max-width:1080px){
+ body.ps-simple .app-header,body.ps-simple .workspace-bar{gap:5px;padding-inline:7px}
+ .ps-simple .header-actions{display:flex;overflow-x:auto;min-width:105px}
+ .ps-simple .ps-top,.ps-simple .ps-tools{flex-shrink:0}
+ .ps-simple .workspace-bar .single-views{min-width:100px;overflow-x:auto}
+ .ps-simple .command-pane-toggles{display:none}
+ .ps-content{grid-template-columns:120px minmax(0,1fr) 207px}
+ #psReviewDialog header,#psReviewDialog footer{padding:6px;flex-wrap:wrap}
+}
+@media(max-width:780px){
+ .ps-content{grid-template-columns:minmax(0,1fr);grid-template-rows:60px 1fr minmax(120px,30%)}
+ #psGroups{display:flex;gap:6px}
+ #psGroups h3{display:none}
+ body.ps-simple .workspace-bar{overflow:auto}
+ .ps-simple .app-header .identity{display:none}
+}
+
+#psAxis{width:auto}
+#roofDialog .ps-info label:has(#psDim){flex-direction:row!important;align-items:center!important;justify-content:flex-start!important}
+#roofDialog .ps-info #psDim{margin:0!important;width:14px!important;flex-grow:0!important}
+.ps-simple .system-card .eyebrow{margin-right:6px}
+.ps-simple .ps-views h3,.ps-simple .ps-info h3{letter-spacing:1.2px}
+#psList .ps-table-rows th:nth-last-child(-n+4){white-space:nowrap}
+#psList .ps-table-rows td:nth-last-child(-n+4){white-space:nowrap}
+#psKeep{width:100%;margin:0 0 10px;color:#b0f5de}
+body:not(.ps-simple) #psFold,.ps-simple:not(.ps-specs) #projectSpecs{display:none!important}
+#psFold{background:#1b3037;cursor:pointer;color:#b0eed7;border:0;border-block:1px solid #2c414a;padding:12px 14px;text-align:left;width:100%}
+.ps-simple .system-card{flex-wrap:wrap}
+
+#psMeter.qr-plan{width:min(304px,calc(100vw - 24px));font-size:13px;padding:14px;line-height:1.35;overscroll-behavior:contain;box-sizing:border-box}
+#psMeter.qr-plan header{display:flex;margin-bottom:12px;align-items:center}
+#psMeter.qr-plan header b{font-size:16px;margin-right:auto}
+#psMeter.qr-plan button{font:inherit;font-size:12px;cursor:pointer;min-width:0;padding:6px 5px;border-radius:6px;letter-spacing:0}
+#psMeter.qr-plan header button{padding:5px 8px}
+#psMeter.qr-plan button:disabled{opacity:.52;cursor:default}
+#qrModes,#qrOrientation,#qrActions{display:grid;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#qrOrientation{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+#qrOrientation[hidden],#qrManual[hidden]{display:none!important}
+#psMeter.qr-plan #qrModes button{font-weight:600;padding:8px 1px}
+#psMeter.qr-plan #qrModes button[aria-pressed=true],#psMeter.qr-plan #psKeep:not(:disabled){background:#096653;border-color:#096653;color:white}
+#psMeter.qr-plan #qrOrientation button{border-color:transparent}
+#psMeter.qr-plan #qrOrientation button[aria-pressed=true]{color:#1162a3;background:#e6f2ff;border-color:#bad7ec;font-weight:650}
+#psMeter.qr-plan #qrResult{margin:12px 0 8px;border-radius:8px;border:1px solid #36998150;background:#54b59712;padding:10px 12px}
+#psMeter.qr-plan #qrTitle{font-size:12px;line-height:1.35}
+#psMeter.qr-plan #psDistance{font-size:21px;line-height:1.25;display:block;margin:3px 0 0}
+#psMeter.qr-plan #psDelta:not(:empty),#qrTotal:not(:empty){margin-top:5px;font-size:12px}
+#psMeter.qr-plan small{margin:2px 0 5px;font-size:11.5px}
+#qrEnds>div{display:flex;align-items:center;gap:9px}
+#psMeter.qr-plan #qrEnds b{background:#e7f3ff;color:#135c99;display:grid;place-items:center;border-radius:50%;height:23px;width:23px;flex-shrink:0}
+#psMeter.qr-plan #qrEnds>div+div b{color:#a5490b;background:#fff1e5}
+#psMeter.qr-plan #psHover{background:transparent;color:inherit;border-top:1px solid #8e9ba336;border-radius:0;padding:7px 0 0;margin:5px 0 9px;min-height:20px;font-size:12px}
+#qrActions{grid-template-columns:1fr auto;margin-bottom:12px}
+#psMeter.qr-plan #psKeep{grid-column:1/-1;font-weight:650;padding:8px}
+#psMeter.qr-plan details{padding:5px 0;border-top:1px solid #8e9ba336}
+#psMeter.qr-plan summary{cursor:pointer;font-size:12px}
+#psMeter.qr-plan details+small{margin:6px 0 0}
+#psMeter.qr-plan details label{margin-top:5px}
+@media(max-height:820px){#psMeter.qr-plan{padding:10px;top:8px;max-height:calc(100dvh - 16px)}#psMeter.qr-plan header{margin-bottom:7px}#psMeter.qr-plan #qrResult{margin:7px 0;padding:7px 9px}}
+#psMeter.qr-plan #qrResult.qr-blocked{color:#923800;border-color:#d67b24;background:#fff5df}

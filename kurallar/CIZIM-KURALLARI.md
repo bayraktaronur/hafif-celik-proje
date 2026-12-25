@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**25 Aralık 2026 · 5.9.332** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-332.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-332.html)
+**25 Aralık 2026 · 5.9.333** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-333.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-333.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 333 · Çatı kenarları, direkler ve kirişler
+
+- Her yapının her katında açık çatı kenarlarını bağımsız ele al. Planda aşağı ön (+Y), yukarı arka (−Y), sağ +X, sol −X yönüdür. Makas yönü değişince alın ve saçak türünü yeniden belirle. Bir kenarın çıkmasını değiştirirken diğer çıkma değerlerini, duvarları ve makasların plan akslarını koru. Bağlı kenarları serbest kenar gibi uzatma.
+- Toplam değer seçilen çatı taban sınırından gelir. Duvar dış yüzü, duvar aksı ve baş makas aksı farklı referanslardır. Dış yüzü ayrıca saptayabiliyorsan karşılığını göster. Ekle / çıkar mevcut çıkma üzerine uygulanır. 22 cm'ye 200 cm eklenirse 222 cm olur. Bu değişim yalnız örnek projenin ön kenarına aittir. Yeni yapılara taşıma.
+- Kaplama, mahya, saçak ve aşık ölçülerini ortak çatı geometrisinden üret. Çıkma değişti diye alın V kesitini büyütme. Eğimli yönde saçak alt kotu kuralı toplam yüksekliği değiştirebilir. Değişimi önizlemede bildir.
+- Direk bir merkez, kiriş iki uç, kirişli sıra ilk ve son direk aksıyla tarif edilir. Plandaki konum, kot ve kesit girişleri cm'dir. Yatay, düşey veya eğik serbest yerleşim yapılabilir. Direksiz kirişin iki ucuna otomatik direk veya temel izi üretme. Kiriş aks boyu ve direk yüzleri arasındaki açık ölçüyü ayrı göster. Temel izinde kare direk enini esas al.
+- Çatının uzaması otomatik mesnet veya baş makas oluşturmaz. Direk üst kotu ile varsa üst kirişin yüksekliğini birlikte denetle. Mevcut baş makasın uç desteği kayboluyorsa uyar. Taşıyıcı düzenini, açıklıkları, kesitleri, birleşimleri ve zemine oturmayı ayrıca doğrula.
 
 ## 332 · Tek panolu düz duvarın seçimi ve taşınması
 

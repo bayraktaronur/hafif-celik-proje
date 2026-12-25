@@ -1,8 +1,14 @@
-# Prefabrikten Plan Studio · 5.9.332
+# Prefabrikten Plan Studio · 5.9.333
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-332.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-332.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-333.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-333.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Çatı planı → Kenarlar** bölümünde kenar etiketini seçin. **Toplam** ile son çıkmayı, **Ekle / çıkar** ile değişimi cm olarak yazın. Çizgiyi sürükleyerek de önizleyebilirsiniz. **Uygula** ile kaydedin. Diğer kenarlar aynı ölçüde kalır.
+
+**Direk** için merkezi, **Kiriş** veya **Direkli kiriş** için iki noktayı seçin. İkinci noktada Shift ile yatay veya düşey hizalayın. Sağda X, Y, kesit ve kot değerlerini cm olarak düzenleyin. Kenara paralel sıra için **Direk ve kiriş** sekmesini kullanın. Kirişin uç bağlantılarını, direk üst kotlarını ve temel oturumunu ayrıca kontrol edin. Direksiz kiriş içeren dosyaları 333 veya daha yeni sürümde açın.
+
+[332 sürüm kaydı](analizler/2026-12-25-plan-studio-332.md)
 
 **Plan → Seç → Duvar** ile tek panolu düz duvarın mavi alanından sürükleyin. Aradaki çizim noktası panoyu bölmez. Birden fazla çizgiden oluşan tek panonun boyunu veya net boşluğunu **Özellikler** üzerinden düzenleyebilirsiniz. Önceki sürümdeki taslağı aynı tarayıcı profilinde **Son kullanılanlar → Taslaklar** altında bulabilirsiniz.
 

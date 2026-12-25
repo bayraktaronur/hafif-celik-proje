@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.333 · DEV-CATI-333
+
+Çatı planında kenar seçimi, cm ile toplam ve ekleme, serbest direk ve kiriş çizimi eklendi. Dış yüz ve aks referansları ayrıldı. Bağımsız kirişe direk sayılmıyor. [Denetim, sürüm uyumu ve açık işler](analizler/2026-12-25-plan-studio-333.md). Proje kopyaları yalnız yerelde tutuldu.
+
 ## 25 Aralık 2026 · 5.9.332 · DEV-PANO-332
 
 Tek panolu duvarda iki ayrı vurgunun ve sürüklemede oluşan kademenin kaynağı ara çizim noktasıydı. Duvar ve panel seçimi aynı sınırları kullanıyor. Komşu özel duvarlar sabit uçtan hesaplanıyor. [Ölçüler, tekrar denemeleri ve açık işler](analizler/2026-12-25-plan-studio-332.md). Altı zemin ve önceki sürüm taslağı denetlendi. Müşteri verileri yerelde kaldı.
