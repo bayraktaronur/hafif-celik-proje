@@ -1,8 +1,14 @@
 # Plan Studio çizim kuralları
 
-**25 Aralık 2026 · 5.9.340** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-340.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-340.html)
+**26 Aralık 2026 · 5.9.341** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-341.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-341.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 341 · 3B modelde parçayı doğrudan seçme
+
+- İmlecin altındaki parçanın görünen yüzeylerini turuncu, tıklanan parçayı mavi göster. Seçim için nokta, ok veya yüzen etiket kullanma. Kamera değişirken parça kimliğini koru. Önde kalan başka bir parçaya, başka kata ya da komşu panoya seçim rengi taşırma.
+- Sağ panelde seçili parçanın adını ve varsa düzenleme seçeneklerini aç. Prefabrik duvar panosunda yerleşim enini ve kalınlığı göster. Atölye kesim ölçüsünü ayrı tut. Pano, kapı ve pencere seçiminde **Plan** ve **Planda göster** aynı kattaki aynı öğeyi açmalı. Kullanıcının duvar veya panel seçim tercihini değiştirme. 3B’de yalnız kamerayı hareket ettirip geri döndüğünde plan seçimini koru. Kat planında karşılığı bulunmayan bir parçayı seçtiğinde eski plan seçimini temizle.
+- Seçim rengini geçici tut. Proje rengi, çizim ölçüleri, geri alma, montaj, metraj, sevk ve müşteri sunumu seçimden etkilenmemeli. Gerçek renk veya kaplama değişikliğinde ortak ayarın kapsamını açıkla.
 
 ## 340 · 3B üzerinden proje düzenleme
 

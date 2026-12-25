@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.341 · DEV-3B-341
+
+3B modelde parçanın görünen yüzeyleri doğrudan seçilir. Nokta ve yüzen etiket kaldırıldı. Özellikler, odaklanma ve plana geçiş seçilen öğeye bağlıdır. [Kapsam ve kontroller](analizler/2026-12-26-plan-studio-341.md).
+
 ## 25 Aralık 2026 · 5.9.340 · DEV-3B-340
 
 3B modelde tıklanan parçanın düzenleme seçenekleri açılır. Kapı, pencere, cephe ve çatı düzenlemeleri aynı proje kaydını kullanır. Montaj adımları açıklık numaralarını ve çatı malzeme bağlantılarını izler. [Kapsam ve kontroller](analizler/2026-12-25-plan-studio-340.md).

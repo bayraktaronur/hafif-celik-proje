@@ -1,9 +1,10 @@
-## 25 Aralık 2026 · Plan Studio 5.9.340
+## 26 Aralık 2026 · Plan Studio 5.9.341
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-340.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-340.md) · [Test](tests/plan-studio-340.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-341.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-341.md) · [Test](tests/plan-studio-341.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-3B-341 | Genel özellik | 3D sekmesinde doğrudan parçayı seç. Turuncu imlecin altındaki, mavi seçili parçadır. Plan sekmesinde aynı pano, kapı veya pencere seçili açılır. Kat, kamera ve komşu parça örtüşmelerini denetle. |
 | DEV-3B-340 | Genel özellik | 3D sekmesinde kapı, pencere ve yüzeylere tıklayın. Ürün modeli plandaki açıklığa bağlıdır. Ortak renk ve örtü kapsamını kontrol edin. Çatı biçimi ve eğim için mevcut çatı düzenleyicisi açılır. Aşık dizilimini kaybettiren hızlı örtü değişimleri engellenir. |
 | DEV-BETOPAN-339 | Genel kural | Baş makas Betopanı, omega bulunan noktalarda alt kıvrıma 19 mm geçer. Levha 8 mm, yuva 11 mm. Düşey kesiti Montaj → Alın kaplaması adımında aç. Levha altı, taşıyıcı üst kotunun 29 mm altındadır. Model payları imalat toleransı sayılmaz. |
 | DEV-U-338 | Bağlı sıra ve detay | Direkler tam kotta. Ön kirişler direk yüzleri arasında ayrı kutu profiller. Her direğe bir 200 × 200 × 5 mm taban flanşı eklenir. 3D → Direk bağlantısı ile ara direği ve köşeleri denetle. 337’deki tek gövde kararı kaldırıldı. |

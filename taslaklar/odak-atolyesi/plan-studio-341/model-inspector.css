@@ -1,0 +1,67 @@
+/* Dock inside the editor. Never draw editor indicators into exported pixels. */
+#roofDialog .roof-right.mi-focus>:not(#modelInspector){display:none!important}
+#roofDialog #modelInspector:not([hidden]){
+ display:block!important;box-sizing:border-box;background:white!important;color:#183344!important;
+ font:14px/1.5 "Segoe UI",system-ui,sans-serif;min-width:0;overflow-wrap:anywhere;padding:15px 16px 22px;
+}
+#roofDialog #roofStage>#modelInspector{position:absolute;right:10px;top:10px;z-index:18;width:min(270px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;border:1px solid #cfdee2;border-radius:13px;box-shadow:0 12px 28px #133c4926}
+#roofDialog #modelInspector .mi-top{display:flex;align-items:center;justify-content:space-between;color:#08705c;letter-spacing:1.1px;font-weight:650;font-size:11px;text-transform:uppercase}
+#roofDialog #modelInspector :is(h2,h4,.mi-label){color:#183344!important;letter-spacing:normal;text-transform:none}
+#roofDialog #modelInspector h2{font:700 21px/1.25 "Segoe UI",sans-serif;margin:0 0 12px}
+#roofDialog #modelInspector h4{font-size:15px;margin:16px 0 4px;padding-top:14px;border-top:1px solid #dce6e8}
+#roofDialog #modelInspector .mi-label{margin:5px 0 12px;font-size:14px;font-weight:600}
+#roofDialog #modelInspector p{font-size:12.5px;line-height:1.5;color:#486376!important;margin:7px 0 11px}
+#roofDialog #modelInspector label{display:block;color:#435d70!important;font-size:13px;margin:10px 0 4px}
+#roofDialog #modelInspector [hidden]{display:none!important}
+#roofDialog #modelInspector :is(button,select){background:#fff!important;color:#163342!important;border:1px solid #cddce2!important;font:600 13px/1.35 "Segoe UI",sans-serif;border-radius:7px;box-sizing:border-box;min-width:0;width:100%;display:block;text-align:center;margin:7px 0 0;padding:9px 8px;min-height:39px;cursor:pointer;white-space:normal}
+#roofDialog #modelInspector select{font-weight:400;text-align:left;padding:7px}
+#roofDialog #modelInspector button.mi-primary{background:#086653!important;border-color:#086653!important;color:white!important}
+#roofDialog #modelInspector button:disabled{cursor:default;opacity:.54}
+#roofDialog #modelInspector button:enabled:hover{border-color:#09735f!important;background:#e8f6f1!important;color:#075743!important}
+#roofDialog #modelInspector #mi-close{width:32px;font-size:21px;line-height:1;padding:0;min-height:30px;margin:0;border-color:transparent!important}
+#roofDialog #modelInspector .mi-color{display:flex;gap:9px;align-items:center;text-align:left}
+#roofDialog #modelInspector .mi-color i{width:19px;height:19px;display:block;border-radius:5px;border:1px solid #152f4030;flex:none}
+#roofDialog #modelInspector .mi-color span{margin-left:auto;font-size:17px}
+#modelInspector .mi-preview{display:grid;grid-template-columns:74px 1fr;align-items:center;justify-items:center;gap:10px;border:1px solid #dce7eb;padding:10px;background:#f5f9f9;border-radius:9px;margin-bottom:10px;font-size:14px}
+#modelInspector .mi-preview div{display:grid;text-align:center;gap:3px}
+#modelInspector .mi-preview small{color:#496477!important;font-size:12px}
+#roofDialog #modelInspector p.mi-warn{color:#814115!important;background:#fff4e4;border-radius:7px;padding:9px}
+
+#roofDialog #modelInspector .mi-top{color:#1166bc;gap:2px;letter-spacing:.65px;margin-bottom:6px}
+#roofDialog #modelInspector .mi-top span{flex:1;display:flex;align-items:center;gap:7px}
+#roofDialog #modelInspector .mi-top button.mi-action{display:grid;place-items:center;width:30px;height:30px;padding:0;margin:0;min-height:30px;flex:none;position:relative;color:#34556c!important;border-color:transparent!important}
+#roofDialog #modelInspector .mi-top button.mi-action:hover,#roofDialog #modelInspector .mi-top button[aria-pressed=true]{color:#005fc2!important;background:#e4f2ff!important}
+#roofDialog #modelInspector button:focus-visible{outline:2px solid #1473f8;outline-offset:1px}
+#roofDialog #mi-highlight[aria-pressed=true]::after{content:"";position:absolute;width:20px;height:1.6px;background:currentColor;transform:rotate(45deg)}
+#roofDialog #modelInspector .mi-dims{display:grid;grid-template-columns:1fr auto;row-gap:6px;margin:0 0 15px;padding-bottom:12px;border-bottom:1px solid #dce6ee;font-size:13px}
+#roofDialog #modelInspector .mi-dims dt{color:#516e83}
+#roofDialog #modelInspector .mi-dims dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#roofDialog #modelHighlight{position:absolute;inset:0;overflow:hidden;z-index:4;pointer-events:none;user-select:none;contain:strict}
+#roofDialog #modelHighlight .mh-shape{position:absolute;display:block;min-width:0;max-width:none;max-height:none;pointer-events:none;background:none}
+#roofDialog #modelHighlight [hidden],#roofDialog #modelHighlight.mh-muted .mh-selected,body:has(dialog[open]:not(#roofDialog)) #modelHighlight,body.ps-measuring #modelHighlight,body.at-show #modelHighlight{display:none!important}
+#roofDialog #roofCanvas.mh-point{cursor:pointer!important}
+@media(prefers-reduced-motion:no-preference){
+ #modelHighlight .mh-shape{animation:mh-appear .12s ease-out}
+ @keyframes mh-appear{from{opacity:.25}to{opacity:1}}
+}
+@media print{#roofDialog #modelInspector,#modelHighlight{display:none!important}}
+
+@media(max-width:720px){
+ body.ps-simple[data-single-view=model]:not(.at-show) .app-header{width:100vw!important;box-sizing:border-box}
+ body.ps-simple[data-single-view=model]:not(.at-show) #roofDialog .roof-head strong{display:none}
+ body.ps-simple[data-single-view=model]:not(.at-show) .app-header{min-width:0;overflow:auto;scrollbar-width:none}
+ body.ps-simple[data-single-view=model]:not(.at-show) .app-header .project-title{display:none!important}
+ body.ps-simple[data-single-view=model]:not(.at-show) #roofDialog .roof-head{overflow:auto;flex-wrap:nowrap;gap:4px;white-space:nowrap;scrollbar-width:none}
+ body.ps-simple[data-single-view=model]:not(.at-show) #roofDialog .roof-head>*{flex:none;white-space:nowrap}
+ body.ps-simple[data-single-view=model]:not(.at-show) #roofDialog .roof-body{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) min(35%,260px);position:relative}
+ body.ps-simple[data-single-view=model]:not(.at-show) #roofDialog .roof-center{grid-column:1;grid-row:1;min-height:0}
+ body.ps-simple[data-single-view=model]:not(.at-show) #roofDialog .roof-right{grid-column:1;grid-row:2;min-height:0;min-width:0;width:100%;border-top:1px solid #d7e3ec;border-left:none;overflow:auto}
+ body.ps-simple[data-single-view=model]:not(.at-show) #roofDialog .roof-left{position:absolute;z-index:19;inset:0 auto 0 0;width:min(65vw,226px);overflow:auto}
+ body.ps-simple[data-single-view=model]:not(.at-show) #roofDialog .roof-body:has(.roof-right.mi-focus) .roof-left{display:none}
+ body.ps-simple.command-inspector-closed[data-single-view=model]:not(.at-show) #roofDialog .roof-body{grid-template-rows:minmax(0,1fr)}
+ body.ps-simple[data-single-view=model] #roofDialog .roof-task-tabs{min-width:max-content}
+ #roofDialog #modelInspector:not([hidden]){padding:8px 14px 15px}
+ #roofDialog #modelInspector .mi-top{position:sticky;top:-8px;background:white;margin:0;padding-block:3px;z-index:1}
+ #roofDialog #modelInspector h2{font-size:17px;margin-bottom:6px}
+ #roofDialog #modelInspector .mi-dims{margin-bottom:7px;padding-bottom:7px;row-gap:2px}
+}
