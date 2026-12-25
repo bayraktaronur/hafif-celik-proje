@@ -1,11 +1,12 @@
-## 25 Aralık 2026 · Plan Studio 5.9.333
+## 25 Aralık 2026 · Plan Studio 5.9.334
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-333.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-333.md) · [Test](tests/plan-studio-333.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-334.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-334.md) · [Test](tests/plan-studio-334.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
-| DEV-CATI-333 | Tamamlandı | Çatı planında her açık kenarda toplam ve değişim ayrı. Serbest direk, kiriş ve kirişli sıra ortak plan, 3B ve metraj verisini kullanıyor. |
-| DEV-MESNET-333 | Teknik kontrol açık | Uzayan bölüme otomatik baş makas veya taşıyıcı eklenmez. Uç desteğini, kesiti, kotu, temeli ve birleşimi projeye göre doğrula. |
+| DEV-MESNET-334 | Çizim güncellendi | Tek açık alında baş makas ve kaplama yeni kiriş aksını izler. Karşı uç sabit kalır. 600 cm üstünde otomatik orta direk eklenir. Elle seçim korunur. |
+| DEV-STATIK-334 | İmalat onayı yok | Oturum geometrisi kontrol edildi. Statik hesap yapılmadı. Kesit, birleşim, yük aktarımı ve temel çözümü açık. Önceden tanımlı çift alınlı 316 m² örneğinde M02–M04 mesnet uyarılarını ayrıca çöz. |
+| DEV-UYUM-334 | Sürüm uyumu | Bağlı sıra ve tek uçlu baş makas için 334 veya üzeri sürüm kullan. Düzensiz ve bağlı çatıları ayrı incele. |
 | DEV-UYUM-333 | Sürüm uyumu | Direksiz kirişli kayıtları 333 veya daha yeni bir sürümle aç. Önceki sürümler bu tür hatlarda en az bir direk bekliyor. |
 | DEV-KESIM-331 | Atölye teyidi | Katalog dışı yerleşim enlerini net kesim yerine kullanma. |
 | DEV-PENCERE-328 | Açık | 254 ve 316 m² örneklerinde eski açıklık taşmaları ve önceki 8 pano eni uyarısı sürüyor. |

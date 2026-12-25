@@ -1,10 +1,14 @@
-# Prefabrikten Plan Studio · 5.9.333
+# Prefabrikten Plan Studio · 5.9.334
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-333.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-333.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-334.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-334.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
 
 **Çatı planı → Kenarlar** bölümünde kenar etiketini seçin. **Toplam** ile son çıkmayı, **Ekle / çıkar** ile değişimi cm olarak yazın. Çizgiyi sürükleyerek de önizleyebilirsiniz. **Uygula** ile kaydedin. Diğer kenarlar aynı ölçüde kalır.
+
+**Baş makas altı → Otomatik** seçimi, prefabrik dikdörtgen ana çatının uzatılan alın kenarında kiriş ve iki uç direk yerleştirir. Uç aks arası 600 cm'yi aşarsa ortaya bir direk daha gelir. **2 direk** ile ortadakini kaldırabilir, **3 direk** ile ekleyebilirsiniz. Sıra ölçülerini **Direk ve kiriş** üzerinden düzenleyin. 200 cm toplam çıkmada 22 cm alın V payı için aks dış yüzden 178 cm'ye gelir. Bu örnek bir yerleşim taslağıdır. Statik hesap yapılmadı ve imalat onayı yok.
+
+[333 sürüm kaydı](analizler/2026-12-25-plan-studio-333.md)
 
 **Direk** için merkezi, **Kiriş** veya **Direkli kiriş** için iki noktayı seçin. İkinci noktada Shift ile yatay veya düşey hizalayın. Sağda X, Y, kesit ve kot değerlerini cm olarak düzenleyin. Kenara paralel sıra için **Direk ve kiriş** sekmesini kullanın. Kirişin uç bağlantılarını, direk üst kotlarını ve temel oturumunu ayrıca kontrol edin. Direksiz kiriş içeren dosyaları 333 veya daha yeni sürümde açın.
 

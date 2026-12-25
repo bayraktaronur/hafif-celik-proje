@@ -1,6 +1,6 @@
 # Çizim ve üretim notları dizini
 
-[Geçerli kurallara dön](CIZIM-KURALLARI.md) · [5.9.333 çatı ve taşıyıcı yerleşimi](../analizler/2026-12-25-plan-studio-333.md) · [5.9.332 tek pano taşıma](../analizler/2026-12-25-plan-studio-332.md) · [5.9.331 panel ölçüsü](../analizler/2026-12-25-plan-studio-331.md) · [5.9.330 pencere merkezleri](../analizler/2026-12-25-plan-studio-330.md) · [5.9.329 ölçüler](../analizler/2026-12-25-plan-studio-329.md) · [5.9.328 özel duvar](../analizler/2026-12-25-plan-studio-328.md) · [5.9.327 denetimi](../analizler/2026-12-25-plan-studio-327.md)
+[Geçerli kurallara dön](CIZIM-KURALLARI.md) · [5.9.334 baş makas ve orta direk](../analizler/2026-12-25-plan-studio-334.md) · [5.9.333 çatı ve taşıyıcı yerleşimi](../analizler/2026-12-25-plan-studio-333.md) · [5.9.332 tek pano taşıma](../analizler/2026-12-25-plan-studio-332.md) · [5.9.331 panel ölçüsü](../analizler/2026-12-25-plan-studio-331.md) · [5.9.330 pencere merkezleri](../analizler/2026-12-25-plan-studio-330.md) · [5.9.329 ölçüler](../analizler/2026-12-25-plan-studio-329.md) · [5.9.328 özel duvar](../analizler/2026-12-25-plan-studio-328.md) · [5.9.327 denetimi](../analizler/2026-12-25-plan-studio-327.md)
 
 25 Aralık 2026 öncesinde depoya kaydedilmiş 189 inceleme, konu başlıkları altında yeniden eskiye sıralandı. Her kayıt kendi tarihindeki uygulamayı, özel proje kararlarını veya eksik bilgileri içerebilir. Bir proje için onaylanan istisnayı tüm yapılara uygulamadan önce güncel kurala bak.
 

@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.334 · DEV-MESNET-334
+
+Alın yönünde uzatılan prefabrik ana çatıda uç makasın gövdede kalması düzeltildi. Baş makas, alın kaplaması, direkli kiriş, omega, metraj ve montaj şeması aynı konumu kullanıyor. Önceki 333 kaydındaki sabit baş makas kabulü bu durum için geçersizdir. [Denetim ve açık işler](analizler/2026-12-25-plan-studio-334.md). Yerleşim taslağı için statik hesap yapılmadı.
+
 ## 25 Aralık 2026 · 5.9.333 · DEV-CATI-333
 
 Çatı planında kenar seçimi, cm ile toplam ve ekleme, serbest direk ve kiriş çizimi eklendi. Dış yüz ve aks referansları ayrıldı. Bağımsız kirişe direk sayılmıyor. [Denetim, sürüm uyumu ve açık işler](analizler/2026-12-25-plan-studio-333.md). Proje kopyaları yalnız yerelde tutuldu.
