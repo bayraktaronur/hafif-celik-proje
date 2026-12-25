@@ -1,8 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.329
+# Prefabrikten Plan Studio · 5.9.330
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-329.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-329.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-330.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-330.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Plan → Pencere** ile H merkezine tıklayın. Eklemeden önce merkez ve pano boylarını kontrol edin. **Oda duvarında ortala** ile yeni veya seçili pencereyi iki iç yüz arasında ortalayabilirsiniz. Açıklık üzerindeki makas mesnedini ayrıca kontrol edin.
+
+[329 sürüm kaydı](analizler/2026-12-25-plan-studio-329.md)
 
 **Plan → Ölç** ile iki köşe veya yüz seçin. Yakın hedefleri **Tab** ile değiştirin. **Net aralık** için paralel iki panoya tıklayın. Aks aralığı net değerin altında görünür. **Tek pano** ve **Kapı / pencere** tek tıkla çalışır. Aynı araca **Tümü → Ölçü ve not → Net ölçü** ile ulaşabilirsiniz. **Plana ölçü ekle** sabit ölçü oluşturur. Duvarı değiştirince yeniden kontrol edin.
 

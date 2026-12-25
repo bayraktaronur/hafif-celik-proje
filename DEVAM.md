@@ -1,3 +1,14 @@
+## 25 Aralık 2026 · Plan Studio 5.9.330
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-330.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-330.md) · [Test](tests/plan-studio-330.cjs)
+
+| İş | Durum | Sonuç ve sonraki adım |
+| --- | --- | --- |
+| DEV-PENCERE-330 | Tamamlandı | Pencere için H merkezi ve oda duvarı ortası ayrı hedefler. Seçili pencere de ortalanabilir. Altı zeminde kontrol edildi. |
+| DEV-MESNET-330 | Teknik kontrol açık | Pencere üzerinde eski H kalkınca makas mesnedi ve üst taşıyıcı detayı ayrıca doğrulanmalı. |
+| DEV-PENCERE-328 | Açık | 254 ve 316 m² örneklerindeki eski açıklık taşmaları korunuyor. Mevcut 8 pano eni uyarısı sürüyor. Diğer odalardaki işlemlerden ayrı inceleyin. |
+| DEV-AKTARIM-330 | Yerel denetim tamamlandı | Diğer bilgisayarda açılış sınanmadı. Çizimleri ayrıca kaydedip Proje Aç ile taşıyın. |
+
 ## 25 Aralık 2026 · Plan Studio 5.9.329
 
 [Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-329.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-329.md) · [Test](tests/plan-studio-329.cjs)

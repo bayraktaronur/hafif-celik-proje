@@ -1,8 +1,15 @@
 # Plan Studio çizim kuralları
 
-**25 Aralık 2026 · 5.9.329** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-329.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-329.html)
+**25 Aralık 2026 · 5.9.330** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-330.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-330.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 330 · Pencere merkezi ve oda duvarı
+
+- Prefabrik planda gerçek bir pano ekine tıklanınca pencerenin merkezi seçilen H'dir. Yakalama işaretini ve birleşimin kesin koordinatını kullan. Pencereyi komşu pano ortasına kaydırma. Eski H açıklıkta kalmaz. Yeni ekleri açıklıklı panonun iki kenarına al. Karşı duvarı, gerçek köşe ve bölme birleşimlerini, U bağlantılarını, diğer açıklıkların konum ve panolarını, makas akslarını koru.
+- İki tam panolu 251 cm alanda orta H 125,50 cm'dedir. 120 cm açıklık 65,50–185,50 cm aralığına, panolar 62,75 + 125,50 + 62,75 cm dizisine yerleşir. 160 cm açıklıklı kayıtlı pano için dizi 42,50 + 166 + 42,50 cm olur. Bunlar yerleşim boylarıdır. Eşit yanlar simetrik alan için geçerlidir. Seçilen H bölüm merkezinde değilse simetri için pencereyi H'den kaydırma.
+- **Oda duvarında ortala** komutu yeni veya seçilmiş pencereyi aynı doğrultudaki bölümün iki iç yüzü arasına ortalar. Kalınlık farkını iki uç için ayrı hesapla. Yalnızca aynı nitelikte iki parçayı bağlayan düz çizim düğümünü oda sınırı sayma. Gerçek dönüş, T, X, U ve kalınlık değişimini aşma. İki iç yüz 5 ve 248 cm ise orta 126,50 cm'dir. H 125,50 cm'de kalabilir.
+- Oda ortasında 10 cm altı artık kalırsa yalnız aynı bölümdeki bitişik dolu panoda birleştirme veya yarım modülle yeniden bölmeyi dene. Başka bir açıklığın panosu, birleşim, köşe veya çözülemeyen küçük parça yeni konumu engelliyorsa açıklamayı göster ve çizimi koru. Eski, değişmeyen bir açıklığın uyarısı bağımsız başka bir odadaki pencereyi engellemez. Eski uyarıyı silme. Açıklığın üzerine gelen makas mesnedi ve üst taşıyıcı ayrıca denetlenir.
 
 ## 329 · Planda net ölçü
 

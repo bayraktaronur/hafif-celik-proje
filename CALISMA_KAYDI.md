@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.330 · DEV-PENCERE-330
+
+H merkezine pencere yerleşimi ve oda duvarının net yüzlerine göre ortalama düzeltildi. Yerel altı kat planı ve anonim dağıtım [denetim kaydında](analizler/2026-12-25-plan-studio-330.md) ele alındı. Müşteri planları paylaşılmadı.
+
 ## 25 Aralık 2026 · 5.9.329 · DEV-OLCU-329
 
 Planda yüz, köşe ve aks yakalama ile net aralık, tek pano, açıklık ve zincir ölçümleri eklendi. Birden fazla duvarı kesen aralık ve değişen ölçü kaynağı için uyarılar denetlendi. [Değişiklik ve testler](analizler/2026-12-25-plan-studio-329.md). Müşteri çizimleri ve tarayıcı yedekleri yerel kaldı.
