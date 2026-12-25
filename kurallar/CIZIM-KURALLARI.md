@@ -1,8 +1,15 @@
 # Plan Studio çizim kuralları
 
-**25 Aralık 2026 · 5.9.336** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-336.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-336.html)
+**25 Aralık 2026 · 5.9.337** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-337.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-337.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 337 · Baş makas kirişi ve uç direk birleşimi
+
+- Açık alın çıkmasında bağlı direk sırasının sürekli üst kirişini, iki uç direğin dış yüzlerine kadar tek gövde olarak çiz. İlk ve son direk merkezlerini, ara direkleri, makas açıklığını ve temel izlerini koru. Bu çizim varsayımını ilgili alın yönünde uygula. Serbest kirişlerin iki ucunu kullanıcı belirler.
+- Aks boyu ile modeldeki dıştan dışa boyu ayrı yaz. Her uçta o sıranın kare direk eninin yarısı kadar ilerle. Yan kirişler kapatıldığında üst kirişi kısaltma. Bu uzatma bir stok payı oluşturmaz. Kesin kesim ve birleşim detayını ayrıca teyit et.
+- Yan kirişi aynı yükseklikte karşılaştığı en yakın yüze kadar getir. Daha aşağıda biten direğe göre erken kesme. Kısmi temas ve aynı düzlemde iki parçaya temas durumlarını ayır. Kesitler farklı yükseklikteyse üst kotu koru, alt yüzdeki basamağı kesit değiştirerek gizleme.
+- İki uçta da üç boyutlu model ve montaj yüzlerini ölç. Çatı planı, montaj paftası ve metrajı karşılaştır. Önceki kesitler veya tek projedeki adetler varsayılan imalat reçetesi sayılmaz.
 
 ## 336 · Modelden adım adım montaj ve malzeme kontrolü
 

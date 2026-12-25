@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.337 · DEV-KOSE-337
+
+Ön kirişin iki ucundaki yarım temas, bağlı sıra hesabında giderildi. Serbest uçlar korunuyor. 3D modelden yan kiriş ayarlarına kısayol eklendi. [Denetim ve açık işler](analizler/2026-12-25-plan-studio-337.md).
+
 ## 25 Aralık 2026 · 5.9.336 · DEV-MONTAJ-336
 
 Ortak 3B oynatıcı alt çerçeveden mahyaya montajı modelden oluşturuyor. Profil kesiti, hareket ve duraklama, malzeme satırından modele geçiş ve iki yönlü eksik incelemesi eklendi. [Denetim ve açık işler](analizler/2026-12-25-plan-studio-336.md).

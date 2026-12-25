@@ -1,9 +1,10 @@
-## 25 Aralık 2026 · Plan Studio 5.9.336
+## 25 Aralık 2026 · Plan Studio 5.9.337
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-336.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-336.md) · [Test](tests/plan-studio-336.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-337.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-337.md) · [Test](tests/plan-studio-337.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-KOSE-337 | Bağlı sıra düzeltildi | Baş makas kirişinin iki ucu direklerin dış yüzünde. Aks ile gövdeyi ayrı oku. 3D → Yan kirişleri düzenle ile aç. Kesin kesim ve bağlantı detayı teyit bekliyor. |
 | DEV-MONTAJ-336 | Ortak oynatıcı güncellendi | Montaj → 3D montajı izle. Kat ve birleşim kesitlerini, malzeme geçişini ve iki yönlü eksik listesini doğrula. |
 | DEV-ASIK-336 | Detay bekliyor | Örnek modelde iki aşık çiftinde 63,14 mm aks aralığı ile 96 mm profil eni arasında 32,86 mm fark var. Profil ve aks kararını doğrula. Makas uç bağlantısı da açık. |
 | DEV-LISTE-336 | Teyit gerekli | Açıklıklı pano türü, et kalınlığı, geçici Z ve vida kuralı, makas ve kaplama sevki ile malzeme karşılığı olmayan adımları proje özelinde kontrol et. |

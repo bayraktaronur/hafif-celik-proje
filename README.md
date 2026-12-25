@@ -1,8 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.336
+# Prefabrikten Plan Studio · 5.9.337
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-336.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-336.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-337.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-337.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**3D → Yan kirişleri düzenle** açık alın çıkması olan çatıda ilgili kenarı açar. Birden fazla çıkma varsa kenarı kontrol edin. **Baş makas altı** bölümünde direk sırasını seçin, **İki yan kiriş · saçak yönü** kutusunu ayarlayıp **Uygula** düğmesine basın. Baş makas kirişinin aks boyu ve dıştan dışa model boyu ayrı gösterilir.
 
 **Montaj → 3D montajı izle** ile kendi modelinizi açın. ↺ baştan başlatır. Bölüm adını seçince o bölümün ilk adımına gidersiniz. **Birleşimlerde dur** ile profilleri sırayla inceleyin. Kesite dokunarak büyütün. **Teyit gerekenlerde dur** eksikleri incelerken oynatmayı durdurur.
 
@@ -10,7 +12,7 @@ HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çi
 
 **Çatı planı → Kenarlar** bölümünde kenar etiketini seçin. **Toplam** ile son çıkmayı, **Ekle / çıkar** ile değişimi cm olarak yazın. Çizgiyi sürükleyerek de önizleyebilirsiniz. **Uygula** ile kaydedin. Diğer kenarlar aynı ölçüde kalır.
 
-**İki yan kiriş · saçak yönü** seçimiyle bağlı sıranın uç direklerinden duvar köşelerine birer kiriş ekleyebilirsiniz. Montajın 3B görünümünde **Yan kirişler** yeşil, **Alt başlıklar** kırmızı işaretlenir. Aynı düğmelerle işaretleri kapatabilirsiniz. Kirişlerin ölçüleri modelde net boy, sevk listesinde paylı boy olarak gösterilir.
+**İki yan kiriş · saçak yönü** seçimiyle bağlı sıranın uç direklerinden duvar köşelerine birer kiriş ekleyebilirsiniz. Montajın 3B görünümünde **Yan kirişleri vurgula** yeşil, **Alt başlıklar** kırmızı işaretlenir. Aynı düğmelerle işaretleri kapatabilirsiniz. Yan kirişlerin ölçüleri modelde net boy, sevk listesinde paylı boy olarak gösterilir.
 
 [334 sürüm kaydı](analizler/2026-12-25-plan-studio-334.md)
 
