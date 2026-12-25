@@ -13571,7 +13571,13 @@ window.PrefabGable=(()=>{
   if(!Number.isInteger(n)||n<2||n>200||t.span<=(n-1)*l.side/10)throw Error('Direk sayısı ile aks aralığını kontrol edin.');
   return {...l,...a,x2:b.x,y2:b.y,count:n,gableOwner:t.owner,gableMode:mode};
  }
- return {edges,plans,count,frames,row,notice,seat,profiles,spans,supportBase};
+ function keepLink(old,l){
+  if(old?.gableOwner&&l.beam&&l.count>1&&['x','y','x2','y2'].every(k=>near(l[k],old[k]))){
+   l.gableOwner=old.gableOwner;
+   l.gableMode=old.count===l.count?old.gableMode:String(l.count);
+  }else{delete l.gableOwner;delete l.gableMode;}
+ }
+ return {edges,plans,count,frames,row,notice,seat,profiles,spans,supportBase,keepLink};
 })();
 
 // src/roof-workflow.js

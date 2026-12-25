@@ -433,7 +433,7 @@
   const a=[...lines()];
   if(update?.drop&&!confirm('Bu kenara bağlı direk ve kiriş sırası kaldırılsın mı?'))return;
   if(mode!=='size'){
-   if(frame&&a[row]?.gableOwner){const old=a[row];if(frame.beam&&frame.count>1&&['x','y','x2','y2'].every(k=>Math.abs(frame[k]-old[k])<.01)){frame.gableOwner=old.gableOwner;frame.gableMode=old.count===frame.count?old.gableMode:String(frame.count);}else{delete frame.gableOwner;delete frame.gableMode;}}
+   if(frame&&a[row]?.gableOwner)PrefabGable.keepLink(a[row],frame);
    if(remove)a.splice(row,1);else if(row<0)a.push(frame);else a[row]=frame;
    for(const roof of G.roofs){
     const lost=PrefabGable.plans(roof).some(t=>PrefabGable.seat(roof,t).supported&&!PrefabGable.seat(roof,t,a).supported);

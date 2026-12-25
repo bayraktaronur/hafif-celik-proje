@@ -790,6 +790,7 @@ window.PostPlan=(()=>{
     if(JSON.stringify([fresh.opt.frameLines,fresh.roofs])!==original)return message('Plan değişti. Direk yerleşimini yeniden açın.',true);
     if(!undo.length){d.close();return}
     for(const l of lines)if(l.dwgRef&&!fresh.opt.dwgPoints?.some(p=>p.handle===l.dwgRef&&close(l.x,p.x)&&close(l.y,p.y)))delete l.dwgRef;
+    for(const l of lines)if(l.gableOwner)PrefabGable.keepLink((fresh.opt.frameLines||[]).find(o=>o.gableOwner===l.gableOwner),l);
     fresh.opt.frameLines=lines;fresh.roofs=zones;
     if(!Studio.applyTransaction(fresh))return message('Uygulanamadı. Direk ve çatı ölçülerini kontrol edin.',true);
     d.close();Studio.flush();RoofStudio.repaint();Studio.toast(pts().length+' direk · Yerleşim güncellendi.');
@@ -1191,19 +1192,19 @@ window.JobSpec=(()=>{
  }
  function structure(issues=[]){
   const res=[],seen=new Set();
-  const add=(kind,code,p,q,z,w,h,profile,extra='')=>{
+  const add=(kind,code,p,q,z,w,h,profile,extra='',gable=false)=>{
    const k=JSON.stringify([kind,...[p,q].map(a=>[round(a.x),round(a.y)].join(',')).sort(),z]);
    if(seen.has(k)){issues.push(code+' · Çakışan hat veya kolon ikinci kez sayılmadı.');return;}
    seen.add(k);
    const mm=kind==='post'?round(h*10):round(length(p,q)*10);
-   const name=({post:'İç kolon',beam:'İç kiriş',tie:'Makas arası travers'})[kind];
+   const name=gable?(kind==='post'?'Baş makas direği':'Baş makas kirişi'):({post:'İç kolon',beam:'İç kiriş',tie:'Makas arası travers'})[kind];
    const size=profile+' · '+fmt(w*10)+(kind==='post'?' × '+fmt(w*10):' × '+fmt(h*10))+' mm · '+(kind==='post'?'boy ':'aks ')+fmt(mm)+' mm'+(kind==='post'?'':' · alt kot '+fmt(z)+' cm');
    res.push({kind,code,name,size,p,q,z,w,h,extra,mm});
   };
   for(const [i,l] of (G.opt.frameLines||[]).entries()){
    const p={x:l.x,y:l.y},q={x:l.x2,y:l.y2};
-   for(let j=0;j<l.count;j++){const v=point(p,q,j/Math.max(1,l.count-1));add('post','K'+no(i)+'-'+no(j),v,v,0,l.side/10,l.z,l.post);}
-   if(l.beam)add('beam','B'+no(i),p,q,l.z,l.w/10,l.h/10,l.profile);
+   for(let j=0;j<l.count;j++){const v=point(p,q,j/Math.max(1,l.count-1));add('post','K'+no(i)+'-'+no(j),v,v,0,l.side/10,l.z,l.post,'',!!l.gableOwner);}
+   if(l.beam)add('beam','B'+no(i),p,q,l.z,l.w/10,l.h/10,l.profile,'',!!l.gableOwner);
   }
   for(const l of G.opt.tieLines||[])if(!(G.roofs||[]).some(z=>z.id===l.zone))issues.push('Traversin bağlı olduğu çatı silinmiş. Hattı yeniden seçin.');
   if(G.opt.tieLines?.length)for(const [i,z] of (G.roofs||[]).entries())for(const l of ties(z,issues))add('tie','Ç'+no(i)+'-'+l.code,l.p,l.q,l.z,l.w/10,l.h/10,l.profile,l.pair+' · '+l.span.toUpperCase()+' +'+fmt(l.offset)+' cm');
@@ -1518,7 +1519,7 @@ function rainMaterials(add,issues){
    card('İç kapı',tick('lock','Amerikan ve melamin kapılarda barelli kilit takımı kullan',s.lock)+'<p>Yeni takım için mevcut genel kilit fiyatı kullanılmaz. Hazır takım veya parça fiyatlarını maliyet ekranından girin.</p>'))+
    section(1,card('Pencere ve servis açıklıkları','<p>'+esc(name)+' · Planda bir pencere yerleştirin. Aşağıda merkezin X / Y konumuna göre seçin. Servis boşluğu cam ve doğrama siparişine girmez. Pencereye döndüğünüzde eski ölçüleri geri gelir.</p>')+
     windows.map((e,i)=>'<article data-win="'+i+'"><div class="row"><b>'+(i+1)+'. '+(e.service?'Servis':'Pencere')+' · '+fmt(e.en)+' × '+fmt(e.yuk)+' cm</b><span>'+esc(e.id)+' &nbsp; X / Y '+(pane(e)?xy(pane(e).p):'—')+'</span>'+select('type',{normal:'Pencere',guard:'Ferforje koruma',service:'Servis boşluğu'},e.service?'service':e.guard?'guard':'normal')+'</div><div class="details"></div></article>').join(''))+
-   section(2,card('İç kolon hattı','<p>'+esc(name)+' · İlk ve son kolonun merkezini plandaki X ve Y değerleriyle girin. Kolonlar eşit aralıklı yerleşir. Farklı aralıklar için tek kolon ekleyebilirsiniz.</p><div class="map"></div>'+btn('frame','+ Kolon hattı'))+'<div id="jobFrames"></div>')+
+   section(2,card('Kolon ve kiriş hatları','<p>'+esc(name)+' · İlk ve son kolonun merkezini plandaki X ve Y değerleriyle girin. Kolonlar eşit aralıklı yerleşir. Farklı aralıklar için tek kolon ekleyebilirsiniz.</p><div class="map"></div>'+btn('frame','+ Kolon hattı'))+'<div id="jobFrames"></div>')+
    section(3,card('Makas arası travers','<p>Bu kattaki çatının sıralı makasları arasına bir sıra ekler. Mesafe, makas açıklığı doğrultusunda en küçük X veya Y koordinatından ölçülür. Kot, kat tabanından profilin altına kadardır. Profil bilgilerini onaylı detaydan girin.</p><div class="map"></div>'+(G.roofs.length?btn('tie','+ Travers sırası'):'<p>Bu katta çatı yok. Önce çatı planını oluşturun.</p>'))+'<div id="jobTies"></div>')+
    section(4,card('Saha giderleri','<p>Her iş proje genelinde bir kez, zemin kat hesabında yer alır. Firma seçilirse toplam iş bedelini maliyet ekranından girin. Alıcı işlerinde sevk ve firma bedeli oluşmaz.</p>'+scope(services,true))+
     card('Ürün tedariki','<p>Yalnızca planda kullanılan ürünler sayılır. Tefriş kütüphanesinden ekleyin. Alıcı ürünleri montaj listesinde görünür.</p>'+scope(supply,false)))+
@@ -1536,8 +1537,8 @@ function rainMaterials(add,issues){
   }
   for(const p of all('[data-win]')){details(p);delete p.dataset.dirty;el(p,'type').onchange=()=>details(p);p.oninput=()=>p.dataset.dirty='1';}
   function add(kind,l={}){
-   const tie=kind==='tie',p=document.createElement('article');p.dataset.line=kind;
-   p.innerHTML='<div class="row"><b>'+(tie?'Travers':l.count===0?'Bağımsız kiriş':'İç kolon')+'</b>'+btn('delete','Kaldır','del')+'</div>'+
+   const tie=kind==='tie',p=document.createElement('article');p.dataset.line=kind;if(l.gableOwner)p.originalGable=structuredClone(l);
+   p.innerHTML='<div class="row"><b>'+(tie?'Travers':l.gableOwner?'Baş makas altı':l.count===0?'Bağımsız kiriş':'İç kolon')+'</b>'+btn('delete','Kaldır','del')+'</div>'+
    (tie?'<label>Çatı bölümü '+select('zone',{'':'Bölüm seçin',...zones},l.zone??G.roofs[0]?.id)+'</label>'+fields(field('offset','Mesafe · cm',l.offset),field('z','Alt kot · cm',l.z)):
     fields(field('x','Başlangıç X · cm',l.x),field('y','Başlangıç Y · cm',l.y),field('x2','Bitiş X · cm',l.x2),field('y2','Bitiş Y · cm',l.y2))+
     fields(field('count','Kolon adedi',l.count??1),field('side','Kare kesit · mm',l.side??100),field('z',l.count===0?'Kiriş alt kotu · cm':'Kolon boyu · cm',l.z??G.opt.h),field('post','Profil / et kalınlığı',l.post,true))+tick('beam',l.count===0?'Bağımsız kiriş':'Kolon üstüne kiriş ekle',l.beam))+
@@ -1581,6 +1582,7 @@ function rainMaterials(add,issues){
     else{
      const count=n('count'),beam=el(p,'beam').checked;
      frames.push({...base,...(p.dataset.ref?{dwgRef:p.dataset.ref}:{}),count,beam,post:t('post'),side:n('side'),x:n('x'),y:n('y'),x2:count===1?n('x'):n('x2'),y2:count===1?n('y'):n('y2'),...(!beam?{profile:'—',w:n('side'),h:n('side')}:{})});
+     if(p.originalGable)PrefabGable.keepLink(p.originalGable,frames.at(-1));
     }
    }
    for(const p of all('[data-win][data-dirty]'))changes.push({id:windows[p.dataset.win].id,type:val(p,'type'),w:number(p,'w'),h:number(p,'h'),sill:number(p,'sill'),flip:!!el(p,'flip')?.checked});

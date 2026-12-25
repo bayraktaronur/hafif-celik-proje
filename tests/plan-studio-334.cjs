@@ -118,6 +118,14 @@ const assert = require('node:assert/strict');
   await L('#re-value').fill('200');await L('#re-support').selectOption('auto');await click('#re-save');
   assert.deepEqual((await layout()).heads,[-183,883.25]);assert.equal((await layout()).moved.length,2);
   await L('#re-value').fill('22');await click('#re-save');assert.deepEqual((await layout()).heads,[0,883.25]);
+  const checked=await run(w=>{
+   const l=w.G.opt.frameLines[0],names=w.JobSpec.structure().map(x=>x.name);
+   w.JobSpec.open(2);const d=w.document.querySelector('#job309');
+   d.querySelector('form').requestSubmit();
+   return [names,!d.open,w.G.opt.frameLines[0].gableOwner===l.gableOwner,w.G.opt.frameLines[0].gableMode];
+  });
+  assert.deepEqual(checked,[['Baş makas direği','Baş makas direği','Baş makas direği','Baş makas kirişi'],true,true,'auto']);
+  await run(w=>w.SingleStorey.show('roof'));
   await click('#re-new-row');
   for(const [k,v] of Object.entries({x:10,y:20,x2:610,y2:20}))await L('#re-'+k).fill(String(v));
   assert.equal(await L('#re-count').inputValue(),'2');await L('#re-x2').fill('610,01');assert.equal(await L('#re-count').inputValue(),'3');

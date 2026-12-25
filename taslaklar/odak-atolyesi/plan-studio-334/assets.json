@@ -193,7 +193,7 @@
   },
   "project-options.js": {
     "source": "334",
-    "sha256": "69bdf669252512b5c3e80bc1fc07ce7d361fcea47c86c893434340aeb164abbd"
+    "sha256": "a54ac34991d939b731471bc1b07f1ad4d48065b362cd21c96bfddda11b2fdb90"
   },
   "mounted-gable.js": {
     "source": "334",
@@ -281,7 +281,7 @@
   },
   "roof-workspace.js": {
     "source": "334",
-    "sha256": "763f54278f4994de54188f135af91fba0d9703351aafd2f8e578815ffbb88d9c"
+    "sha256": "ff1a009ec2d2fb3414a67f93e8021a4c977e9e9388319fdab8e5836e42979847"
   },
   "egepen-sliding-ui.js": {
     "source": "common",
@@ -429,7 +429,7 @@
   },
   "single-engine.js": {
     "source": "334",
-    "sha256": "658affbc630f41de5ea8d38ff3cd9264bbddfeef3f5a0e62783b7e54d908c509"
+    "sha256": "81b754b5be65d04e9d835c27090dd9e17c971e7ab6ecc720fa65bbffc1bf4d5e"
   },
   "drainage.css": {
     "source": "common",
