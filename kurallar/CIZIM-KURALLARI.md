@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**25 Aralık 2026 · 5.9.327** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-327.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-327.html)
+**25 Aralık 2026 · 5.9.328** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-328.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-328.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 328 · Kalınlık ve özel duvar ölçüsü
+
+- Aktif kattaki panolarda 6, 10 veya 15 cm seçilebilir. İç, dış, seçili ve tüm duvarlar ayrı kapsamdır. Açık veranda sınırlarını koru. Kalınlık değişirken duvar ve mevcut H akslarını sabit tut. Komşu duvarın eski ve yeni birleşim yüzü arasındaki farkı uç panoya yansıt. 10 cm’den 6 cm’ye geçerken 5 cm pay 3 cm olur. 120,50 cm yerleşim 122,50 cm olur. 2 cm pano ekleme.
+- Aksları koruyan değişiklik dış ölçüyü veya özel bir net boşluğu değiştirirse önceki ve sonraki değeri göster. Pano sınırından taşan kapı veya pencere varsa değişikliği geri al. Yeni uç 125,50 cm sınırını aşarsa açıklıklı panolar dahil özel tedarik veya yeni dizilim gereğini bildir. 15 cm birleşim ve çerçeve kesitleri teyit bekliyor.
+- **Seç → Duvara sağ tık → Özel duvar** için ilk ölçü iç yüzler arası net boşluktur. Aks aralığı, net boşluk ile iki uçtaki karşı duvar kalınlıklarının yarılarının toplamıdır. İki 10 cm duvar arasında net 85 cm için aks 95 cm olur. İki 6 cm duvar arasında aks 91 cm, 6 ve 10 cm arasında aks 93 cm olur. Kullanıcı aks veya pano yerleşim boyunu da doğrudan girebilir.
+- Sabit uçtan ölç. Karşı uçtaki dönüşü bağlantılarıyla taşı. Aynı doğru üzerindeki ara çizim düğümünü gerçek H olarak sayma. Yeni birleşim ana panonun içine geliyorsa paneli bölmeden çektirme U kullan. Mevcut H üzerinde üçlü H kullan. Açıklığa veya H kenarına taşan U'yu reddet. Özel durum yalnız ölçüsü verilen hat ve etkilenen uçlar için geçerlidir. Ortak tam ve yarım modül denetimleri sürer.
+- 85 cm net boşluk, pano yerleşimi ve atölye net kesimi ayrı değerlerdir. Katalogda bulunmayan kesimleri teyit bekleyen ölçü olarak listele. Bu değerlerden otomatik stok kesimi üretme.
 
 | Kapsam | Kullanım |
 | --- | --- |

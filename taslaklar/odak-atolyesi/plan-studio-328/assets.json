@@ -1,0 +1,442 @@
+{
+  "steel-door-models.js": {
+    "source": "common",
+    "sha256": "583407c40c24615e6e63df4b49f91a05e6dd5783bade5956d4bee0f808793d32"
+  },
+  "atelier.css": {
+    "source": "328",
+    "sha256": "7ce3c4421028fa6c3112f1f744456f50dadd8b9af98e64613a23c540c4dd9da7"
+  },
+  "foundation-reference.js": {
+    "source": "common",
+    "sha256": "aebec657f40ceaccd3de6e4522da42aa8cf1add0f32ed6e699dae03f2db6e9c8"
+  },
+  "camera-views.js": {
+    "source": "common",
+    "sha256": "ce5f7ca355129a8aa46ddd63722daeece00f0624709fb7b1072ecde58131b597"
+  },
+  "presentation.css": {
+    "source": "common",
+    "sha256": "c9617e78a3e3e6c3a1cec9796e6fb249fb723c0476af5dd945e4880868b67b94"
+  },
+  "single-selection.js": {
+    "source": "common",
+    "sha256": "2a3656a5f20c64a778ca582f87a95f37eb93a97c4afce93492ddc83ebfdc9586"
+  },
+  "roof-edge-finish.js": {
+    "source": "common",
+    "sha256": "9f0ce0775c09381ce25154d2065b129aa16011067f1a55e1c5be32c3bb667d12"
+  },
+  "frame-model.js": {
+    "source": "common",
+    "sha256": "99547c21098832a1465160534955137416f75f42b03e559c1fe4e289028cae9b"
+  },
+  "foundation-entrances.js": {
+    "source": "common",
+    "sha256": "719a28db78072670e6317832eecaec0b846d69feb74b208b30a840ac1d575e1f"
+  },
+  "floor-hatch-ui.js": {
+    "source": "common",
+    "sha256": "eb57080948b4e3622882ea5a4528a5cc4f53a70e8dc06047ce381a262b7a5be8"
+  },
+  "single-foundation.js": {
+    "source": "321",
+    "sha256": "5cf737b6f19972668c884af4deba82199cc27d87017a04cf8b344ff4e32fa7bb"
+  },
+  "desk.css": {
+    "source": "common",
+    "sha256": "0b36f3ba9796f822e6528e1eb31aab62bcb5fd0878feeb8d283369d29687168c"
+  },
+  "single-roof-feedback.js": {
+    "source": "common",
+    "sha256": "a5773f508f7860291c09a2e21276408ad5bf6376fe7c01521da0c9767de497a4"
+  },
+  "project-review.js": {
+    "source": "321",
+    "sha256": "74875bb7688eb42cd1d95e038f6272f1339e0e7ac3f3e3c2817611a6f9a98335"
+  },
+  "roof-hatch.js": {
+    "source": "common",
+    "sha256": "fdd3da98b626018c8013d5632f06da372485f46c373f2bb0dcd2274c334dbafd"
+  },
+  "counter-editor.js": {
+    "source": "321",
+    "sha256": "be6a49bf0f9845265f39631a0010ae549644b0848e85c9b17af51116dc88c27e"
+  },
+  "scene-output.js": {
+    "source": "common",
+    "sha256": "d50cbb2d7d913143e6b22939122ef2a982c1ce3db43e17ab5704236a27d8401f"
+  },
+  "single-reference-core.js": {
+    "source": "common",
+    "sha256": "1186cb978e0b3db5d3ee116e86b45a76387ad283ae445c0126686ca07740904d"
+  },
+  "desk-measure.js": {
+    "source": "common",
+    "sha256": "664e5c1b91e253a517415f907371a90c9df9e09558de1a5b54b70d90ac4f0861"
+  },
+  "roof-workspace.css": {
+    "source": "common",
+    "sha256": "9a1eb0692439197ba7060e2cb8265e8ecab29510efeeeecea6b7205530309d4c"
+  },
+  "steel-truss.js": {
+    "source": "328",
+    "sha256": "d18a848932adfe92be6f7daadd1d3aa3538c8a57426a7845a3205ca006d29e34"
+  },
+  "panel-production.css": {
+    "source": "common",
+    "sha256": "41ee9d62157fdc1e08386bb86e0046bcaaad32d34d3e2f13630589a6c3130c24"
+  },
+  "single-storey.js": {
+    "source": "321",
+    "sha256": "62e31f49710c4385af44e5d2b00229ee2f6ada006146fd57cf9fda5a0a8301de"
+  },
+  "single-ceiling.js": {
+    "source": "common",
+    "sha256": "7564aae4b225c0eb67022a56b235c597a65b3298cd528bdcdaf878f1183c93de"
+  },
+  "other-door-models.js": {
+    "source": "common",
+    "sha256": "223ad165dffad4875606c1ed5394dadf7293266cacfd91f816052bcb1a78c9f3"
+  },
+  "single-wall-move.css": {
+    "source": "common",
+    "sha256": "bfb54d1010036bcfa52047247141f30c52b2ad5e549d89029c7160f6efa4e2ad"
+  },
+  "auto-bay.js": {
+    "source": "common",
+    "sha256": "74b7812d6403aa5cae74b4c21bf4846169a218a2723a78f1b4d1cf6ce391d97e"
+  },
+  "standard-ceiling.js": {
+    "source": "common",
+    "sha256": "ae19cc439e40f4f17fbe325b12d921920621ff89144351f84fae259151265b2f"
+  },
+  "plan-mirror.js": {
+    "source": "321",
+    "sha256": "075aa78e3014b6746d5770f242e9dd123e5a4a78443f2a4c274156c72af59e5b"
+  },
+  "purlin-assembly.js": {
+    "source": "common",
+    "sha256": "a9f841224dc228c23c038b2bf542766cb62cd5da2bf4f5f50f7b28958cf10861"
+  },
+  "drainage-mount.js": {
+    "source": "321",
+    "sha256": "bee6bb4eaafae30c10a3a02903f70f904a7b9b320f904fcc7ba47c707455bddb"
+  },
+  "building-model.js": {
+    "source": "321",
+    "sha256": "213910dbdf0d2e2e245f180bdb059944b30bb47805891560a9e4782e5a4ae21f"
+  },
+  "roof-level-math.js": {
+    "source": "common",
+    "sha256": "4f3e3814522b42e721a1d3fb4eec7da69e5060d936b90336477e76a60feb0229"
+  },
+  "parapet-options.js": {
+    "source": "common",
+    "sha256": "41a5ce90866a98fb7aba1c196c971bb785f8594185c107bfc7203a75b77e259c"
+  },
+  "single-foundation.css": {
+    "source": "321",
+    "sha256": "2361dc16ad917a5b22d2f173a9a2971b77a7c6528681c44a68fa68d194a78e76"
+  },
+  "floor-hatch.js": {
+    "source": "common",
+    "sha256": "f82b1846d5b572ad436ff8b0ed92212e59fa8dbe1622293693319b340dd992dd"
+  },
+  "firatpen-3d.js": {
+    "source": "common",
+    "sha256": "cd4a8cc2b0ac1061612f6625d3d2e25b71945dc49691835f1a31dba8858d10e2"
+  },
+  "firatpen-core.js": {
+    "source": "common",
+    "sha256": "56f4b4c02fa1378bbae748de7eacaac8ccf8eae16083c527c52485c42e0ed6a3"
+  },
+  "single-reference.css": {
+    "source": "common",
+    "sha256": "7c1ddd9fbb0917a6c278636f60c82f2453dcbf628387255e8bf36434e401ee98"
+  },
+  "firatpen-profiles.js": {
+    "source": "common",
+    "sha256": "70759bac3fc5c50f9fc266c8cbe02818908e63873b33fbc4fe30b83442d6a64a"
+  },
+  "floor-layers.js": {
+    "source": "common",
+    "sha256": "d8396c471f0db6ea96b6950e87a4e9016a1a4e1396cc551c10f42fa310673452"
+  },
+  "sheet-output.css": {
+    "source": "common",
+    "sha256": "6a961cf038f5c674c482f68cd507ff6ed6327c51f04b96a4e602ce57b1f1142c"
+  },
+  "single-roof-level.js": {
+    "source": "common",
+    "sha256": "03a1398c6413fe7ca899a22c19a7498e5f79da974bb6636c7852b8f47e87cec3"
+  },
+  "foundation-solid.js": {
+    "source": "common",
+    "sha256": "2381d84c3bc4cd263f24f95ac9f975b7a752614dac863ca61762d0b957b1f356"
+  },
+  "building-ui.js": {
+    "source": "321",
+    "sha256": "36e46eb0573ebd7fece6b1ba7b414bebb27a6522f101a9ee1f53df13bc5b0af4"
+  },
+  "compound-gable.js": {
+    "source": "common",
+    "sha256": "2e3e0a3c6f2697f0aa594c52e4a4933c535e52cb3780a4ef10ba00c2b4f3986a"
+  },
+  "building-core.js": {
+    "source": "common",
+    "sha256": "fce2fff443a2470bcaace08c3b681e552f12f1d779131a65b838945a06494c08"
+  },
+  "plan-library-core.js": {
+    "source": "321",
+    "sha256": "8634bedf89c2ed94e38020b1d8e23d27b544aa84b27f971e439453df30c5b75b"
+  },
+  "project-options.js": {
+    "source": "321",
+    "sha256": "2046e629c5e510df0e43780d5a6f716e94fa286e8bb41c08820d78241b300e91"
+  },
+  "mounted-gable.js": {
+    "source": "321",
+    "sha256": "303ae0c9ce943c4b8758756385d5d5a2f5941f6367b24595e5b3cf2bb5439792"
+  },
+  "firatpen-ui.js": {
+    "source": "common",
+    "sha256": "5e28c6b157171cf07e20798c3e94d81604d616a20284c5ff6c3f2cb1d58ed309"
+  },
+  "drainage-core.js": {
+    "source": "321",
+    "sha256": "b2c0b85f8abe93b67d5639d1580669de654f0897dd8349e8090f0db107132219"
+  },
+  "single-roof-level.css": {
+    "source": "common",
+    "sha256": "dad09978f62ffe7ea55ed2b00ea9c37c5199f43e18a6b36ce09490bd7ae1e26f"
+  },
+  "building-stairs.js": {
+    "source": "common",
+    "sha256": "0d76bc6ab96e9ace31b8c713f553cd58160491d42138cf96197e8df10b724808"
+  },
+  "presentation-ui.js": {
+    "source": "common",
+    "sha256": "69fe3b4282145b77f78390af573c3525e1085e80e5d2179b2ad12bd2c1576dd8"
+  },
+  "elevation-sheet.js": {
+    "source": "common",
+    "sha256": "08690d83539a717c514fba0c51056270891644e6ca63277c819328becfdaec17"
+  },
+  "single-storey.css": {
+    "source": "common",
+    "sha256": "fc648243ba7c5c6e4f56c8ee4798a58685b4693ecf4cc50c1e6054d34117c92f"
+  },
+  "steel-door-3d.js": {
+    "source": "common",
+    "sha256": "6f15e9c9686db1c01c18e750a4577679a445b4ff4ea44e7dde86c1398f64fd48"
+  },
+  "atelier-map.js": {
+    "source": "common",
+    "sha256": "b2bd8773d81682a6f979ab505953603bd11bdf90e2f47e0db9fc371d6659dec6"
+  },
+  "drainage-model.js": {
+    "source": "common",
+    "sha256": "a8f131a2a585aa27cc7357cfc2d21444e0734ecc94bac7aa08c90f4265a256dd"
+  },
+  "atelier.js": {
+    "source": "328",
+    "sha256": "5c88e914cfed6a136f220459e84a9ef3c4ab8f71f65c9d27c574fa1a9c83a328"
+  },
+  "scene-output.css": {
+    "source": "common",
+    "sha256": "598a5d5b9e129e9df6c0ceff31830d486e8ead9b7322f36698e2feb2711181a5"
+  },
+  "plan-library-ui.js": {
+    "source": "321",
+    "sha256": "0fa65d3bc9d575108566019f03ee73d702e5606578103f41bb80695489a57377"
+  },
+  "outside-stair.js": {
+    "source": "common",
+    "sha256": "c963072adb24b7fdf85e973b45e65a6397dc1bc3d541bfdb182c2a8e3325fcb2"
+  },
+  "sheet-output.js": {
+    "source": "common",
+    "sha256": "20755ed19f2be328acd21fcb17e6bb16ae4e91e40be5134ad8e785ada8a1170b"
+  },
+  "single-example.js": {
+    "source": "common",
+    "sha256": "dfaaf459b3216ef97ca3959165f90960140109b08536ced11cb4032a587c5ef0"
+  },
+  "panel-production.js": {
+    "source": "common",
+    "sha256": "4a53738299b5cabf56c854b43439cbab5d8db762a68b93aa3c3a4e5aac906327"
+  },
+  "single-command-ui.css": {
+    "source": "common",
+    "sha256": "0de1226f2eaf314f8fa2cb69e784ebd4b4f97a667191474b8a66479a75843334"
+  },
+  "building-assembly.js": {
+    "source": "common",
+    "sha256": "fc4aa84d1c815ec60ae217be1f8c38953e35ae181d626052937cc1b2e4a4317b"
+  },
+  "floor-hatch.css": {
+    "source": "common",
+    "sha256": "e669ad903ef49b0cd903f46fe85c5229b5ef1e81d122b94b012ca997dbec1136"
+  },
+  "roof-workspace.js": {
+    "source": "common",
+    "sha256": "e3b70fefd6c8dbfc2acf0f992988e4e1c165f60f3f207658dc3c41993170fff0"
+  },
+  "egepen-sliding-ui.js": {
+    "source": "common",
+    "sha256": "e5908c95ba2469a09ace68acb305a3bb908d3db9f8b5a41efa48b00b73cb03c6"
+  },
+  "desk.js": {
+    "source": "321",
+    "sha256": "cbf30bbe71aafa5c1357202ab859b21fc12029852ab84d2de645cd209172374a"
+  },
+  "single-reference.js": {
+    "source": "common",
+    "sha256": "554ff6464904f07c38d5d08d2b7612efb79bf5e0d5666f89ff3a7215a1d9c8af"
+  },
+  "face-dimensions-ui.js": {
+    "source": "common",
+    "sha256": "8cf75117986635b247c7f9223841f75e142042494e0ea72617ad0b1b99930e66"
+  },
+  "roof-mount.js": {
+    "source": "321",
+    "sha256": "fc56dc69bdb158c58b4cd5d3d9f71616711743940615c49f3b3563c4eb1b63ec"
+  },
+  "single-engine.css": {
+    "source": "common",
+    "sha256": "f2d9f5173e5af71cfcff5efd8d2537c775aa60c7554f39bacc73b17a92ac9155"
+  },
+  "desk-geometry.js": {
+    "source": "common",
+    "sha256": "54991b54f58dade542754610527b2e3d9e54779a33c6fd6837c580afdc3194d8"
+  },
+  "face-dimensions.js": {
+    "source": "common",
+    "sha256": "9baad30cf8d70bc75b09f9c0e243c7568bb7a2875daa911dbff312c1fec93d15"
+  },
+  "studio-light.css": {
+    "source": "common",
+    "sha256": "d9a7e2e8feb6e60e08e1016d4744fd7934d88be326a1bd36e7ba95bffc1a3175"
+  },
+  "steel-wall-joins.js": {
+    "source": "common",
+    "sha256": "e1af6d8eaebd9562376efa908833fdcd2c0b5a7799b023948db01e734b00bc3a"
+  },
+  "single-wall-move.js": {
+    "source": "328",
+    "sha256": "d86c6e4f47151cb21a87d32bb1e2334c853d8942e6eba50fec20013793524476"
+  },
+  "foundation-core.js": {
+    "source": "321",
+    "sha256": "5846970b2aebbdb3a94d8a45271d25935bc22d986776de1bd6438c885d42fbc8"
+  },
+  "panel-menu.css": {
+    "source": "321",
+    "sha256": "a54d9d13d0cf9e7d72f4c5388ee30c755866b9a1910c9c3213021226a4d46979"
+  },
+  "single-command-ui.js": {
+    "source": "321",
+    "sha256": "30a29974e364befdfb811963100a6855f06a912d20d4b8d8e62077ffce32e68c"
+  },
+  "egepen-sliding-3d.js": {
+    "source": "common",
+    "sha256": "5ebabc50955be25c0ce208a0c425921bdbefaefcfc7db45e39e3dd5528c1a3b3"
+  },
+  "plan-library.css": {
+    "source": "321",
+    "sha256": "a346d272c05953a28057add6e885c16f84b2c72b9c36e1e4a98be9abd829ed26"
+  },
+  "atelier-tour.js": {
+    "source": "321",
+    "sha256": "9ec7d97874ec41f25295444694e4c609a0dd16a02946e07d31893d2ae9e1ff96"
+  },
+  "building.css": {
+    "source": "common",
+    "sha256": "3016a6d1a292e5fcc697098de60d3c60e2fa408e45aae27d4fe42d67556f5590"
+  },
+  "presentation-3d.js": {
+    "source": "321",
+    "sha256": "7dbb5293e68f41c847e06d69577b80e64e270d6e0192d9f06671ef05c670b857"
+  },
+  "single-roof-feedback.css": {
+    "source": "common",
+    "sha256": "f7bad05740e25bbf072bd17373e5584a85037daaef31af7c5f56ac3240f99aeb"
+  },
+  "kitchen-snap.js": {
+    "source": "common",
+    "sha256": "6e72ac01cad4c846c38dbefad777b51ee95780fdbcb45e1bc7e268d9a9fd44c9"
+  },
+  "stair-editor.html": {
+    "source": "common",
+    "sha256": "f960a9797c43b52555a5ecd22b4717842c028464cfdd9a7707657aef240356b1"
+  },
+  "drainage-ui.js": {
+    "source": "321",
+    "sha256": "abda1cd5623915ca13022cd713ac6f1ff89b0185ef1472585bde6d6f7cf8948e"
+  },
+  "pvc-opening-3d.js": {
+    "source": "common",
+    "sha256": "0a38604164f05a8b2e0bffb409c9c5eb9efcb6378bd6b6027a6b4dbb777ffc86"
+  },
+  "plan-veranda-beams.js": {
+    "source": "common",
+    "sha256": "8602a0a3eaba643199ec544938a172736e6b9680fa9a6a5d6e0cdf1da00d3f2a"
+  },
+  "studio-opening.js": {
+    "source": "321",
+    "sha256": "2e5f11cfc2223b56833df52e85e5cc71db6a6da5f2cc86dadd717c2064e8f84d"
+  },
+  "roof-role-swap.js": {
+    "source": "common",
+    "sha256": "e9d69d1fc4c0edf4e3443b87605d0cb55dac3971c9a189c0f995ef2c4ca33eca"
+  },
+  "egepen-sliding-source.js": {
+    "source": "328",
+    "sha256": "1fe68af29677b322a7daceb244a2092312fd7aecb67ba2151731a87d199e3b2d"
+  },
+  "precise-lines.js": {
+    "source": "common",
+    "sha256": "5466455e2c963ac342e802db98474b457d1845bd1d432d01d07d3d1a2b90da48"
+  },
+  "panel-menu.js": {
+    "source": "321",
+    "sha256": "43a5720ec994ace2863c865cbc66e027afc2bf2340e0dbdc1e4dbb96138c04d7"
+  },
+  "frame-reference.js": {
+    "source": "common",
+    "sha256": "a98aa6e436eb3110acf82cfd611c6198ddfbf9d20a8c5629de5676b6f4123b00"
+  },
+  "plan-presentation.js": {
+    "source": "common",
+    "sha256": "dca498ecd58d5dcc28e6311f091e88f3ec8660dcf6558f8db25722fca3b04a21"
+  },
+  "drainage-edit-3d.js": {
+    "source": "321",
+    "sha256": "730cbec3bdeebac02f28ee13402b351b8457b0d3d791661dc7c7c063d8572731"
+  },
+  "line-assist.js": {
+    "source": "common",
+    "sha256": "8930736d94731d58dfec0358f19dcfcc2d0ae874549cc57ec1a2dd598536d12a"
+  },
+  "roof-project-finish.js": {
+    "source": "common",
+    "sha256": "cef1052510c02f6451dfad2c0a683c6f0fe76a09342855b4f99c62e0250d6b63"
+  },
+  "mounted-soffit.js": {
+    "source": "common",
+    "sha256": "345ca1147ea1173835f556bd7d45c78f88c28fa6532b462f3302c3fb6a5c5a75"
+  },
+  "single-engine.js": {
+    "source": "328",
+    "sha256": "4bfcb289a5b05cebe731fa97172deca7c0ecf43b34c258684570136c4488bf1c"
+  },
+  "drainage.css": {
+    "source": "common",
+    "sha256": "abc8cbe3ba3b4745f44c692289aeddd92b69865607f3ef0b0864a32c2365cd10"
+  },
+  "desk-review.js": {
+    "source": "common",
+    "sha256": "4ab89f2c7134c9b5200a674e35d576233c1145d46d24b9226728b1d568dfb6d4"
+  }
+}

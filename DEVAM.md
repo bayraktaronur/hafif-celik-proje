@@ -1,3 +1,15 @@
+## 25 Aralık 2026 · Plan Studio 5.9.328
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-328.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Sürüm ve kontroller](analizler/2026-12-25-plan-studio-328.md) · [Deneme](tests/plan-studio-328.cjs)
+
+| İş | Durum | Kanıt veya yapılacak iş |
+| --- | --- | --- |
+| DEV-KALINLIK-328 | Tamamlandı | Aksları koruyan 6/10/15 geçişleri ve değişen uç panolar. 12 özel duvar senaryosunda kalınlık ve geri dönüş kontrol edildi. |
+| DEV-OZEL-328 | Tamamlandı | Sağ tıkla özel duvar, varsayılan net boşluk, sabit uç, çektirme U ve yeni H doğrulaması. |
+| DEV-KESIM-328 | Açık | Katalog dışındaki pano kesimleri, geniş uçların tedariki ve 15 cm profiller atölyeden teyit bekliyor. |
+| DEV-PENCERE-328 | Açık | 316 m² örneğinde karma kalınlığın doğurduğu yeni pencere taşması için açıklık veya birleşim detayı kararı gerekli. |
+| DEV-AKTARIM-328 | Yerel kontroller tamamlandı | Uygulama, kaynak ve notlar sürümlendi. İkinci bilgisayarda açılış doğrulanmadı. Müşteri çizimleri yerelde. |
+
 ## 25 Aralık 2026 · Plan Studio 5.9.327
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-327.html) · [Kalıcı kurallar](kurallar/CIZIM-KURALLARI.md) · [Eski kararlar](kurallar/KAYNAKLAR.md) · [Kaynaklar ve kontroller](analizler/2026-12-25-plan-studio-327.md)

@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.328 · DEV-KALINLIK-328 ve DEV-OZEL-328
+
+Windows çalışma alanında 6/10/15 cm kalınlık değişiminde aksları koruma ve sağ tıkla net ölçülü özel duvar eklendi. [Kontroller](analizler/2026-12-25-plan-studio-328.md) boş başlangıç, 16 yerleşim, 32 taşıma, 12 özel duvar denemesi ve yerel altı zemin katını kapsıyor. Açık işler DEV-KESIM-328, DEV-PENCERE-328 ve ikinci bilgisayar için DEV-AKTARIM-328. Önceki açık işler korunuyor.
+
 ## 25 Aralık 2026 · 5.9.327 · DEV-KURAL-327 ve DEV-AKS-327
 
 Windows çalışma alanında 321’den sonraki pano dizilimi, karşılıklı akslar, pano ortasına bağlanan U, köşe ve makas başlangıcı güncellemeleri birleştirildi. Mor ve yeşil ilk pano kontrolü eklendi. [Kurallar](kurallar/CIZIM-KURALLARI.md), [189 inceleme](kurallar/KAYNAKLAR.md) ve [teslim kaydı](analizler/2026-12-25-plan-studio-327.md) birlikte okunmalı. Testler boş proje, 16 dizilim, 32 taşıma ve yerelde beş zemin katını kapsadı. Net kesim ve teknik detaylar DEV-KESIM-327 ve DEV-DETAY-327 altında açık. DEV-AKTARIM-327 için ikinci bilgisayarda açılış doğrulanacak. Önceki açık işler korunuyor.
