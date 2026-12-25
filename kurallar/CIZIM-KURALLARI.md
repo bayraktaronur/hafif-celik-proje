@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.342** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-342.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-342.html)
+**26 Aralık 2026 · 5.9.343** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-343.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-343.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 343 · Planda direk, kiriş ve balkon duvarı
+
+- Prefabrik kat planında direk ve balkon araçlarını aynı yerde tut. Seç aracında kirişe bir tıkla ara direk ekle ve seçili bırak. Direk seçimini, ölçüm, kaydırma ve duvar komutlarından ayır. Boş yerde serbest direk için **Direk ekle** kullan.
+- Ara direk iki komşu arasında kiriş boyunca hareket eder. İki uçtan da aks arası veya net açıklık girilebilir. Duvar tarafında başlangıç dış yüzdür. Hareket komşu direkleri kaydırmaz. Kullanıcı Alt ile veya kiriş boyunca taşıma seçimini kaldırarak serbestçe taşır. Baş makas aksından ayrılırsa bağlantıları ve mesnedi tekrar denetle. Eksik birleşimi bağlı gösterme.
+- Baş makasın ön ve yan kirişlerini yeni direk yüzlerinde böl. Direk başına bir flanş, kirişin direğe bağlanan her ucuna bir U say. Duvara gelen uç için direk U’su ekleme. Önceki 6 m otomatik yerleşim kuralını koru. Elle eklenen ara direk otomatik eşit aralık hesabına dönmez. Kirişin net yerleşim boyu ile sevk ve kesim boyunu ayır.
+- **Balkon** aracında bir kiriş açıklığına tıkla veya iki uç seç. 125 cm yeni duvar yüksekliğidir. Var olan yükseklikleri koru. Aradaki gerçek direklerin iki yüzünde ayrı pano hatları oluştur. Bağlı duvar direkle birlikte değişir. Giriş için bırakılmış uç boşluğu varsa hat kendiliğinden bölünmez. Aynı hattı 3B’de hem dolu hem açık gösterme. Malzemeyi bir kez say.
+- 3B, plan, montaj ve malzemeyi etkin kattaki aynı çizimden türet. Flanş çakışması, üst kot, açık giriş, serbest ve eğik uçlar, levha kesimi ve bağlantılar ayrıca kontrol edilir. Çizim kuralları statik kapasite veya imalat onayı vermez.
 
 ## 342 · 3B panoya kapı veya pencere ekleme ve balkon duvarı
 

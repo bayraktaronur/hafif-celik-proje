@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.343 · DEV-PLAN-343
+
+Plana ortak direk ve balkon araçları eklendi. Ara direk için kirişe bir kez tıklayın. İki komşu mesafesi planda görünür. Balkon için aynı panelde bir açıklığa tıklayın veya iki nokta seçin. [Kontroller](analizler/2026-12-26-plan-studio-343.md).
+
 ## 26 Aralık 2026 · 5.9.342 · DEV-3B-342
 
 3B modelden plandaki panoya kapı ve pencere ekleme, veranda ve baş makas kirişleri için balkon duvarı düzenleme eklendi. Montaj yenilenirken eski malzeme sıra numaralarının tekrar kullanılması düzeltildi. [Kontroller](analizler/2026-12-26-plan-studio-342.md).
