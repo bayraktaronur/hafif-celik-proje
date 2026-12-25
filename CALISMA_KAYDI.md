@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.335 · DEV-YAN-335
+
+334 otomatik sırada yalnız enine kiriş ve direkler oluşuyordu. İki uçtan duvara giden yan kirişler artık çatı planı, 3B, montaj ve sevk listesinde ortak ölçüleri izliyor. [Denetim ve açık işler](analizler/2026-12-25-plan-studio-335.md). Makas ucu ve taşıyıcı birleşimleri için onay bekleniyor.
+
 ## 25 Aralık 2026 · 5.9.334 · DEV-MESNET-334
 
 Alın yönünde uzatılan prefabrik ana çatıda uç makasın gövdede kalması düzeltildi. Baş makas, alın kaplaması, direkli kiriş, omega, metraj ve montaj şeması aynı konumu kullanıyor. Önceki 333 kaydındaki sabit baş makas kabulü bu durum için geçersizdir. [Denetim ve açık işler](analizler/2026-12-25-plan-studio-334.md). Yerleşim taslağı için statik hesap yapılmadı.

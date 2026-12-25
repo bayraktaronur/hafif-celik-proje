@@ -1,10 +1,14 @@
-# Prefabrikten Plan Studio · 5.9.334
+# Prefabrikten Plan Studio · 5.9.335
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-334.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-334.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-335.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-335.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
 
 **Çatı planı → Kenarlar** bölümünde kenar etiketini seçin. **Toplam** ile son çıkmayı, **Ekle / çıkar** ile değişimi cm olarak yazın. Çizgiyi sürükleyerek de önizleyebilirsiniz. **Uygula** ile kaydedin. Diğer kenarlar aynı ölçüde kalır.
+
+**İki yan kiriş · saçak yönü** seçimiyle bağlı sıranın uç direklerinden duvar köşelerine birer kiriş ekleyebilirsiniz. Montajın 3B görünümünde **Yan kirişler** yeşil, **Alt başlıklar** kırmızı işaretlenir. Aynı düğmelerle işaretleri kapatabilirsiniz. Kirişlerin ölçüleri modelde net boy, sevk listesinde paylı boy olarak gösterilir.
+
+[334 sürüm kaydı](analizler/2026-12-25-plan-studio-334.md)
 
 **Baş makas altı → Otomatik** seçimi, prefabrik dikdörtgen ana çatının uzatılan alın kenarında kiriş ve iki uç direk yerleştirir. Uç aks arası 600 cm'yi aşarsa ortaya bir direk daha gelir. **2 direk** ile ortadakini kaldırabilir, **3 direk** ile ekleyebilirsiniz. Sıra ölçülerini **Direk ve kiriş** üzerinden düzenleyin. 200 cm toplam çıkmada 22 cm alın V payı için aks dış yüzden 178 cm'ye gelir. Bu örnek bir yerleşim taslağıdır. Statik hesap yapılmadı ve imalat onayı yok.
 

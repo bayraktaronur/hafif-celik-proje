@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**25 Aralık 2026 · 5.9.334** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-334.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-334.html)
+**25 Aralık 2026 · 5.9.335** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-335.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-335.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 335 · Baş makas kirişi ile duvar arasındaki iki yan kiriş
+
+- Açık alın çıkmasında ana çatının baş makas sırasına bağlı iki uç direği, saçak doğrultusunda gövdenin aynı taraftaki iki köşesine bağla. Orta direk üçüncü yan kiriş oluşturmaz. Alın V payını, baş makas aksını ve gövdeyi koru. Mahya yönü değişirse yan kiriş yönü de değişir.
+- Çatı planı → Kenarlar altında İki yan kiriş · saçak yönü seçeneği bağlı sırada başlangıçta açıktır. Elle kapatma tercihini sakla. Bağımsız kiriş ve direkleri dönüştürme. Üst üste gelen aynı hattı iki kez sayma. Farklı yükseklikteki kirişleri ayır. Direk kiriş gövdesine giriyorsa çakışmayı göster.
+- Yan kirişin plandaki net boyunu duvar dış yüzünden karşıdaki direk veya kirişin yakın yüzüne kadar hesapla. Aks aralığını ayrıca yaz. Mevcut veranda taslağı 100 × 100 mm kullanır. Sevk boyunda net ölçüye 100 mm payı bir kez ekle. Saçak omegasını iki net hat üzerinden say. Yerleşim, sevk ve kesin atölye ölçülerini ayır.
+- 200 cm toplam çıkma ve 22 cm alın V payı örneğinde dış yüzden 178 cm, 10 cm duvarda akstan aksa 183 cm, 10 cm uç direkte net 173 cm olur. Sevk örneği 1730 + 100 = 1830 mm. Bu örnekte sevk boyu ve aks aralığı sayısal olarak aynı çıkıyor. Farklı kalınlıklarda her birini kendi kuralıyla hesapla.
+- Makasların yatay alt başlıklarını ve eğimli üst başlıklarını yan kirişlerden ayrı izle. Uç birleşimini doğrulanmış detaya göre çiz. Kesitler ve birleşimler için statik ve imalat onayı verilmedi.
 
 ## 334 · Çıkmada baş makas ve orta direk
 

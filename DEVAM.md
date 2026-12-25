@@ -1,9 +1,11 @@
-## 25 Aralık 2026 · Plan Studio 5.9.334
+## 25 Aralık 2026 · Plan Studio 5.9.335
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-334.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-334.md) · [Test](tests/plan-studio-334.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-335.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-335.md) · [Test](tests/plan-studio-335.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-YAN-335 | Çizim güncellendi | Baş makas kirişinin iki ucundan gövdeye dönen yan kirişler ve saçak omegası eklendi. Bu düzeni 335 veya üzeri sürümde aç. |
+| DEV-UC-335 | Detay bekliyor | Örnek makasın alt ve üst başlıkları arasında duvar aksında yaklaşık 72,4 mm düşey açıklık var. Uç birleşimi ve profil seçimi için doğrulanmış detay gerekli. Statik ve imalat onayı yok. |
 | DEV-MESNET-334 | Çizim güncellendi | Tek açık alında baş makas ve kaplama yeni kiriş aksını izler. Karşı uç sabit kalır. 600 cm üstünde otomatik orta direk eklenir. Elle seçim korunur. |
 | DEV-STATIK-334 | İmalat onayı yok | Oturum geometrisi kontrol edildi. Statik hesap yapılmadı. Kesit, birleşim, yük aktarımı ve temel çözümü açık. Önceden tanımlı çift alınlı 316 m² örneğinde M02–M04 mesnet uyarılarını ayrıca çöz. |
 | DEV-UYUM-334 | Sürüm uyumu | Bağlı sıra ve tek uçlu baş makas için 334 veya üzeri sürüm kullan. Düzensiz ve bağlı çatıları ayrı incele. |
