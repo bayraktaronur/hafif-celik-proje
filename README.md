@@ -1,8 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.330
+# Prefabrikten Plan Studio · 5.9.331
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-330.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-330.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-331.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-331.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Plan → Panel seçimi → Özellikler** yolunda tek panolu iç duvarın **Panel boyu** veya **Net boşluk** değerine tıklayın. Sabit ucu seçip önizlemeyi kontrol edin. Çok panolu hatlarda **Tüm duvarı düzenle** hattın tamamı için geçerlidir.
+
+[330 sürüm kaydı](analizler/2026-12-25-plan-studio-330.md)
 
 **Plan → Pencere** ile H merkezine tıklayın. Eklemeden önce merkez ve pano boylarını kontrol edin. **Oda duvarında ortala** ile yeni veya seçili pencereyi iki iç yüz arasında ortalayabilirsiniz. Açıklık üzerindeki makas mesnedini ayrıca kontrol edin.
 

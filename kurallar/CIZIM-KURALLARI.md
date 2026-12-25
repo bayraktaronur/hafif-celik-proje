@@ -1,8 +1,15 @@
 # Plan Studio çizim kuralları
 
-**25 Aralık 2026 · 5.9.330** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-330.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-330.html)
+**25 Aralık 2026 · 5.9.331** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-331.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-331.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 331 · Panel seçiminde ölçü düzenleme
+
+- Tek panolu bir iç duvarın birden fazla çizim parçası olabilir. Panel seçimine geçerken arada gerçek pano eki yoksa tek panoyu seç. Seçili çizim parçasının boyu pano boyu yerine kullanılmaz. Ara çizim noktası için birleştirici veya yeni pano ekleme.
+- Özellikler altında **Panel boyu** çizimdeki pano yerleşimiyle, **Net boşluk** iç yüzler arasındaki mesafeyle açılır. Aynı ölçü penceresini ve sağ tıkla kullanılan özel duvar hesabını kullan. Sağ tıklamada başlangıç ölçüsü nettir. Ölçü türü değişince önerilen geometriyi koruyarak yeni değeri göster. Aks ve net kesim ayrımını sürdür.
+- Örnek olarak 62,75 ve 32,25 cm uzunluğunda iki çizim parçasında tek 95 cm pano bulunabilir. Bu örnekte 10 cm duvarların iki iç yüzü arasında net 85 cm kalır. Panel 100,25 cm olursa net 90,25 cm olur. Dönüş ve varsa çektirme U hareketli uçla birlikte taşınır. Katalog dışı kesim için atölye teyidi gerekir.
+- Tek pano düzenlemesinde 125,50 cm'yi geçen yeni yerleşimi otomatik bölme. Daha uzun bir hat için duvarın özel ölçü komutunu kullan. Birden çok panolu hatta kapsamı **Tüm duvarı düzenle** ile belirt. Sabit dış sınır, kilit, iki sabit uç ve çoklu seçim için bu kısayolu sunma. Değişiklik öncesi sabit ucu ve bağlı elemanları kontrol et. Ölçü penceresinde klavye işlemleri arkadaki çizimi değiştirmemelidir.
 
 ## 330 · Pencere merkezi ve oda duvarı
 

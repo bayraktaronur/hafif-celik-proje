@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.331 · DEV-PANO-331
+
+Panel boyu ile iç yüzler arasındaki net boşluk, seçilen ölçüyle aynı düzenleyiciyi açar. İki çizim parçasından tek panoya geçiş, bağlı dönüş, U, metraj, iptal, klavye, geri alma ve yeniden açma denetlendi. [Kontrol ve açık işler](analizler/2026-12-25-plan-studio-331.md). Müşteri dosyaları ve masaüstü başlatıcısı yerel kaldı. Diğer bilgisayardaki eski projeyi yeni sürümde Proje Aç ile sınayın.
+
 ## 25 Aralık 2026 · 5.9.330 · DEV-PENCERE-330
 
 H merkezine pencere yerleşimi ve oda duvarının net yüzlerine göre ortalama düzeltildi. Yerel altı kat planı ve anonim dağıtım [denetim kaydında](analizler/2026-12-25-plan-studio-330.md) ele alındı. Müşteri planları paylaşılmadı.

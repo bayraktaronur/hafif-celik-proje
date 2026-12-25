@@ -1,3 +1,15 @@
+## 25 Aralık 2026 · Plan Studio 5.9.331
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-331.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-331.md) · [Test](tests/plan-studio-331.cjs)
+
+| İş | Durum | Sonuç ve sonraki adım |
+| --- | --- | --- |
+| DEV-PANO-331 | Tamamlandı | Tek panolu iç duvarlarda panel boyu ve net boşluk sağ bölümden düzenlenir. İki çizim parçası tek panoyu seçer. Altı zemin denetlendi. |
+| DEV-KESIM-331 | Atölye teyidi | Katalog dışı pano yerleşiminden net kesim üretilmez. |
+| DEV-MESNET-330 | Teknik kontrol açık | Açıklıklarda makas mesnedi ve üst taşıyıcı ayrıca doğrulanmalı. |
+| DEV-PENCERE-328 | Açık | 254 ve 316 m² örneklerinde eski açıklık taşmaları ve önceki 8 pano eni uyarısı sürüyor. |
+| DEV-AKTARIM-331 | Yerel denetim tamamlandı | Diğer bilgisayarda açılış sınanmadı. Müşteri dosyaları ayrı kaydedilip Proje Aç ile taşınır. |
+
 ## 25 Aralık 2026 · Plan Studio 5.9.330
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-330.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-330.md) · [Test](tests/plan-studio-330.cjs)
