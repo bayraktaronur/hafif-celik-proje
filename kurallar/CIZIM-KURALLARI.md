@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**25 Aralık 2026 · 5.9.335** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-335.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-335.html)
+**25 Aralık 2026 · 5.9.336** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-336.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-336.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 336 · Modelden adım adım montaj ve malzeme kontrolü
+
+- Bu kuralları ortak oynatıcıda uygula. Adımları her çizimin katları, duvar hatları, pano kodları, birleşimleri ve çatı hesabından yeniden oluştur. Bir örnekteki adetleri, açıklıkları ve sevk kararlarını başka projelere taşıma.
+- Varsa beton ve girişle başla. Alt çerçeve hatlarını göster. Köşe direğinden başlayarak duvar hattını pano ve ilgili metal profili sırayla yerleştirerek izle. Düz H, üçlü H, dörtlü H ve çektirme U kesitlerini modeldeki konum, yön ve komşu panolarla birlikte göster. Pano ortasına bağlanan U, ana panoyu bölmez. Kapı ya da pencere takımıyla açıklıklı panoyu ayır. Kat değişiminde aynı yerel koda sahip iki panoyu birleştirme.
+- Direkleri ve kirişleri, üst profilleri, makasları, aşıkları, tavan ve çatı örtülerini, saçak ve drenajı kendi adımlarında göster. Varsa mahyayı en sona bırak. Galvaniz makasın alt ve üst başlıklarıyla iç elemanları aynı yüzey rengini kullanır. Turuncu etkin parça, kırmızı ve yeşil isteğe bağlı inceleme vurgularıdır.
+- Yerleşim eni, katalog kesimi, hesap miktarı, sevk ve sevke dahil yedeği ayrı göster. Bir stok boyu birden fazla parçaya karşılık gelebilir. Aynı malzeme satırını eşleşen adım sayısı kadar toplama. Metrajı modelden ve model adımlarını metrajdan karşılıklı denetle. Listede yeri olmayan adımlara otomatik miktar uydurma. Yüzeyle ilişkilendirilen vida, şilte ve benzeri kalemlerde tekil bağlantı konumunu varsayma.
+- Makas uç açıklığını ve aynı çatı yüzünde boyları çakışan aşıkların aks aralığını modelden kontrol et. Olası profil çakışmasını bildir. Aksları, birleşim detayını veya sevki bu uyarıya göre otomatik değiştirme. Görsel sıra ve temsili profiller, onaylı uygulama detayı gerektirir.
 
 ## 335 · Baş makas kirişi ile duvar arasındaki iki yan kiriş
 

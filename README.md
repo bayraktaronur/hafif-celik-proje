@@ -1,8 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.335
+# Prefabrikten Plan Studio · 5.9.336
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-335.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-335.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-336.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-336.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Montaj → 3D montajı izle** ile kendi modelinizi açın. ↺ baştan başlatır. Bölüm adını seçince o bölümün ilk adımına gidersiniz. **Birleşimlerde dur** ile profilleri sırayla inceleyin. Kesite dokunarak büyütün. **Teyit gerekenlerde dur** eksikleri incelerken oynatmayı durdurur.
+
+**Malzeme** listesindeki adım düğmesi ilgili parçaya gider. **Kontrol gerekenler**, **3B eşleşmesi yok** ve **Listede olmayan adımlar** farklı sorunları ayırır. CSV yalnızca ekrandaki filtreyi indirir. Paylaştığınız inceleme HTML dosyası artık malzeme ölçü ve adetlerini de içerir. Statik hesap, kesin sevk ve saha sırası ayrıca doğrulanmalıdır.
 
 **Çatı planı → Kenarlar** bölümünde kenar etiketini seçin. **Toplam** ile son çıkmayı, **Ekle / çıkar** ile değişimi cm olarak yazın. Çizgiyi sürükleyerek de önizleyebilirsiniz. **Uygula** ile kaydedin. Diğer kenarlar aynı ölçüde kalır.
 

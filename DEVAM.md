@@ -1,9 +1,12 @@
-## 25 Aralık 2026 · Plan Studio 5.9.335
+## 25 Aralık 2026 · Plan Studio 5.9.336
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-335.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-335.md) · [Test](tests/plan-studio-335.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-336.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-25-plan-studio-336.md) · [Test](tests/plan-studio-336.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-MONTAJ-336 | Ortak oynatıcı güncellendi | Montaj → 3D montajı izle. Kat ve birleşim kesitlerini, malzeme geçişini ve iki yönlü eksik listesini doğrula. |
+| DEV-ASIK-336 | Detay bekliyor | Örnek modelde iki aşık çiftinde 63,14 mm aks aralığı ile 96 mm profil eni arasında 32,86 mm fark var. Profil ve aks kararını doğrula. Makas uç bağlantısı da açık. |
+| DEV-LISTE-336 | Teyit gerekli | Açıklıklı pano türü, et kalınlığı, geçici Z ve vida kuralı, makas ve kaplama sevki ile malzeme karşılığı olmayan adımları proje özelinde kontrol et. |
 | DEV-YAN-335 | Çizim güncellendi | Baş makas kirişinin iki ucundan gövdeye dönen yan kirişler ve saçak omegası eklendi. Bu düzeni 335 veya üzeri sürümde aç. |
 | DEV-UC-335 | Detay bekliyor | Örnek makasın alt ve üst başlıkları arasında duvar aksında yaklaşık 72,4 mm düşey açıklık var. Uç birleşimi ve profil seçimi için doğrulanmış detay gerekli. Statik ve imalat onayı yok. |
 | DEV-MESNET-334 | Çizim güncellendi | Tek açık alında baş makas ve kaplama yeni kiriş aksını izler. Karşı uç sabit kalır. 600 cm üstünde otomatik orta direk eklenir. Elle seçim korunur. |

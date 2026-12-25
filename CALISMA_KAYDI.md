@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.336 · DEV-MONTAJ-336
+
+Ortak 3B oynatıcı alt çerçeveden mahyaya montajı modelden oluşturuyor. Profil kesiti, hareket ve duraklama, malzeme satırından modele geçiş ve iki yönlü eksik incelemesi eklendi. [Denetim ve açık işler](analizler/2026-12-25-plan-studio-336.md).
+
 ## 25 Aralık 2026 · 5.9.335 · DEV-YAN-335
 
 334 otomatik sırada yalnız enine kiriş ve direkler oluşuyordu. İki uçtan duvara giden yan kirişler artık çatı planı, 3B, montaj ve sevk listesinde ortak ölçüleri izliyor. [Denetim ve açık işler](analizler/2026-12-25-plan-studio-335.md). Makas ucu ve taşıyıcı birleşimleri için onay bekleniyor.
