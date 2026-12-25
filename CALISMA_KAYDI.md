@@ -1,3 +1,7 @@
+## 25 Aralık 2026 · 5.9.327 · DEV-KURAL-327 ve DEV-AKS-327
+
+Windows çalışma alanında 321’den sonraki pano dizilimi, karşılıklı akslar, pano ortasına bağlanan U, köşe ve makas başlangıcı güncellemeleri birleştirildi. Mor ve yeşil ilk pano kontrolü eklendi. [Kurallar](kurallar/CIZIM-KURALLARI.md), [189 inceleme](kurallar/KAYNAKLAR.md) ve [teslim kaydı](analizler/2026-12-25-plan-studio-327.md) birlikte okunmalı. Testler boş proje, 16 dizilim, 32 taşıma ve yerelde beş zemin katını kapsadı. Net kesim ve teknik detaylar DEV-KESIM-327 ve DEV-DETAY-327 altında açık. DEV-AKTARIM-327 için ikinci bilgisayarda açılış doğrulanacak. Önceki açık işler korunuyor.
+
 ## 24 Aralık 2026 · DEV-DUVAR-321 ve DEV-AKTARIM-321 · 5.9.321
 
 Sağ duvarın parçaları sırayla taşınırken birleşim payının ara panoda kalması düzeltildi. Temiz başlangıç, iki taşıma sırası ve 32 deneme kontrol edildi. [Dağıtım, kaynak ve kontrol notları](analizler/2026-12-24-plan-studio-321.md). Önceki açık işler korunuyor. Diğer bilgisayarda son sürümün açılışı henüz doğrulanmadı.

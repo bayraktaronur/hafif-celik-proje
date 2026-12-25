@@ -1,5 +1,13 @@
 # İki bilgisayarda çalışma düzeni
 
+## Çizim ve imalat kurallarını koru
+
+Her yeni yapı, kat, çizim değişikliği ve program güncellemesinde [geçerli çizim kurallarını](kurallar/CIZIM-KURALLARI.md) oku. [Konu dizininden](kurallar/KAYNAKLAR.md) ilgili kararları denetle. Kullanıcının son kararını kapsamı ve ölçülü örneğiyle kaydet. Tek projeye özgü istisnaları genelleme. Standart prefabrik hesapları makas yönüne ve gerçek birleşim yüzlerine göre yap. Kullanıcı tarafından çizilmiş dizilimi izinsiz değiştirme. Çizimdeki ölçüyü teyitsiz net kesime dönüştürme.
+
+Değişen kuralı ortak uygulamaya ve tekrar çalıştırılabilir teste işle. [Yeni proje ve taşıma denetimini](tests/plan-studio-327.cjs) ilgili sürümde doğrula. Her yapı ve kat için bağımsız mimar, mühendis ve yapı kontrolü incelemesi iste. Aynı rollerde etkin ajan varsa tekrar görevlendir. Bulunan hataları düzeltip yeniden incele. Açık kalan üretim, montaj, metraj ve sunum konularını devir kaydına yaz. İncelemeler mühendislik veya montaj onayı vermez.
+
+## Ortak depo
+
 Bu proje ev ve iş bilgisayarlarında geliştirilir. Ortak GitHub deposu:
 https://github.com/bayraktaronur/hafif-celik-proje
 

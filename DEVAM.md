@@ -1,3 +1,17 @@
+## 25 Aralık 2026 · Plan Studio 5.9.327
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-327.html) · [Kalıcı kurallar](kurallar/CIZIM-KURALLARI.md) · [Eski kararlar](kurallar/KAYNAKLAR.md) · [Kaynaklar ve kontroller](analizler/2026-12-25-plan-studio-327.md)
+
+| İş | Durum | Kanıt veya yapılacak iş |
+| --- | --- | --- |
+| DEV-KURAL-327 | Tamamlandı | Ortak proje talimatı, kural defteri ve 189 incelemenin konu dizini eklendi. |
+| DEV-AKS-327 | Tamamlandı | İlk iç pano, ortak aks, U, kapı ve renkli kontrol. [16 yerleşim ve 32 taşıma](tests/plan-studio-327.cjs) geçti. |
+| DEV-KESIM-327 | Açık | 115,50 cm tek panonun net atölye kesimi teyit edilecek. Bekleyen dokuz parçayı stok kesimine ekleme. |
+| DEV-DETAY-327 | Açık | Raporun beş yapı için ayırdığı pencere, makas mesnedi, elle dizilmiş yan cephe ve kapı detayı kontrolleri sürüyor. |
+| DEV-AKTARIM-327 | Yerel deneme tamamlandı | Dağıtım, kaynak, test ve notlar birlikte sürümlendi. İkinci bilgisayardaki kurulum henüz doğrulanmadı. Müşteri çizimleri ile kişisel arşiv bu teslimin dışında. |
+
+Önceki açık işler aşağıda korunuyor.
+
 ## 24 Aralık 2026 · Plan Studio 5.9.321
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-321.html) · [Kurulum ve kontroller](analizler/2026-12-24-plan-studio-321.md)

@@ -1,4 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.65
+# Prefabrikten Plan Studio · 5.9.327
+
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-327.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-25-plan-studio-327.md)
+
+HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+## Önceki sürümler
 
 5.9.65: 3B orbit/zoom/pan, yönler ve perspektif/paralel görünüş; kapı/PVC açıklıkları ve temsilî birleşimler. [Kapsam](analizler/2026-10-07-3b-kamera-acikliklar.md).
 

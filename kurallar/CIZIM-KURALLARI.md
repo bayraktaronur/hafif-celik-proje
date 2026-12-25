@@ -1,0 +1,87 @@
+# Plan Studio çizim kuralları
+
+**25 Aralık 2026 · 5.9.327** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-25-plan-studio-327.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-327.html)
+
+Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+| Kapsam | Kullanım |
+| --- | --- |
+| Otomatik | Standart prefabrik modda programın hesapladığı yerleşim, pano sırası, açıklık ve birleşim denetimi. |
+| Proje kararı | Seçilen ürün, duvar kalınlığı, yön, tedarik, renk, özel sıralama ve projeye özgü ölçü. Kayıttan koru. |
+| İnceleme | İmalat, satış, mimari ve mühendislik kontrol listesi. Eksik veri için otomatik onay verme. |
+
+## 1 · Başlangıç ve ölçü düzeni
+
+- Önce sistem, kat, dış sınır, referans ölçeği, birimler, iç ve dış duvar kalınlıkları, kat yüksekliği ve makas yerleşim yönünü kontrol et. Prefabrik pano kurallarını hafif çelik ve modüler sisteme kendiliğinden taşıma.
+- Eski kaydı yeni uygulamada **Proje Aç** ile yükle. Elle dizilmiş panoları, kilitleri, özel ölçüleri, açıklıkları, mevcut çatı bağlantılarını ve arka plan referansını koru. Yeni bir iş için **Yeni Proje**, aynı takım içinde **Takıma Proje Ekle** kullan.
+- Plan birimi **cm**, atölye ve kesim ölçüsü **mm**. Aks boyu, duvar yüzleri arası, dıştan dışa ölçü, pano yerleşim eni, net kesim ve stok boyunu ayrı sakla. Dış ölçü değişiyorsa önce ve sonra değerini planda göster. Ara hesaplarda 0,25 cm gibi payları yuvarlama.
+- 100 mm ve 60 mm duvarlar için ilgili yüz payları 5 ve 3 cm’dir. Duvar kalınlığı değişirken gövde aksını koru. Örneğin bir uçta 5 cm pay ile 125,50 cm tam panel için aks boyu 130,50 cm olur. Payı hangi ucun aldığına köşe ve T bağlantısına göre karar ver. Aynı payı ikinci kez düşme.
+- Kaynak veya CAD aktarımında ölçüsü bilinen iki noktayla ölçeği ve dış sınırı doğrula. Dikdörtgen panel aktarımında bir fiziksel pano bir dikdörtgendir. Pano, duvar parçası ve mahal çevresindeki görünüm sayıları farklı olabilir.
+
+## 2 · Makas yönü, köşe ve ilk pano
+
+**Ana kural** &nbsp; Makasların dizildiği yönü ve hangi uçtan başladığını belirle. Makasın açıklık geçtiği ekseni ayrıca izle. Ekrandaki sağ, sol, üst ve alt sabit birer imalat kuralı değildir. Yönü döndürünce aynı hesabı yeni doğrultuda yap.
+
+1. Her bağlı gövdenin kendi referansını ve iki karşı saçak duvarını bul. Köşe direğini makas yerleşimine göre yönlendir. Aynı yerde yanlışlıkla çizilmiş 10 × 10 cm kolon ile köşe direğini iki kez sayma. Gerçek veranda direklerini, baş makas direklerini ve kademeli dönüşleri koru.
+2. **125,50 cm tam**, **62,75 cm yarım** modülü kullan. Tam ve yarım referans aksları ile noktalar aynı başlangıca oturmalı. Kapı veya pencere yokken karşılıklı H ve bölme akslarını eşleştir. Her iki saçakta aynı sırada yer alan ara yarımı, elle tanımlı makas istisnası yoksa gerçek ek yerinden izle.
+3. **Mor** &nbsp; Makas yerleşimine paralel iç duvarın dış duvara ilk birleştiği uçta aksı aşacak kısmı kes. Duvar yüzü ile ilk geçerli ek arasındaki ölçüyü al. 10 cm duvar yüzünde tam modülden 5 cm düşerse 120,50 cm, yarım modülden düşerse 57,75 cm kalır. Karşı uçta da aynı kontrolü kendi yüzüne göre yap.
+4. **Yeşil** &nbsp; Dik yönde dış duvar yüzünden başlayan ilk iç pano aksını aşmıyorsa 125,50 cm tam kalır. Alttan, üstten veya ters sırada çizildiğinde fiziksel başlangıç aynı kalır. Varsa kalan payı diğer birleşimde çöz. Holdeki yarım modülü kapı veya pencerenin içine taşıma.
+5. İki 10 cm duvar arasında tek tam akslık kısa bölme için **125,50 − 5 − 5 = 115,50 cm** yerleşim vardır. Tek pano çiz, ortasına fazladan H koyma. Bu örnek sekiz WC ve duş panosunda aynı sonucu verir. **Net kesim teyit bekliyor.** Katalog doğrulanana kadar bu ölçüye otomatik kesim ve stok reçetesi bağlama.
+6. Uzatma veya taşıma sırasında eski H’leri fiziksel yerlerinde koru. İki parça yeniden hizalanınca geçici dönüş payını kaldır. 57,75 cm uç parçasına 62,75 cm eklendiğinde, ilgili aksta 120,50 cm tek pano kullan. Standart tam ve yarım adım için özel durum moduna geçme.
+7. Gerçek bir özel ölçü veya eğik çıkma, kilitli sıra, açıklık ya da taşıyıcıyla uyuşmazlık varsa gerekçeyi göster. Çakışmayı gizlemek için duvar boyunu veya kapı yerini kendiliğinden değiştirme.
+
+**Ekranda kontrol** &nbsp; Katmanlar → Referans aksları → İç pano uçları. Renkli satırları tıklayarak örnekleri sırayla gez. Turuncu uçları incele. Bu yardımcı renkleri müşteri sunumuna taşıma. Aksta görünen nokta sayısı yalnız geometrik kontroldür.
+
+[Duvar ve aks](../analizler/2026-12-23-duvar-aks-305.md) · [Ardışık taşıma](../analizler/2026-12-24-plan-studio-321.md) · [Deneme çizimleri](../tests/plan-studio-327.cjs)
+
+## 3 · Metal birleşimleri, U ve açıklıklar
+
+| Durum | Çizim ve metraj kararı |
+| --- | --- |
+| Aynı hatta iki pano | Ek yerinde bir düz H. |
+| Dik duvar mevcut pano ekine geliyor | Üçlü H kullan. Aynı noktaya düz H ekleme. |
+| Dik duvar ek olmayan pano ortasına geliyor | Ana panoyu tek parça koru. Gelen duvar kalınlığına uygun çektirme U koy. 3B ve montajda altta 30 mm, üstte 30 mm bırak. 250 cm duvarda U boyu 2.440 mm. |
+| İki dış duvar L yapıyor | Standart köşe direği. |
+| İçe dönen iki dış duvar ve aynı akslarda devam eden iki iç duvar, tümü 100 mm | Bir kulaksız, dübelsiz dörtlü H. Ayrıca köşe direği ve iki U sayma. Diğer dört kollu birleşimleri tek tek denetle. |
+| Açık veranda | Açık sınırı duvar kolu sayma. Verandaya bakan duvarda orta makas ek merkezini dik keserse düz veya üçlü H kulaklı ve dübellidir. |
+
+- Kulak ile dübeli ayrı kontrol et. Saçak duvarında makasın oturduğu H kulaklı ve dübellidir. İki makas arasındaki dış H normalde kulaksız ve dübellidir. Baş makasın duvar boyunca geçmesi tek başına kulak gerektirmez. İç duvar H’leri kulaksız ve dübelsiz, kısa balkon panosu H’leri kulaksız ve dübellidir. İçe dönüş ve ara mesnet istisnaları için [birleşim kaydına](../analizler/2026-12-21-h-birlesimleri-283.md) bak.
+- Kapı ve pencere eklendiğinde yerel H aksı değişebilir. Açıklıktan H geçirme. Karşıdaki sağlam hattı koru. Açıklığı kaldırınca uygunsa ortak aksa dön. Gerekiyorsa tam ve yarım başlangıcı değiştir. İki tam modülün ortasına gelen geniş çift veya sürme kapının içinden H geçirme. 251 cm yerleşim için kasa ve üst taşıyıcı kontrolü açık kalır.
+- Kanat yönü, menteşe, eşik, pencere alt kotu, kasa, kör kasa, tedarikçi ve pano boşluğunu ayrı izle. 160 cm pencere için kayıtlı 166 cm pano örneği yalnız ilgili ürüne aittir. Kapı ve pencere kodunu ürün türüyle birlikte oku. H ve köşe işaretlerini filtreyle silme.
+
+[Veranda](../analizler/2026-12-22-veranda-h-284.md) · [Kapılar](../analizler/2026-12-23-kapi-306.md) · [Pano ve tedarik](../analizler/2026-12-22-pano-296.md)
+
+## 4 · Çatı, direk, omega, kat ve cephe
+
+- Çatıları kat ve gövde bazında ele al. Ana çatı, yavru çatı, çıkma ve veranda bağlantılarını, bağlı mahyanın göreli açısını koru. Makasın iki mesnedini, H’yi, açıklığı, çıkmayı ve yönü karşılaştır. Dış direğin üstü ilgili baş makasın oturma düzlemine ulaşmalı. Planda ve 3B’de askıda kalan direği bildir.
+- Makas ve aşık numaralarını filtreye göre değiştirme. Her iki uç konumu, kümülatif aks, önceki aralık ve açıklığı göster. Eğim boyu ve yatay izdüşümü ayır. Açıklık üzerine veya H dışına gelen mesnedi ayrıca incele. Temsilî iç dikme ve çaprazlardan üretim reçetesi çıkarma.
+- Açık kiriş boyunu duvar veya direk yüzleri arasında al. Çıkma payı sonrası saçak altındaysa saçak omegası, alındaysa baş makas omegası, duvar üzerinde ise duvar omegası olarak değerlendir. Kısmi veya belirsiz örtüşmeyi kontrol listesine bırak. Profile özgü kesim, bindirme ve sevk değerlerini kendi kaydından al.
+- Baş makas menfezi sabit açık ve yatay lamellidir. Köşe direğinden başlayarak 125 cm aralıklı aday yerler oluştur. **125 cm menfez aralığı ile 125,50 cm pano modülünü ayır.** Kasa ve kotun alın üçgenine sığmasını, makas başlıklarıyla ve dikme veya çaprazlarla ilişkisini denetle. Adedi zorunlu 1–3 ile sınırlama. 300 × 1.400 mm başlangıç ölçüsünü, merkezleri ve alt kotu projede doğrula.
+- Yeni ara katta tanımlı 16 mm levha seçimini ve eski kayıttaki malzemeyi koru. Şase yerleşimiyle imalat boyunu ayır. 700,25 cm yerleşim için onaylı 7.000 mm değerini başka ölçülerden düşülecek sabit paya çevirme. Balkon, merdiven, sahanlık, kat geçişi ve korkulukları katlar arasında birlikte incele.
+- Ahşap damar yataydır. Gerçekte olmayan yatay fugaları çizme. H latası düşey, pencere üst ve alt söveleri yataydır. Lata kesimini açıklık kotlarına, stok boyuna ve seçili söve tipine göre çıkar. Ortak yan söve ve H latasını bir kez say. Levha, H latası, söve, panel rengi ve ilave kaplama metrajının iki kez sayılmadığını kontrol et.
+- Panel bazında boya seçimini koru. Çatı, alın ve saçak, dere ve inişlerin bağımsız veya çatıya bağlı rengini hem modelde hem sunumda kontrol et. Dere iptalinde açıkta kalan yan kapamayı ve inişi tekrar incele.
+
+[Çelik makas](../analizler/2026-12-23-celik-makas-308.md) · [Çatı paftası](../analizler/2026-12-23-cati-montaj-307.md) · [Omega](../analizler/2026-12-18-metal-257.md) · [Saçak](../analizler/2026-12-23-alin-v-sacak-302.md) · [Ara kat](../analizler/2026-12-23-ara-kat-303.md) · [Şase](../analizler/2026-12-22-sase-boy-290.md)
+
+## 5 · Su basmanı, tesisat ve tefriş
+
+- Aksi projede tanımlanmadıkça beton sınırı en dış duvar yüzünden **20 cm** taşar. Dış direk varsa direk dış yüzünden de **20 cm** taşır. Açık veranda, iç dönüş ve basamakları sınırda gözden geçir. Ortak alana iki kez beton yazma. Elle verilmiş kenar payını koru.
+- Su basmanı planında beton dış sınırı ile bina oturumunu farklı çizgilerle ayır. Dış ölçü, zincir, çapraz, köşe, giriş ve sahanlıkları göster. Tesisat alanı ile veranda için ayrı işaret ve lejant kullan.
+- Lavabo, klozet, duş, mutfak evyesi ve varsa diğer cihazların konumlarına göre tesisat rezervlerini planla. Merkezleri iki sabit yüzden ölçülendir. Hat, en, derinlik, eğim, kot ve geçiş çapı teyit edilmeden tek tip boşluk veya düşük döşeme tanımlama. Örnek hatıl, donatı ve ürün ölçüleri başka binaya otomatik geçmez. Onaysız paftayı taslak olarak işaretle.
+- Tefrişte gerçek dış ölçü, yön, adet ve kullanım alanını gözet. Masa ve sandalyeyi takım halinde, ranza ile işçi dolabını ayrı okunur simgelerle göster. Kapı açılımı, dolaşım ve ıslak hacim cihazı çakışmalarını denetle. Sade planda mahal adı ile m²’yi koru. Pano sayısını teknik görünüme bırak.
+
+## 6 · İmalat, sevk, fiyat ve sunum
+
+- Katalogda karşılığı doğrulanmış dolu pano örnekleri aşağıdadır. Diğer yerleşim enleri için tek bir sabit fark çıkarma. Özel ürün, açıklıklı pano ve karkası ayrıca doğrula.
+
+| Yerleşim eni (cm) | 125,50 | 62,75 | 120,50 | 122,50 | 59,75 | 57,75 | 52,75 | 115,50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Net kesim (mm) | 1.250 | 625 | 1.200 | 1.220 | 590 | 570 | 520 | Bekliyor |
+
+- Metrajda her fiziksel parçayı bir kez say. Yerleşim, kesim, fire, stok, sevk ve tedarik adetlerini ayır. Pres, karkas ve oyma tercihini proje kaydından oku. Alıcı kapıyı sağlıyorsa planda kapıyı ve sevkte panoyu koru. Kapı takımını ikinci kez fiyatlandırma. Eksik fiyatı ve teyit bekleyen kesimi rapora açıkça yaz.
+- Her proje için tek sunum hazırla. Ölçülü kat planı, paftaya özgü antet, çerçeve ve logo, ortada okunurluğu bozmayan marka, cephe ve aydınlatılmış 3B görselleri kontrol et. Kapı ve pencere etiketini en/yükseklik olarak yaz. Yardımcı renkleri ve geçici seçimleri çıktıya taşıma. Yakınlaştırmada dokuyu, gölgeyi, basamaklanmayı ve taşan ölçüyü denetle.
+- Plan, 3B, imalat, montaj ve sunum aynı güncel çizime dayanmalı. Bir değişiklikten sonra eski paftayı kullanma. Her katı ayrı kontrol et. Mimar ölçü ve okunurluğu, mühendis geometri ve metrajı, yapı kontrolü imalat, montaj, satış ve ilk kullanıcı deneyimini inceler. Bu inceleme statik veya montaj onayı vermez.
+
+## 7 · Kalıcılık
+
+Yeni bir kural geldiğinde kapsamını, hangi eski kararı değiştirdiğini ve bir örnek ölçüyü kaydet. Otomatik uygulanacak kararı ortak hesapta değiştir, isim veya koordinata bağlı istisna ekleme. Boş projede, ters yönde, eski kayıtta ve kaydet–aç döngüsünde dene. Hatalı örneğin gerçekten uyarı verdiğini de kontrol et. [Devir kaydı](../DEVAM.md) ve [çalışma günlüğü](../CALISMA_KAYDI.md) ile birlikte sürümü güncelle.
