@@ -1,9 +1,10 @@
-## 27 Aralık 2026 · Plan Studio 5.9.359
+## 27 Aralık 2026 · Plan Studio 5.9.360
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-359.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-359.md) · [Test](tests/plan-studio-359.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-360.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-360.md) · [Test](tests/plan-studio-360.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-360 | [Hat ve gider hareketi](analizler/2026-12-27-plan-studio-360.md) · [Test](tests/plan-studio-360.cjs) | Genel uygulama tamamlandı. Otomatik hat ve dönüşleri sürükleme, net duvar mesafesi, üründen bağımsız gider hareketi, sabit ağız, pafta, kayıt ve kat ayrımı denetlendi. Özel örnek yerelde. Kesin ürün konumlarını ve imalat geçişlerini sahaya vermeden önce teyit edin. |
 | DEV-PLAN-359 | [Banyo bazında çıkışlar](analizler/2026-12-27-plan-studio-359.md) · [Test](tests/plan-studio-359.cjs) | Genel sürüm tamamlandı. Mevcut, tek çıkış ve yan yana ayarları banyo bazında. Evye bağımsız. Taşıma, farklı kenarlar, kayıt, iptal ve kat ayrımı denetlendi. Ürün ve geçiş teyitlerini projede tamamlayın. Özel örnek ve görsel kılavuz yerelde. |
 | DEV-PLAN-358 | [Ölçü birimi ve farklı kenarlar](analizler/2026-12-27-plan-studio-358.md) | Tesisat boşluklarında her ölçü cm ile yazılıyor. Her beton kenarına ayrı referans veriliyor. İki banyo, ayrı mutfak, üç ortak gider ve sıkışık köşeler denendi. Derinlik, ürün ve geçiş teyitleri açık. |
 | DEV-PLAN-357 | [Beton planını sahada okumak](analizler/2026-12-27-plan-studio-357.md) | Ana çizimde tek zincir, detayda köşeden başlangıç ve bitiş. Giriş ve koordinat referansları denetlendi. Ürün, geçiş ve derinlik teyitleri açık. |

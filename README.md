@@ -1,10 +1,14 @@
-# Prefabrikten Plan Studio · 5.9.359
+# Prefabrikten Plan Studio · 5.9.360
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-359.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-359.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-360.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-360.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
 
 **Plan → Görünümler → Su basmanı · Zemin betonu → Su tesisatı** bölümünde sağdaki **Banyo ve mutfak** listesinden oda seçin. Eski projeler **Mevcut** ile açılır. **Tek çıkış** bir ortak beton ağzı oluşturur. **Yan yana** seçerseniz duş ve lavabo ortak, klozet ayrı olur. İki ağız arasındaki net mesafeyi cm olarak girin. İkinci banyo için listeden ona geçin. **Tüm banyolara uygula** yalnız aynı düzen istenirse kullanılır. Mutfak evyesi bağımsızdır.
+
+**Turuncu hattı sürükleyin.** Mavi kol, hangi bölümün hareket edeceğini gösterir. Kısa parçalar bağlı oldukları kolla hareket eder. **Duvara yasla** ile iç yüze dayayın veya duvardan net mesafeyi tam cm girip **Taşı** düğmesine basın. **Otomatiğe dön** ile bu çıkışın elle verdiğiniz hat mesafelerini kaldırın.
+
+**Sarı noktayı sürükleyin.** Klozet, duş, lavabo veya evyenin giderini ürün içinde ayrıca kaydırabilirsiniz. Beton kenarındaki çıkış yerinde kalır. Ürün belgesine göre konumu doğrulayın. **Uygula** ile düzenlemeyi projeye işleyip projeyi kaydedin.
 
 **Ürün veya boşluk** listesinden veya plandan ürünü seçin. **Kilidi aç** ile ürünü sürükleyin veya merkezini yazıp **Konumu uygula** düğmesine basın. Taralı boşluk ölçüleri ürünle güncellenir. **Uygula** ile zemin katı ve 3B görünümü güncelleyin. **Vazgeç** taslağı iptal eder. Dosyayı saklamak için **Projeyi kaydet** düğmesine basın.
 

@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.359** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-359.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-359.html)
+**27 Aralık 2026 · 5.9.360** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-360.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-360.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,15 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 360 · Beton boşluk hattını ve gideri doğrudan düzenleme
+
+- Tüm projelerde **Su basmanı → Su tesisatı** üzerinde turuncu hattı tutup sürükle. Kapalı mahallerde ürünle ilişkili otomatik yatay ve düşey kollar, klozet kolu ve dönüşler aynı araçla düzenlenir. Kısa bağlantı tutulduğunda bağlı kolu mavi göster. Ayrı menü açma. Mutfak evyesi bağımsız kalsın.
+- Yatay kolu yukarı veya aşağı, düşey kolu sağa veya sola taşı. Mesafe, taramanın dışından duvarın iç yüzüne net tam santimetredir. 15 cm enli kol için **Duvara yasla** ile 0 cm net, eksende 7,5 cm olur. Net 6 cm girilirse eksen 13,5 cm olur. Küsuratlı yapı ölçülerini tam sayıya zorlayarak geometrinin kendisini değiştirme.
+- Hattı taşırken ürün, gider, beton kenarındaki ağız, eni ve diğer ağızlarla aralık sabit kalır. Bağlantıları yeniden kur. Uygun olmayan geçişi, kapalı halka oluşmasını, duvar, flanş veya ayrı hatla çakışmayı reddet. Son geçerli ölçüyü ve düzeni koru. **Otomatiğe dön** seçilen ağzın elle verilen hat mesafelerini kaldırır.
+- Sarı nokta ayrı bir işlemdir. Klozet, duş, lavabo veya evye giderini ürün sınırı içinde yerleştir. Vitrifiyeyi ve beton ağzını sürükleme. Eski şematik gider işareti ikinci konum gibi görünmesin. Giderin ürüne göre konumunu kaydet. Ürünün tamamı yalnız kilidi açılarak taşınır.
+- **Mevcut**, **Tek çıkış**, **Yan yana** ve her banyonun ayarlarını ayır. Elle çizilen bağımsız boşluklar kendi düzenleme davranışını sürdürür. Sabit tesisat kayıtlarını ve diğer katları koru. Uygula, geri alma, kayıt ve pafta aynı plan verisini kullansın.
+- İşaretli olası giderler yalnız deneme kopyasında örneklenir. Genel programa müşteri konumu ya da doğrulanmamış üretici ölçüsü kaydetme. Gerçek gider yeri, derinlik, eğim ve taşıyıcı geçişi uygulama öncesinde ayrıca teyit edilir.
 
 ## 359 · Banyo bazında beton çıkışları
 

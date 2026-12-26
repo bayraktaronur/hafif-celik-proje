@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · 5.9.360 · DEV-PLAN-360
+
+DESKTOP-C19QNV8 · Su tesisatında otomatik kol, dönüş ve giderleri doğrudan tutup taşıma eklendi. Duvara yaslama ve net cm girişi aynı panelde. Tek ve çok banyolu zeminlerde, bağımsız mutfakta ve üst kat ayrımında kontroller yapıldı. İlk incelemede görülen yanlış yakalama, halka, kilitli kalan giriş ve çift gösterilen gider simgeleri düzeltildi. Müşteri projesi ve olası giderleri gösteren kopya yalnız yerelde. Geçişler ve gerçek ürün ölçüleri teyit bekliyor. [İnceleme](analizler/2026-12-27-plan-studio-360.md) · [Test](tests/plan-studio-360.cjs).
+
 ## 27 Aralık 2026 · 5.9.359 · DEV-PLAN-359
 
 DESKTOP-C19QNV8 · Banyo çıkış düzeni seçimi genel programa alındı. Banyo ve mutfak seçimi ilk panelde. Bir, iki ve üç banyolu zemin, üst kat ayrımı, ürün taşıma ve pafta kontrolleri tamamlandı. Bağımsız incelemelerde saptanan kol, derinlik, ölçü çizgisi ve erişim sorunları giderildi. Özel proje ve görsel kılavuz yerelde saklanır. Sıradaki iş ürünlerin gerçek gider yerlerini ve geçişleri teyit etmek. [İnceleme](analizler/2026-12-27-plan-studio-359.md) · [Test](tests/plan-studio-359.cjs).
