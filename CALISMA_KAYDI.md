@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.348 · DEV-PLAN-348
+
+Genel ürün kararı, ortak parça kimliği, iş grupları, stok ve konum ayrımı, teknik turdan geri dönüş, balkon ve şase konum denetimleri. [Denetim kaydı](analizler/2026-12-26-plan-studio-348.md).
+
 ## 26 Aralık 2026 · 5.9.347 · DEV-PLAN-347
 
 Sağ tık seçimi, plan ve 3B’de ortak kapı ve pencere ölçü düzenleyicisi, merkez koruması, özel alt kot ve pano kesimi kontrolleri. [Denetim kaydı](analizler/2026-12-26-plan-studio-347.md).

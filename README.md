@@ -1,8 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.347
+# Prefabrikten Plan Studio · 5.9.348
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-347.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-347.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-348.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-348.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Ürün yönü** · Plan Studio prefabrik yapı sektörüne özel bir BIM ve üretim hazırlık platformu olarak geliştiriliyor. [Kalıcı tasarım kararları](kurallar/CIZIM-KURALLARI.md) bütün projeler için geçerlidir.
+
+**Seçimden montaja** · Planda veya 3B’de bir pencere ya da kapı seçin. Özelliklerdeki **İmalat** düğmesi ilgili malzemeyi açar. Bağlı kayıtlar arasından doğramayı veya panoyu seçin. **Montaj** ile aynı satırın yerini kontrol edin. Turuncu renk seçili kaynağı, mavi diğer konumları gösterir. **3D konum** görünümünü kapattığınızda arama ve satır korunur. **Planda seç** ilgili açıklığa döner. Konum, stok ve taslak sevk miktarları farklı olabilir.
 
 **Plan → Seç** ile pencereye sağ tıklayın ve **120 × 180 cm yap** komutunu seçin. Özel ölçü için üstteki **En** ve **Yükseklik** alanlarını doldurup **Uygula** düğmesine basın. Bir alana 120/180 yazıp Enter tuşuna da basabilirsiniz. Aynı alanlar 3B’de kapıya veya pencereye sağ tıklayınca açılır. **Modeli değiştir** komutu mevcut ölçüyle başka bir model seçer.
 

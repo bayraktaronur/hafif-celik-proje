@@ -1,8 +1,24 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.347** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-347.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-347.html)
+**26 Aralık 2026 · 5.9.348** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-348.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-348.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## Kalıcı ürün kararı · Prefabrik BIM ve üretim hazırlığı
+
+Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) ve üretim hazırlık platformu olarak geliştirilecek. Bu karar bütün projelerde ve yeni sürümlerde geçerlidir. Her tasarım kararında aşağıdaki soruları yanıtla.
+
+1. **Hangi yapı elemanı değişiyor?** Proje, kat ve parça kimliğini koru. Ürün tipini teknik özellikleriyle tanımla. Aynı ürünü kullanan farklı konumlar kendi kimliklerini korur. Bir pencerenin değişikliği diğerine kendiliğinden yayılmaz.
+2. **Hangi kayıt esas?** Plan ve 3B aynı modeli düzenler. Malzeme hesabı, pafta ve montaj verisi o modelden çıkar. Bağlı bir parça değiştiğinde sonuçları güncelle. Eşleşmeyen eski kaydı yeni elemana bağlama. Geri alma ve yeniden açmayı denetle.
+3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
+4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
+5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 348 · Seçimden üretim hazırlığına
+
+- Aynı tip iki açıklığın pano ve doğrama satırları ortak olabilir. Seçilen açıklık katı ve model kimliğiyle izlenir. Montaj turundan aynı satıra ve arama sonucuna dönülür. Şase konumu koduyla izlenir. Kimlikler belge ve kat kapsamındadır.
+- Örnek kontrolünde 11 dolu pano konumu, iki adet 625 mm parçanın tek 1250 mm stokta sayılmasıyla 10 stok pano verebilir. Testere payı tanımlı değildir. Bu örnek sabit oran veya kesim emri oluşturmaz. 120 × 180 cm açıklık, listede 1200 × 1800 mm gösterilir. Ürünün net imalat ölçüsünü ayrıca doğrula.
+- Balkon pano ve H konumlarında ilgili balkonun kendi yüksekliğini kullan. 125 cm duvarın 30 cm temel üstündeki izdüşüm kotu 155 cm olur. Gerçek bağlantı ve montaj kotunu uygulama detayından teyit et.
 
 ## 347 · Sağ tık ve doğrudan açıklık ölçüsü
 

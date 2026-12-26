@@ -1,9 +1,10 @@
-## 26 Aralık 2026 · Plan Studio 5.9.347
+## 26 Aralık 2026 · Plan Studio 5.9.348
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-347.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-347.md) · [Test](tests/plan-studio-347.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-348.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-348.md) · [Test](tests/plan-studio-348.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-348 | Kalıcı ürün kararı | Bütün değişiklikleri [prefabrik BIM ve üretim hazırlığı ilkelerine](kurallar/CIZIM-KURALLARI.md) göre değerlendir. Plan ve 3B seçiminden doğrama, pano ve konuma geçiş kuruldu. Konum ve stok ayrıldı. Sonraki öncelik, bağlantı parçalarının ürün kodu, üretim ölçüsü ve teyit durumunu montaj adımıyla ilişkilendirmek. Testere payı, gerçek bağlantı reçetesi ve statik onay açık. |
 | DEV-PLAN-347 | Genel özellik | Plan ve 3B’de sağ tıkla ilgili parçayı seç. Pencere ve kapı ölçüsünü merkez sabitken tek işlemde düzenle. Pano eklerini ve kesim sınırını denetle. Korkuluk için gerçek sistem verisi bekleniyor. |
 | DEV-PLAN-346 | Düzeltildi | Pencere korkuluğunu pencere merkezindeki oda sınırından dışarı yönlendir. Belirsiz yüzlerde yön seçimini göster. Eski elle çevrilmiş kayıtları koru. 3B ve planda aynı ayarı kullan. Bağlantı ve motif şematiktir. |
 | DEV-PLAN-345 | Genel kural | Mahya yakınında çakışma varsa son iki aralığı yüz bazında otomatik eşitle. İlk iki aksı, mahya payını ve kayıtlı pafta akslarını koru. Sabit uç çakışmalarını incelemeye bırak. Plan, kesit, 3B ve montaj aynı aşık hatlarını kullanır. |
