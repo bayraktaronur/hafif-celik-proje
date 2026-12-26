@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.351 · DEV-PLAN-351
+
+Antet ile sayfa ortası kendi ana ve iş ortağı logolarını taşır. Her sekme dosyaları ve yerleşimi ayrı kaydeder. Katlar arası tutarlılık, müşteri çıktıları, plan baskısı, hatalı görsel, iptal ve geri alma denendi. [Denetim kaydı](analizler/2026-12-26-plan-studio-351.md).
+
 ## 26 Aralık 2026 · 5.9.350 · DEV-PLAN-350
 
 Kapalı alan, veranda ve toplam birlikte gösterilir. Aks özeti seçili katta, müşteri paftasında ve bina sunumunda kullanılır. Ham ölçüler ve sevk hesabı korundu. [Denetim kaydı](analizler/2026-12-26-plan-studio-350.md).

@@ -1,8 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.350
+# Prefabrikten Plan Studio · 5.9.351
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-350.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-350.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-351.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-351.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Sunum → Sunum / PDF → Logo ve antet** ekranında **Antet** ve **Sayfa ortası** sekmeleri için farklı logo dosyaları seçebilirsiniz. Her biri ayrı bir iş ortağı logosu da alır. Boyut, opaklık ve sıralamayı önizleyin. Filigranın basılacağı sayfaları seçip **Projeye kaydet** düğmesine basın. Aynı ayarlar plan PDF ve PNG çıktısında da bulunur. Dışarıda kullanacağınız proje dosyasını **Projeyi kaydet** ile indirin.
 
 **Kapalı alan, veranda ve toplam** planda seçim yokken sağda ve Kontrol sekmesinde birlikte görünür. Sunum kapağında bina toplamı, her plan sayfasında o katın alanları yer alır. Üç değer de akslar üzerinden hesaplanır.
 

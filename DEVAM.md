@@ -1,9 +1,10 @@
-## 26 Aralık 2026 · Plan Studio 5.9.350
+## 26 Aralık 2026 · Plan Studio 5.9.351
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-350.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-350.md) · [Test](tests/plan-studio-350.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-351.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-351.md) · [Test](tests/plan-studio-351.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-351 | Logo ve antet | Antet ve sayfa ortası için iki bağımsız logo çifti ve yerleşim. Müşteri paftaları, kompakt ve tam plan antetleri aynı ayarları okur. Yüklenen görselleri proje içinde tut. |
 | DEV-PLAN-350 | Alan özeti | Kapalı alan, veranda ve toplam için ortak hesap. Sunumda görünen kat değerleri toplanır. Alan özetinden imalat miktarı türetme. İki antet, müşteri kapağı, kat planı, mobil ekran, tek ve çok kat denendi. |
 | DEV-PLAN-349 | Açık veranda alanı | Dış cephe ve paralel kiriş arasına sağ tıklayarak tanımla. Aks alanı ayrı, giriş açık kalır. Önizleme, dar ekran, antet, kat, sevk ve DXF doğrulandı. Eğik veya kesintili sınırları otomatik tamamlama. |
 | DEV-PLAN-348 | Kalıcı ürün kararı | Bütün değişiklikleri [prefabrik BIM ve üretim hazırlığı ilkelerine](kurallar/CIZIM-KURALLARI.md) göre değerlendir. Plan ve 3B seçiminden doğrama, pano ve konuma geçiş kuruldu. Konum ve stok ayrıldı. Sonraki öncelik, bağlantı parçalarının ürün kodu, üretim ölçüsü ve teyit durumunu montaj adımıyla ilişkilendirmek. Testere payı, gerçek bağlantı reçetesi ve statik onay açık. |

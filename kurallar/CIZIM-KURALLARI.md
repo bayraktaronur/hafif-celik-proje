@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.350** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-350.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-350.html)
+**26 Aralık 2026 · 5.9.351** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-351.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-351.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,14 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 351 · Antet ve sayfa ortası için bağımsız logo ayarları
+
+- Tüm projelerde **Sunum → Sunum / PDF → Logo ve antet** ile **Plan → PDF veya PNG → Logo ve antet** aynı ekranı açar. **Antet** ve **Sayfa ortası** sekmelerinin görsellerini, açma ve kapatma tercihini, yerleşimlerini ayrı sakla. Birinde dosya yüklemek, kaldırmak veya ayarları sıfırlamak diğerini değiştirmesin.
+- Her alanda ana logo ve isteğe bağlı iş ortağı için ayrı dosya seçtir. Tek logo veya yan yana iki logo göster, soldaki tarafı ve ana logonun payını her sekmede ayrı belirle. En ve boy oranlarını koru. Antette boyut, opaklık ve yatay hizalama ayarı ver. Sayfa ortasında genişlik, opaklık, konum ve hangi sayfalarda görüneceği seçilsin.
+- Varsayılan antet mevcut firma logosudur. Yeni dosyalarda filigranı kapalı başlat. Eski kaydın tek logosunu antet için koru. Firmanın veya iş ortağının yüklediği görsel müşteri projesinde kalır. Genel uygulamaya ya da depoya ekleme.
+- Logo dosyaları PNG, JPG veya WebP biçiminde en çok 5 MB olabilir. Kayda boyut sınırı olan PNG ekle. Dosya ve ayarları doğrula. İptal edince taslaktaki değişiklikleri bırak. **Projeye kaydet** ile aynı binanın katlarına yalnız logo ayarlarını birlikte aktar. Kat başlıklarını, proje geometrisini, metrajı ve diğer projeleri koru. Proje dosyası için ayrıca normal proje kaydını al.
+- Önizlemeyi, müşteri HTML çıktısını ve PDF/PNG için iki antet boyunu ortak yerleşim hesabına bağla. Antet alanını filigranın dışında tut. Çıktıdaki pafta ölçeğini, DXF ve imalat verisini logoya göre değiştirme.
 
 ## 350 · Müşteri için alan özeti
 
