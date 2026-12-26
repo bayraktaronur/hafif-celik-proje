@@ -1,8 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.352
+# Prefabrikten Plan Studio · 5.9.353
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-352.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-352.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-353.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-353.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Veranda girişini direklere bağlamak** için zemin katta **Plan → Su basmanı** ekranını açın. Beton yoksa **Duvar ve direklerden sınır al** ile başlayın. **Giriş + merdiven → Veranda geçişi** listesinden iki direğin arasını seçip **Veranda girişi ekle** düğmesine basın. Mevcut bir giriş için **Girişi hizala** listesinden ilgili açıklığı seçin. Ölçüleri düzenleyin ve **Uygula** düğmesine basın.
+
+**Direk ve balkon** aracından direği taşıyın ya da **Su basmanı → Giriş detayı** içinde yeşil ara direği sürükleyin. Sahanlık ve basamaklar seçili geçişi izler. Girişi sürüklemek merkezden fark bırakır. **Geçişe yeniden ortala** farkı sıfırlar. **Elle · Serbest** bağı kaldırır. Dikdörtgen betonun takip ayarını **Sınır duvar ve direkleri izlesin** kutusundan değiştirebilirsiniz. Mevcut projelerde kendiliğinden yeni giriş oluşturulmaz.
 
 **Balkon duvarlarının yüksekliği** için planda bir balkon duvarı seçin. Santimetre değerini girin. **Tümüne uygula** aynı kattaki mevcut balkon duvarlarını tek işlemde değiştirir. A ve B boşluklarını korur. Yalnız seçili duvarı düzenlemek için **Duvarı güncelle** düğmesini kullanın.
 

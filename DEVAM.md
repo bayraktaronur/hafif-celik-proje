@@ -1,9 +1,10 @@
-## 26 Aralık 2026 · Plan Studio 5.9.352
+## 26 Aralık 2026 · Plan Studio 5.9.353
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-352.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-352.md) · [Test](tests/plan-studio-352.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-353.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-353.md) · [Test](tests/plan-studio-353.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-353 | [Bağlı su basmanı](analizler/2026-12-26-plan-studio-353.md) | SU-03 genel programa alındı. Açıklık, kenar payı, sahanlık ve basamaklar zemin katla birlikte güncellenir. Özel sınır, kapı geçişi ve taşıyıcı uygunluğunu ayrıca inceleyin. |
 | SU-03 | [Su basmanı önizleme 03](taslaklar/odak-atolyesi/su-basmani-03/index.html) | Ön ve yan boşluklar sürüklerken güncellenir. Köşede alt basamak varsayılan olarak ileri uzar. [Kontrol](analizler/2026-12-26-su-basmani-03.md) · [Test](tests/su-basmani-03.cjs). Ana sürüm 352 değişmedi. |
 | SU-02 | [Su basmanı önizleme 02](taslaklar/odak-atolyesi/su-basmani-02/index.html) | Sağ ve sol köşe ile tek rıht tamamlandı. [Kontrol](analizler/2026-12-26-su-basmani-02.md) · [Test](tests/su-basmani-02.cjs). 352 ana sürümü aynı. Genel kayıt, çoklu giriş ve kat bağlantısı ayrı çalışma. |
 | DEV-PLAN-352 | Balkon duvarları | Plan ve 3B içinde Tümüne uygula etkin kattaki mevcut balkon duvarlarının yüksekliğini tek işlemde değiştirir. Giriş ve uç boşlukları korunur. Su basmanı kullanıcıyla ayrıca ele alınacak. |

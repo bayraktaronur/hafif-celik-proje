@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.352** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-352.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-352.html)
+**26 Aralık 2026 · 5.9.353** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-353.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-353.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,14 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 353 · Direğe bağlı su basmanı ve veranda girişi
+
+- Her projede zemin kat planındaki **Su basmanı → Giriş + merdiven** aracını kullan. Beton yoksa **Duvar ve direklerden sınır al** veya özel sınır çiz. Veranda geçişi iki direk arasında kalan açık bölümdür. Aradaki balkon duvarı, uç boşluğu, direk yüzü ve taban flanşını kontrol et. Net açıklığı ve flanşlar arasındaki kullanılabilir geçişi ayrı göster. Birden fazla geçişte kullanıcının seçimini sakla.
+- Sahanlığı seçilen direk çiftine ve geçişe bağla. Merkez, flanşlardan sonra kalan açıklığın ortasını izler. Sahanlığı sürükleyince veya merkez ölçüsü girilince kullanıcı farkını aynı bağlantıda sakla. **Geçişe yeniden ortala** bu farkı sıfırlar. **Elle · Serbest** bağlantıyı ayırır. Dış kapı ve beton kenarı ortası ayrı hizalama seçenekleridir. Her kenarın ortası bağımsızdır.
+- Direği oynatınca tanımlanmış veranda sınırını, alanı, balkon duvarlarını, etkin beton takibini, bağlı sahanlığı ve basamakları aynı proje kaydından güncelle. Ara direk aynı hat üzerinde kayarsa dış sınır ve alan sabit kalabilir. Kırılan direk hattında aynı cepheye oturan geçerli alanı köşe ve direk noktalarından hesapla. Geçiş kapanırsa başka bir açıklığa kendiliğinden atlama. Uyarı ver. Sahanlıkla geçişin kısmen örtüşmesini, hiç kesişmemesini ve ilgili kapının düz izdüşümünün flanş aralığına sığmamasını ayır. Bu notları kontrol ve paftaya da aktar.
+- Dikdörtgen otomatik betonda her yüzden verilen payı koru. Özel sınırları izinsiz dikdörtgene çevirme. 90° dönüşte SU-03 ölçü kuralları geçerlidir. Yeterli dik yan yüz yoksa dönüşü reddet. Bir rıhtta sahanlığı koru, ara basamak üretme. Eş kotta rıht yoktur. Yeni veranda girişinde 320 × 50 cm sahanlık, 40 cm basamak ve iki yanda 40 cm taşma düzenlenebilir başlangıç değerleridir. Bunları kesin imalat ölçüsü olarak kullanma.
+- Giriş detayı ve plan, 3B, kesit, ölçü, pafta ve brüt beton metrajı aynı geometriden gelir. Örtüşen hacmi bir kez say. Su basmanı taslağında yeşil ara direği kiriş boyunca sürükle. **Uygula** ile tek işlemde kaydet, **Vazgeç** ile iptal et. Üst kat hareketi zemindeki betonu değiştirmez. Eski serbest sahanlığı veya boş projeyi kendiliğinden dönüştürme. Proje açma, geri alma, yineleme, kapalı geçiş ve iki kat en az bir bağımsız örnekte sınanır.
 
 ## 352 · Balkon duvarlarına toplu yükseklik
 

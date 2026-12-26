@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.353 · DEV-PLAN-353
+
+Su basmanı önizlemesinin giriş ve köşe hesabı genel programa bağlandı. Zemin katta veranda geçişini, kapı eksenini ve beton kenarı ortasını seçme, ara direği taşıma, canlı ölçü, pafta uyarıları ve birleşik hacim eklendi. [Denetim kaydı ve kapsam](analizler/2026-12-26-plan-studio-353.md) · [Tekrarlanabilir test](tests/plan-studio-353.cjs).
+
 ## 26 Aralık 2026 · SU-03 · Girişte canlı ölçüler ve köşe basamağı
 
 Ön yüzde iki boşluk ve aradaki boy, yan yüzde dönüşler ve arka boşluklar ayrı ölçülüyor. Alt basamağın varsayılan yönü düzeltildi. Köşe yakalama yalnız sürüklemede çalışır. [Kontrol, kapsam ve kalan işler](analizler/2026-12-26-su-basmani-03.md). Depoda genel deneme modeli bulunur. Ana sürüm 5.9.352 aynı kaldı.
