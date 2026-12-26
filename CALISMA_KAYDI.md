@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · 5.9.361 · DEV-PLAN-361
+
+DESKTOP-C19QNV8 · Tesisat paftasında iç kolun iki beton kenarına net uzaklıklarını ekledik. Tek, iki ve üç banyolu zeminleri ve üst kattan alınan çıktıyı kontrol ettik. Aynı çıkışa bağlı farklı kolların ölçülerini kodlarıyla ayırdık. Alt kenar detayında ağız yazısına ayrı yer açtık. Özel proje ve örnek PDF yerelde kaldı. Sahada gider merkezleri, derinlik ve taşıyıcı geçişleri teyit bekliyor. [İnceleme](analizler/2026-12-27-plan-studio-361.md) · [Test](tests/plan-studio-361.cjs).
+
 ## 27 Aralık 2026 · 5.9.360 · DEV-PLAN-360
 
 DESKTOP-C19QNV8 · Su tesisatında otomatik kol, dönüş ve giderleri doğrudan tutup taşıma eklendi. Duvara yaslama ve net cm girişi aynı panelde. Tek ve çok banyolu zeminlerde, bağımsız mutfakta ve üst kat ayrımında kontroller yapıldı. İlk incelemede görülen yanlış yakalama, halka, kilitli kalan giriş ve çift gösterilen gider simgeleri düzeltildi. Müşteri projesi ve olası giderleri gösteren kopya yalnız yerelde. Geçişler ve gerçek ürün ölçüleri teyit bekliyor. [İnceleme](analizler/2026-12-27-plan-studio-360.md) · [Test](tests/plan-studio-360.cjs).

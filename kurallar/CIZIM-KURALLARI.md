@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.360** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-360.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-360.html)
+**27 Aralık 2026 · 5.9.361** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-361.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-361.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,13 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 361 · Tesisat boşluğunun iç kolunu iki beton kenarından ölç
+
+- Her projede, su tesisatı paftasında çıkış ağzından farklı hizada ilerleyen iç kolun iki yüzünü ölçülendir. Yatay kolun üst yüzüne üstten, alt yüzüne alttan ölçü ver. Düşey kol için sol ve sağ yüzleri kendi tarafındaki beton sınırından ölç. Kol enini de yaz. Gider merkezi, duvar veya çıkış aksını bu iki net mesafenin yerine kullanma.
+- Kırıklı betonda kesitin her iki yönde ilk ulaştığı gerçek kenarı kullan. Tek bir başlangıçtan okunan yüz konumlarını tam cm’ye yuvarla. İki pay ve en, kesitteki toplam beton ölçüsüne tamamlansın. Örneğin 444 cm + 15 cm + 511 cm = 970 cm. Kol 6 cm yukarı taşındığında 438 cm + 15 cm + 517 cm = 970 cm olur.
+- Ortak kolu bir kez göster. Aynı ağızdan çıkan farklı hizaları gider kodlarıyla ayır. İki yüzü açık bir kesit seç. Ağız, dirsek ve ürün bağlantısını iç kola katma. Ayrı bir kesit okunamıyorsa ölçü uydurma. Düz çıkışın mevcut ölçü zincirini koru.
+- Ölçüleri oklarla plana koy ve ilgili detayda yön, net pay, en ve karşı payı cm ile tekrar et. Sıkışık yerde okunamayan ölçüleri detayda bırak. Yalnız önizleme ve çıktı hazırlanırken güncel geometriden hesapla. Hattı taşıma, geri alma veya kayıt açma sonrasında yeniden hesapla. Bağımsız ölçü kutusu, elle girilen ikinci değer veya yeni menü ekleme. Brüt beton metrajını değiştirme.
 
 ## 360 · Beton boşluk hattını ve gideri doğrudan düzenleme
 
