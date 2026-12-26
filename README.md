@@ -1,10 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.344
+# Prefabrikten Plan Studio · 5.9.345
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-344.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-344.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-345.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-345.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
 
-**Plan → Çatı ve cephe → Çatı planı → Kenarlar → Çıkma** bölümünde mahya yakınında çakışma varsa son iki aralığı karşılaştırın. **Son iki aralığı eşitle** ile sıra sayısını koruyabilirsiniz. **Kalanı son aralığa kat** seçeneği bir sırayı kaldırabilir. 800 mm üzeri aralık için mühendislik kontrolü gerekir. Seçiminizi **Çatıya uygula** ile kaydedin. Kayıtlı pafta aksları korunur.
+Mahyada son iki aşık çakışırsa program o yüzde son iki aralığı otomatik eşitler. Sıra sayısı, saçak başlangıcı ve mahya payı korunur. Sonucu **Plan → Çatı ve cephe → Çatı planı → Kenarlar → Çıkma** bölümünden görebilirsiniz. Eski dosyaları 345’te **Proje Aç** ile açın. Kayıtlı pafta aksları ve daha önce açıkça seçilmiş birleştirme tercihi korunur. Sabit akslar düzeltmeyi engelliyorsa uyarı gösterilir.
 
 **Plan → Direk ve balkon → Kiriş** ile başlangıç ve bitişi seçin. Aks boyu yazarsanız ikinci tık yönü belirler. Boş bırakırsanız uzunluğu çizimden alır. **Direkleri de ekle** açıksa uç direkleri ve gerekiyorsa orta direği oluşturur. Kapalıysa bağımsız kiriş çizersiniz. Yeni kirişler aynı katın 3B, montaj ve malzeme kayıtlarına katılır.
 

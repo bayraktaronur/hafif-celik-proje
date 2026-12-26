@@ -1,14 +1,22 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.344** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-344.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-344.html)
+**26 Aralık 2026 · 5.9.345** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-345.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-345.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 345 · Mahya yakınında son iki aşık aralığını otomatik eşitle
+
+- Bu kural her projenin otomatik aşık yerleşiminde geçerlidir. Projeye özel ayar veya kullanıcı komutu gerekmez. Çizim açıldığında ya da çatı değiştiğinde her çatı yüzünü ayrı hesapla.
+- Eğim üzerinde mahyaya en yakın iki aşık boyuna örtüşüyorsa ve aks aralığı profil eninden küçükse **son iki aralığı otomatik eşitle**. Modelde omega eni 96 mm, karşılaştırma toleransı 0,01 mm’dir. Kalan aralığın olağan adımdan kısa olması tek başına çakışma sayılmaz.
+- Sondan üçüncü aks ile son aksın tam ortasına yalnızca sondan ikinci aksı taşı. Önceki akslar, sıra sayısı, sabit saçak ölçüleri ve son sıranın mahya payı korunur. Örneğin 800 + 63,14 mm yerine 431,57 + 431,57 mm kullan. Diğer yüzde çakışma yoksa o yüzü değiştirme.
+- Otomatik trapez ve sandviç diziliminde olağan adım 800 mm, OSB’li 400 mm dizilimde 400 mm’dir. Bu dizilimlerde başlangıç 0 ve 342 mm, mahya payı 120 mm’dir. Metal kiremit ve OSB düzeninde 20 mm başlangıç, 342,48 mm ilk aralık, 350 mm ara adım ve 150 mm mahya payı korunur.
+- Geometriyle eşleşen kayıtlı makas paftası akslarını aynen kullan. Uyuşmazlığı bildir. Elle seçilmiş **Kalanı son aralığa kat** tercihini desteklendiği çatıda koru ve 800 mm aşılırsa uyar. Otomatiğe dönüldüğünde genel kuralı uygula.
+- Sabit uçlar arasında taşınabilir sıra yoksa veya yeni konum yüze sığmıyorsa çakışmayı çözülmüş gösterme. Uyarıyı koru. Çatı planı, kesit, 3B, montaj paftası ve malzeme listesi ortak akslardan üretilir. Bu işlem geometrik yerleşimi düzenler. Statik, birleşim ve imalat ayrıca doğrulanır.
 
 ## 344 · Mahya yakınındaki aşıklar ve komut düzeni
 
 - Önce ilgili makas ve imalat paftasını kontrol et. Geometriyle eşleşen kayıtlı aşık aksları önceliklidir. Çizimdeki sembolün genişliği ile profilin kesitini karıştırma. Aynı çatı yüzünde, boyları örtüşen paralel hatları gerçek profil eniyle karşılaştır. Çatı boyu, makas açıklığı, eğimdeki sıra aralığı ve yatay izdüşüm ayrı ölçülerdir.
-- OSB’siz otomatik trapez beşik çatıda sıralar eğim boyunca mm olarak 0 ve 342 ile başlar. Olağan ara adım 800, son sıra mahyadan 120 mm geridedir. Sırf son ölçü kısa diye tüm aralıkları değiştirme. Sabit uçların arasına eklenen son ara sıra çakışıyorsa iki yerel seçenek sun. **Son iki aralığı eşitle** yalnız sondan ikinci aksı kaydırır. **Kalanı son aralığa kat** o ara sırayı çıkarır ve 800 mm aşılırsa paftaya ve montaja uyarı ekler. Bunlar kullanıcı seçimine bağlı çizim seçenekleridir. Otomatik eşik, onaylı statik açıklık veya her projeye uygulanacak bir imalat kararı sayma.
-- Sabit ilk iki sırayı ve mahya payını bozma. Bunlar çakışırsa çözülmüş gösterme. OSB, metal kiremit, sandviç, özel kesit ve kayıtlı pafta düzenlerine bu seçimi yayma. 3B, kesit, montaj, malzeme ve kaydet/aç sonuçlarını aynı hatlarla sınayıp ölçüm sonucunu kaydet.
+- Aşık aralıklarında 344 sürümünün proje bazında elle seçim kuralının yerini 345 sürümündeki genel kural aldı.
 - Genel programda aynı işi farklı ekranlara bölme. **Plan → Direk ve balkon** altında direk, kiriş, balkon duvarı ve veranda bulunur. **Çatı ve cephe** çatı planı, dış cephe ve menfezi toplar. Proje ve dosya işlemlerini üstte, seçili öğenin ölçülerini özelliklerinde tut. Dar ekranda ayarlar çizimin üstünü örtmesin.
 - Planda iki noktayla çizilen direkli kirişte 600 cm’ye kadar iki uç, daha uzunda ek bir orta direk kullan. Bu bir yerleşim başlangıcıdır. Mevcut serbest taşıma, ara direk, ölçü, 125 cm balkon duvarı ve yüz başına ayrı geçme U kuralı sürer. Flanş 200 × 200 × 5 mm, direk ve kiriş ön seçimi 100 × 100 mm. Üst kot, alt kot artı kiriş yüksekliğidir. Tekil direklerin gerçek yerini ve flanşı temel planında da kullan. Bağımsız kiriş için kendiliğinden U ve direk sayma. Eğik uç, mesnet, et, delik, ankraj ve kesim boyları ayrıca doğrulanır.
 
@@ -61,7 +69,7 @@ Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesin
 - Varsa beton ve girişle başla. Alt çerçeve hatlarını göster. Köşe direğinden başlayarak duvar hattını pano ve ilgili metal profili sırayla yerleştirerek izle. Düz H, üçlü H, dörtlü H ve çektirme U kesitlerini modeldeki konum, yön ve komşu panolarla birlikte göster. Pano ortasına bağlanan U, ana panoyu bölmez. Kapı ya da pencere takımıyla açıklıklı panoyu ayır. Kat değişiminde aynı yerel koda sahip iki panoyu birleştirme.
 - Direkleri ve kirişleri, üst profilleri, makasları, aşıkları, tavan ve çatı örtülerini, saçak ve drenajı kendi adımlarında göster. Varsa mahyayı en sona bırak. Galvaniz makasın alt ve üst başlıklarıyla iç elemanları aynı yüzey rengini kullanır. Turuncu etkin parça, kırmızı ve yeşil isteğe bağlı inceleme vurgularıdır.
 - Yerleşim eni, katalog kesimi, hesap miktarı, sevk ve sevke dahil yedeği ayrı göster. Bir stok boyu birden fazla parçaya karşılık gelebilir. Aynı malzeme satırını eşleşen adım sayısı kadar toplama. Metrajı modelden ve model adımlarını metrajdan karşılıklı denetle. Listede yeri olmayan adımlara otomatik miktar uydurma. Yüzeyle ilişkilendirilen vida, şilte ve benzeri kalemlerde tekil bağlantı konumunu varsayma.
-- Makas uç açıklığını ve aynı çatı yüzünde boyları çakışan aşıkların aks aralığını modelden kontrol et. Olası profil çakışmasını bildir. Aksları, birleşim detayını veya sevki bu uyarıya göre otomatik değiştirme. Görsel sıra ve temsili profiller, onaylı uygulama detayı gerektirir.
+- Makas uç açıklığını ve aynı çatı yüzünde boyları çakışan aşıkların aks aralığını modelden kontrol et. Olası profil çakışmasını bildir. 345’teki otomatik son iki aralık kuralı dışında aksları, birleşim detayını veya sevki uyarıyla değiştirme. Görsel sıra ve temsili profiller, onaylı uygulama detayı gerektirir.
 
 ## 335 · Baş makas kirişi ile duvar arasındaki iki yan kiriş
 

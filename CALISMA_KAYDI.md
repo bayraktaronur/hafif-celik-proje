@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.345 · DEV-PLAN-345
+
+Her projede otomatik aşık yerleşimi son iki aralığı çakışma durumunda eşitler. Kesit ve montaj paftası da aynı sonucu gösterir. [Kontroller](analizler/2026-12-26-plan-studio-345.md).
+
 ## 26 Aralık 2026 · 5.9.344 · DEV-PLAN-344
 
 Trapez çatıdaki kısa son aralık için iki seçim ve montaj uyarısı eklendi. Planda direkli kiriş ve balkon, çatı ve cephe araçları gruplandı. [Kontroller](analizler/2026-12-26-plan-studio-344.md).
