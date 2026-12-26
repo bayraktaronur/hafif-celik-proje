@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · SU-02 · Köşe sahanlığı
+
+Önizlemede sağ ve sol köşeye taşma, ayarlanabilir yan uç ve bir rıht desteği eklendi. [Kontrol, sınırlar ve kalan işler](analizler/2026-12-26-su-basmani-02.md). Müşteri modeli yerelde tutuldu, ortak örnek tek odalı deneme planıdır. Ana sürüm 5.9.352 değişmedi.
+
 ## 26 Aralık 2026 · 5.9.352 · DEV-PLAN-352
 
 Plan ve 3B için ortak balkon yüksekliği komutu eklendi. Toplu işlemde kat kapsamı, açıklık kotu, pano yüksekliği, boşluklar ve geri alma denetlendi. [Denetim kaydı](analizler/2026-12-26-plan-studio-352.md).

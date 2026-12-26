@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Su basmanı • Örnek yapı | Plan Studio</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183442;--soft:#496575;--edge:#d4e0e4;--green:#006956;--mint:#e3f4ef;--blue:#2163a1;--orange:#af551a;font:14px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}body{background:#fff}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button,select,input,.field{background:white;border:1px solid var(--edge);border-radius:7px;padding:8px 12px;min-height:37px;min-width:0}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;white-space:nowrap}button:hover:not(:disabled){background:#f0f7f7;border-color:#8bb5ad}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:3px solid #369de6;outline-offset:2px}
+button svg{width:17px;height:17px;flex-shrink:0}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover:not(:disabled){background:#075548}
+header,.flex,.brand,.toolbar,.group,.bar,.foot,.field{display:flex;align-items:center;gap:10px}header,.bar,.toolbar,.foot{justify-content:space-between}
+header{height:69px;border-bottom:1px solid var(--edge);padding:0 22px}.brand{color:#15394a;font-weight:750;font-size:16px;margin-right:10px;letter-spacing:-.5px}.brand svg{height:33px;width:33px}.project{border-left:1px solid var(--edge);padding-left:19px}h1{font-size:19px;letter-spacing:-.45px;line-height:1.23}small,.sub{color:var(--soft);font-size:12.5px}h2{font-size:18px;letter-spacing:-.35px}h3{font-size:14px}.tag{background:#fff3dd;color:#854407;padding:4px 9px;border-radius:5px;font-size:12px;font-weight:600}
+main{min-height:700px;height:calc(100dvh - 69px);display:grid;grid-template-columns:minmax(0,1fr) 345px}
+.work{display:grid;grid-template-rows:auto minmax(350px,1fr) auto auto;min-width:0;position:relative}
+.toolbar{padding:10px 18px;border-bottom:1px solid var(--edge)}.group{background:#f1f5f6;padding:3px;gap:2px;border-radius:8px}.group button{flex:1;border:1px solid transparent;min-height:31px;padding:6px 12px;font-size:13px;background:transparent;color:var(--soft)}.group button[aria-pressed=true]{color:var(--green);background:white;border-color:#c1d6d1;box-shadow:0 1px 3px #16394912}
+#canvas{position:relative;overflow:hidden;background:radial-gradient(#cddce1 .85px,transparent 1px) 0 0/21px 21px,#f8fbfc}
+#drawing{width:100%;height:100%;position:absolute;inset:0;user-select:none}#drawing [data-act]{cursor:pointer;touch-action:none}#drawing [data-act=drag],#drawing [data-act^=post]{cursor:ew-resize}
+#drawing [data-act]:hover{filter:drop-shadow(0 0 3px #00785b70)}
+#drawing text,#section text{font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+[hidden]{display:none!important}
+.foot{padding:8px 20px;border-top:1px solid var(--edge);font-size:12px;color:var(--soft);flex-wrap:wrap;gap:5px 12px}.key{gap:15px}.key i{display:inline-block;vertical-align:middle;width:14px;margin-right:6px;border-top:3px solid var(--green)}.key i.wall{border-color:#5a7483}.key i.bal{border-color:#b97737}.key i.step{border-color:var(--blue)}
+.bottom{display:grid;grid-template-columns:minmax(0,1fr) 285px;border-top:1px solid var(--edge)}
+.cut,.qty{padding:14px 20px}.qty{border-left:1px solid var(--edge);display:grid;gap:4px}.qty .bar{font-size:13px}.qty b{font-size:14px}.qty .total{margin-top:4px;padding-top:7px;border-top:1px solid var(--edge);color:var(--green);font-weight:650}.total b{font-size:17px}
+#section{width:100%;height:138px;display:block}.cut{min-width:0}.cut .bar{gap:4px;flex-wrap:wrap}.cut .bar small{color:var(--blue);font-weight:600}
+aside{border-left:1px solid var(--edge);overflow:auto;scrollbar-width:thin;padding:0 19px 24px;background:white}
+aside section{padding:16px 0;border-bottom:1px solid var(--edge)}aside section>*+*,details>*+*{margin-top:10px}aside .sub{line-height:1.55}.switch{font-size:13px;color:var(--green);font-weight:600;display:flex;gap:6px;align-items:center;cursor:pointer}input[type=checkbox]{margin:0;accent-color:var(--green);width:17px;height:17px;min-height:0}
+select,input{width:100%;color:var(--ink);font-weight:600}.pair,.trio{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trio{grid-template-columns:1fr 1fr 1fr}
+label{display:block;min-width:0;font-size:13px;color:var(--soft)}label>select,label>input,.field{margin-top:5px}.field{padding:0 9px 0 0;color:var(--soft);gap:3px}.field input{min-height:36px;background:transparent;border:none;padding:7px 9px;font-size:14px}.field:focus-within{border-color:var(--green)}.field input:focus{outline:none}input:invalid{background:#fff1e9}.field input:focus-visible{background:#ecfaf5}
+aside .group{background:transparent;padding:0;gap:7px}aside .group button{flex-direction:column;border:1px solid var(--edge);gap:4px;padding:8px 2px}aside .group button svg{width:64px;height:29px}aside .group button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 .5px var(--green);background:var(--mint)}
+details{padding:13px 0;border-bottom:1px solid var(--edge)}summary{font-weight:650;cursor:pointer}summary span{float:right;font-size:12px;color:var(--green);font-weight:600}#info{color:#075947;background:#e9f6f0;border-radius:7px;padding:10px 11px;font-size:13px;line-height:1.5;margin-top:15px}#info.warn{color:#854407;background:#fff3de}#info.fail{color:#982e21;background:#fff1ec}.note{margin-top:12px;color:var(--soft);font-size:12.5px}
+dialog{padding:0;color:inherit;border:none;border-radius:13px;width:min(850px,95vw);max-height:88dvh;box-shadow:0 20px 120px #06273c50}dialog::backdrop{background:#0c263979}dialog .bar{position:sticky;top:0;padding:14px 26px;border-bottom:1px solid var(--edge);background:white}article{padding:22px 26px 32px}article p{margin:6px 0 12px;line-height:1.55}article h3{font-size:18px;margin:20px 0 7px;color:var(--green)}article li{margin-bottom:7px}article ol,article ul{padding-left:21px}table{border-collapse:collapse;width:100%}td,th{padding:9px 10px;border-bottom:1px solid var(--edge);text-align:left;vertical-align:top}th{background:#eff5f6}td:first-child{font-weight:600;width:25%}.printonly{display:none}
+@media(min-width:1650px){main{grid-template-columns:minmax(0,1fr) 385px}.bottom{grid-template-columns:minmax(0,1fr) 345px}#section{height:168px}aside{padding:0 24px 28px}aside section{padding:20px 0}}
+@media(max-width:1130px){main{grid-template-columns:minmax(0,1fr) 310px}.bottom{grid-template-columns:minmax(0,1fr) 223px}.qty,.cut{padding:10px 12px}.key{gap:10px}.toolbar{padding:9px}.toolbar .group button{padding:6px 8px}.brand span,.toolbar .extra{display:none}#section{height:132px}.foot{padding:7px 12px}}
+@media(max-width:900px){main{display:flex;height:auto;flex-direction:column}.work{grid-template-rows:auto clamp(340px,56vw,510px) auto auto}aside{border:0;border-top:1px solid var(--edge);overflow:visible}.toolbar{flex-wrap:wrap}.tag{font-size:11px}header{padding:0 11px}.brand,.desktop{display:none}.project{border:0;padding:0}header .flex{gap:6px}aside section,aside details{max-width:650px;margin:auto}aside .note,aside #info{max-width:650px;margin:12px auto 0}h1{font-size:17px}}
+@media(max-width:610px){.bottom{display:block}.qty{border:none;border-top:1px solid var(--edge);grid-template-columns:1fr 1fr;gap:5px 16px}.qty h3,.qty small{grid-column:1/-1}.qty .bar{display:block}.qty .bar b{display:block}.qty .total{margin:0;border:none;padding:0}.qty .total b{font-size:15px}.cut{padding-bottom:2px}#section{height:114px}header .tag{display:none}header{height:60px}header button{padding:7px 9px;font-size:12px}.toolbar{gap:6px}.toolbar .group{flex:1}.toolbar .group button{font-size:12px;padding:6px}.toolbar .flex{gap:5px}.toolbar .flex button{padding:6px;min-height:32px}.toolbar .flex svg{height:15px}.key{gap:9px}.key i{margin-right:3px;width:9px}.foot{font-size:11px}.work{grid-template-rows:auto 300px auto auto}.bar{gap:5px}article{padding:14px}td,th{padding:7px 5px;font-size:13px}.cut .bar small{font-size:12px}dialog .bar{padding:10px 13px}.project small{font-size:11px}}
+@page{size:A4 landscape;margin:9mm}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{display:block;min-height:0;height:auto}.work{display:grid;grid-template-rows:101mm auto auto}header{height:15mm;padding:0}.toolbar,aside,header button,dialog,.foot #hint{display:none!important}.printonly{display:block;font-size:11px}.cut,.qty{padding:6px 12px}#section{height:35mm}.bottom{grid-template-columns:1fr 255px}.tag{display:inline-block!important}.foot{padding:4px}.brand{display:flex}#canvas{background:white}.qty{gap:2px}.qty .total{padding-top:3px}.printplan main,.printplan header,.printplan .printonly{display:none!important}.printplan #guide{display:block!important;position:static;width:100%;max-height:none;max-width:none;box-shadow:none}.printplan article{padding:0;columns:2;column-gap:9mm;font-size:11px}.printplan article h3{break-after:avoid;font-size:14px;margin-top:8px}.printplan article tr,.printplan article li{break-inside:avoid}.printplan article td,.printplan article th{padding:4px}.printplan dialog .bar{position:static;padding:0 0 8px;margin-bottom:10px}.printplan button{display:none!important}}
+#shortDims{display:none}#views button{flex:0 0 auto;padding-inline:16px}
+@media(max-width:610px){#shortDims{display:block}#views button{flex:1;padding:6px 4px}#hint{display:none}}
+@media print{.printplan article{columns:auto;display:grid;grid-template-columns:1fr 1fr;gap:9mm;font-size:11.6px;line-height:1.36}.printplan article p{line-height:1.4;margin:5px 0 8px}.printplan article li{margin-bottom:5px}.printplan article h3{margin:9px 0 4px}.printplan article .guidecol>*:first-child{margin-top:0}.printplan .guidecol{min-width:0}.printplan article tr{break-inside:avoid}.printplan article td:first-child{width:22%}#shortDims{display:none}}
+#turnNote{font-size:13px;line-height:1.55;color:#154e80;background:#eff6fc;padding:10px 12px;border-radius:6px}
+.field:has(input:disabled){background:#f2f5f6;color:#667b88}#t:disabled{color:#7f9099}
+@media(max-width:900px){.work{grid-template-rows:auto clamp(350px,58vw,530px) auto auto}}
+@media(max-width:610px){.work{grid-template-rows:auto 298px auto auto}}
+@media print{.work{grid-template-rows:100mm auto auto}.printplan article{font-size:11.3px}}
+#info:not(.warn):not(.fail){margin-top:9px;padding:7px 9px}#info{margin-top:9px}.field:has(input:disabled){display:none}
+</style></head>
+<body>
+<header><div class="flex"><div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#076956"/><path d="M10 27V7H19A6 6 0 0 1 19 19H15V27ZM15 11V15H19A2 2 0 0 0 19 11Z M22 22H27V27H22Z" fill="white" fill-rule="evenodd"/></svg><span>Plan Studio</span></div><div class="project"><h1>Su basmanı</h1><small>Örnek yapı · Zemin kat</small></div></div>
+<div class="flex"><span class="tag">Tasarım önizlemesi 02</span><button id="guideBtn">Sistem planı</button><button class="primary" id="printBtn" title="Önizlemeyi yazdır"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M6 9V3H18V9M6 17H3V9H21V17H18M6 14H18V21H6Z"/></svg>Yazdır</button></div></header>
+<main><div class="work"><div class="toolbar"><div class="group" id="views" aria-label="Görünüm"><button data-view="detail">Giriş detayı</button><button data-view="all">Tüm plan</button><button data-view="iso">3B</button></div>
+<div class="flex"><button id="undo" title="Geri al" aria-label="Geri al"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4L3 9 8 14M3 9H15A6 6 0 0 1 15 21H13"/></svg><span class="extra">Geri al</span></button><button id="reset" title="İlk taslağa dön" aria-label="İlk taslağa dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4V10H9M3 10A9 9 0 1 1 5 18"/></svg><span class="extra">Başa dön</span></button></div></div>
+<div id="canvas"><svg id="drawing" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Örnek yapı su basmanı ve giriş geometrisi"></svg></div>
+<div class="foot"><div class="flex key"><span><i class="wall"></i>Duvar</span><span><i class="bal"></i>Balkon</span><span><i></i>Beton</span><span><i class="step"></i>Giriş</span></div><span id="shortDims"></span><span id="hint"></span></div>
+<div class="bottom"><div class="cut"><div class="bar"><h3 id="cutTitle">A–A kesiti</h3><small id="riseLabel"></small></div><svg id="section" aria-label="Giriş kotları ve basamak kesiti" role="img"></svg></div>
+<div class="qty"><h3>Brüt beton</h3><div class="bar">Ana gövde<b id="mainVol"></b></div><div class="bar">Sahanlık<b id="landVol"></b></div><div class="bar">Ara basamaklar<b id="stepVol"></b></div><div class="bar total">Toplam<b id="sumVol"></b></div><small id="qtyNote"></small></div></div></div>
+<aside aria-label="Giriş özellikleri"><section><div class="bar"><h2>Veranda girişi</h2><label class="switch"><input type="checkbox" id="on">Öneriyi göster</label></div>
+<p class="sub" id="clearText"></p><div id="align"><label>Girişi hizala<select id="anchor"><option value="gap">Veranda geçişi</option><option value="door">K1 · Kapı ortası</option><option value="center">Beton ortası</option><option value="left">Sol köşe</option><option value="right">Sağ köşe</option><option value="free">Elle · Sol kenardan merkeze</option></select></label><label id="manual" hidden>Sol kenardan merkeze (cm)<input id="x" type="number" step="any" min="0"></label></div></section>
+<div id="info" role="status" aria-live="polite"></div><section id="pad"><h3>Sahanlık</h3><div class="pair" id="padFields"></div>
+<h3>Basamak biçimi</h3>
+<div id="shapes" class="group"><button data-kind="flat"><svg viewBox="0 0 68 30" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M1 3H67M13 3V27H55V3" /><path d="M13 15H55" stroke-dasharray="2 3" opacity=".15"/></svg>Sahanlık</button>
+<button data-kind="straight"><svg viewBox="0 0 68 30" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M1 3H67M13 3V27H55V3M13 17H55"/></svg>Düz</button>
+<button data-kind="wrap"><svg viewBox="0 0 68 30" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M1 3H67M6 3V27H62V3M15 3V18H53V3"/></svg>Üç yana</button></div>
+<div id="stairs" class="pair"></div><div id="sides" class="pair"></div><label id="cornerSettings" hidden>Yan basamak ucu<select id="endStyle"><option value="short">Geri çek</option><option value="level">Sahanlıkla hizala</option><option value="long">Uzat</option></select></label><p id="turnNote" hidden></p><p id="footprint" class="sub"></p></section>
+<details id="concrete"><summary><span id="marginText"></span>Beton ve kotlar</summary><div class="pair" id="levelFields"></div><div id="edgeFields"></div><p class="sub" id="limits"></p></details>
+<details id="posts"><summary><span>Deneme</span>Direkleri taşı</summary><div id="postFields" class="pair"></div><p class="sub">Ölçüler sol beton kenarından direk aksına kadar. Geçişe bağlı sahanlık iki direğin ortasını izler.</p></details>
+
+<p class="note">Bu taslak 352’deki projenizi değiştirmez. Giriş ölçüleri ve dış zemin kotu deneme içindir. Statik hesap veya imalat onayı içermez.</p></aside></main>
+<div class="printonly" id="printNote"></div>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="bar"><h2 id="guideTitle">Plan Studio · Su basmanı sistem planı</h2><div class="flex"><button id="printGuide">Yazdır</button><button id="closeGuide" aria-label="Kapat">Kapat</button></div></div><article><div class="guidecol">
+<p><b>Öneri 02</b> · Plan → Su basmanı içinde tek çalışma alanı. Çizimde kenara, kapıya ya da iki direk arasındaki açıklığa tıklayın. Sağda yalnız o seçimin ölçüleri açılsın. Kesit ve beton miktarı her değişiklikte birlikte güncellensin.</p>
+<h3>Çizimden girişe</h3>
+<ol>
+<li><b>Beton sınırı.</b> Dış duvar, gerçek direkler ve veranda izinden öneri çıkar. Yeni sınırda aksi belirtilmedikçe en dış duvar veya direk yüzünü 20 cm geç. Kırıklı kenarları ve iç dönüşleri koru. Veranda alan çizgisine ikinci kez beton ekleme.</li>
+<li><b>Kenar payı.</b> Her kenarda ölçünün alındığı yüzü göster. Kullanıcı ölçü girince o payı kilitle. “Tümüne uygula” kilitli kenarı atlasın. Kilidi açarken eski ve yeni sınırı, alan ve hacim farkını göster.</li>
+<li><b>Giriş yeri.</b> Balkon duvarlarını, uç boşluklarını, direkleri ve flanşları birlikte değerlendir. Verandada açık aralığı, doğrudan dışarı açılan kapıda kapı merkezini öner. Birden fazla geçiş varsa planda seçtir. Beton ortası veya elle kaydırma da mümkün olsun.</li>
+<li><b>Biçim.</b> Yalnız sahanlık, düz basamak veya üç yana genişleyen basamak. En, derinlik, rıht sayısı, basamak derinliği ve sağ-sol taşmalar tek yerde. Girişleri ayrı adlandır. Ortak sahanlığa bağlanacak kapıları kullanıcı seçsin.</li>
+<li><b>Kot.</b> Beton altı, beton üstü, bitmiş döşeme ve dış zemini ayır. Tesisatta beton üstünü esas alan ölçüleri aynı sıfıra dönüştür. Sahanlık üstü ile dış zemin farkını rıht sayısına böl. Üst sahanlık son varış olduğunda iki rıht için bir ara basamak çiz. Kotlar eşitse basamak ekleme.</li>
+</ol>
+<h3>Köşe nasıl denenir?</h3>
+<p>“Öneriyi göster” işaretini kaldırınca girişsiz beton görünür. Yeniden açın. D2 veya D3’ü sürükleyin. Geçişe bağlanan sahanlık iki direğin ortasını izler. K1’e tıkladığınızda kapı eksenine geçer. Sahanlığı sürüklediğinizde konum sol kenardan ölçülür. “Geri al” son değişikliği kaldırır.</p>
+<p><b>Köşe dönüşü.</b> Sahanlığı kenarı aşacak kadar sürükleyin ya da “Girişi hizala” içinden bir köşe seçin. Aşan boy yan yüze döner. En, ön ve yan cephe boyunca ölçülür. Dış köşe karesi betona bir kez eklenir. Üç yana basamakta dönüş ucunu o yandaki taşma kadar geri çekebilir, hizalayabilir veya uzatabilirsiniz. Tek rıhtta yalnız sahanlık kalır.</p>
+<p>Deneme planı 650 cm genişliğinde. Merkez sağ köşeye alınırsa 320 cm sahanlık 160 cm ön yüze ve 160 cm yan yüze dağılır. İki rıht ve 40 cm sağ geri çekim ile alt dönüş 120 cm olur.</p>
+</div><div class="guidecol">
+<h3>Programla bağlantı</h3>
+<table><thead><tr><th>Bölüm</th><th>Ortak modelden alınacak bilgi</th></tr></thead><tbody>
+<tr><td>Plan ve 3B</td><td>Aynı beton sınırı, kotlar, girişler ve parça kimlikleri. Birini seçince diğer görünümde aynı nesne seçilir. Direk kayarsa bağlı giriş onu izler. Elle sabitlenen giriş yerinde kalır ve yeniden kontrol edilir.</td></tr>
+<tr><td>Katlar ve kayıt</td><td>Her yapı için tek zemin betonu. Menü, kısayol ve 3B aynı zemini açar. Uygulamada kat yeniden doğrulanır. Üst kotlara yükseklik bir kez eklenir. Eski dosyada sınır ve özel paylar korunur.</td></tr>
+<tr><td>Tesisat</td><td>Rezervler iki sabit yüzden ölçülür. Düşük alan ve boru geçişlerinin flanş, basamak ve betonla ilişkisi kontrol edilir. Teyitsiz rezerv otomatik düşülmez.</td></tr>
+<tr><td>Metraj ve teklif</td><td>Gövde, sahanlık ve basamak hacimleri ayrı gösterilir. Birleşen beton bir kez sayılır. Net hesapta yalnız teyitli boşluklar düşülür. Kapalı alan, veranda ve bunların toplamı korunur.</td></tr>
+<tr><td>Pafta ve montaj</td><td>Beton dışı ve bina izi, kenar zincirleri, köşegenler, direk aksları, flanşlar, açıklıklar, kot ve kesitler teknik paftaya gider. Montajda alt çerçeveden önce beton ve ankraj konumları görülür. Müşteri sunumunda sade giriş görünümü kalır.</td></tr>
+</tbody></table>
+<h3>Uygulama sırası ve kabul koşulları</h3>
+<ol>
+<li><b>Önce temel kayıt.</b> Kayıtlı özel pay toplu işlemden sonra korunsun. İki katlı denemede tüm komutlar aynı zemin kaydını açsın. Aç, kaydet ve geri al işlemlerinde ölçüler değişmesin.</li>
+<li><b>Sonra bağlı giriş.</b> Direk, kapı veya kenar silinirse giriş başka nesneye kendiliğinden bağlanmasın. Daralan geçiş, taşan flanş, kapı açılımı ve çakışan girişler planda işaretlensin. Çözülmemiş ölçüler imalat çıktısına aktarılmasın.</li>
+<li><b>Son olarak çıktılar.</b> Düz, üç yana, çoklu ve ortak girişlerde 2B, 3B, kesit, metraj ve çıktı karşılaştırılsın. Bağımsız bina ve üst kat testleri ayrı yürütülsün.</li>
+</ol>
+<p><b>Kapsam</b> · Bu yerel önizleme örnek bir planı dener. Giriş ve dış kot örnektir. Plan Studio 352’ye kaydetmez. Genel entegrasyon ve saha doğrulaması sonraki aşamadır.</p>
+</div>
+</article></dialog>
+<script>(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.RoofCore=api;})(globalThis,function(){
+  'use strict';
+  const EPS=1e-7;
+  // Presentation shades, independent of the metal roof and manufacturer codes.
+  const SHINGLE_COLORS=[
+    ['Antrasit','#56595d'],['Siyah','#292b30'],['Kiremit kırmızısı','#a14736'],['Bordo','#702f38'],
+    ['Kahverengi','#674337'],['Orman yeşili','#325746'],['Arduvaz mavisi','#405975'],['Açık gri','#969b9d']
+  ].map(([name,hex])=>({name,hex,code:hex.toUpperCase()}));
+  const shinglePaint=paint=>paint?.shingle||SHINGLE_COLORS[0];
+  const MATERIALS=[
+    {id:'trapez',name:'27/200 Trapez sac',unit:'sheet',widths:[80,100],color:'#ab6260'},
+    {id:'sandvic',name:'Sandviç panel',unit:'sheet',widths:[100],color:'#769395'},
+    {id:'tekkat',name:'Tek kat panel',unit:'sheet',widths:[100],color:'#8391a5'},
+    {id:'metal',name:'Metal kiremit',unit:'sheet',widths:[80,100],color:'#b75b49'},
+    {id:'shingle',name:'Shingle · BTM Galaksi Klasik',unit:'package',widths:[],packageArea:2.52,minPitch:20,color:SHINGLE_COLORS[0].hex,source:'https://www.btm.co/tr/btm-shingle-galaksi-klasik'}
+  ];
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const LAYERS=[{id:'osb',name:'OSB',width:122,length:244,overlapWidth:0,overlapLength:0,fire:5,unit:'plaka'},
+    {id:'nem',name:'Nem bariyeri',width:100,length:1000,overlapWidth:0,overlapLength:0,fire:5,unit:'rulo'},
+    {id:'membran',name:'Membran',width:100,length:1000,overlapWidth:0,overlapLength:0,fire:5,unit:'rulo'}];
+  function layers(z,legacyOSB=false){return z.layers??(legacyOSB?[{...LAYERS[0],fire:z.fire}]:[]);}
+  const cross=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+  function signed(poly){return poly.reduce((s,p,i)=>{const q=poly[(i+1)%poly.length];return s+p.x*q.y-q.x*p.y;},0)/2;}
+  const area=p=>Math.abs(signed(p));
+  const height=(f,p)=>f.a*p.x+f.b*p.y+f.c;
+  function clean(p){const q=p.filter((a,i)=>!i||Math.hypot(a.x-p[i-1].x,a.y-p[i-1].y)>EPS);if(q.length>1&&Math.hypot(q[0].x-q.at(-1).x,q[0].y-q.at(-1).y)<EPS)q.pop();return q.length>=3&&area(q)>EPS?q:[];}
+  // Retain a*x+b*y+c >= 0.
+  function clip(poly,a,b,c){
+    const out=[];if(!poly.length)return out;
+    poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length],u=a*p.x+b*p.y+c,v=a*q.x+b*q.y+c,inside=u>=-EPS;
+      if(inside)out.push(p);if(inside!==(v>=-EPS)){const t=u/(u-v);out.push({x:p.x+t*(q.x-p.x),y:p.y+t*(q.y-p.y)});}
+    });return clean(out);
+  }
+  function edgePlane(p,q){return {a:p.y-q.y,b:q.x-p.x,c:q.y*p.x-q.x*p.y};}
+  function intersect(p,q){let out=p;for(let i=0;i<q.length&&out.length;i++){const e=edgePlane(q[i],q[(i+1)%q.length]);out=clip(out,e.a,e.b,e.c);}return out;}
+  function subtract(poly,cutter){
+    if(!cutter.length||!intersect(poly,cutter).length)return [poly];
+    let inside=poly;const outside=[];
+    for(let i=0;i<cutter.length&&inside.length;i++){const e=edgePlane(cutter[i],cutter[(i+1)%cutter.length]),p=clip(inside,-e.a,-e.b,-e.c);if(p.length)outside.push(p);inside=clip(inside,e.a,e.b,e.c);}
+    return outside;
+  }
+  function contains(poly,p){return poly.every((v,i)=>cross(v,poly[(i+1)%poly.length],p)>=-1e-5);}
+  function transform(z,p){const t=z.angle*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return {x:z.x+p.x*c-p.y*s,y:z.y+p.x*s+p.y*c};}
+  function untransform(z,p){const t=z.angle*Math.PI/180,c=Math.cos(t),s=Math.sin(t),x=p.x-z.x,y=p.y-z.y;return {x:x*c+y*s,y:-x*s+y*c};}
+  function basePolygon(z){if(z.autoBay&&window.AutoBay)return AutoBay.base(z);if(z.outline)return z.outline.map(p=>({...p}));return z.type==='bay'?[{x:0,y:0},{x:z.w,y:0},{x:z.w,y:z.d*.55},{x:z.w*.75,y:z.d},{x:z.w*.25,y:z.d},{x:0,y:z.d*.55}]:[{x:0,y:0},{x:z.w,y:0},{x:z.w,y:z.d},{x:0,y:z.d}];}
+  function footprint(z){
+    if(z.outline)return offsetOutline(z.outline,z.edgeEaves||z.outline.map(()=>z.eaves[0]));
+    const e=z.eaves;
+    if(z.type!=='bay')return [{x:-e[0],y:-e[2]},{x:z.w+e[1],y:-e[2]},{x:z.w+e[1],y:z.d+e[3]},{x:-e[0],y:z.d+e[3]}];
+    const p=basePolygon(z);let out=[{x:-50000,y:-50000},{x:50000,y:-50000},{x:50000,y:50000},{x:-50000,y:50000}];
+    p.forEach((v,i)=>{const q=p[(i+1)%p.length],t=edgePlane(v,q),L=Math.hypot(t.a,t.b);out=clip(out,t.a,t.b,t.c+(z.autoBay&&i===0?0:z.bayEaves?.[i]??e[0])*L);});return out;
+  }
+  function turn(z,steps=1){
+    if(z.type==='bay')throw Error('Çokgen çıkmada planda dönüş kullanılır.');
+    let out=clone(z);for(let i=0;i<((steps%4)+4)%4;i++){const p=transform(out,{x:out.w,y:0}),e=out.eaves;out={...out,outline:out.outline?.map(q=>({x:q.y,y:out.w-q.x})),x:p.x,y:p.y,w:out.d,d:out.w,angle:(out.angle+90)%360,eaves:[e[2],e[3],e[1],e[0]]};}return out;
+  }
+  // A stepped eave opposite a continuous eave needs a local gable span.
+  // Work in roof coordinates so rotation and the existing overhangs are preserved.
+  function steppedBands(z){
+    if(z.type!=='besik'||!z.outline||z.outline.length<6||z.datum!=='trim'||z.childJoin||z.parapet||z.attachment||z.levelControl||z.ridge!==50||z.production?.role!=='main')return null;
+    const poly=footprint(z),runs=[];
+    for(let i=0;i<poly.length;i++){
+      const a=poly[i],b=poly[(i+1)%poly.length];
+      if(Math.abs(a.x-b.x)<EPS)continue;
+      if(Math.abs(a.y-b.y)>EPS)return null;
+      runs.push({lo:Math.min(a.x,b.x),hi:Math.max(a.x,b.x),y:a.y});
+    }
+    const xs=[...new Set(poly.map(p=>p.x))].sort((a,b)=>a-b),bands=[];
+    for(let i=1;i<xs.length;i++){
+      const left=xs[i-1],right=xs[i],mid=(left+right)/2;
+      const ys=runs.filter(r=>r.lo<mid&&mid<r.hi).map(r=>r.y).sort((a,b)=>a-b);
+      if(ys.length!==2||ys[1]-ys[0]<EPS)return null;
+      bands.push({left,right,lo:ys[0],hi:ys[1]});
+    }
+    if(bands.length<2||!['lo','hi'].some(k=>bands.every(b=>Math.abs(b[k]-bands[0][k])<EPS)))return null;
+    return bands;
+  }
+  function steppedGable(z){
+    const bands=steppedBands(z);if(!bands)return null;
+    return bands.flatMap(({left,right,lo,hi},i)=>{
+      const origin=transform(z,{x:left,y:lo});
+      const part={...z,x:origin.x,y:origin.y,w:right-left,d:hi-lo,outline:null,eaves:[0,0,0,0]};
+      return zoneFaces(part).map(f=>({...f,key:f.key+'-span-'+i,localSpan:true}));
+    });
+  }
+  function zoneFaces(z){
+    const spans=steppedGable(z);if(spans)return spans;
+    if(z.outline&&z.type==='kirma')return outlineHip(z);
+    const p=z.pitch/100,base=basePolygon(z),outline=footprint(z);let planes;
+    if(z.type==='tek')planes=[{a:0,b:p,c:z.h}];
+    else if(z.type==='besik'){const ridge=z.d*z.ridge/100,other=p*ridge/(z.d-ridge);planes=[{a:0,b:p,c:z.h},{a:0,b:-other,c:z.h+other*z.d}];}
+    else planes=base.map((v,i)=>{const q=base[(i+1)%base.length],e=edgePlane(v,q),L=Math.hypot(e.a,e.b);return {a:e.a/L*p,b:e.b/L*p,c:z.h+e.c/L*p};});
+    // The facade closes the rear of a wall-linked bay. Only the three exposed edges shed water.
+    if(z.autoBay&&window.AutoBay)planes.shift();
+    if(z.datum==='eave'||z.datum==='trim'){const low=Math.min(...outline.flatMap(pt=>planes.map(f=>height(f,pt))));planes.forEach(f=>f.c+=z.h-low+(z.datum==='trim'?Math.max(12,z.fasciaDepth??12):0));}
+    const t=z.angle*Math.PI/180,c=Math.cos(t),s=Math.sin(t);
+    return planes.flatMap((plane,i)=>triangulate(outline).flatMap(part=>{
+      let poly=part;planes.forEach((other,j)=>{if(i!==j)poly=clip(poly,other.a-plane.a,other.b-plane.b,other.c-plane.c);});if(!poly.length)return [];
+      const a=plane.a*c-plane.b*s,b=plane.a*s+plane.b*c;
+      return [{zoneId:z.id,group:z.group,key:z.id+'-'+(i+1),a,b,c:plane.c-a*z.x-b*z.y,poly:poly.map(pt=>transform(z,pt))}];
+    }));
+  }
+  function pointIn(poly,p){let inside=false;poly.forEach((a,i)=>{const b=poly[(i+1)%poly.length];if((a.y>p.y)!==(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)inside=!inside;});return inside;}
+  function checkOutline(poly){
+    if(!Array.isArray(poly)||poly.length<4||poly.length>40||poly.some(p=>!Number.isFinite(p.x)||!Number.isFinite(p.y)||Math.abs(p.x)>20000||Math.abs(p.y)>20000)||signed(poly)<=EPS)throw Error('Çatı sınırı 4–40 köşeli, saat yönünde olmayan kapalı bir alan olmalı.');
+    for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];if(Math.hypot(b.x-a.x,b.y-a.y)<.01||Math.abs(a.x-b.x)>.001&&Math.abs(a.y-b.y)>.001)throw Error('Çatı sınırını yatay/dikey kenarlarla çizin.');
+      for(let j=i+1;j<poly.length;j++){if(j===i+1||i===0&&j===poly.length-1)continue;const c=poly[j],d=poly[(j+1)%poly.length];if(Math.max(Math.min(a.x,b.x),Math.min(c.x,d.x))<=Math.min(Math.max(a.x,b.x),Math.max(c.x,d.x))+EPS&&Math.max(Math.min(a.y,b.y),Math.min(c.y,d.y))<=Math.min(Math.max(a.y,b.y),Math.max(c.y,d.y))+EPS)throw Error('Çatı sınırı kendisiyle kesişiyor; saçak mesafesini veya köşeleri düzeltin.');}
+    }return true;
+  }
+  function offsetOutline(poly,distances){
+    checkOutline(poly);const lines=poly.map((a,i)=>{const b=poly[(i+1)%poly.length],e=edgePlane(a,b),L=Math.hypot(e.a,e.b);return {...e,c:e.c+distances[i]*L};});
+    const out=lines.map((b,i)=>{const a=lines[(i+lines.length-1)%lines.length],D=a.a*b.b-b.a*a.b;if(Math.abs(D)<EPS)throw Error('Aynı doğrultudaki ara köşeleri kaldırın.');return{x:(a.b*b.c-b.b*a.c)/D,y:(b.a*a.c-a.a*b.c)/D};});checkOutline(out);return out;
+  }
+  function triangulate(poly){
+    if(poly.every((p,i)=>cross(p,poly[(i+1)%poly.length],poly[(i+2)%poly.length])>=-EPS))return [poly];
+    const work=poly.slice(),out=[];let guard=0;
+    while(work.length>3){let found=false;for(let i=0;i<work.length;i++){const a=work[(i+work.length-1)%work.length],b=work[i],c=work[(i+1)%work.length];if(cross(a,b,c)<=EPS)continue;if(work.some(p=>p!==a&&p!==b&&p!==c&&contains([a,b,c],p)))continue;out.push([a,b,c]);work.splice(i,1);found=true;break;}if(!found||guard++>100)throw Error('Çatı sınırı üçgenlere ayrılamadı.');}out.push(work);return out;
+  }
+  function outlineHip(z){
+    // Maximal rectangles form intersecting equal-pitch hip roofs for an
+    // orthogonal outline; the envelope preserves re-entrant roof valleys.
+    const poly=footprint(z),xs=[...new Set(poly.map(p=>p.x))].sort((a,b)=>a-b),ys=[...new Set(poly.map(p=>p.y))].sort((a,b)=>a-b),rects=[];
+    for(let i=0;i<xs.length-1;i++)for(let j=i+1;j<xs.length;j++)for(let k=0;k<ys.length-1;k++)for(let l=k+1;l<ys.length;l++){
+      const inside=(a,b)=>pointIn(poly,{x:(xs[a]+xs[a+1])/2,y:(ys[b]+ys[b+1])/2});let good=true;
+      for(let a=i;a<j&&good;a++)for(let b=k;b<l;b++)if(!inside(a,b)){good=false;break;}if(!good)continue;
+      if(i>0&&Array.from({length:l-k},(_,b)=>inside(i-1,k+b)).every(Boolean)||j<xs.length-1&&Array.from({length:l-k},(_,b)=>inside(j,k+b)).every(Boolean)||k>0&&Array.from({length:j-i},(_,a)=>inside(i+a,k-1)).every(Boolean)||l<ys.length-1&&Array.from({length:j-i},(_,a)=>inside(i+a,l)).every(Boolean))continue;
+      const origin=transform(z,{x:xs[i],y:ys[k]});rects.push({...z,...origin,id:z.id+'_hip'+rects.length,outline:undefined,edgeEaves:undefined,w:xs[j]-xs[i],d:ys[l]-ys[k],eaves:[0,0,0,0],h:z.h+(z.datum==='trim'?Math.max(12,z.fasciaDepth??12):0),datum:'wall'});
+    }
+    if(rects.length>40)throw Error('Kırma çatı çok karmaşık; ana/yavru bölümlere ayırın.');
+    return faces(rects).map(f=>({...f,zoneId:z.id,key:z.id+'_'+[f.a,f.b,f.c].map(v=>v.toFixed(6)).join('_')}));
+  }
+  // The three drawn sides describe supports; the closing side is a host opening.
+  function connectChild(input,parent,options={}){
+    const fail=(code,message,details={})=>{const e=new Error(message);e.code='roof-child-'+code;e.details=details;throw e;};
+    const cm=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:1})+' cm';
+    if(!parent)fail('parent','Bağlanacağı çatı bulunamadı. Ana çatıyı listeden seçin.');const z=clone(input),ps=z.childJoin.points;
+    if(!Array.isArray(ps)||ps.length!==4||ps.some(p=>!Number.isFinite(p.x)||!Number.isFinite(p.y)))fail('points','U sınırı için dört köşe seçin; ilk ve son köşe aynı ana çatı kenarında olmalı.');
+    const [a,b,c,d]=ps,mid={x:(a.x+d.x)/2,y:(a.y+d.y)/2},front={x:(b.x+c.x)/2,y:(b.y+c.y)/2},width=Math.hypot(a.x-d.x,a.y-d.y);let depth=Math.hypot(mid.x-front.x,mid.y-front.y);
+    if(depth<10||width<10)fail('size','Yavru çatı eni ve dışarı uzanımı en az 10 cm olmalı.');const angle=(Math.round(Math.atan2(mid.y-front.y,mid.x-front.x)*180/Math.PI)+360)%360;if(angle%90)fail('direction','U sınırını yatay/dikey kenarlar boyunca çizin.');
+    const frame={x:front.x,y:front.y,angle},loc=ps.map(p=>untransform(frame,p));
+    if(Math.abs(loc[0].x-depth)>.01||Math.abs(loc[3].x-depth)>.01||Math.abs(loc[1].x)>.01||Math.abs(loc[2].x)>.01||Math.abs(loc[0].y-loc[1].y)>.01||Math.abs(loc[2].y-loc[3].y)>.01)fail('rectangle','U sınırının karşılıklı kenarları hizalı değil. Son köşeyi silip duvar hizasına yakalayın.');
+    const host=zoneFaces(parent),outline=footprint(parent).map(p=>transform(parent,p));
+    const parentPeak=Math.max(...host.flatMap(f=>f.poly.map(p=>height(f,p))));
+    const on=(p,u,v)=>Math.abs(cross(u,v,p))<.01&&((p.x-u.x)*(p.x-v.x)+(p.y-u.y)*(p.y-v.y))<=.01;
+    const edgeIndex=outline.findIndex((u,i)=>on(a,u,outline[(i+1)%outline.length])&&on(d,u,outline[(i+1)%outline.length]));
+    if(edgeIndex<0)throw Error('U çiziminin ilk ve son noktasını aynı ana çatı kenarına yakalayın.');
+    const origin=transform(frame,{x:0,y:-width/2});Object.assign(z,origin,{angle,w:depth,d:width,group:parent.group,outline:undefined,edgeEaves:undefined,boundaryRefs:undefined,joinEdges:undefined,eaves:[z.eaves[0],0,z.eaves[2],z.eaves[3]]});
+    if(z.type!=='besik'&&z.type!=='tek')throw Error('Açık U bağlantısında beşik veya tek eğim seçin.');
+    // The shared corner already has the parent's overhang. A second offset
+    // must not extend the child beyond that edge and leave an unsupported join.
+    const edgeYs=[outline[edgeIndex],outline[(edgeIndex+1)%outline.length]].map(p=>untransform(z,p).y);
+    const requested=z.childJoin.requestedSideEaves||[z.eaves[2],z.eaves[3]];
+    z.childJoin.requestedSideEaves=requested;
+    z.eaves[2]=Math.min(requested[0],Math.max(0,-Math.min(...edgeYs)));
+    z.eaves[3]=Math.min(requested[1],Math.max(0,Math.max(...edgeYs)-width));
+    z.childJoin.cornerTrimmed=z.eaves[2]<requested[0]-.001||z.eaves[3]<requested[1]-.001;
+    if(z.levelControl)RoofLevelMath.apply(z,{zoneFaces,height});if(options.frameOnly)return z;
+    const planes=zoneFaces(z),ys=[-z.eaves[2],0,width*z.ridge/100,width,width+z.eaves[3]],roots=[];
+    // Each roof is piecewise linear. Check the ridge, eaves and every host
+    // patch vertex across the opening, then terminate below the host surface.
+    host.forEach(f=>f.poly.forEach(p=>{const v=untransform(z,p);if(v.y>ys[0]&&v.y<ys[4])ys.push(v.y);}));
+    const dir={x:Math.cos(angle*Math.PI/180),y:Math.sin(angle*Math.PI/180)};
+    const mouth=host.filter(f=>f.poly.some(p=>Math.abs(untransform(z,p).x-depth)<.01));
+    // A gable-end connection meets a vertical fascia, not an uphill plane.
+    // Its ridge remains parallel to the parent ridge; do not look for a
+    // non-existent uphill intersection or rotate either production direction.
+    if(mouth.length&&mouth.every(f=>Math.abs(f.a*dir.x+f.b*dir.y)<1e-7)){
+      // Keep the drawn U anchors for reanchoring and old project compatibility.
+      // The actual roof/support end reaches the vertical gable infill plane.
+      const seatBase=(parent.childJoin?.support||basePolygon(parent).map(p=>transform(parent,p))).map(p=>untransform(z,p));
+      const seats=seatBase.flatMap((p,i)=>{const q=seatBase[(i+1)%seatBase.length];return Math.abs(p.x-q.x)<.001&&p.x>=depth-.001&&width/2>=Math.min(p.y,q.y)-.001&&width/2<=Math.max(p.y,q.y)+.001?[p.x]:[];});
+      if(!seats.length)fail('gable-seat','Başmakas kaplaması bağlantı düzlemi bulunamadı. Ana çatı sınırını kontrol edin.');
+      const seat=Math.min(...seats),inset=Math.max(0,seat-depth);
+      depth+=inset;z.w=depth;
+      z.childJoin.seatInset=inset;
+      z.childJoin.support=ps.map((p,i)=>i===0||i===3?{x:p.x+dir.x*inset,y:p.y+dir.y*inset}:{...p});
+
+      const cuts=[-z.eaves[2],width+z.eaves[3],width*z.ridge/100];
+      host.forEach(f=>f.poly.forEach((p,i)=>{const a=untransform(z,p),b=untransform(z,f.poly[(i+1)%f.poly.length]);if(Math.abs(b.x-a.x)<EPS){if(Math.abs(a.x-depth)<.01)cuts.push(a.y,b.y);return;}const t=(depth-a.x)/(b.x-a.x);if(t>=0&&t<=1)cuts.push(a.y+t*(b.y-a.y));}));
+      const sorted=[...new Set(cuts.filter(y=>y>=-z.eaves[2]&&y<=width+z.eaves[3]))].sort((a,b)=>a-b),panels=[];
+      for(let i=1;i<sorted.length;i++){
+        const lo=sorted[i-1],hi=sorted[i];if(hi-lo<EPS)continue;
+        const mid=transform(z,{x:depth+.0001,y:(lo+hi)/2}),hf=host.filter(f=>contains(f.poly,mid)).sort((a,b)=>height(b,mid)-height(a,mid))[0];if(!hf)fail('gable-extent','Yavru çatının yan saçağı ana çatı alın sınırının dışında kalıyor. U sınırını veya yan saçağı kontrol edin.');
+        const cf=planes.reduce((a,b)=>height(a,mid)<height(b,mid)?a:b),p=transform(z,{x:depth,y:lo}),q=transform(z,{x:depth,y:hi}),dp=height(hf,p)-height(cf,p),dq=height(hf,q)-height(cf,q);
+        const ts=dp*dq<0?[0,dp/(dp-dq),1]:[0,1];
+        for(let j=1;j<ts.length;j++){const a={x:p.x+(q.x-p.x)*ts[j-1],y:p.y+(q.y-p.y)*ts[j-1]},b={x:p.x+(q.x-p.x)*ts[j],y:p.y+(q.y-p.y)*ts[j]};if(Math.max(Math.abs(height(hf,a)-height(cf,a)),Math.abs(height(hf,b)-height(cf,b)))<.001)continue;panels.push([{...a,z:height(cf,a)},{...b,z:height(cf,b)},{...b,z:height(hf,b)},{...a,z:height(hf,a)}]);}
+      }
+      z.childJoin.mode='gable';z.childJoin.cladding=panels;return z;
+    }
+    z.childJoin.mode='valley';delete z.childJoin.cladding;
+    for(const y of ys){const p=transform(z,{x:depth+.0001,y}),roof=Math.min(...planes.map(f=>height(f,p))),here=host.filter(f=>contains(f.poly,p));if(here.length&&Math.max(...here.map(f=>height(f,p)))>roof+.01&&(z.roofElevation!==undefined||parent.roofElevation!==undefined)){roots.push(depth);continue;}
+      if(!here.length||Math.max(...here.map(f=>height(f,p)))>roof+.01)fail('mouth','U uçları bağlı, fakat saçak kotları birleşmiyor. Yavru yüzey bağlantıda ana çatıdan aşağıda veya ana yüzeyin dışında kalıyor. Saçak/eğim ve sınırı kontrol edin.');
+      const candidates=[];for(const f of host){const slope=f.a*dir.x+f.b*dir.y;if(slope<=EPS)continue;const t=(roof-height(f,p))/slope,q={x:p.x+dir.x*t,y:p.y+dir.y*t};if(t>=-.01&&contains(f.poly,q))candidates.push(depth+Math.max(0,t));}if(!candidates.length)fail('intersection',roof>parentPeak+.01
+      ?'U uçları bağlı. Yavru çatı yüksekliği '+cm(roof)+', ana çatının en yüksek kotu '+cm(parentPeak)+'. Aradaki '+cm(roof-parentPeak)+' fark birleşmeyi engelliyor. Alt kotu sabit tutarak yavru mahyasını alçaltın veya ana mahyayı yükseltin.'
+      :'U uçları bağlı, fakat yavru yüzey bu doğrultuda ana çatıyla kesişmiyor. Yavru eğimini, U açıklığını veya bağlantı kenarını kontrol edin.',
+      {childHeight:roof,parentPeak,opening:width,pitch:z.pitch});roots.push(Math.min(...candidates));}
+    z.w=Math.max(depth,...roots)+.01;
+    // No high terminal edge may emerge past the host or leave a vertical gap.
+    for(const y of ys){const p=transform(z,{x:z.w,y}),hs=host.filter(f=>contains(f.poly,p));if(!hs.length||Math.max(...hs.map(f=>height(f,p)))+.02<Math.min(...planes.map(f=>height(f,p))))fail('terminal','Yavru çatı birleşimi ana çatının karşı sınırını aşıyor veya yüzeyden dışarı çıkıyor. Eğim ve U açıklığını kontrol edin.');}
+    // An explicitly lowered roof may meet the host below its eave. Close that
+    // vertical step, while the upper envelope still owns the visible roof area.
+    if(z.roofElevation!==undefined||parent.roofElevation!==undefined){
+      const cuts=[-z.eaves[2],width+z.eaves[3],width*z.ridge/100];
+      host.forEach(f=>f.poly.forEach((p,i)=>{const a=untransform(z,p),b=untransform(z,f.poly[(i+1)%f.poly.length]);if(Math.abs(b.x-a.x)<EPS){if(Math.abs(a.x-depth)<.01)cuts.push(a.y,b.y);return;}const t=(depth-a.x)/(b.x-a.x);if(t>=0&&t<=1)cuts.push(a.y+t*(b.y-a.y));}));
+      const sorted=[...new Set(cuts.filter(y=>y>=-z.eaves[2]&&y<=width+z.eaves[3]))].sort((a,b)=>a-b),panels=[];
+      for(let i=1;i<sorted.length;i++){
+        const lo=sorted[i-1],hi=sorted[i];if(hi-lo<EPS)continue;
+        const mid=transform(z,{x:depth+.0001,y:(lo+hi)/2}),hf=host.filter(f=>contains(f.poly,mid)).sort((a,b)=>height(b,mid)-height(a,mid))[0];if(!hf)continue;
+        const cf=planes.reduce((a,b)=>height(a,mid)<height(b,mid)?a:b),p=transform(z,{x:depth,y:lo}),q=transform(z,{x:depth,y:hi}),dp=height(hf,p)-height(cf,p),dq=height(hf,q)-height(cf,q);
+        const ts=dp*dq<0?[0,dp/(dp-dq),1]:[0,1];
+        for(let j=1;j<ts.length;j++){
+          const u=ts[j-1],v=ts[j];if(dp+(dq-dp)*(u+v)/2<=.001)continue;
+          const a={x:p.x+(q.x-p.x)*u,y:p.y+(q.y-p.y)*u},b={x:p.x+(q.x-p.x)*v,y:p.y+(q.y-p.y)*v};
+          panels.push([{...a,z:height(cf,a)},{...b,z:height(cf,b)},{...b,z:height(hf,b)},{...a,z:height(hf,a)}]);
+        }
+      }
+      if(panels.length)z.childJoin.cladding=panels;
+    }
+    z.childJoin.support=ps.map(p=>({...p}));return z;
+  }
+  function defaults(overrides={}){return Object.assign({id:'roof',name:'Ana çatı',type:'besik',group:'ana',x:0,y:0,w:1000,d:800,h:280,angle:0,pitch:33,ridge:50,eaves:[30,30,30,30],material:'trapez',width:100,packageArea:2.52,fire:5,allowance:0,maxLength:0,lap:20,parapet:0,gutters:true},overrides);}
+  function validate(zones,custom=[]){
+    const fail=m=>{throw Error('Çatı: '+m);},num=(n,a,b)=>typeof n==='number'&&Number.isFinite(n)&&n>=a&&n<=b;
+    if(!Array.isArray(zones)||zones.length>24)fail('en fazla 24 bölüm kullanılabilir.');
+    if(!Array.isArray(custom)||custom.length>50)fail('kaplama listesi geçersiz.');
+    const mat=new Map(MATERIALS.map(m=>[m.id,m]));
+    for(const m of custom){if(!m||!/^custom_[-a-zA-Z0-9_]{1,60}$/.test(m.id)||mat.has(m.id)||typeof m.name!=='string'||!m.name.trim()||m.name.length>100||!['sheet','package','area'].includes(m.unit)||!/^#[a-fA-F0-9]{6}$/.test(m.color))fail('özel kaplama bilgisi geçersiz.');
+      if(!Array.isArray(m.widths)||m.widths.length>10||m.widths.some(w=>!num(w,10,500))||(m.unit==='sheet'&&!m.widths.length)||(m.unit==='package'&&!num(m.packageArea,.1,100)))fail('kaplama ölçüsü geçersiz.');mat.set(m.id,m);}
+    const ids=new Set();for(const z of zones){if(!z||!/^[-a-zA-Z0-9_]{1,80}$/.test(z.id)||ids.has(z.id)||typeof z.name!=='string'||z.name.length>100||typeof z.group!=='string'||!z.group.trim()||z.group.length>80)fail('bölüm adı / kimliği geçersiz.');ids.add(z.id);
+      if(!['besik','kirma','tek','bay'].includes(z.type)||!num(z.x,-1e6,1e6)||!num(z.y,-1e6,1e6)||!num(z.w,10,20000)||!num(z.d,10,20000)||!num(z.h,0,20000)||!num(z.angle,0,359)||!num(z.pitch,1,200)||!num(z.ridge,10,90))fail('konum, ölçü veya eğim geçersiz.');
+      if(z.planVerandaBeams!==undefined&&(!Array.isArray(z.planVerandaBeams)||z.planVerandaBeams.length>24||z.planVerandaBeams.some(id=>typeof id!=='string'||id.length>80)))fail('ana çatı veranda kiriş seçimi geçersiz.');
+      if(z.soffitFinish!==undefined)ParapetOptions.validateFinish(z.soffitFinish);if(!Array.isArray(z.eaves)||z.eaves.length!==4||z.eaves.some(e=>!num(e,0,500))||!num(z.parapet,0,300)||typeof z.gutters!=='boolean')fail('saçak / parapet geçersiz.');
+      if(z.autoBay&&(!window.AutoBay||!AutoBay.valid(z)))fail('Otomatik çıkma sınırı geçersiz.');
+      if(z.bayEaves&&(!Array.isArray(z.bayEaves)||z.bayEaves.length!==(z.autoBay?4:6)||!z.bayEaves.every(n=>num(n,0,500))))fail('çokgen saçakları geçersiz');if(z.outline){checkOutline(z.outline);if(z.edgeEaves&&(!Array.isArray(z.edgeEaves)||z.edgeEaves.length!==z.outline.length||z.edgeEaves.some(e=>!num(e,0,500))))fail('kenar saçakları geçersiz.');if(z.joinEdges&&(!Array.isArray(z.joinEdges)||z.joinEdges.length!==z.outline.length||z.joinEdges.some(e=>typeof e!=='boolean')))fail('birleşim kenarları geçersiz.');if(z.boundaryRefs&&(!Array.isArray(z.boundaryRefs)||z.boundaryRefs.length!==z.outline.length||z.boundaryRefs.some(r=>r!==null&&(!r||typeof r.nodeId!=='string'||!num(r.dx,-500,500)||!num(r.dy,-500,500)))))fail('mesnet referansı geçersiz.');checkOutline(footprint(z));}
+      if(z.childJoin&&(!z.production||z.production.role!=='child'||!Array.isArray(z.childJoin.points)||z.childJoin.points.length!==4||z.childJoin.points.some(p=>!p||!num(p.x,-1e6,1e6)||!num(p.y,-1e6,1e6))||!Array.isArray(z.childJoin.support)||z.childJoin.support.length!==4||z.childJoin.support.some(p=>!p||!num(p.x,-1e6,1e6)||!num(p.y,-1e6,1e6))))fail('U bağlantı sınırı geçersiz.');
+      if(z.childJoin?.requestedSideEaves&&(!Array.isArray(z.childJoin.requestedSideEaves)||z.childJoin.requestedSideEaves.length!==2||z.childJoin.requestedSideEaves.some(e=>!num(e,0,500))))fail('U yan saçak değerleri geçersiz.');
+      if(z.production&&(!['main','child'].includes(z.production.role)||![0,90].includes(z.production.relative)||typeof z.production.parentId!=='string'))fail('üretim yönü bağlantısı geçersiz.');
+      if(z.roleSwap)RoofRoleSwap.validate(z);if(z.levelControl)RoofLevelMath.validate(z.levelControl);
+      if(z.roofElevation!==undefined&&!num(z.roofElevation,0,20000))fail('özel saçak alt kotu 0–20000 cm olmalı.');
+      if(z.endPostSeat!=null){
+       const a=z.endPostSeat;
+       if(z.type!=='besik'||z.childJoin||z.outline||z.attachment||z.compound||!num(a.start,0,500)||!num(a.end,0,500)||!num(a.over??0,0,Math.min(z.eaves[2],z.eaves[3]))||z.w-a.start-a.end<=0)fail('Direkli baş makas mesnet sınırı geçersiz.');
+      }
+      if(z.datum!==undefined&&!['wall','eave','trim'].includes(z.datum))fail('kot referansı geçersiz.');
+      if(z.layers!==undefined){if(!Array.isArray(z.layers)||z.layers.length>3)fail('alt katman listesi geçersiz.');const seen=new Set();for(const l of z.layers){if(!l||!LAYERS.some(d=>d.id===l.id)||seen.has(l.id)||!num(l.width,10,500)||!num(l.length,10,20000)||!num(l.overlapWidth,0,l.width-1)||!num(l.overlapLength,0,l.length-1)||!num(l.fire,0,100))fail('katman ölçüsü / bindirmesi geçersiz.');seen.add(l.id);}}
+      if(z.purlinTail!==undefined&&!['balance','merge'].includes(z.purlinTail))fail('Mahya yakını aşık yerleşimi geçersiz.');
+      if(z.purlinDrawing!==undefined&&!validPurlinDrawing(z.purlinDrawing))fail('Makas paftasındaki aşık aksları geçersiz.');
+      if(z.vergeWidth!==undefined&&!num(z.vergeWidth,1,5000))fail('Alın V profil ölçüsü 1–5000 mm olmalı.');
+      if(z.eaveRule&&(!num(z.eaveRule.gableMm,1,5000)||!num(z.eaveRule.sideMm,0,5000)))fail('Alın / yan saçak ölçüleri geçersiz.');
+      if(z.fasciaDepth!==undefined&&!num(z.fasciaDepth,0,50))fail('görsel alın / saçak kapaması 0–50 cm olmalı.');
+      if(z.supports){for(const k of ['post','beam']){const p=z.supports[k];if(!p||!num(p.width,10,1000)||!num(p.depth,10,1000)||!num(p.thickness,.1,100)||2*p.thickness>=Math.min(p.width,p.depth))fail('veranda profil kesiti geçersiz.');}if(typeof z.supports.beam.enabled!=='boolean')fail('veranda kiriş seçimi geçersiz.');}
+      if(z.attachment){const l=z.attachment,b=l.base;if(!l||!['tek','besik','karga'].includes(l.mode)||typeof l.parentId!=='string'||!b||!num(b.x,-1e6,1e6)||!num(b.y,-1e6,1e6)||!num(b.w,10,20000)||!num(b.d,10,20000)||!num(b.angle,0,360)||!Array.isArray(b.eaves)||b.eaves.length!==4||b.eaves.some(e=>!num(e,0,500))||!num(l.pitch,1,200)||!num(l.gap,0,100)||!num(l.minClearance,100,500))fail('veranda bağlantı ayarları geçersiz.');}
+      if(z.parapetThickness!==undefined&&!num(z.parapetThickness,.1,100))fail('parapet kalınlığını 0,1–100 cm arasında girin.');
+      if(z.parapetHeightRef!==undefined&&!['wall','roof'].includes(z.parapetHeightRef))fail('parapet yükseklik referansı geçersiz.');
+      if(z.wallTop!==undefined&&!num(z.wallTop,0,20000))fail('duvar üst kotu geçersiz.');
+      if(z.floorLevel!==undefined&&(!num(z.floorLevel,0,20000)||z.floorLevel>=(z.wallTop??z.h)))fail('döşeme kotu duvar üstünden aşağıda olmalı.');
+      const m=mat.get(z.material);if(!m||!num(z.width,10,500)||(m.unit==='sheet'&&!m.widths.includes(z.width))||!num(z.packageArea,.1,100)||!num(z.fire,0,100)||!num(z.allowance,0,100)||!num(z.maxLength,0,20000)||!num(z.lap,0,200)||z.maxLength>0&&z.maxLength<=z.lap)fail('kaplama eni, boyu veya bindirmesi geçersiz.');
+    }for(const z of zones){const seen=new Set([z.id]);let current=z;while(current.production?.role==='child'){const parent=zones.find(p=>p.id===current.production.parentId);if(!parent||seen.has(parent.id))fail('yavru çatının bağlantısı eksik veya döngülü.');seen.add(parent.id);current=parent;}}return true;
+  }
+  function faces(zones){
+    const raw=zones.flatMap(zoneFaces),out=[];
+    for(let i=0;i<raw.length;i++){
+      const f=raw[i];let parts=[f.poly];
+      for(let j=0;j<raw.length&&parts.length;j++){
+        const g=raw[j];if(g.zoneId===f.zoneId||g.group!==f.group)continue;
+        const a=g.a-f.a,b=g.b-f.b,c=g.c-f.c;
+        if(Math.abs(a)+Math.abs(b)+Math.abs(c)<EPS&&j<i)continue; // one owner of coincident planes
+        let cutters=[clip(g.poly,a,b,c)];
+        const child=zones.find(z=>z.id===f.zoneId);
+        // A lower gable veranda continues beneath the host overhang up to
+        // its betopan support plane. Coplanar sheets still have one owner.
+        if(((child?.attachmentJoin==='gable'&&child.attachment.parentId===g.zoneId)||(child?.childJoin?.mode==='gable'&&child.production?.parentId===g.zoneId))&&Math.abs(a)+Math.abs(b)+Math.abs(c)>EPS){
+          const parent=zones.find(z=>z.id===g.zoneId);
+          const support=basePolygon(parent).map(p=>transform(parent,p));
+          cutters=triangulate(support).map(p=>intersect(cutters[0],p));
+        }
+        // Continue the lower veranda sheet to the wall below the bay overhang.
+        if(child?.compound?.version===1&&child.compound.part===1&&child.angle===0&&Number.isFinite(child.compound.t?.foot)){
+          cutters=cutters.map(p=>clip(p,0,-1,child.y+child.compound.t.foot));
+        }
+        for(const cutter of cutters)if(cutter.length)parts=parts.flatMap(p=>subtract(p,cutter));
+        if(parts.length>1200)throw Error('Çatı birleşimi fazla karmaşık; bölümleri ayrı gruplara ayırın.');
+      }
+      out.push(...parts.map(poly=>({...f,poly})));if(out.length>500)throw Error('Çatı yüzey sınırı aşıldı. Bölümleri sadeleştirin.');
+    }return out;
+  }
+  function topology(fs,shingleZones=new Set()){
+    const raw=fs.flatMap((f,fi)=>f.poly.map((p,i)=>({p,q:f.poly[(i+1)%f.poly.length],f,fi}))),buckets=new Map();
+    const key=p=>Math.round(p.x*1e4)+','+Math.round(p.y*1e4);
+    for(const e of raw){
+      const dx=e.q.x-e.p.x,dy=e.q.y-e.p.y,L2=dx*dx+dy*dy;if(L2<EPS)continue;const ts=[0,1];
+      for(const k of raw)if(k.f.group===e.f.group)for(const p of [k.p,k.q]){const t=((p.x-e.p.x)*dx+(p.y-e.p.y)*dy)/L2;if(t>EPS&&t<1-EPS&&Math.abs(cross(e.p,e.q,p))/Math.sqrt(L2)<1e-4)ts.push(t);}
+      ts.sort((a,b)=>a-b);const uniq=ts.filter((t,i)=>!i||t-ts[i-1]>1e-7);
+      for(let i=1;i<uniq.length;i++){const at=t=>({x:e.p.x+dx*t,y:e.p.y+dy*t}),p=at(uniq[i-1]),q=at(uniq[i]),k=e.f.group+'|'+[key(p),key(q)].sort().join('|');if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push({p,q,f:e.f});}
+    }
+    const edges=[];
+    for(const list of buckets.values()){
+      const e=list[0],p=e.p,q=e.q,mid={x:(p.x+q.x)/2,y:(p.y+q.y)/2},z=height(e.f,mid),unique=[...new Map(list.map(v=>[v.f.key,v])).values()];let type,measure=e.f;
+      if(list.length>1&&unique.length===1)continue;
+      if(unique.length>1){const g=unique[1].f;
+        if(Math.abs(e.f.a-g.a)+Math.abs(e.f.b-g.b)<EPS&&Math.abs(e.f.c-g.c)<1e-4)continue;
+        if(Math.abs(height(g,mid)-z)>.001){type='step';measure=height(g,mid)>z?g:e.f;}
+        else {
+          const L=Math.hypot(q.x-p.x,q.y-p.y),n={x:-(q.y-p.y)/L*.01,y:(q.x-p.x)/L*.01};
+          const highs=unique.slice(0,2).map(v=>{let t={x:mid.x+n.x,y:mid.y+n.y};if(!contains(v.f.poly,t))t={x:mid.x-n.x,y:mid.y-n.y};return height(v.f,t)-z;});
+          type=highs.every(h=>h>EPS)?'valley':highs.every(h=>h<-EPS)?(Math.abs(height(e.f,p)-height(e.f,q))<.001?'ridge':'hip'):'fold';
+        }
+      }else{
+        if(Math.abs(height(e.f,p)-height(e.f,q))>.001)type='verge';
+        else{const center=e.f.poly.reduce((a,v)=>({x:a.x+v.x/e.f.poly.length,y:a.y+v.y/e.f.poly.length}),{x:0,y:0});type=height(e.f,center)>z+EPS?'eave':'high';}
+      }
+      const p3={...p,z:height(measure,p)},q3={...q,z:height(measure,q)};
+      const lower=type==='step'&&measure.localSpan&&unique.find(v=>v.f!==measure&&v.f.zoneId===measure.zoneId)?.f;
+      const stepBase=lower?[height(lower,p),height(lower,q)]:null;
+      // Preserve the actual fold for geometry. Neither face may carry a metal cap.
+      const noRidgeCap=type==='ridge'||type==='hip'?unique.some(v=>shingleZones.has(v.f.zoneId)):
+        type==='step'&&shingleZones.has(measure.zoneId);
+      edges.push({p:p3,q:q3,...(stepBase?{stepBase}:{}),...(noRidgeCap?{noRidgeCap:true}:{}),type,zoneId:measure.zoneId,group:measure.group,length:Math.hypot(q.x-p.x,q.y-p.y,q3.z-p3.z)/100});
+    }return edges;
+  }
+  // The low fascia continues under a stepped gable to the wall face.
+  // Extend only the buried end. The free end already includes its own overhang.
+  function finishSteppedEaves(edges,zones){
+    const steps=new Map(),tol=.001;
+    for(const e of edges)if(e.stepBase){
+      if(!steps.has(e.zoneId))steps.set(e.zoneId,[]);
+      [e.p,e.q].forEach((p,i)=>{
+        if(p.z>e.stepBase[i]+tol)steps.get(e.zoneId).push({...p,z:e.stepBase[i]});
+      });
+    }
+    for(const z of zones){
+      const lower=steps.get(z.id);
+      if(!lower?.length||!z.outline)continue;
+      const poly=footprint(z),n=poly.length,returns=[];
+      poly.forEach((corner,i)=>{
+        if(cross(poly[(i+n-1)%n],corner,poly[(i+1)%n])>=0)return;
+        const p=transform(z,corner),dx=z.outline[i].x-corner.x;
+        if(Math.abs(dx)<tol)return;
+        const low=lower.find(t=>Math.hypot(p.x-t.x,p.y-t.y)<tol);
+        if(low)returns.push({corner,dx,level:low.z});
+      });
+      for(const e of edges){
+        if(e.zoneId!==z.id||e.type!=='eave')continue;
+        const p=untransform(z,e.p),q=untransform(z,e.q);
+        if(Math.abs(p.y-q.y)>tol)continue;
+        for(const [key,a,b] of [['p',p,q],['q',q,p]]){
+          const hit=returns.find(({corner,dx,level})=>Math.hypot(corner.x-a.x,corner.y-a.y,e[key].z-level)<tol&&dx*(b.x-a.x)<0);
+          if(!hit)continue;
+          // Keep a point on the exposed slope for the gutter's face lookup.
+          e.exposedMid??={x:(e.p.x+e.q.x)/2,y:(e.p.y+e.q.y)/2};
+          e[key]={...transform(z,{x:hit.corner.x+hit.dx,y:a.y}),z:e[key].z};
+          e.returnCm=(e.returnCm||0)+Math.abs(hit.dx);
+          e.length=Math.hypot(e.q.x-e.p.x,e.q.y-e.p.y,e.q.z-e.p.z)/100;
+        }
+      }
+    }
+  }
+  function cuts(fs,zones,materials){
+    const grouped=new Map();fs.forEach(f=>{if(!grouped.has(f.key))grouped.set(f.key,[]);grouped.get(f.key).push(f);});const rows=[];
+    for(const patches of grouped.values()){
+      const f=patches[0],z=zones.find(z=>z.id===f.zoneId),m=materials.find(m=>m.id===z.material);if(m.unit!=='sheet')continue;
+      const pitch=Math.hypot(f.a,f.b),v={x:f.a/pitch,y:f.b/pitch},u={x:v.y,y:-v.x},factor=Math.sqrt(1+pitch*pitch);
+      const polys=patches.map(f=>f.poly.map(p=>({x:p.x*u.x+p.y*u.y,y:p.x*v.x+p.y*v.y}))),min=Math.min(...polys.flat().map(p=>p.x)),max=Math.max(...polys.flat().map(p=>p.x));
+      for(let start=min,strip=1;start<max-EPS;start+=z.width,strip++){
+        const intervals=polys.map(p=>clip(clip(p,1,0,-start),-1,0,start+z.width)).filter(p=>p.length).map(p=>[Math.min(...p.map(v=>v.y)),Math.max(...p.map(v=>v.y))]).sort((a,b)=>a[0]-b[0]);
+        const merged=[];intervals.forEach(v=>{const last=merged.at(-1);if(last&&v[0]<=last[1]+EPS)last[1]=Math.max(last[1],v[1]);else merged.push([...v]);});
+        for(const [a,b] of merged){const length=Math.ceil(((b-a)*factor+z.allowance)*10-1e-7)/10;let remaining=length,part=1;
+          while(remaining>EPS){const L=z.maxLength?Math.min(remaining,z.maxLength):remaining,begin=a+(length-remaining)/factor,end=Math.min(b,begin+L/factor),polygons=polys.map(p=>clip(clip(clip(clip(p,1,0,-start),-1,0,start+z.width),0,1,-begin),0,-1,end)).filter(p=>p.length).map(p=>p.map(q=>({x:q.x*u.x+q.y*v.x,y:q.x*u.y+q.y*v.y})));rows.push({number:rows.length+1,polygons,zoneId:z.id,name:z.name,face:f.key,strip,part,material:z.material,width:z.width,length:Math.round(L*10)/10,quantity:1});if(rows.length>20000)throw Error('Kesim listesi 20.000 parçayı aşıyor. Boy sınırı ve bindirmeyi kontrol edin.');if(!z.maxLength||remaining<=z.maxLength+EPS)break;remaining-=z.maxLength-z.lap;part++;if(part>2000)throw Error('Levha boy sınırı / bindirmesi çok küçük.');}
+        }
+      }
+    }return rows;
+  }
+  // Share the OSB and metal tile layout. Develop the covered part of a stepped gable
+  // next to the main slope. Neither the roof skin nor the purlin axes move.
+  function sheetLayout(z,l,faces,edges,original,warnings){
+    const W=l.width,L=l.length,tol=.00001,eq=(a,b)=>Math.abs(a-b)<tol;
+    const mm=x=>Math.ceil(x*10-1e-6)/10;
+    const bands=steppedBands(z),steps=edges.filter(e=>e.zoneId===z.id&&e.type==='eave'&&e.returnCm>0);
+    function ordinary(){
+      const byKey=new Map(faces.map(f=>[f.key,f]));
+      return original.map(r=>{
+        const f=byKey.get(r.face),s=Math.hypot(f.a,f.b);
+        const xs=r.polygons.flat().map(p=>(p.x*f.b-p.y*f.a)/s);
+        // The factory cut includes side lap, but never exceeds the blank.
+        const width=Math.min(W,mm(Math.max(...xs)-Math.min(...xs)+l.overlapWidth));
+        return {...r,width,orientation:'dik'};
+      });
+    }
+    const plain=()=>l.id==='metal'?null:{rows:ordinary(),returns:[],extraArea:0};
+    if(!faces.length||z.type!=='besik'||z.parapet||z.attachment||z.childJoin||(!bands&&z.outline?.length>4))return plain();
+    const spans=(bands||[{}]).map((b,i)=>({...b,faces:faces.filter(f=>!bands||f.key.endsWith('-span-'+i)),leftExtra:0,rightExtra:0}));
+    const fallback=()=>{
+      if(l.id==='metal'||l.id==='membran')return null;
+      if(steps.length)warnings.push(z.name+' · OSB kademesi kesilmiş veya bindirmeli. Dönüş ve levha planını kontrol edin.');
+      return {...plain(),pending:steps.length>0};
+    };
+    if(l.overlapWidth||l.overlapLength||W>L)return fallback();
+    const returns=[];
+    for(const band of spans){
+      if(band.faces.length!==2)return fallback();
+      const pts=band.faces.flatMap(f=>f.poly.map(p=>untransform(z,p)));
+      const left=Math.min(...pts.map(p=>p.x)),right=Math.max(...pts.map(p=>p.x));
+      if(bands&&(!eq(left,band.left)||!eq(right,band.right)))return fallback();
+      band.left=left;band.right=right;
+      for(const f of band.faces){
+        const pp=f.poly.map(p=>untransform(z,p)),a=Math.min(...pp.map(p=>p.y)),b=Math.max(...pp.map(p=>p.y));
+        if(!eq(area(pp),(right-left)*(b-a)))return fallback();
+      }
+      if(!bands)continue;
+      for(const e of steps){
+        const p=untransform(z,e.p),q=untransform(z,e.q);
+        if(!eq(p.y,band.hi)&&!eq(p.y,band.lo))continue;
+        const a=Math.min(p.x,q.x),b=Math.max(p.x,q.x);
+        if(a>left+tol||b<right-tol||!eq(b-a-(right-left),e.returnCm))continue;
+        band.leftExtra=Math.max(0,left-a);band.rightExtra=Math.max(0,b-right);
+        returns.push({from:right-left,returnCm:e.returnCm,to:b-a});
+      }
+    }
+    if(steps.length!==returns.length)return fallback();
+    // Unfold returns towards the free end, keeping the widest span in place.
+    const anchor=bands?spans.reduce((j,b,i)=>b.hi-b.lo>spans[j].hi-spans[j].lo?i:j,0):0;
+    spans[anchor].x=spans[anchor].left-spans[anchor].leftExtra;
+    for(const b of spans)b.width=b.right-b.left+b.leftExtra+b.rightExtra;
+    for(let i=anchor+1;i<spans.length;i++)spans[i].x=spans[i-1].x+spans[i-1].width;
+    for(let i=anchor-1;i>=0;i--)spans[i].x=spans[i+1].x-spans[i].width;
+    let rows=[],extraArea=0;
+    const limits=[];
+    for(const [index,b] of spans.entries()){
+      const reverse=index>anchor||(l.id==='metal'&&index===anchor&&anchor>0&&anchor===spans.length-1);
+      for(const f of b.faces){
+        const pp=f.poly.map(p=>untransform(z,p)),lo=Math.min(...pp.map(p=>p.y)),hi=Math.max(...pp.map(p=>p.y));
+        const dir=height(f,transform(z,{x:b.left,y:hi}))>height(f,transform(z,{x:b.left,y:lo}))?1:-1;
+        const y=dir>0?lo:hi,k=Math.hypot(1,f.a,f.b),depth=(hi-lo)*k;
+        extraArea+=(b.leftExtra+b.rightExtra)*depth/10000;
+        const point=(x,d)=>transform(z,{x,y:y+dir*d/k});
+        const n=Math.floor((b.width+EPS)/W),rem=b.width-n*W;
+        let course=0;
+        function put(offset,w,at,len,across=false){
+          if(w<=EPS||len<=EPS)return;
+          const x=reverse?b.x+b.width-offset-w:b.x+offset;
+          const poly=[point(x,at),point(x+w,at),point(x+w,at+len),point(x,at+len)];
+          const r={zoneId:z.id,name:z.name,face:f.key,strip:Math.round(offset/W)+1,part:course,
+            width:Math.min(across?L:W,mm(w)),length:Math.min(across?W:L,mm(len)),
+            orientation:across?'yatay':'dik',quantity:1,polygons:[poly]};
+          rows.push(r);
+          if(rows.length>20000)throw Error('Kaplama kesim listesi 20.000 parçayı aşıyor.');
+          if(!at&&w<W-EPS)limits.push({r,x,w,y,dir,k,len,point,index});
+        }
+        for(let at=0;at<depth-EPS;){
+          const left=depth-at;
+          // A complete eave course first. On the final partial course turn
+          // full pairs sideways and cut short ridge fillers from common sheets.
+          const mixed=l.id==='osb'&&eq(L,2*W)&&at>0&&left<L-EPS&&left>=W-EPS&&n>=2;
+          const len=mixed?W:Math.min(L,left);
+          course++;
+          for(let i=0;i<n;){
+            const pair=mixed&&i+1<n;
+            put(i*W,pair?L:W,at,len,pair);
+            i+=pair?2:1;
+          }
+          put(n*W,rem,at,len);
+          at+=len;
+        }
+      }
+    }
+    // Two coplanar edge pieces with a common eave form one notched blank.
+    for(const a of limits){
+      if(a.merged)continue;
+      const b=limits.find(b=>!b.merged&&b.index!==a.index&&eq(a.x+a.w,b.x)&&eq(a.y,b.y)&&a.dir===b.dir&&eq(a.k,b.k)&&a.w+b.w<=W+EPS);
+      if(!b)continue;
+      const pt=a.point,u=a.x,v=b.x,t=v+b.w;
+      // Start the polygon at the foot of the shared cut for fan triangulation.
+      a.r.polygons=[[pt(v,0),pt(t,0),pt(t,b.len),...(eq(a.len,b.len)?[]:[pt(v,b.len),pt(v,a.len)]),pt(u,a.len),pt(u,0)]];
+      a.r.width=Math.min(W,mm(a.w+b.w));a.r.length=Math.max(a.r.length,b.r.length);
+      a.r.join={leftWidth:mm(a.w),leftLength:mm(a.len),rightWidth:mm(b.w),rightLength:mm(b.len),side:a.dir===1?'ön':'arka'};
+      a.r.orientation=eq(a.len,b.len)?'dik':'L';
+      a.merged=b.merged=true;b.r.discard=true;
+    }
+    rows=rows.filter(r=>!r.discard);
+    rows.forEach((r,i)=>r.number=i+1);
+    return {rows,returns,extraArea};
+  }
+
+  // Stock coordinates are in cm. Keep the free rectangles disjoint after
+  // each guillotine cut. Allow 3 mm for the saw only between separate pieces.
+  function packOSB(totals,cuts){
+    const pools=new Map(),gap=.3,key=t=>t.width+'x'+t.length;
+    for(const t of totals)if(t.layer==='osb'){
+      t.stockSheets=0;t.spare=0;t.fire=0;t.sawGapCm=gap;
+      if(!pools.has(key(t)))pools.set(key(t),{zones:new Map(),parts:[]});
+      pools.get(key(t)).zones.set(t.zoneId,t);
+    }
+    for(const r of cuts)if(r.layer==='osb'){
+      const w=r.orientation==='yatay'?r.length:r.width,h=r.orientation==='yatay'?r.width:r.length;
+      pools.get(r.stockWidth+'x'+r.stockLength).parts.push({w,h,r});
+    }
+    for(const {zones,parts} of pools.values()){
+      if(!parts.length)continue;
+      const pool=zones.get(parts[0].r.zoneId),W=pool.width,L=pool.length;
+      const free=[];let sheets=0;
+      parts.sort((a,b)=>b.h-a.h||b.w-a.w);
+      for(const {w,h,r} of parts){
+        if(!(w>0&&h>0&&w<=W+EPS&&h<=L+EPS))throw Error('OSB parçası stok ölçüsüne sığmıyor.');
+        let pick=-1,best=Infinity;
+        for(let i=0;i<free.length;i++){
+          const a=free[i];
+          if(a.w+EPS>=w&&a.h+EPS>=h&&a.w*a.h<best){best=a.w*a.h;pick=i;}
+        }
+        const slot=pick<0?{x:0,y:0,w:W,h:L,sheet:++sheets}:free.splice(pick,1)[0];
+        if(pick<0)zones.get(r.zoneId).stockSheets++;
+        const {x,y,sheet}=slot;
+        r.sheet=sheet;r.stockX=x;r.stockY=y;r.cutWidth=w;r.cutLength=h;
+        if(slot.w>w+gap+EPS)free.push({sheet,x:x+w+gap,y,w:slot.w-w-gap,h:slot.h});
+        if(slot.h>h+gap+EPS)free.push({sheet,x,y:y+h+gap,w,h:slot.h-h-gap});
+      }
+      pool.spare=1;
+      for(const t of zones.values()){
+        t.quantity=t.stockSheets+t.spare;
+        t.purchaseArea=t.quantity*W*L/10000;
+      }
+    }
+  }
+
+
+  // Visible faces stop at the joint. A full ridge sheet includes the lap
+  // behind that joint. Do not add the legacy custom lap or a second reserve.
+  function metalTileCuts(z,fs,edges,warnings){
+    if(z.material!=='metal'||z.width!==100||z.maxLength||z.allowance||z.type!=='besik')return null;
+    const short=185,long=255;
+    const layout=sheetLayout(z,{id:'metal',width:z.width,length:long},fs,edges,[],warnings);
+    if(!layout?.rows.length)return null;
+    const panels=layout.rows,sheets=[];
+    // Resolve only the confirmed eave/ridge pair (approx. 8 cm overlap)
+    // and its single-sheet slopes. No guessed stock for other modules.
+    const paired=new Set(panels.filter(p=>p.part===2).map(p=>p.face));
+    if(!paired.size)return null;
+    // Process main roof edges first even when the shorter bay is on the left.
+    panels.sort((a,b)=>Number(paired.has(b.face))-Number(paired.has(a.face)));
+    for(const p of panels){
+      if(p.part>2||p.part===2&&Math.round(short-p.length)!==8)return null;
+      const stock=p.part===2||p.length<=short?short:long;
+      const excess=Math.round((stock-p.length)*10);
+      const part={face:p.face,strip:p.strip,part:p.part,width:p.width,length:p.length,
+        lapMm:p.part===2?excess:0,trimMm:p.part===1?excess:0,join:p.join};
+      // The last narrow strip at the return can come from the same
+      // course of an adjacent band. Keep its slope and cut width distinct.
+      const prior=p.width<z.width&&!p.join&&!paired.has(p.face)&&p.part===1&&layout.returns.length?
+        sheets.find(s=>s.length===stock&&s.part===1&&paired.has(s.face)&&!s.tile.parts[0].join&&
+          s.tile.parts[0].length>=p.length-EPS&&
+          s.tile.usedWidth+p.width<=z.width+EPS):null;
+      if(prior){
+        part.offset=prior.tile.usedWidth;prior.tile.usedWidth+=p.width;
+        prior.tile.parts.push(part);prior.polygons.push(p.polygons[0]);continue;
+      }
+      sheets.push({zoneId:z.id,name:z.name,face:p.face,strip:p.strip,part:p.part,material:'metal',
+        width:z.width,length:stock,quantity:1,polygons:[p.polygons[0]],
+        tile:{rule:'metal-course-v1',usedWidth:p.width,parts:[part]}});
+    }
+    return {sheets,returns:layout.returns,extraArea:layout.extraArea};
+  }
+  function coveringCuts(fs,zones,materials,edges,warnings){
+    const byId=new Map(),tilePlans=[];
+    for(const z of zones){
+      if(z.material!=='metal')continue;
+      const plan=metalTileCuts(z,fs.filter(f=>f.zoneId===z.id),edges,warnings);
+      if(!plan)continue;
+      byId.set(z.id,plan.sheets);
+      const panels=plan.sheets.flatMap(c=>c.tile.parts);
+      const stock={};
+      for(const s of plan.sheets)stock[s.length*10]=(stock[s.length*10]||0)+1;
+      tilePlans.push({zoneId:z.id,name:z.name,stock,extraArea:plan.extraArea,returns:plan.returns,
+        pieces:panels.length,sheets:plan.sheets.length,lapMm:[...new Set(panels.filter(p=>p.part===2).map(p=>p.lapMm))],
+        reused:panels.filter(p=>p.offset).map(p=>p.width)});
+    }
+    const basic=cuts(fs.filter(f=>!byId.has(f.zoneId)),zones,materials);
+    if(!byId.size)return {cutList:basic,tilePlans};
+    const cutList=[...basic,...Array.from(byId.values()).flat()];
+    if(cutList.length>20000)throw Error('Kesim listesi 20.000 parçayı aşıyor.');
+    cutList.forEach((c,i)=>c.number=i+1);
+    return {cutList,tilePlans};
+  }
+
+  function stripLines(fs,z){
+    const byFace=new Map(),lines=[];fs.filter(f=>f.zoneId===z.id).forEach(f=>{if(!byFace.has(f.key))byFace.set(f.key,[]);byFace.get(f.key).push(f);});
+    for(const patches of byFace.values()){
+      const f=patches[0],L=Math.hypot(f.a,f.b),v={x:f.a/L,y:f.b/L},u={x:v.y,y:-v.x},ps=patches.map(f=>f.poly.map(p=>({x:p.x*u.x+p.y*u.y,y:p.x*v.x+p.y*v.y}))),min=Math.min(...ps.flat().map(p=>p.x)),max=Math.max(...ps.flat().map(p=>p.x));
+      for(let x=min+z.width;x<max-1e-6;x+=z.width){
+        const spans=[];for(const poly of ps){const ys=[];poly.forEach((a,i)=>{const b=poly[(i+1)%poly.length];if(Math.abs(b.x-a.x)>EPS&&(a.x-x)*(b.x-x)<=EPS)ys.push(a.y+(x-a.x)*(b.y-a.y)/(b.x-a.x));});if(ys.length>=2)spans.push([Math.min(...ys),Math.max(...ys)]);}
+        spans.sort((a,b)=>a[0]-b[0]);const merged=[];spans.forEach(s=>{const last=merged.at(-1);if(last&&s[0]<=last[1]+EPS)last[1]=Math.max(last[1],s[1]);else merged.push([...s]);});
+        merged.forEach(([a,b])=>lines.push({p:{x:x*u.x+a*v.x,y:x*u.y+a*v.y},q:{x:x*u.x+b*v.x,y:x*u.y+b*v.y},face:f.key}));
+      }
+    }return lines;
+  }
+  // Base rectangle has +Y pointing into the host roof. Keep it separate from
+  // the extended roof footprint so columns stay on the veranda axes.
+  function attachVeranda(input,parent){
+    const z=clone(input),link=z.attachment,b=link.base;
+    delete z.attachmentJoin;
+    if(!parent||parent.id===z.id||parent.sourceRoomId)throw Error('Veranda için bir ana çatı seçin.');
+    const host=zoneFaces(parent),outline=footprint(parent).map(p=>untransform(b,transform(parent,p))),crossings=[];
+    outline.forEach((p,i)=>{const q=outline[(i+1)%outline.length];if((p.x-b.w/2)*(q.x-b.w/2)<=EPS&&Math.abs(q.x-p.x)>EPS)crossings.push(p.y+(b.w/2-p.x)*(q.y-p.y)/(q.x-p.x));});
+    if(!crossings.length)throw Error('Veranda ana çatı kenarına yönelmiyor. Ana çatı seçimini kontrol edin.');
+    const edge=Math.min(...crossings),point=transform(b,{x:b.w/2,y:edge+.001});
+    const f=host.find(f=>contains(f.poly,point));if(!f||edge<=0||edge>b.d+100)throw Error('Veranda ile ana çatı arasında uygun birleşim bulunamadı.');
+    const t=b.angle*Math.PI/180,along=f.a*(-Math.sin(t))+f.b*Math.cos(t),across=f.a*Math.cos(t)+f.b*Math.sin(t);
+    Object.assign(z,b,{type:'tek',datum:'wall',eaves:[b.eaves[0],b.eaves[1],b.eaves[2],0],group:z.id});
+    if(link.mode==='karga'){
+      if(along<=EPS||Math.abs(across)>.0001)throw Error('Eğim devamı için veranda, ana çatının eğim yönündeki saçakta olmalı.');
+      z.pitch=along*100;z.h=height(f,transform(b,{x:0,y:0}));z.group=parent.group;
+    }else if(link.mode==='tek'){
+      let back=edge,seat=height(f,transform(b,{x:b.w/2,y:edge}));
+      if(Math.abs(across)>.0001){
+        if(Math.abs(along)>.0001)throw Error('Sundurma bağlantısı ana çatının saçak veya baş makas yüzüne paralel olmalı.');
+        // A canopy can sit below a gable face: use the lowest roof height
+        // across its width, and reach the support face behind the overhang.
+        const boundary=basePolygon(parent).map(p=>untransform(b,transform(parent,p))),hits=[];
+        boundary.forEach((p,i)=>{const q=boundary[(i+1)%boundary.length];if((p.x-b.w/2)*(q.x-b.w/2)<=EPS&&Math.abs(q.x-p.x)>EPS)hits.push(p.y+(b.w/2-p.x)*(q.y-p.y)/(q.x-p.x));});
+        if(!hits.length)throw Error('Sundurma baş makas destek sınırına ulaşmıyor.');
+        back=Math.min(...hits);seat=Number(parent.wallTop??parent.h);z.attachmentJoin='gable-canopy';
+      }
+      z.d=back;z.pitch=link.pitch;z.h=seat-(z.attachmentJoin==='gable-canopy'?0:link.gap)-z.pitch/100*back;
+    }else{
+      Object.assign(z,turn(z),{type:link.mode,datum:'eave',h:height(f,transform(b,{x:b.w/2,y:edge})),pitch:link.pitch,group:parent.group});
+      // Extend the cross roof to its intersection with the host (no truncated ridge).
+      const ridgeY=z.d*z.ridge/100,front=transform(z,{x:0,y:ridgeY}),dir=transform(z,{x:1,y:ridgeY}),dx=dir.x-front.x,dy=dir.y-front.y;
+      const roofZ=Math.min(...zoneFaces(z).map(f=>height(f,front))),roots=[];
+      host.forEach(f=>{const slope=f.a*dx+f.b*dy;if(slope<=EPS)return;const x=(roofZ-height(f,front))/slope,p={x:front.x+dx*x,y:front.y+dy*x};if(x>=edge-EPS&&contains(f.poly,p))roots.push(x);});
+      if(!roots.length){
+        // Parallel front gables meet along their side slopes, not at the
+        // child ridge. Use the host eave level and the full veranda depth.
+        if(Math.abs(along)>EPS||Math.abs(across)<EPS)throw Error('Ek çatı mahyası ana çatıya ulaşmıyor. Ana çatı kotunu veya ek çatı eğimini düzenleyin.');
+        z.attachmentJoin='gable';
+        // A wall face and veranda post axis differ by half a post width.
+        // Align their side overhangs when these support lines coincide.
+        const supportYs=basePolygon(parent).map(p=>untransform(z,transform(parent,p)).y),outerYs=footprint(parent).map(p=>untransform(z,transform(parent,p)).y),tolerance=(z.supports?.post?.width||100)/20;
+        if(Math.abs(Math.min(...supportYs))<=tolerance+EPS)z.eaves[2]=Math.max(0,-Math.min(...outerYs));
+        if(Math.abs(Math.max(...supportYs)-z.d)<=tolerance+EPS)z.eaves[3]=Math.max(0,Math.max(...outerYs)-z.d);
+        const ends=[-z.eaves[2],z.d+z.eaves[3]].map(y=>transform(z,{x:edge,y}));
+        z.h=Math.min(...ends.map(p=>Math.min(...host.map(f=>height(f,p)))));
+      }else z.w=Math.max(z.w,Math.min(...roots));z.eaves[1]=0;
+    }
+    if(link.followParapet){
+      if(link.mode!=='tek'||!parent.parapet)throw Error('Bu veranda için parapeti olan bir ana çatı seçin.');
+      // The veranda meets the outer fascia; its supports remain at the plan axes.
+      z.d=edge;
+      z.h=parent.h+z.pitch*b.eaves[2]/100;
+      const crest=zone=>Math.max(...zoneFaces(zone).flatMap(face=>face.poly.map(p=>height(face,p))));
+      z.parapetHeightRef='roof';z.parapetThickness=parent.parapetThickness??10;
+      z.parapet=ParapetOptions.topLevel(parent,crest(parent))-crest(z);
+      if(z.parapet<=0||z.parapet>300)throw Error('Veranda eğimini veya ana parapet yüksekliğini düzenleyin. Veranda örtüsü ortak bandın altında kalmalı.');
+    }
+    z.frontClearance=Math.min(...[-b.eaves[0],b.w+b.eaves[1]].map(x=>{const p=transform(b,{x,y:-b.eaves[2]});return Math.min(...zoneFaces(z).map(f=>height(f,p)));}))-(z.floorLevel||0);
+    if(z.h<0)throw Error('Veranda çatısı döşemenin altına iniyor; ana çatı kotunu veya eğimi düzeltin.');
+    if(link.mode==='tek'&&z.frontClearance<link.minClearance-EPS)throw Error('Sundurma ön açıklığı '+z.frontClearance.toFixed(1)+' cm; seçilen minimum '+link.minClearance+' cm. Eğimi azaltın veya başlangıç kotunu yükseltin.');
+    return z;
+  }
+
+  // 27/200: centimetres. Crest/shoulder widths are schematic pending supplier section.
+  // Clip each planar facet to the original face; metraj uses the untouched roof model.
+  const ribHeight=2.7;
+  function trapezSurfaces(face){
+    const pitch=Math.hypot(face.a,face.b);if(pitch<EPS)return [{poly:face.poly.map(p=>({...p,z:height(face,p)}))}];
+    const ux=face.b/pitch,uy=-face.a/pitch,factor=Math.sqrt(1+pitch*pitch);
+    const xs=face.poly.map(p=>p.x*ux+p.y*uy),lo=Math.floor(Math.min(...xs)/20)*20,hi=Math.max(...xs);
+    const profile=[[0,0],[6,0],[9,ribHeight],[13,ribHeight],[16,0],[20,0]],out=[];
+    for(let start=lo;start<hi-EPS;start+=20)for(let i=0;i<profile.length-1;i++){
+      const [x,h]=profile[i],[next,h2]=profile[i+1],left=start+x,right=start+next;
+      const poly=clip(clip(face.poly,ux,uy,-left),-ux,-uy,right);if(!poly.length)continue;
+      out.push({kind:'trapezProfile',roof:true,zone:face.zoneId,poly:poly.map(p=>({...p,z:height(face,p)+(h+(h2-h)*(p.x*ux+p.y*uy-left)/(right-left))*factor})),profileShade:h2>h?.83:h2<h?1:.94});
+    }
+    return out;
+  }
+
+  // Display-only stepped reveal. Thicknesses are illustrative, not production inputs.
+  function roofLayerView(face,zone,cutaway=false,legacyOSB=false){
+    const selected=layers(zone,legacyOSB),order=zone.layerOrder==='top-down'?selected.map(l=>l.id).reverse():['osb','nem','membran'].filter(id=>selected.some(l=>l.id===id));
+    const angle=zone.angle*Math.PI/180,ux=Math.cos(angle),uy=Math.sin(angle),origin=zone.x*ux+zone.y*uy;
+    const bounds=footprint(zone).map(p=>p.x),min=Math.min(...bounds),span=Math.max(...bounds)-min;
+    const crop=(poly,fraction)=>cutaway?clip(poly,ux,uy,-(origin+min+span*fraction)):poly;
+    const top=crop(face.poly,.60),surfaces=[];let depth=.12;
+    for(let i=order.length-1;i>=0;i--){const id=order[i],thickness=id==='osb'?1.2:.08,poly=crop(face.poly,.60*(i+1)/(order.length+1));
+      if(poly.length){const upper=poly.map(p=>({...p,z:height(face,p)-depth})),lower=upper.map(p=>({...p,z:p.z-thickness})),color=id==='osb'?'#c6a574':id==='nem'?'#e2e6df':'#586168';
+        surfaces.push({kind:'roofLayer',layer:id,zone:zone.id,poly:upper,color,shade:1});
+        poly.forEach((p,j)=>{const k=(j+1)%poly.length;surfaces.push({kind:'roofLayerEdge',layer:id,zone:zone.id,poly:[upper[j],upper[k],lower[k],lower[j]],color,shade:.74});});
+      }depth+=thickness;
+    }
+    return {top:top.length?{...face,poly:top}:null,surfaces,order};
+  }
+  // Quantities use the developed substrate, never the number of visible
+  // strips or the gross area of the OSB stock (which includes a spare).
+  function membraneOrders(totals){
+    const osb=new Map(totals.filter(t=>t.layer==='osb').map(t=>[t.zoneId,t]));
+    const pools=new Map();
+    for(const t of totals){
+      if(t.layer!=='membran')continue;
+      const deck=osb.get(t.zoneId);
+      if(deck){t.netArea=deck.netArea;t.fire=5;}
+      t.rule='membrane-area-v1';
+      t.basis=deck?'osb':'roof';
+      t.review=!deck||!!deck.review;
+      t.rollArea=t.width*t.length/10000;
+      t.requiredArea=t.netArea*(1+t.fire/100);
+      const key=[t.width,t.length,t.basis,t.fire,t.review].join('|');
+      if(!pools.has(key))pools.set(key,{rule:t.rule,width:t.width,length:t.length,
+        rollArea:t.rollArea,basis:t.basis,fire:t.fire,review:t.review,netArea:0,requiredArea:0,
+        quantity:0,purchaseArea:0,zones:[]});
+      const pool=pools.get(key);
+      pool.zones.push({id:t.zoneId,name:t.zoneName,netArea:t.netArea});
+      pool.netArea+=t.netArea;
+      pool.requiredArea=pool.netArea*(1+pool.fire/100);
+      const count=Math.ceil(pool.requiredArea/pool.rollArea-EPS);
+      // Assign only newly opened rolls to a zone. The shared purchase
+      // appears once in the loading list even when a zone needs no new roll.
+      t.quantity=count-pool.quantity;
+      t.purchaseArea=t.quantity*t.rollArea;
+      pool.quantity=count;pool.purchaseArea=count*pool.rollArea;
+    }
+    return [...pools.values()].filter(p=>p.quantity>0);
+  }
+  function calculate(zones,custom=[],legacyOSB=false){
+    validate(zones,custom);const materials=[...clone(MATERIALS),...clone(custom)],structureFaces=faces(zones),
+      parapetLayout=zones.some(z=>z.parapet)?ParapetOptions.shellLayout(zones,{footprint,transform}):null,
+      fs=parapetLayout?ParapetOptions.coverFaces(structureFaces,parapetLayout,subtract):structureFaces,edges=topology(fs,new Set(zones.filter(z=>z.material==='shingle').map(z=>z.id))),warnings=[];
+    finishSteppedEaves(edges,zones);
+    const {cutList,tilePlans}=coveringCuts(fs,zones,materials,edges,warnings);
+    const byZone=zones.map(z=>{const visible=fs.filter(f=>f.zoneId===z.id),net=visible.reduce((s,f)=>s+area(f.poly)*Math.sqrt(1+f.a*f.a+f.b*f.b)/10000,0),plan=visible.reduce((s,f)=>s+area(f.poly)/10000,0),m=materials.find(m=>m.id===z.material);
+      if(!visible.length)warnings.push(z.name+': aynı gruptaki diğer çatının altında kaldı.');
+      if(m.minPitch&&visible.some(f=>Math.hypot(f.a,f.b)*100<m.minPitch-EPS))warnings.push(z.name+': seçili shingle ürününde üretici en az %'+m.minPitch+' eğim öneriyor.');
+      if(z.parapetHeightRef==='wall'&&z.parapet&&visible.some(f=>f.poly.some(p=>height(f,p)+(z.material==='trapez'?2.7*Math.hypot(1,f.a,f.b):0)>ParapetOptions.topLevel(z,0)+.001)))
+        warnings.push(z.name+': iç çatı örtüsü parapet üst kotunu aşıyor. Parapet yüksekliğini artırabilir veya iç çatı eğimini azaltabilirsiniz.');
+      if(z.parapet)warnings.push(z.name+': parapetli çatı; iç süzgeç, taşma ve parapet kaplaması ayrıca projelendirilir.');
+      return {id:z.id,name:z.name,material:z.material,area:net,planArea:plan,purchaseArea:net*(1+z.fire/100),pieces:cutList.filter(c=>c.zoneId===z.id).length};});
+    // Package quantities aggregate by actual coverage value, so mixed products are never rounded together.
+    const totals=new Map();byZone.forEach(v=>{const z=zones.find(z=>z.id===v.id),m=materials.find(m=>m.id===v.material),key=m.id+'|'+(m.unit==='package'?z.packageArea:m.unit==='sheet'?z.width:'');if(!totals.has(key))totals.set(key,{material:m.id,name:m.name+(m.unit==='sheet'?' · '+z.width+' cm kapatır':''),width:z.width,unit:m.unit,area:0,purchaseArea:0,coverage:z.packageArea,pieces:0,blankArea:0});const t=totals.get(key);const extra=tilePlans.find(p=>p.zoneId===z.id)?.extraArea||0;t.area+=v.area+extra;t.purchaseArea+=v.purchaseArea+extra*(1+z.fire/100);t.pieces+=v.pieces;});
+    cutList.forEach(c=>{totals.get(c.material+'|'+c.width).blankArea+=c.width*c.length/10000;});
+    for(const t of totals.values())t.packages=t.unit==='package'?Math.ceil(t.purchaseArea/t.coverage-1e-9):0;
+    const lengths={};edges.forEach(e=>{if(e.noRidgeCap&&e.type!=='step')return;lengths[e.type]=(lengths[e.type]||0)+e.length;});
+    const layerTotals=[],layerCuts=[];
+    for(const z of zones)for(const l of layers(z,legacyOSB)){
+      const def=LAYERS.find(d=>d.id===l.id),netWidth=l.width-l.overlapWidth,rows=cuts(fs.filter(f=>f.zoneId===z.id),[{...z,material:'layer',width:netWidth,maxLength:l.length,lap:l.overlapLength,allowance:0}],[{id:'layer',unit:'sheet'}]);
+      if(l.id==='osb'){
+        const layout=sheetLayout(z,l,fs.filter(f=>f.zoneId===z.id),edges,rows,warnings);
+        const netArea=byZone.find(v=>v.id===z.id).area+layout.extraArea;
+        layerTotals.push({zoneId:z.id,zoneName:z.name,layer:l.id,name:def.name,unit:def.unit,width:l.width,length:l.length,
+          netArea,pieces:layout.rows.length,quantity:0,purchaseArea:0,rule:'osb-cut-v1',returns:layout.returns,review:!!layout.pending});
+        layout.rows.forEach(r=>layerCuts.push({...r,layer:l.id,material:def.name,stockWidth:l.width,stockLength:l.length}));
+        continue;
+      }
+      if(l.id==='membran'){
+        const layout=!l.overlapWidth&&!l.overlapLength&&layers(z,legacyOSB).some(l=>l.id==='osb')
+          ?sheetLayout(z,l,fs.filter(f=>f.zoneId===z.id),edges,rows,warnings):null;
+        const strips=layout?.rows||rows;
+        layerTotals.push({zoneId:z.id,zoneName:z.name,layer:l.id,name:def.name,unit:def.unit,width:l.width,length:l.length,
+          netArea:byZone.find(v=>v.id===z.id).area,pieces:strips.length,fire:l.fire});
+        for(const r of strips)layerCuts.push({...r,layer:l.id,material:def.name,stockWidth:l.width,stockLength:l.length});
+        continue;
+      }
+      const netArea=byZone.find(v=>v.id===z.id).area,quantity=Math.ceil(rows.length*(1+l.fire/100)-EPS);
+      layerTotals.push({zoneId:z.id,zoneName:z.name,layer:l.id,name:def.name,unit:def.unit,width:l.width,length:l.length,netArea,pieces:rows.length,quantity,fire:l.fire,purchaseArea:quantity*l.width*l.length/10000});
+      rows.forEach(r=>layerCuts.push({...r,layer:l.id,material:def.name,stockWidth:l.width,stockLength:l.length}));
+    }
+    packOSB(layerTotals,layerCuts);
+    return {faces:fs,structureFaces,parapetLayout,edges,cutList,tilePlans,layerCuts,layerTotals,membraneOrders:membraneOrders(layerTotals),byZone,materials,totals:[...totals.values()],area:byZone.reduce((s,z)=>s+z.area,0),planArea:byZone.reduce((s,z)=>s+z.planArea,0),lengths,warnings};
+  }
+
+  function purlinSpacing(z,legacyOSB=false){
+    if(layers(z,legacyOSB).some(l=>l.id==='osb'))return z.material==='metal'?350:400;
+    return ['trapez','sandvic'].includes(z.material)?800:null;
+  }
+  // Automatic stations are measured along each slope, in millimetres.
+  // Only a previously chosen merge may remove a row. No project identifier
+  // or stored preference is needed for the default correction.
+  function tailRule(z,spacing){
+    return z?.purlinTail==='merge'&&spacing===800&&z.material==='trapez'&&
+      !z.purlinDrawing&&(!z.outline||z.outline.length===4)?'merge':'balance';
+  }
+  function tailPlan(z,osb,model){
+    const spacing=purlinSpacing(z,osb);
+    if(z.type!=='besik'||!spacing||z.purlinDrawing||z.outline&&z.outline.length!==4)return [];
+    if(model){
+      const layouts=[];
+      purlinRuns([z],model,osb,false,s=>layouts.push(s));
+      return layouts;
+    }
+    const ys=footprint(z).map(p=>p.y),ridge=z.d*z.ridge/100,slope=z.pitch/100;
+    return [Math.hypot(1,slope)*Math.abs(ridge-Math.min(...ys))*10,Math.hypot(1,slope*ridge/(z.d-ridge))*Math.abs(Math.max(...ys)-ridge)*10].map(L=>purlinStations(L,spacing,tailRule(z,spacing))).filter(Boolean);
+  }
+  function purlinStations(lengthMm,spacingMm,rule='balance',intervalsAt=null){
+    if(!Number.isFinite(lengthMm)||lengthMm>1000000||![350,400,800].includes(spacingMm))return null;
+    const tile=spacingMm===350,start=tile?20:0,first=tile?342.48:342,second=start+first;
+    const ridgeOffsetMm=tile?150:120,end=lengthMm-ridgeOffsetMm;
+    if(end<second-(tile?EPS:0))return null;
+    const positions=[start,second];
+    if(tile){
+      // Keep the established metal-tile pitch count and both fixed ends.
+      if(end>second+EPS){
+        const gaps=Math.max(1,Math.round((end-second)/spacingMm));
+        for(let i=1;i<gaps;i++)positions.push(second+i*spacingMm);
+        positions.push(end);
+      }
+    }else{
+      for(let x=second+spacingMm;x<end-1e-6;x+=spacingMm)positions.push(x);
+      if(end-positions.at(-1)>1e-6)positions.push(end);
+    }
+    const gap=end-positions.at(-2);
+    const width=typeof window!=='undefined'&&window.PurlinAssembly?.widthMm||96;
+    const overlaps=(a,b)=>a.some(([x,y])=>b.some(([u,v])=>Math.min(y,v)-Math.max(x,u)>=.001));
+    const short=positions.length>=3&&gap<width-.01&&
+      (!intervalsAt||overlaps(intervalsAt(positions.at(-2)),intervalsAt(end)));
+    let correction;
+    if(short&&positions.length>=4){
+      const prev=positions.at(-3),mid=(prev+end)/2;
+      if(rule==='merge'&&spacingMm===800){
+        positions.splice(-2,1);correction='merge';
+      }else if(mid-prev>=width-.01&&(!intervalsAt||intervalsAt(mid).length)){
+        positions[positions.length-2]=mid;correction='balance';
+      }
+    }
+    return {positions,spacingMm,ridgeOffsetMm,...(tile?{eaveOffsetMm:start}:{}),eaveIntervalMm:first,
+      remainderMm:positions.length>2?end-positions.at(-2):0,
+      ...(short?{originalGap:gap,fixed:!correction,adjusted:!!correction,correction}:{})};
+  }
+  // Distances in mm measured up the slope from the eave. The band bounds
+  // are roof-local cm. A traced drawing belongs to the saved roof only.
+  function validPurlinDrawing(d){
+    return d && Number.isFinite(d.pitch) && d.pitch>=1 && d.pitch<=200 &&
+      Array.isArray(d.spans) && d.spans.length>=2 && d.spans.length<=100 &&
+      d.spans.every(s=>s && ['left','right','lo','hi'].every(k=>Number.isFinite(s[k])) &&
+        s.right>s.left && s.hi>s.lo && ['lo','hi','both'].includes(s.measured) &&
+        (s.label===undefined || (typeof s.label==='string' && s.label.length<=64)) &&
+        Array.isArray(s.stationsMm) && s.stationsMm.length>1 && s.stationsMm.length<=1024 &&
+        s.stationsMm.every((mm,i,a)=>Number.isFinite(mm) && mm>=0 &&
+          (!i||mm>a[i-1]) && mm<(s.hi-s.lo)*5*Math.hypot(1,d.pitch/100)));
+  }
+  function purlinDrawingMatches(z,bands){
+    const d=z.purlinDrawing;
+    return bands && validPurlinDrawing(d) && d.pitch===z.pitch && d.spans.length===bands.length &&
+      bands.every((s,i)=>['left','right','lo','hi'].every(k=>Math.abs(d.spans[i][k]-s[k])<1e-5));
+  }
+
+  function purlinRuns(zones,roofModel,legacyOSB=false,spatial=false,onLayout=null){
+    const runs=[],pending=[],tol=1e-5;
+    for(const z of zones){
+      const spacing=purlinSpacing(z,legacyOSB),poly=footprint(z);
+      const bands=spacing===350&&z.outline?steppedBands(z):null;
+      // checkOutline only permits orthogonal simple polygons. A four-corner
+      // boundary has the same purlin sections as a rectangular roof.
+      const rectangle=z.outline?.length===4&&z.outline.every((p,i,a)=>Math.abs(p.x-a[(i+1)%4].x)<tol||Math.abs(p.y-a[(i+1)%4].y)<tol);
+      const flag=reason=>pending.push({zoneId:z.id,name:z.name,reason});
+      if(z.type!=='besik'||(z.outline&&!bands&&!rectangle)||!spacing){
+        flag('Bu çatı biçimi veya kaplama için aşık sıra yerleşimi kontrol edilmeli.');continue;
+      }
+      const faces=(roofModel.structureFaces??roofModel.faces).filter(f=>f.zoneId===z.id).map(f=>({...f,local:f.poly.map(p=>untransform(z,p))}));
+      const ys=poly.map(p=>p.y),sections=bands||[{lo:Math.min(...ys),hi:Math.max(...ys)}];
+      const parts=[],toMm=cm=>Math.round(cm*10000)/1000;
+      // Only the low side of a confirmed stepped eave continues to the wall.
+      // Its free gable end is already included by footprint().
+      const returns=[];
+      if(bands)for(const e of roofModel.edges||[]){
+        if(e.zoneId!==z.id||e.type!=='eave'||!e.returnCm)continue;
+        const p=untransform(z,e.p),q=untransform(z,e.q);
+        returns.push({y:p.y,a:Math.min(p.x,q.x),b:Math.max(p.x,q.x)});
+      }
+      const drawing=purlinDrawingMatches(z,bands)?z.purlinDrawing:null;
+      if(z.purlinDrawing&&!drawing)flag('Çatı ölçüleri makas paftasıyla uyuşmuyor. Standart akslar gösteriliyor, paftayı kontrol edin.');
+      sections.forEach(({lo,hi,left,right},index)=>{
+        const ridge=bands?(lo+hi)/2:z.d*z.ridge/100;
+        const local=bands?faces.filter(f=>f.key.endsWith('-span-'+index)):faces;
+        const pitch=z.pitch/100;
+        for(const [eave,slope] of [[lo,pitch],[hi,bands?pitch:pitch*ridge/(z.d-ridge)]]){
+          const factor=Math.hypot(1,slope),L=Math.abs(ridge-eave)*factor*10;
+          const side=Math.sign(ridge-eave),ext=returns.find(t=>Math.abs(t.y-eave)<tol&&t.a<=left+tol&&t.b>=right-tol);
+          // A roof above this one may hide the entire row or leave disjoint
+          // pieces. Test their actual projected intervals before moving an axis.
+          const cuts=new Map();
+          function intervalsAt(mm){
+            if(cuts.has(mm))return cuts.get(mm);
+            const y=eave+side*mm/(10*factor),intervals=[];
+            for(const f of local){
+              const xs=[];
+              f.local.forEach((p,i)=>{
+                const q=f.local[(i+1)%f.local.length];
+                if(Math.abs(p.y-y)<1e-6)xs.push(p.x);
+                if((p.y-y)*(q.y-y)<0)xs.push(p.x+(y-p.y)*(q.x-p.x)/(q.y-p.y));
+              });
+              if(xs.length>1&&Math.max(...xs)-Math.min(...xs)>tol)intervals.push([Math.min(...xs),Math.max(...xs)]);
+            }
+            intervals.sort((a,b)=>a[0]-b[0]);const merged=[];
+            for(const pair of intervals){
+              const last=merged.at(-1);
+              if(last&&pair[0]<=last[1]+tol)last[1]=Math.max(last[1],pair[1]);else merged.push(pair.slice());
+            }
+            cuts.set(mm,merged);
+            return merged;
+          }
+          const stations=drawing?{positions:drawing.spans[index].stationsMm}:purlinStations(L,spacing,tailRule(z,spacing),intervalsAt);
+          if(!stations){onLayout?.({positions:[],fixed:true,originalGap:0});flag('Sabit aşık uçları bu kısa yüze sığmıyor.');continue;}
+          if(stations.fixed)flag('Mahya yakınında aşık çakışması var. Sabit uçları veya çatı yüzünü kontrol edin.');
+          onLayout?.(stations);
+          for(const [stationIndex,mm] of stations.positions.entries()){
+            const y=eave+side*mm/(10*factor);
+            for(let [a,b] of intervalsAt(mm)){
+              const exposed=b-a;
+              if(ext){
+                if(Math.abs(a-left)<tol&&ext.a<a-tol)a=ext.a;
+                if(Math.abs(b-right)<tol&&ext.b>b+tol)b=ext.b;
+              }
+              const refs=drawing?[{band:index,index:stationIndex,side:side===1?'lo':'hi'}]:null;
+              const equalized=stations.correction==='balance'&&stationIndex>=stations.positions.length-2;
+              parts.push({a,b,y,side,eave,mm,slope:side*slope,returnMm:toMm(b-a-exposed),refs,equalized});
+            }
+          }
+        }
+      });
+      // Adjacent slopes with the same eave and station share one physical
+      // line. Keep opposite slopes and different last stations separate.
+      let rowNo=0;
+      const byLine=new Map(),joined=[];
+      for(const part of parts){
+        const key=[part.side,Math.round(part.eave/tol),Math.round(part.mm/tol)].join('/');
+        const prior=bands&&byLine.get(key);
+        if(prior&&Math.abs(prior.b-part.a)<tol){
+          prior.b=part.b;prior.returnMm+=part.returnMm;prior.continuous=true;
+          if(drawing)prior.refs.push(...part.refs);
+        }else{joined.push(part);byLine.set(key,part);}
+      }
+      for(const {a,b,y,mm,returnMm,continuous,slope,refs,equalized} of joined){
+        const p=transform(z,{x:a,y}),q=transform(z,{x:b,y});
+        runs.push({id:z.id+':'+(++rowNo),zoneId:z.id,label:z.name+' / sıra '+rowNo,p,q,lengthMm:toMm(b-a),spacingMm:spacing,stationMm:mm,
+          ...(refs?{drawingRefs:refs}:{}),...(equalized?{equalized:true}:{}),
+          ...(spatial?{slope}:{}),
+          ...(bands?{returnMm,continuous:!!continuous}:{})});
+      }
+    }
+    return {runs,pending};
+  }
+  return {SHINGLE_COLORS,shinglePaint,subtract,roofLayerView,trapezSurfaces,ribHeight,purlinRuns,purlinSpacing,purlinStations,tailPlan,connectChild,pointIn,checkOutline,offsetOutline,triangulate,MATERIALS,LAYERS,layers,attachVeranda,turn,defaults,validate,calculate,zoneFaces,footprint,basePolygon,transform,untransform,height,area,clip,intersect,contains,stripLines};
+});
+/* Union of concrete prisms rooted at Z=0. Only the exposed upper envelope is built. */
+(function(root){
+ 'use strict';
+ const EPS=1e-7,sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),cross=(a,b)=>a.x*b.y-a.y*b.x,lerp=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}),key=p=>Math.round(p.x*1e6)+','+Math.round(p.y*1e6);
+ const box=p=>({x:Math.min(...p.map(q=>q.x)),y:Math.min(...p.map(q=>q.y)),X:Math.max(...p.map(q=>q.x)),Y:Math.max(...p.map(q=>q.y))});
+ const touching=(a,b)=>a.x<=b.X+EPS&&a.X>=b.x-EPS&&a.y<=b.Y+EPS&&a.Y>=b.y-EPS;
+ function subtract(poly,cutter){const C=root.RoofCore;if(!touching(box(poly),box(cutter))||C.area(C.intersect(poly,cutter))<EPS)return [poly];let inner=poly;const out=[];for(let i=0;i<cutter.length&&inner.length;i++){const p=cutter[i],q=cutter[(i+1)%cutter.length],a=p.y-q.y,b=q.x-p.x,c=q.y*p.x-q.x*p.y,part=C.clip(inner,-a,-b,-c);if(part.length)out.push(part);inner=C.clip(inner,a,b,c);}return out;}
+ function build(parts){
+  const C=root.RoofCore,sorted=parts.map((p,i)=>({...p,index:i,bounds:box(p.poly)})).sort((a,b)=>b.height-a.height||a.index-b.index),patches=[],cutters=[];
+  for(const part of sorted){const convex=C.triangulate(part.poly);let visible=convex;for(const cut of cutters){if(!touching(part.bounds,cut.bounds))continue;visible=visible.flatMap(p=>subtract(p,cut.poly));if(!visible.length)break;}for(const poly of visible)patches.push({id:part.id,kind:part.kind,height:part.height,poly});for(const poly of convex)cutters.push({poly,bounds:box(poly)});}
+  const heightAt=p=>{for(const part of sorted)if(p.x>=part.bounds.x-EPS&&p.x<=part.bounds.X+EPS&&p.y>=part.bounds.y-EPS&&p.y<=part.bounds.Y+EPS&&C.pointIn(part.poly,p))return part.height;return 0;};
+  const edges=parts.flatMap(part=>part.poly.map((a,i)=>{const b=part.poly[(i+1)%part.poly.length];return {a,b,cuts:[0,1],bounds:box([a,b])};}));
+  for(let i=0;i<edges.length;i++)for(let j=i+1;j<edges.length;j++){
+   const e=edges[i],f=edges[j];if(!touching(e.bounds,f.bounds))continue;const u=sub(e.b,e.a),v=sub(f.b,f.a),w=sub(f.a,e.a),det=cross(u,v);
+   if(Math.abs(det)>EPS){const t=cross(w,v)/det,s=cross(w,u)/det;if(t>=-EPS&&t<=1+EPS&&s>=-EPS&&s<=1+EPS){e.cuts.push(Math.max(0,Math.min(1,t)));f.cuts.push(Math.max(0,Math.min(1,s)));}}
+   else if(Math.abs(cross(w,u))<EPS){for(const [a,b] of [[e,f],[f,e]]){const d=sub(a.b,a.a),ll=d.x*d.x+d.y*d.y;if(ll<EPS)continue;for(const p of [b.a,b.b]){const t=((p.x-a.a.x)*d.x+(p.y-a.a.y)*d.y)/ll;if(t>EPS&&t<1-EPS)a.cuts.push(t);}}}
+  }
+  const sides=new Map();
+  for(const e of edges){const ts=e.cuts.sort((a,b)=>a-b).filter((t,i,all)=>!i||t-all[i-1]>EPS);for(let i=1;i<ts.length;i++){
+   let a=lerp(e.a,e.b,ts[i-1]),b=lerp(e.a,e.b,ts[i]);const len=Math.hypot(b.x-a.x,b.y-a.y);if(len<EPS)continue;const m=lerp(a,b,.5),d=Math.min(.0001,len/100),nx=-(b.y-a.y)/len*d,ny=(b.x-a.x)/len*d;let high=heightAt({x:m.x+nx,y:m.y+ny}),low=heightAt({x:m.x-nx,y:m.y-ny});if(Math.abs(high-low)<EPS)continue;if(high<low){[a,b]=[b,a];[high,low]=[low,high];}sides.set(key(a)+'>'+key(b),{a,b,low,high});
+  }}
+  const surfaces=[],lines=new Map(),verticals=new Map(),line=(p,q)=>{const a=key(p)+','+Math.round(p.z*1e6),b=key(q)+','+Math.round(q.z*1e6);lines.set(a<b?a+'>'+b:b+'>'+a,{p,q,color:'#7b858e',foundationEdge:true});};
+  for(const p of patches){const meta={kind:p.kind,foundationId:p.id,foundationSurface:true};surfaces.push({...meta,poly:p.poly.map(q=>({...q,z:p.height})),color:'#d3d5d8'},{...meta,poly:p.poly.slice().reverse().map(q=>({...q,z:0})),color:'#adb2b8'});}
+  for(const s of sides.values()){const {a,b,low,high}=s;surfaces.push({kind:'foundationSide',foundationSurface:true,poly:[{...a,z:low},{...b,z:low},{...b,z:high},{...a,z:high}],color:'#adb2b8'});for(const z of [low,high])line({...a,z},{...b,z});for(const p of [a,b]){const k=key(p);if(!verticals.has(k))verticals.set(k,{p,sides:[]});verticals.get(k).sides.push(s);}}
+  // Remove coplanar subdivisions; retain actual corners and changes of step height.
+  for(const {p,sides:incident} of verticals.values()){const zs=[...new Set(incident.flatMap(s=>[s.low,s.high]))].sort((a,b)=>a-b);for(let i=1;i<zs.length;i++){const mid=(zs[i-1]+zs[i])/2,active=incident.filter(s=>s.low<mid&&s.high>mid);if(active.length===2){const u=sub(active[0].b,active[0].a),v=sub(active[1].b,active[1].a);if(Math.abs(cross(u,v))<EPS)continue;}if(active.length)line({...p,z:zs[i-1]},{...p,z:zs[i]});}}
+  return {patches,sides:[...sides.values()],surfaces,edges:[...lines.values()]};
+ }
+ root.FoundationSolid={build};
+})(typeof window==='undefined'?globalThis:window);
+
+/* Prototype-only concrete geometry. Centimetres; the ground is Z=0. */
+(function(root){
+ 'use strict';
+ const EPS=1e-6, copy=x=>JSON.parse(JSON.stringify(x));
+ const signed=p=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a.x*b.y-b.x*a.y;},0)/2;
+ const area=p=>Math.abs(signed(p));
+ const cross=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+ const ccw=p=>signed(p)<0?p.slice().reverse():p.slice();
+ const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ function projection(p,a,b){const len=distance(a,b),t=Math.max(0,Math.min(1,((p.x-a.x)*(b.x-a.x)+(p.y-a.y)*(b.y-a.y))/(len*len||1)));return{x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y),t,distance:distance(p,{x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y)})};}
+ function on(p,a,b){return Math.abs(cross(a,b,p))<EPS&&p.x>=Math.min(a.x,b.x)-EPS&&p.x<=Math.max(a.x,b.x)+EPS&&p.y>=Math.min(a.y,b.y)-EPS&&p.y<=Math.max(a.y,b.y)+EPS;}
+ function crossing(a,b,c,d){const x=cross(a,b,c),y=cross(a,b,d),u=cross(c,d,a),v=cross(c,d,b);return x*y<0&&u*v<0||on(a,c,d)||on(b,c,d)||on(c,a,b)||on(d,a,b);}
+ function inside(p,poly){return poly.some((a,i)=>on(p,a,poly[(i+1)%poly.length]))||root.RoofCore.pointIn(poly,p);}
+ function number(v,min,max,label){if(!Number.isFinite(v)||v<min||v>max)throw Error(label+' '+min+'–'+max+' aralığında olmalı.');}
+ function outline(poly){
+  if(!Array.isArray(poly)||poly.length<3||poly.length>80)throw Error('Beton sınırını 3–80 köşeyle kapatın.');
+  poly.forEach(p=>{if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||Math.abs(p.x)>50000||Math.abs(p.y)>50000)throw Error('Geçersiz beton köşesi.');});
+  for(let i=0;i<poly.length;i++){
+   const a=poly[i],b=poly[(i+1)%poly.length];if(distance(a,b)<1)throw Error('İki köşe arası en az 1 cm olmalı.');
+   const prev=poly[(i+poly.length-1)%poly.length];if(Math.abs(cross(prev,a,b))<EPS&&(a.x-prev.x)*(b.x-a.x)+(a.y-prev.y)*(b.y-a.y)<0)throw Error('Beton sınırı kendi üzerine dönemez.');
+   for(let j=i+1;j<poly.length;j++){if(j===i+1||i===0&&j===poly.length-1)continue;if(crossing(a,b,poly[j],poly[(j+1)%poly.length]))throw Error('Beton sınırı kendi üzerinden geçemez.');}
+  }
+  if(area(poly)<100)throw Error('Beton alanı en az 100 cm² olmalı.');
+  root.RoofCore.triangulate(ccw(poly));return poly;
+ }
+ function boundary(f){const p=f.outline,sign=signed(p)>0?1:-1,lines=p.map((a,i)=>{const b=p[(i+1)%p.length],len=distance(a,b),u={x:(b.x-a.x)/len,y:(b.y-a.y)/len},d=f.edgeMargins?.[i]??f.margin??0;return{a:{x:a.x+u.y*sign*d,y:a.y-u.x*sign*d},u,d};});
+  return lines.map((b,i)=>{const a=lines[(i+lines.length-1)%lines.length],den=a.u.x*b.u.y-a.u.y*b.u.x;if(Math.abs(den)<EPS){if(Math.abs(a.d-b.d)>.001)throw Error('Aynı doğrultudaki komşu kenarların beton payı eşit olmalı.');return{...b.a};}const dx=b.a.x-a.a.x,dy=b.a.y-a.a.y,t=(dx*b.u.y-dy*b.u.x)/den;return{x:a.a.x+a.u.x*t,y:a.a.y+a.u.y*t};});
+ }
+ function frame(f,edge){const poly=boundary(f),a=poly[edge],b=poly[(edge+1)%poly.length];if(!a||!b)throw Error('Sahanlığın bağlı olduğu kenar bulunamadı.');const len=distance(a,b),u={x:(b.x-a.x)/len,y:(b.y-a.y)/len},sign=signed(poly)>0?1:-1;return{a,b,len,u,n:{x:u.y*sign,y:-u.x*sign}};}
+ function rect(f,l,start,end){const r=frame(f,l.edge),point=(x,y)=>({x:r.a.x+r.u.x*x+r.n.x*y,y:r.a.y+r.u.y*x+r.n.y*y});return ccw([point(l.offset,start),point(l.offset+l.width,start),point(l.offset+l.width,end),point(l.offset,end)]);}
+ function parts(f){if(!f)return[];const out=[{id:'base',kind:'foundation',poly:ccw(boundary(f)),height:f.height}];
+  for(const l of f.landings){out.push({id:l.id,kind:'foundationLanding',poly:rect(f,l,0,l.depth),height:f.height});for(let i=1;i<l.risers;i++)out.push({id:l.id+'-step-'+i,kind:'foundationStep',poly:rect(f,l,l.depth+(i-1)*l.tread,l.depth+i*l.tread),height:f.height*(l.risers-i)/l.risers});}return out;
+ }
+ function overlap(a,b){return root.RoofCore.triangulate(ccw(a)).reduce((sum,p)=>sum+root.RoofCore.triangulate(ccw(b)).reduce((s,q)=>s+area(root.RoofCore.intersect(p,q)),0),0);}
+ let solidKey='',solidCache=null;
+ function solid(f){const key=JSON.stringify(f);if(key!==solidKey||!solidCache){solidCache=root.FoundationSolid.build(parts(f));solidKey=key;}return solidCache;}
+ const doorIds=l=>[...new Set([...(l.doorIds||[]),...(l.doorId?[l.doorId]:[])])];
+ function addLanding(f,landing){
+  // Compatible, touching landings on one edge become a single editable entrance.
+  const next=copy(f),merged=copy(landing),ids=doorIds(merged);let changed=true,mergedIds=[];
+  while(changed){changed=false;for(const l of next.landings){if(mergedIds.includes(l.id)||l.edge!==merged.edge||Math.abs(l.depth-merged.depth)>.001||l.risers!==merged.risers||Math.abs(l.tread-merged.tread)>.001||l.offset>merged.offset+merged.width+.001||merged.offset>l.offset+l.width+.001)continue;const start=Math.min(l.offset,merged.offset),end=Math.max(l.offset+l.width,merged.offset+merged.width);merged.offset=start;merged.width=end-start;ids.unshift(...doorIds(l));mergedIds.push(l.id);changed=true;}}
+  if(mergedIds.length)merged.id=mergedIds[0];merged.doorIds=[...new Set(ids)];if(merged.doorIds.length)merged.doorId=merged.doorIds[0];else delete merged.doorId;
+  const at=next.landings.findIndex(l=>mergedIds.includes(l.id));next.landings=next.landings.filter(l=>!mergedIds.includes(l.id));next.landings.splice(at<0?next.landings.length:at,0,merged);validate(next);return {foundation:next,landing:merged,mergedIds};
+ }
+ function validate(f){
+  if(f==null)return;
+  if(f.version!==1)throw Error('Desteklenmeyen zemin betonu kaydı.');
+  number(f.height,1,1000,'Beton yüksekliği (cm)');outline(f.outline);number(f.margin??0,0,500,'Beton taşması (cm)');
+  if(f.edgeMargins!==undefined){if(!Array.isArray(f.edgeMargins)||f.edgeMargins.length!==f.outline.length)throw Error('Kenar payları sınırla eşleşmiyor.');f.edgeMargins.forEach(d=>{if(d!==null)number(d,0,500,'Kenar beton payı (cm)');});}
+  const outer=boundary(f);outline(outer);if(signed(outer)*signed(f.outline)<=0||area(outer)<area(f.outline)-EPS)throw Error('Beton payı bu sınırda uygulanamıyor; mesafeyi azaltın.');
+  if(!Array.isArray(f.landings)||f.landings.length>40)throw Error('En fazla 40 sahanlık eklenebilir.');
+  const ids=new Set();for(const l of f.landings){
+   if(!l||typeof l.id!=='string'||l.id.length>80||ids.has(l.id))throw Error('Geçersiz sahanlık kimliği.');ids.add(l.id);
+   if(!Number.isInteger(l.edge)||l.edge<0||l.edge>=f.outline.length)throw Error('Sahanlık kenarını seçin.');
+   if(l.doorId!==undefined&&(typeof l.doorId!=='string'||l.doorId.length>80))throw Error('Geçersiz kapı bağlantısı.');
+   if(l.doorIds!==undefined&&(!Array.isArray(l.doorIds)||l.doorIds.length>100||l.doorIds.some(id=>typeof id!=='string'||id.length>80)))throw Error('Geçersiz ortak sahanlık kapıları.');
+   const r=frame(f,l.edge);number(l.offset,-10000,r.len,'Kenar başlangıcından mesafe (cm)');number(l.width,10,10000,'Sahanlık eni (cm)');number(l.depth,10,10000,'Sahanlık derinliği (cm)');number(l.tread,10,100,'Basamak derinliği (cm)');
+   if(!Number.isInteger(l.risers)||l.risers<1||l.risers>40)throw Error('Rıht adedi 1–40 arasında tam sayı olmalı.');
+   const end=l.offset+l.width;if(Math.min(end,r.len)-Math.max(l.offset,0)<10-EPS)throw Error('Sahanlık beton kenarına en az 10 cm bağlanmalı.');
+   const excess=[];if(l.offset<-.001)excess.push(rect(f,{...l,width:-l.offset},0,l.depth));if(end>r.len+.001)excess.push(rect(f,{...l,offset:r.len,width:end-r.len},0,l.depth));
+   if(excess.some(p=>area(p)-overlap(p,outer)>.01))throw Error('Sahanlık bu kenara sığmıyor; kenarı aşan bölüm yan betonun üzerinde olmalı.');
+  }
+  if(f.landings.reduce((n,l)=>n+l.risers,0)>400)throw Error('Toplam sahanlık / basamak sayısı 400’ü aşamaz.');
+  // Overlaps are concrete unions, not errors. Exposed steps use the highest solid at each point.
+ }
+ function totals(f){if(!f)return{area:0,volume:0,landingArea:0,stairVolume:0};const p=solid(f).patches;return{area:area(boundary(f))/1e4,volume:p.reduce((s,r)=>s+area(r.poly)*r.height/1e6,0),landingArea:p.filter(r=>r.kind==='foundationLanding').reduce((s,r)=>s+area(r.poly)/1e4,0),stairVolume:p.filter(r=>r.kind==='foundationStep').reduce((s,r)=>s+area(r.poly)*r.height/1e6,0)};}
+ function mesh(f){return f?solid(f).surfaces:[];}
+ function compose(items,edges,f){if(!f)return{items,edges};const lift=p=>({...p,z:(p.z||0)+f.height});return{items:[...items.map(i=>({...i,poly:i.poly.map(lift)})),...mesh(f)],edges:[...edges.map(e=>({...e,...(e.p?{p:lift(e.p)}:{}),...(e.q?{q:lift(e.q)}:{}),...(e.poly?{poly:e.poly.map(lift)}:{})})),...solid(f).edges]};}
+ function billRows(f){if(!f)return[];const t=totals(f),row=(kalem,olcu,birim,miktar)=>({grup:'Zemin betonu',kalem,olcu,birim,miktar});return[row('Beton sınırı alanı','Çizilmiş kapalı sınır','m²',t.area),row('Sahanlık alanı',f.landings.length+' giriş','m²',t.landingArea),row('Brüt beton hacmi','Gövde + sahanlık + dolu basamak. Düşük alan ve tesisat düşülmedi · '+f.height+' cm','m³',t.volume)];}
+ // Include wall faces and open veranda lines. Sampling also exposes a concave cutout under a wall.
+ function unsupported(f,nodes,segs){if(!f)return[];const lookup=new Map(nodes.map(n=>[n.id,n])),polys=parts(f).filter(p=>p.height===f.height).map(p=>p.poly),bad=[];
+  for(const s of segs){const a=lookup.get(s.n1),b=lookup.get(s.n2);if(!a||!b)continue;const length=distance(a,b),n={x:-(b.y-a.y)/(length||1),y:(b.x-a.x)/(length||1)},half=(+s.k||10)/2,steps=Math.max(1,Math.ceil(length/10));let ok=true;for(let i=0;i<=steps&&ok;i++)for(const d of [-half,0,half]){const p={x:a.x+(b.x-a.x)*i/steps+n.x*d,y:a.y+(b.y-a.y)*i/steps+n.y*d};if(!polys.some(poly=>inside(p,poly))){ok=false;break;}}if(!ok)bad.push(s.id);}return bad;
+ }
+ root.FoundationData={overlap,copy,signed,area,ccw,projection,inside,outline,boundary,frame,rect,parts,validate,totals,mesh,compose,billRows,unsupported,solid,doorIds,addLanding};
+})(typeof window==='undefined'?globalThis:window);
+
+/* Door-guided landing suggestions. Explicit draft operations, no hidden model edits. */
+(function(root){
+ 'use strict';
+ const D=root.FoundationData,cross=(a,b)=>a.x*b.y-a.y*b.x;
+ function ray(p,n,a,b){const u={x:b.x-a.x,y:b.y-a.y},v={x:a.x-p.x,y:a.y-p.y},det=cross(n,u);if(Math.abs(det)<1e-8)return null;const t=cross(v,u)/det,s=cross(v,n)/det;return t>=-.001&&s>=-.00001&&s<=1.00001?Math.max(0,t):null;}
+ function doors(nodes,segs,openings,rooms){const lookup=new Map(nodes.map(n=>[n.id,n])),walls=new Map(segs.map(s=>[s.id,s])),polys=rooms.filter(r=>r.tip!=='veranda').map(r=>r.nodeIds.map(id=>lookup.get(id))).filter(p=>p.length>2&&p.every(Boolean));
+  return openings.filter(e=>e.tip_==='kapi').flatMap((e,i)=>{const s=walls.get(e.segId),a=lookup.get(s?.n1),b=lookup.get(s?.n2);if(!s||!a||!b||s.tip==='veranda')return [];const len=Math.hypot(b.x-a.x,b.y-a.y);if(len<.01)return [];const u={x:(b.x-a.x)/len,y:(b.y-a.y)/len},normal={x:-u.y,y:u.x},at=t=>({x:a.x+u.x*t,y:a.y+u.y*t}),p=at(e.t*len+e.en/2),test=sign=>polys.some(poly=>D.inside({x:p.x+normal.x*sign*(s.k/2+2),y:p.y+normal.y*sign*(s.k/2+2)},poly)),plus=test(1),minus=test(-1),side=plus!==minus?(plus?-1:1):0;
+   return [{id:e.id,label:'K'+(i+1),name:e.ad||'Kapı '+(i+1),p,a:at(e.t*len),b:at(e.t*len+e.en),width:e.en,thickness:s.k,u,n:{x:normal.x*side,y:normal.y*side},exterior:!!side&&!!s.dis,uncertain:!!s.dis&&!side}];});
+ }
+ function suggest(f,doorList,nodes,segs,rooms,settings={}){
+  const side=settings.side??30,depth=settings.depth??100,risers=settings.risers??Math.max(1,Math.min(40,Math.round((f?.height||30)/15))),tread=settings.tread??30;
+  if(!Number.isFinite(side)||side<0||side>500||!Number.isFinite(depth)||depth<10||depth>10000||!Number.isInteger(risers)||risers<1||risers>40||!Number.isFinite(tread)||tread<10||tread>100)throw Error('Öneri ölçülerini kontrol edin: yan pay 0–500, derinlik en az 10, rıht 1–40, basamak 10–100 cm.');
+  D.validate(f);if(!f)throw Error('Önce beton sınırını çizin.');const lookup=new Map(nodes.map(n=>[n.id,n])),verandas=rooms.filter(r=>r.tip==='veranda').map(r=>r.nodeIds.map(id=>lookup.get(id))).filter(p=>p.length>2&&p.every(Boolean)),boundary=D.boundary(f),frames=f.outline.map((_,i)=>D.frame(f,i));
+  return doorList.filter(d=>d.exterior||d.uncertain).map(d=>{
+   const result={door:d,status:'blocked',message:'',landing:null,existing:null};
+   const linked=f.landings.find(l=>D.doorIds(l).includes(d.id));if(linked)return {...result,status:'existing',message:(D.doorIds(linked).length>1?'Ortak sahanlık':'Ekli')+' · ölçülerini elle düzenleyebilirsin',existing:linked.id};
+   if(d.uncertain)return {...result,message:'Dış yön belirsiz · girişi elle yerleştir'};
+   if(!D.inside(d.p,boundary))return {...result,message:'Kapı beton sınırı dışında'};
+   const hits=frames.map((r,edge)=>({r,edge,t:ray(d.p,d.n,r.a,r.b)})).filter(h=>h.t!==null).sort((a,b)=>a.t-b.t),hit=hits[0];if(!hit)return {...result,message:'Kapı karşısında beton kenarı bulunamadı'};
+   const {r,edge,t}=hit,front={x:d.p.x+d.n.x*(d.thickness/2+2),y:d.p.y+d.n.y*(d.thickness/2+2)},onVeranda=verandas.some(poly=>D.inside(front,poly))||segs.some(s=>{if(s.tip!=='veranda')return false;const a=lookup.get(s.n1),b=lookup.get(s.n2);if(!a||!b)return false;const v=ray(d.p,d.n,a,b);return v!==null&&v>d.thickness/2&&v<=t+1;});
+   if(onVeranda)return {...result,status:'veranda',message:'Verandaya açılıyor · veranda girişini elle yerleştir'};
+   if(t-d.thickness/2>(f.edgeMargins?.[edge]??f.margin??0)+50)return {...result,message:'Kapı önünde geniş beton alanı var · girişi elle yerleştir'};
+   if(r.n.x*d.n.x+r.n.y*d.n.y<.999)return {...result,message:'Beton kenarı kapıya paralel değil · elle düzenle'};
+   const center=(d.p.x-r.a.x)*r.u.x+(d.p.y-r.a.y)*r.u.y,manual=f.landings.find(l=>l.edge===edge&&center-d.width/2>=l.offset-.01&&center+d.width/2<=l.offset+l.width+.01);
+   if(manual)return {...result,status:'existing',message:'Bu kapının önünde ortak kullanılabilen giriş var',existing:manual.id};
+   const width=d.width+2*side,offset=center-width/2;
+   const baseId='door-'+d.id.slice(0,60),landing={id:baseId,doorId:d.id,edge,offset,width,depth,risers,tread};let suffix=1;while(f.landings.some(l=>l.id===landing.id))landing.id=baseId+'-'+suffix++;
+   let added;try{added=D.addLanding(f,landing);}catch(e){return {...result,message:e.message};}
+   const joinsBase=D.parts({...f,landings:[landing]}).some(p=>p.kind==='foundationLanding'&&p.poly.some(v=>D.inside({x:v.x+d.n.x*.001,y:v.y+d.n.y*.001},boundary)));
+   return {...result,status:'ready',message:(added.mergedIds.length?'Mevcut girişle ortak sahanlık · ':joinsBase?'Yan betonla birleşir · ':'')+added.landing.width+' × '+depth+' cm · '+risers+' rıht',landing,merges:added.mergedIds};
+  });
+ }
+ root.FoundationEntrances={doors,suggest};
+})(typeof window==='undefined'?globalThis:window);
+</script>
+<script>/* Rectangular foundation. Local x follows the front from left to right, +y points out. */
+(function(root){
+ 'use strict';
+ const eps=1e-6, pos=x=>x>eps?x:0;
+ function layout({width,axis,span,depth,rise,top,risers,tread,left=0,right=0,endStyle='short'}){
+  if(![width,axis,span,depth,rise,top,risers,tread,left,right].every(Number.isFinite)||
+     axis<0||axis>width||Math.min(width,span,depth)<=0||Math.min(left,right,tread,rise)<0||
+     !Number.isInteger(risers)||risers<1||risers>40)throw Error('Giriş ölçülerini kontrol edin.');
+  const N=rise>0?risers:0,count=Math.max(N-1,0),start=axis-span/2,end=axis+span/2;
+  function side(extra,step,i){
+   const turn=pos(extra);
+   if(!turn)return {bent:pos(extra+step*i)>0,length:pos(extra+step*i)};
+   const factor=endStyle==='short'?-1:endStyle==='level'?0:1;
+   return {bent:true,length:pos(turn+factor*step*i)};
+  }
+  const levels=[];
+  for(let i=0;i<=count;i++){
+   const d=depth+tread*i,z=top-(N?rise*i/N:0);
+   const L=side(-start,left,i),R=side(end-width,right,i);
+   const a=L.bent?0:Math.max(0,start-i*left),b=R.bent?width:Math.min(width,end+i*right);
+   // The front includes each square corner once. The adjacent legs stop at y=0.
+   const x0=L.bent?-d:a,x1=R.bent?width+d:b;
+   const boxes=[[x0,0,x1,d]],poly=[[a,0],[b,0]];
+   if(R.length){boxes.push([width,-R.length,x1,0]);poly.push([width,-R.length],[x1,-R.length])}
+   else if(R.bent)poly.push([x1,0]);
+   poly.push([x1,d],[x0,d]);
+   if(L.length){boxes.push([x0,-L.length,0,0]);poly.push([x0,-L.length],[0,-L.length])}
+   else if(L.bent)poly.push([x0,0]);
+   levels.push({a,b,x0,x1,d,z,boxes,poly,left:L.length,right:R.length,leftTurn:L.bent,rightTurn:R.bent});
+  }
+  const pad=levels[0],outer=levels.at(-1);
+  return {N,count,start:pad.a,end:pad.b,x0:outer.x0,x1:outer.x1,reach:outer.d,
+   maxL:Math.max(...levels.map(q=>q.left)),maxR:Math.max(...levels.map(q=>q.right)),
+   cutX:(pad.a+pad.b)/2,sections:levels};
+ }
+ function parts(levels,origin,id='G1'){
+  return levels.flatMap((level,i)=>level.boxes.map(([a,y,b,Y],j)=>({
+   kind:i?'foundationStep':'foundationLanding',id:id+'-'+i+'-'+j,height:level.z,
+   poly:[[a,y],[b,y],[b,Y],[a,Y]].map(([x,y])=>({x:origin.x+x,y:origin.y+y}))
+  })));
+ }
+ // Top envelope for orthographic views. Expose only faces between different levels.
+ function cells(levels,ground){
+  const boxes=levels.flatMap(({z,boxes},i)=>boxes.map(([x,y,X,Y])=>({x,y,X,Y,z,i})));
+  const coords=(a,b)=>[...new Set(boxes.flatMap(r=>[r[a],r[b]]))].sort((a,b)=>a-b);
+  const xs=coords('x','X'),ys=coords('y','Y'),grid=[];
+  for(let j=0;j<ys.length-1;j++)grid.push(xs.slice(0,-1).map((x,i)=>{
+   const y=ys[j],X=xs[i+1],Y=ys[j+1],q=boxes.find(r=>x>=r.x&&X<=r.X&&y>=r.y&&Y<=r.Y);
+   return q?{x,y,X,Y,z:q.z,i:q.i}:null;
+  }));
+  return grid.flatMap((row,j)=>row.map((q,i)=>q&&({...q,
+    left:row[i-1]?.z??ground,right:row[i+1]?.z??ground,
+    back:grid[j-1]?.[i]?.z??ground,front:grid[j+1]?.[i]?.z??ground
+  })).filter(Boolean));
+ }
+ const api={layout,parts,cells};
+ if(typeof module!=='undefined'&&module.exports)module.exports=api;
+ else root.CornerEntry=api;
+})(globalThis);
+</script><script>const model={"f": {"version": 1, "height": 30, "margin": 20, "outline": [{"x": -5, "y": -5}, {"x": 605, "y": -5}, {"x": 605, "y": 505}, {"x": -5, "y": 505}], "landings": [], "edgeMargins": [20, 20, 210, 20]}, "n": [{"id": "a", "x": 0, "y": 0}, {"id": "b", "x": 600, "y": 0}, {"id": "c", "x": 600, "y": 500}, {"id": "d", "x": 0, "y": 500}], "s": [{"n1": "a", "n2": "b", "k": 10, "dis": true, "id": "w0"}, {"n1": "b", "n2": "c", "k": 10, "dis": true, "id": "w1"}, {"n1": "c", "n2": "d", "k": 10, "dis": true, "id": "w2"}, {"n1": "d", "n2": "a", "k": 10, "dis": true, "id": "w3"}], "e": [{"id": "door", "tip_": "kapi", "t": 0.425, "en": 90, "segId": "w2"}], "r": [{"nodeIds": ["a", "b", "c", "d"], "lx": 300, "ly": 250, "tip": "", "ad": "Örnek oda"}], "frame": {"postTopCm": 250, "side": 100, "postPoints": [{"x": 0, "y": 680}, {"x": 240, "y": 680}, {"x": 360, "y": 680}, {"x": 600, "y": 680}], "verandaFace": "w2"}, "balcony": [{"h": 125}]};
+'use strict';
+const $=id=>document.getElementById(id), D=FoundationData, F=model.f, P=model.frame.postPoints, half=model.frame.side/20, door=FoundationEntrances.doors(model.n,model.s,model.e,model.r).find(d=>d.exterior&&d.id===model.e.find(o=>o.tip_==='kapi'&&o.segId===model.frame.verandaFace).id);
+const [tl,tr,br,bl]=D.boundary(F),L=tl.x,W=tr.x-L,wall=F.outline[2].y,post=P[0].y,face=post+half,base=br.y-face,doorX=door.p.x-L;
+const initial={on:true,kind:'wrap',endStyle:'short',anchor:'gap',x:W/2,w:320,d:50,n:2,t:40,left:40,right:40,margin:base,h:F.height,g:0,a:P[1].x-L,b:P[2].x-L};
+let state={...initial},view='detail',historyStack=[],drag=null,chart=null,before=null;
+const fmt=(v,k=2)=>Number(v.toFixed(k)).toLocaleString('tr-TR',{maximumFractionDigits:k}),fx=(v,k=2)=>v.toLocaleString('tr-TR',{minimumFractionDigits:k,maximumFractionDigits:k}),cm=x=>fmt(x)+' cm',volume=x=>fx(x,3)+' m³',sign=x=>(x>0?'+':x===0?'±':'−')+fmt(Math.abs(x)),set=(k,v)=>$(k).textContent=v;
+const specs=[['padFields','w','En',10,2400],['padFields','d','Derinlik',10,250],['stairs','n','Rıht sayısı',1,6,'adet'],['stairs','t','Basamak derinliği',10,100],['sides','left','Sola taşma¹',0,150],['sides','right','Sağa taşma¹',0,150],['levelFields','h','Beton üst kotu',1,120],['levelFields','g','Dış zemin kotu',-80,120],['edgeFields','margin','Ön pay · Direk dış yüzünden',0,250],['postFields','a','Sol orta direk',45,W-45],['postFields','b','Sağ orta direk',45,W-45]];
+for(const [box,key,name,min,max,unit='cm'] of specs) $(box).insertAdjacentHTML('beforeend','<label>'+name+'<span class="field"><input id="'+key+'" type="number" required aria-label="'+name+'" min="'+min+'" max="'+max+'" step="'+(key==='n'?1:'any')+'">'+unit+'</span></label>');
+$('x').required=true;$('x').max=W;
+const inputKeys=['x',...specs.map(s=>s[1])],code=v=>JSON.stringify(v);
+function push(old){if(code(old)===code(state))return;historyStack.push({...old});if(historyStack.length>60)historyStack.shift()}
+function update(change){let old=state;state={...state,...change};push(old);refresh()}
+function calc(s){
+ const f=D.copy(F); f.height=s.h; f.edgeMargins[2]=face+s.margin-wall;
+ const y=D.boundary(f)[2].y,top=tl.y-y,py=post-y,wy=wall-y,posts=[P[0].x-L,s.a,s.b,P[3].x-L],mid=(s.a+s.b)/2,net=s.b-s.a-2*half,axis={gap:mid,door:doorX,center:W/2,left:0,right:W,free:s.x}[s.anchor];
+ const rise=s.h-s.g;
+ const geom=CornerEntry.layout({width:W,axis,span:s.w,depth:s.d,rise:Math.max(rise,0),top:s.h,risers:s.kind==='flat'?1:s.n,tread:s.t,
+  left:s.kind==='wrap'?s.left:0,right:s.kind==='wrap'?s.right:0,endStyle:s.endStyle});
+ const {start,end,maxL,maxR}=geom;
+ const sections=s.on&&rise>=0?geom.sections:[];
+ const bend=!!sections.length&&(maxL>0||maxR>0);
+ const fault=[],warn=[];
+ if(s.b-s.a<=20)fault.push('Orta direklerin flanşları için açık aralık kalmadı. Direkleri ayırın.');
+ if(s.margin<10-half)fault.push('Ön flanş beton sınırının dışına çıktı. Ön payı artırın.');
+ else if(s.margin<F.margin)warn.push('Ön pay, projenin '+cm(F.margin)+' genel payından küçük. Özel ölçüyü kontrol edin.');
+ if(s.on&&rise<0)fault.push('Dış zemin beton üstünden yüksek. Bu yönde çıkış hesaplanamaz.');
+ if(bend&&Math.max(maxL,maxR)>-top+.0001)fault.push('Dönüş yan cepheyi aşıyor. Eni veya taşmayı azaltın.');
+ if(s.on&&(start>=s.b-10||end<=s.a+10))(bend?warn:fault).push('Sahanlık, flanşlar arasındaki geçişle kesişmiyor. Giriş yolunu kontrol edin.');
+ else if(s.on&&(start>s.a+half+.001||end<s.b-half-.001))warn.push('Sahanlık, direkler arasındaki geçişin tamamını karşılamıyor.');
+ if(s.on&&(doorX-door.width/2<s.a+10||doorX+door.width/2>s.b-10))warn.push('K1’in düz izdüşümü tabandaki geçişe sığmıyor. Giriş yolunu inceleyin.');
+ if(s.on&&s.g!==0)warn.push('Dış kot değişti. Dolgu ve alt kot belirlenene kadar giriş hacmi beklemede.');
+ const solids=D.parts(f);
+ if(!fault.length&&s.g===0)solids.push(...CornerEntry.parts(sections,{x:L,y}));
+ const mesh=FoundationSolid.build(solids),vol=kind=>mesh.patches.reduce((total,p)=>total+(p.kind===kind?D.area(p.poly)*p.height/1e6:0),0);
+ const body=vol('foundation'),landing=vol('foundationLanding'),steps=vol('foundationStep'),valid=!fault.length&&(!s.on||s.g===0);
+ return {...s,f,y,top,py,wy,posts,mid,net,axis,rise,...geom,sections,bend,reach:sections.length?geom.reach:0,fault,warn,body,landing,steps,valid,total:body+landing+steps};
+}
+function refresh(sync=true){
+ if(sync){for(const k of inputKeys)$(k).value=+state[k].toFixed(3);$('anchor').value=state.anchor;$('endStyle').value=state.endStyle;$('on').checked=state.on}
+ let m=calc(state);chart=m;
+ $('undo').disabled=!historyStack.length;$('reset').disabled=code(state)===code(initial);
+ for(let b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===view);
+ for(let b of document.querySelectorAll('[data-kind]'))b.setAttribute('aria-pressed',b.dataset.kind===m.kind);
+ $('align').hidden=$('pad').hidden=!m.on;$('manual').hidden=m.anchor!=='free';$('stairs').hidden=m.kind==='flat'||m.rise<=0;$('t').disabled=!m.count;$('t').closest('label').hidden=!m.count;
+ $('sides').hidden=!m.count||m.kind!=='wrap';
+ const pad=m.sections[0],outer=m.sections.at(-1);
+ $('cornerSettings').hidden=$('sides').hidden||!pad||!(pad.left||pad.right);
+ const dims=q=>['Ön '+cm(q.b-q.a),q.leftTurn?'sol dönüş '+cm(q.left):'',q.rightTurn?'sağ dönüş '+cm(q.right):''].filter(Boolean).join(' · ');
+ const trace=m.bend?'Sahanlık · '+dims(pad)+(m.count?' / Alt basamak · '+dims(outer):''):'';
+ $('turnNote').hidden=!m.bend;set('turnNote',trace);
+ set('clearText',m.net>10?'Direk yüzleri arası '+cm(m.net)+' · Flanşlar arası '+cm(m.b-m.a-20):'Direkleri birbirinden uzaklaştırın.');
+ set('marginText',cm(m.margin)+' ön pay');set('limits','Beton altı ±0 cm. Duvarın önünden '+cm(-m.wy)+', flanş dışından '+cm(m.margin+half-10)+'. Diğer kenarlar 20 cm. Ana beton '+fmt(W)+' × '+cm(-m.top)+'.');
+ set('footprint',(m.bend?'Toplam en '+cm(m.x1-m.x0)+' · Ön derinlik '+cm(m.reach):'Dıştan dışa '+fmt(m.x1-m.x0)+' × '+cm(m.reach))+($('sides').hidden?'':'. ¹ Her ara kademede.'));
+ const ok=m.valid;set('mainVol',volume(m.body));set('landVol',ok?volume(m.landing):'Bekliyor');set('stepVol',ok?volume(m.steps):'Bekliyor');set('sumVol',ok?volume(m.total):'—');
+ set('qtyNote',ok?'Dolu beton varsayımı · Boşluklar düşülmedi.':'Giriş hacmi toplama alınmadı.');
+ let reason=m.fault.length?m.fault.join(' '):m.warn.length?m.warn.join(' '):!m.on?'Giriş önerisi kapalı. Ana beton ve veranda görünür.':m.anchor==='gap'?'Sahanlık geçişin ortasında. K1 ekseni '+(Math.abs(m.mid-doorX)<.001?'aynı hizada.':cm(Math.abs(m.mid-doorX))+(m.mid>doorX?' solda.':' sağda.')):'Geçiş merkezine göre '+(Math.abs(m.axis-m.mid)<.001?'ortada.':cm(Math.abs(m.axis-m.mid))+(m.axis<m.mid?' solda.':' sağda.'));
+ set('info',reason);$('info').hidden=!m.fault.length&&!m.warn.length&&m.bend;$('info').className=m.fault.length?'fail':m.warn.length?'warn':'';
+ set('cutTitle',m.on?'A–A kesiti':'Ön kenar kesiti');
+ set('riseLabel',!m.on?'Ana beton • '+cm(m.h):m.rise<0?'Kotları kontrol edin':m.N?m.N+' rıht × '+(Math.abs(m.rise/m.N*100-Math.round(m.rise/m.N*100))>1e-6?'≈ ':'')+cm(m.rise/m.N)+' · '+m.count+' ara basamak':'Eş kot · Basamak yok');
+ set('shortDims',(view==='iso'&&m.bend?(m.maxL>m.maxR?'Sol ön köşe · ':'Sağ ön köşe · '):'')+'Ön pay '+cm(m.margin)+(m.on?' · Giriş derinliği '+cm(m.reach):''));set('hint',view==='detail'?'Orta direkleri veya sahanlığı sürükleyin.':view==='all'?'Giriş detayını açmak için verandaya tıklayın.':(m.bend?(m.maxL>m.maxR?'Sol ön köşe':'Sağ ön köşe'):'Ön cephe')+' · Şematik 3B görünüm');
+ $('printBtn').disabled=!!m.fault.length;
+ set('printNote','Tasarım taslağı · Tüm ölçüler cm · Beton altı ±0 · Dış kot '+sign(m.g)+' · Ön pay '+fmt(m.margin)+' · '+(m.on?(trace||'Sahanlık '+fmt(m.w)+' × '+fmt(m.d))+' · '+$('anchor').selectedOptions[0].text+' · '+reason:'Sahanlık önerisi kapalı.')+' Direkler arası '+cm(m.net)+' · Flanşlar arası '+cm(m.b-m.a-20)+'.'+' Ölçekli imalat paftası değildir.');
+ paint(m)
+}
+const teal='#006956',steel='#435f70',blue='#205e9a',warm='#9f5723',ink='#183443',paper='#f8fbfc',muted='#567583';
+const rect=(x,y,w,h,fill,c='none',t=1,attrs='')=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+t+'" '+attrs+'/>';
+const ln=(x,y,a,b,c,t=1,d='')=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" fill="none" stroke="'+c+'" stroke-width="'+t+'" '+(d?'stroke-dasharray="'+d+'"':'')+'/>';
+const path=(pts,c,b='none',t=1)=>'<polygon points="'+pts.map(v=>v.join(',')).join(' ')+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+t+'" stroke-linejoin="round"/>';
+const txt=(x,y,s,c=ink,size=12,weight=600,anchor='middle',bg='none',a=0)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" dominant-baseline="central" fill="'+c+'" font-size="'+size+'" font-weight="'+weight+'" stroke="'+bg+'" stroke-width="4" stroke-linejoin="round" paint-order="stroke" transform="rotate('+a+' '+x+' '+y+')">'+s+'</text>';
+const act=(key,label,svg)=>'<g data-act="'+key+'" role="button" tabindex="0" aria-label="'+label+'"><title>'+label+'</title>'+svg+'</g>';
+function measure(x,b,y,label,fs,c=muted,under=false){
+ let d=Math.min(4,fs*.27);return ln(x,y,b,y,c,.85)+[x,b].map(a=>ln(a,y-5,a,y+5,c,.8)+ln(a-d,y+d,a+d,y-d,c,1.5)).join('')+txt((x+b)/2,y+(under?1:-1)*fs*.85,label,c,fs,620,'middle',paper);
+}
+function defs(){return '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#5690c0" stroke-width="1.4" opacity=".45"/></pattern></defs>'}
+function plan(m,all,mobile){
+ const pad=m.sections[0],outer=m.sections.at(-1),side=Math.max(m.maxL,m.maxR);
+ const y0=Math.min(all?m.top-48:m.wy-(mobile?55:65),m.bend?-side-40:0),Y=m.reach+(m.on?(mobile?102:73):40),
+ left=Math.min(all?-68:mobile?-23:-60,m.bend?m.x0-55:0),right=Math.max(all?W+68:mobile?W+46:W+60,m.bend?m.x1+60:0);
+ const fs=all?19:mobile?20:11.5,rectBody=rect(0,m.top,W,-m.top,'#e4f1ef',teal,2.3);
+ let s=defs()+rectBody+rect(20,m.top+20,W-40,m.wy-m.top-20,'#f5f8f9')+rect(m.posts[0],m.wy,m.posts[3]-m.posts[0],m.py-m.wy,'#f7efde');
+ let nodes=Object.fromEntries(model.n.map(p=>[p.id,p]));
+ for(let wall of model.s){
+  const a=nodes[wall.n1],b=nodes[wall.n2],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),t=wall.k;
+  s+='<g transform="translate('+(a.x-L)+' '+(a.y-m.y)+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')">'+rect(-t/2,-t/2,len+t,t,wall.dis?'#567281':'#849ba6');
+  for(let op of model.e.filter(o=>o.segId===wall.id)){
+   let x=op.t*len;s+=rect(x,-t/2-.2,op.en,t+.4,op.tip_==='kapi'?'#fff':'#e4f2ff');
+   if(op.tip_==='pencere')s+=ln(x,0,x+op.en,0,'#427298',2)+ln(x,-5,x+op.en,-5,steel,1)+ln(x,5,x+op.en,5,steel,1);
+  }s+='</g>'
+ }
+ if(all){for(let room of model.r)s+=txt(room.lx-L,room.ly-m.y,room.tip==='banyo'?'Banyo':room.ad,muted,fs,500);
+  s+=measure(0,W,m.top-18,cm(W),fs)+ln(left+30,m.top,left+30,0,muted)+txt(left+17,m.top/2,cm(-m.top),muted,fs,600,'middle',paper,-90)}
+ const leftD=doorX-door.width/2,rightD=doorX+door.width/2;
+ s+=act('door','K1 kapısına hizala',rect(leftD,m.wy-10,door.width,10,'#fff8e8')+ln(leftD,m.wy-5,rightD,m.wy-5,warm,3)+txt(doorX,m.wy-26,'K1 · '+cm(door.width),warm,fs,650,'middle',paper)+rect(leftD,m.wy-38,door.width,45,'transparent'));
+ const a=m.posts[0],b=m.posts[3],l=m.a,r=m.b,py=m.py;
+ s+=act('veranda','Veranda geçişine hizala',rect(a+5,m.wy+2,b-a-10,py-m.wy-4,'transparent')+txt(mobile?W*.25:W*.29,m.wy+61,'Veranda',ink,fs+2,670)+(!all&&!mobile?txt(W*.29,m.wy+82,'Balkon duvarı  ·  '+cm(model.balcony[0].h),warm,fs-1,500):''));
+ s+=ln(a,m.wy,a,py,'#c08344',9)+ln(b,m.wy,b,py,'#c08344',9)+ln(a,py,l,py,'#c08344',9)+ln(r,py,b,py,'#c08344',9);
+ if(!all){
+  s+=ln(doorX,m.wy+2,doorX,m.wy+31,warm,1.3,'4 3');
+  if(m.net>30)s+=act('gap','Direklerin arasına ortala',measure(l+half,r-half,py-28,fmt(m.net)+(mobile?' net':' cm net'),fs,teal)+rect(l,py-53,r-l,40,'transparent'));
+  if(!m.bend||!m.maxR){
+   s+=act('margin','Ön beton payını düzenle',ln(W-5,py+half,W+28,py+half,muted,.85)+ln(W,0,W+28,0,muted,.85)+ln(W+19,py+half,W+19,0,muted)+txt(W+22,(py+half)/2,cm(m.margin),teal,fs,650,'middle',paper,-90)+rect(W+2,py,45,-py,'transparent'));
+  }
+  if(!mobile&&m.cutX>118&&m.margin>33)s+=txt(10,-22,'Ön beton kenarı',teal,fs,600,'start','#e4f1ef');
+ }
+ if(m.on&&m.sections.length){
+  let tone=m.fault.length?'#b13e2d':blue;
+  let z='';
+  for(const q of m.sections.slice().reverse()){
+   z+=path(q.poly,q===pad?'#bcd8f1':'#e1edfb',tone,1.6);
+   if(q===pad)z+=path(q.poly,'url(#hatch)');
+  }
+  s+=act('drag','Sahanlığı kaydır veya konum gir',z)+ln(0,0,W,0,teal,1.7);
+  if(m.bend){
+   for(const sign of [-1,1]){
+    const len=sign===1?m.maxR:m.maxL,topLength=sign===1?pad.right:pad.left,base=sign===1?W:0;
+    if(!len)continue;
+    const x=base+sign*(outer.d+15);
+    s+=ln(base,0,base,-len,teal,1.7);
+    const v=topLength||len;
+    if(!all){
+     s+=ln(x,0,x,-v,tone)+ln(x-5,0,x+5,0,tone)+ln(x-5,-v,x+5,-v,tone)+txt(x+sign*13,-Math.max(v/2,fs*2.6),cm(v),tone,fs,650,'middle',paper,-90);
+     if(topLength>90&&m.d>20)s+=txt(base+sign*m.d/2,-topLength/2,(sign===1?'Sağ':'Sol')+' dönüş',tone,fs,650,'middle','#d7eaf9',-90);
+     let outerLen=sign===1?outer.right:outer.left;
+     if(outerLen>75&&outer.d-m.d>18&&outerLen!==topLength)s+=txt(base+sign*(m.d+outer.d)/2,-outerLen/2,cm(outerLen),tone,fs,650,'middle','#e1edfb',-90)
+    }
+   }
+  }
+  if(!all){
+   const front=m.end-m.start,mid=m.cutX;
+   let name=m.bend?'Ön '+cm(front):m.w>205?'Sahanlık  ·  '+fmt(m.w)+' × '+fmt(m.d):fmt(m.w)+' × '+fmt(m.d);
+   if(m.d>fs*1.5&&front>5.5*fs)s+=txt(mid,m.d/2,name,ink,fs+1,680,'middle','#dcebf8');
+   if(m.count&&m.t>fs*1.5&&front>6*fs)s+=txt(mid,m.reach-m.t/2,'Basamak  '+sign(outer.z),tone,fs-1,650,'middle','#e1edfb');
+   s+=measure(m.x0,m.x1,m.reach+23,cm(m.x1-m.x0),fs,tone,true);
+   if(m.reach>26&&(!mobile||m.x1<W-48))s+=ln(m.x1+15,0,m.x1+15,m.reach,tone,.85)+ln(m.x1+9,0,m.x1+20,0,tone)+ln(m.x1+9,m.reach,m.x1+20,m.reach,tone)+txt(m.x1+27,m.reach/2,cm(m.reach),tone,fs,650,'middle',paper,-90);
+   let ay=m.wy+36,by=m.reach+(mobile?75:56);
+   s+=ln(m.cutX,ay+fs,m.cutX,py-2.4*fs-28,tone,1,'8 4 2 4')+ln(m.cutX,py-23,m.cutX,0,tone,1,'8 4 2 4')+ln(m.cutX,m.reach,m.cutX,m.reach+17,tone,1,'8 4 2 4')+[ay,by].map(y=>'<circle cx="'+m.cutX+'" cy="'+y+'" r="'+(fs*.85)+'" fill="'+tone+'"/>'+txt(m.cutX,y,'A','white',fs*.94,650)).join('');
+   if(m.end-m.start>145&&m.reach>=30&&(!mobile||m.end-m.start>255)){let xx=m.start+22;s+=ln(xx,m.reach-6,xx,10,tone,1.7)+path([[xx-5,17],[xx,6],[xx+5,17]],tone)}
+  }else s+=txt(m.cutX,m.reach+30,'Giriş · '+cm(m.x1-m.x0),blue,fs);
+ } else if(!m.on&&!all)s+=measure(0,W,17,cm(W),fs,teal,true);
+ m.posts.forEach((x,i)=>{
+  let active=i===1||i===2,tone=active?teal:steel;
+  let mark=rect(x-10,py-10,20,20,'#fdfefe',tone,1.4)+rect(x-5,py-5,10,10,tone);
+  if(!all&&m.margin>=18){mark+=txt(x,py+(mobile?29:25),'D'+(i+1),tone,fs-1,650,'middle','#e4f1ef');if(active)mark+='<circle cx="'+x+'" cy="'+py+'" r="17" fill="transparent" stroke="'+teal+'" stroke-width="1.1" stroke-dasharray="2.5 3"/>'}
+  s+=active?act(i===1?'postA':'postB','D'+(i+1)+' direğini taşı',mark):mark;
+ });
+ return {s,box:[left,y0,right-left,Y-y0]};
+}
+
+function iso(m){
+ const mirror=m.bend&&m.maxL>m.maxR,local=x=>mirror?W-x:x;
+ const p=(x,y,z)=>[(mirror?-1:1)*(.91*local(x)-y*.57),.30*local(x)+.47*y-z*.91],border='#445f6b',A=m.posts[0],B=m.posts[3],Y=m.py,H=m.h,G=m.g;
+ let s='';
+ function solid(x,y,X,T,z,Z,c,side,front,line=border){
+  if(mirror)[x,X]=[X,x];
+  const a=p(x,y,Z),b=p(X,y,Z),d=p(x,T,Z),e=p(X,T,Z);
+  s+=path([d,e,p(X,T,z),p(x,T,z)],front,line,.95)+path([b,e,p(X,T,z),p(X,y,z)],side,line,.95)+path([a,b,e,d],c,line,.95);
+ }
+ const back=Math.min(m.wy-64,m.bend?-Math.max(m.maxL,m.maxR)-25:0);
+ const cells=CornerEntry.cells(m.sections,G);
+ function tier(q){
+  const {y,Y,z}=q,x=mirror?q.X:q.x,X=mirror?q.x:q.X;
+  const side=mirror?q.left:q.right,far=mirror?q.right:q.left;
+  const a=p(x,y,z),b=p(X,y,z),c=p(X,Y,z),d=p(x,Y,z),stroke=m.fault.length?'#aa3d20':'#255884';
+  const line=(a,b)=>ln(a[0],a[1],b[0],b[1],stroke,1.1);
+  const fill=q.i?'#c6ddf4':'#96c7f2';
+  s+=path([a,b,c,d],fill,fill,.7);
+  if(q.front<z)s+=path([d,c,p(X,Y,q.front),p(x,Y,q.front)],'#719dc2',stroke,.9);
+  if(side<z)s+=path([b,c,p(X,Y,side),p(X,y,side)],'#548bba',stroke,.9);
+  if(far!==z)s+=line(a,d);
+  if(q.back!==z)s+=line(a,b);
+  if(q.front!==z)s+=line(d,c);
+  if(side!==z)s+=line(b,c);
+ }
+ const byDepth=(a,b)=>a.y-b.y+(mirror?b.X-a.X:a.x-b.x);
+ cells.sort(byDepth);
+ for(const q of cells)if(q.y<0&&(mirror?q.x>=W:q.X<=0))tier(q);
+ solid(0,back,W,0,0,H,'#deece9','#6b878b','#92abae');
+ for(const [x1,x2] of [[A-5,doorX-door.width/2],[doorX+door.width/2,B+5]])solid(x1,m.wy-10,x2,m.wy,H,H+14,'#6b8292','#425b68','#556f7c');
+ const tag=p(doorX,m.wy-8,H+9);
+ s+=txt(tag[0],tag[1],'K1',warm,14,650,'middle',paper);
+ const bal=model.balcony[0].h;
+ solid(A-5,m.wy,A+5,Y,H,H+bal,'#f7dfb7','#d6a86d','#bb8648');
+ solid(B-5,m.wy,B+5,Y,H,H+bal,'#f7dfb7','#d6a86d','#bb8648');
+ for(let [x,x2] of [[A,m.a],[m.b,B]])solid(x+5,Y-5,x2-5,Y+5,H,H+bal,'#f6d2a5','#bd8d4b','#e4bf89');
+ for(let x of m.posts){
+  solid(x-10,Y-10,x+10,Y+10,H,H+.5,'#b2c5c7','#5c7279','#688689');
+  solid(x-5,Y-5,x+5,Y+5,H+.5,H+model.frame.postTopCm,'#ebf6f3','#476975','#71909a');
+ }
+ for(const cell of cells)if(cell.y>=0||(mirror?cell.X<=0:cell.x>=W))tier(cell);
+ const q=p(m.mid,Y,H+173);
+ s+=txt(q[0],q[1],m.net>0?cm(m.net):'Çakışma',teal,15,700,'middle',paper);
+ const bounds=[p(0,back,0),p(W,back,0),p(0,0,0),p(W,0,0),...m.posts.map(x=>p(x,Y,H+model.frame.postTopCm+15)),...m.sections.flatMap(q=>q.poly.flatMap(([x,y])=>[p(x,y,q.z),p(x,y,G)]))];
+ const xs=bounds.map(v=>v[0]),ys=bounds.map(v=>v[1]),left=Math.min(...xs)-24,top=Math.min(...ys)-22;
+ let box=[left,top,Math.max(...xs)-left+24,Math.max(...ys)-top+22];
+ return {s,box}
+}
+function cut(m){
+ const box=$('section'),width=Math.max(330,box.clientWidth),height=box.clientHeight||135,small=width<480,
+ h=m.h,ground=m.g,low=Math.min(0,ground),high=Math.max(h,ground),x0=small?44:66,xMax=width-(small?40:56),f=small?11:12;
+ const len=m.reach,ratio=Math.min((height-61)/(high-low||1),(xMax-x0)/(len+Math.max(70,m.margin+12))),X=x=>xMax-12+(x-len)*ratio,Y=z=>height-24-(z-low)*ratio,edge=X(0),t=Y(h),b=Y(0),yG=Y(ground);
+ let s='<defs><pattern id="con" width="15" height="12" patternUnits="userSpaceOnUse"><path d="M3 2l2 3h-4zM10 9h1" fill="none" stroke="#7d9e9b" stroke-width=".7"/></pattern></defs>';
+ s+=ln(6,b,width-10,b,'#76939b',.8,'5 4')+rect(x0,t,edge-x0,b-t,'#dfede9',teal,1.2)+rect(x0,t,edge-x0,b-t,'url(#con)');
+ if(m.on&&m.rise>0){
+  for(let i=m.sections.length-1;i>=0;i--){let q=m.sections[i],Z=Y(q.z);s+=rect(edge,Z,q.d*ratio,yG-Z,i?'#dceafd':'#bbd9f1',blue,1.4)}
+  if(m.d*ratio>45)s+=measure(edge,X(m.d),t-12,cm(m.d),f,blue);
+  if(m.count&&m.t*ratio>37)s+=measure(X(m.reach-m.t),X(m.reach),Y(m.sections.at(-1).z)-12,cm(m.t),f,blue)
+ }
+ const align=m.on?m.reach:0;
+ s+=ln(m.rise<0?edge:X(align),yG,width-5,yG,steel,1.3);
+ if(edge-x0>90)s+=txt(x0+10,t-14,'Beton üstü '+sign(h),teal,f,650,'start',paper);
+ else s+=txt(x0,t-15,sign(h),teal,f,650,'middle',paper);
+ s+=txt(x0-2,height-10,'Beton altı ±0',muted,f,520,'start',paper)+txt(width-7,height-10,'Dış kot '+sign(ground),ink,f,600,'end',paper);
+ if(m.on&&m.N>0&&m.rise>0)s+=ln(X(align)+8,t,X(align)+8,yG,blue)+ln(X(align)+4,t,X(align)+12,t,blue)+ln(X(align)+4,yG,X(align)+12,yG,blue)+txt(X(align)+19,(t+yG)/2,cm(m.rise),blue,f,650,'middle',paper,-90);
+ if(!m.on)s+=txt((x0+edge)/2,t+(b-t)/2,'Ana beton',teal,f,650,'middle','#dfede9');
+ if(m.on&&m.rise===0)s+=ln(edge,t,X(align),t,blue,3)+txt((edge+X(align))/2,t-12,cm(m.d)+' · Eş kot',blue,f,650,'middle',paper);
+ box.setAttribute('viewBox',[0,0,width,height].join(' '));box.innerHTML=s;
+}
+function paint(m){
+ let canvas=$('drawing'),mobile=$('canvas').clientWidth<=510,plot=view==='iso'?iso(m):plan(m,view==='all',mobile);
+ canvas.setAttribute('viewBox',drag?.frame||plot.box.join(' '));canvas.innerHTML=plot.s;cut(m);
+}
+function pick(key){
+ if(key==='veranda'&&view==='all'){view='detail';refresh();return}
+ if(key==='veranda'||key==='door'||key==='gap'){update({on:true,anchor:key==='door'?'door':'gap'});return}
+ if(key==='margin'){$('concrete').open=true;$('margin').focus();return}
+ if(key==='drag'){update({x:chart.axis,anchor:'free'});$('x').select();return}
+ $('posts').open=true;$(key==='postA'?'a':'b').focus()
+}
+const canvas=$('drawing');
+function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(drag?.matrix??canvas.getScreenCTM().inverse()).x}
+canvas.addEventListener('pointerdown',e=>{
+ const k=e.target.closest('[data-act]')?.dataset.act;
+ if(!k||e.button!==0||drag)return;
+ if(view==='all'){view='detail';refresh();return}
+ if(!['postA','postB','drag'].includes(k)){pick(k);return}
+ drag={k,frame:canvas.getAttribute('viewBox'),last:point(e),matrix:canvas.getScreenCTM().inverse(),s:{...state},axis:chart.axis,id:e.pointerId,moved:false};canvas.setPointerCapture(e.pointerId);e.preventDefault()
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const dx=point(e)-drag.last;if(Math.abs(dx)<1&&!drag.moved)return;drag.moved=true;
+ const clamp=(v,a,b)=>Math.min(b,Math.max(a,+v.toFixed(2)));
+ if(drag.k==='drag'){state.x=clamp(drag.axis+dx,0,W);state.anchor='free'}
+ else if(drag.k==='postA')state.a=clamp(drag.s.a+dx,45,state.b-21);
+ else state.b=clamp(drag.s.b+dx,state.a+21,W-45);
+ refresh();
+});
+function finish(e){
+ if(!drag||drag.id!==e.pointerId)return;
+ let d=drag;drag=null;
+ if(e.type==='pointercancel'){state=d.s;refresh();return}
+ if(!d.moved)pick(d.k);else{push(d.s);refresh()}
+}
+for(let ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,finish);
+canvas.addEventListener('keydown',e=>{const k=e.target.closest('[data-act]')?.dataset.act;if(k&&['Enter',' '].includes(e.key)){e.preventDefault();if(view==='all'){view='detail';refresh()}else pick(k)}});
+for(let key of inputKeys){
+ const input=$(key);
+ input.addEventListener('focus',()=>before={...state});
+ input.addEventListener('input',()=>{
+  if(!input.checkValidity()){$('info').hidden=false;set('info','Geçersiz değer. Çizim son geçerli ölçüyü gösteriyor.');$('info').className='fail';$('printBtn').disabled=true;return}
+  state[key]=input.valueAsNumber;refresh(false)
+ });
+ input.addEventListener('blur',()=>{if(before)push(before);before=null;refresh()});
+ input.addEventListener('keydown',e=>{if(e.key==='Escape'&&before){state={...before};input.blur()}else if(e.key==='Enter'){input.blur()}});
+}
+for(let b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;refresh()};
+for(let b of document.querySelectorAll('[data-kind]'))b.onclick=()=>update({kind:b.dataset.kind});
+$('on').onchange=()=>update({on:$('on').checked});
+$('endStyle').onchange=()=>update({endStyle:$('endStyle').value});
+$('anchor').onchange=()=>update({anchor:$('anchor').value,x:chart.axis});
+$('undo').onclick=()=>{if(historyStack.length){state=historyStack.pop();refresh()}};
+$('reset').onclick=()=>{view='detail';update(initial)};
+$('guideBtn').onclick=()=>$('guide').showModal();
+$('closeGuide').onclick=()=>$('guide').close();
+$('printGuide').onclick=()=>window.print();
+$('printBtn').onclick=()=>window.print();
+let printedGuide=false;
+window.addEventListener('beforeprint',()=>{printedGuide=$('guide').open;if(printedGuide){$('guide').close();document.body.classList.add('printplan')}else paint(chart)});
+window.addEventListener('afterprint',()=>{if(printedGuide){document.body.classList.remove('printplan');$('guide').showModal();printedGuide=false}paint(chart)});
+new ResizeObserver(()=>paint(chart)).observe($('canvas'));
+window.addEventListener('resize',()=>paint(chart));
+refresh();
+</script></body></html>
