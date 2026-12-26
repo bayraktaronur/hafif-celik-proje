@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.346 · DEV-PLAN-346
+
+Pencere korkuluğu dış yüzü mahal sınırlarından bulur. 3B'de pencere veya korkuluk üzerinden ekleme, kaldırma ve yön değişimi yapılır. [Kontroller](analizler/2026-12-26-plan-studio-346.md).
+
 ## 26 Aralık 2026 · 5.9.345 · DEV-PLAN-345
 
 Her projede otomatik aşık yerleşimi son iki aralığı çakışma durumunda eşitler. Kesit ve montaj paftası da aynı sonucu gösterir. [Kontroller](analizler/2026-12-26-plan-studio-345.md).

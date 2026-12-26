@@ -1,8 +1,15 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.345** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-345.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-345.html)
+**26 Aralık 2026 · 5.9.346** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-346.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-346.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 346 · Pencere korkuluğu dış yüzde
+
+- Prefabrik pencere korkuluğu (ferforje) eklenince **Dış cephe · Otomatik** seçilir. Pencere merkezinin her iki yanında, duvar yüzünden 0,35 cm ötede o katın kapalı mahal sınırlarını kontrol et. Verandayı dış alan say. Tek tarafta kapalı oda varsa karşı tarafa yerleştir. Duvarı ters çizmek otomatik yüzü değiştirmemeli.
+- Çift iç yüz veya kapanmamış plan gibi belirsiz durumları bildir. Plandaki yön seçilebilir. Elle seçilen iç yüzü ve eski kayıtta özellikle ters çevrilen duvar yüzünü koru. Otomatik seçime dönünce konumu güncel odalara göre hesapla.
+- Plan, 3B, müşteri sunumu, montaj ve imalat şeması aynı korkuluk merkezini kullanır. Çizimdeki mevcut 3 cm merkez payını koru. Ahşap desenli dış cephede söve çıkıntısını da hesaba kat. Pencere ölçüsünü, alt kotu, duvar aksını ve çatı hesabını yön değişikliğiyle oynatma. Korkuluk motif ve bağlantısı şematiktir.
+- 3B'de pencerenin ve korkuluğun aynı yüz ayarını açtığını, yüz değişiminde adedin sabit kaldığını, geri almayı, kayıt ve kat ayrımını kontrol et.
 
 ## 345 · Mahya yakınında son iki aşık aralığını otomatik eşitle
 
