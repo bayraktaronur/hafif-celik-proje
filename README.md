@@ -1,8 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.361
+# Prefabrikten Plan Studio · 5.9.362
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-361.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-361.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-362.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-362.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Plan → Ayarlar → Teknik özellikler** ile yeni çizimin ilk seçimlerini yapın veya mevcut katı düzenleyin. Sunumda da aynı ekranı açabilirsiniz. **Uygula** güncel katı değiştirir. **Projeyi kaydet** ile dosyayı saklayın. **Sunum → Sunum / PDF → PDF önizle** ile paftaları yeniden üretin. Tam dosya için **Yazdır / PDF kaydet**, yalnız teklif eki için **Teknik PDF** kullanın.
+
+Dolgu ve şilte ürün adları ile yazdığınız teklif markası müşteriye verilecek metne girer. Bunlar katalog, paket alanı veya fiyat seçmez. Şilte kat sayısı sevk miktarını etkiler. Aynı tür ve ölçüdeki doğramaları birlikte, tek bir pencere veya kapıyı plandan düzenleyebilirsiniz.
 
 **Plan → Görünümler → Su basmanı · Zemin betonu → Su tesisatı** bölümünde sağdaki **Banyo ve mutfak** listesinden oda seçin. Eski projeler **Mevcut** ile açılır. **Tek çıkış** bir ortak beton ağzı oluşturur. **Yan yana** seçerseniz duş ve lavabo ortak, klozet ayrı olur. İki ağız arasındaki net mesafeyi cm olarak girin. İkinci banyo için listeden ona geçin. **Tüm banyolara uygula** yalnız aynı düzen istenirse kullanılır. Mutfak evyesi bağımsızdır.
 

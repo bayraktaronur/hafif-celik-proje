@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.361** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-361.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-361.html)
+**27 Aralık 2026 · 5.9.362** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-362.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-362.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,14 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 362 · Teknik özellikler ve müşteriye verilen teklif eki
+
+- Teknik özellikleri boş çizimde, çalışma sırasında ve sunumdan önce aynı ekranda düzenle. **Plan → Ayarlar** ve **Sunum → Teknik özellikler** aynı kaydı açar. Proje ve kat ayrımını koru. Hiçbir müşterinin malzemesini genel varsayılan yapma. Uygula tek işlem olsun. Geçersiz ölçüde tüm işlemi geri çevir. Vazgeç ile modeli değiştirme. Yeni kata önceki katın teklif notunu taşıma.
+- Duvar yüksekliği, pano sistemi, tavan, çatı kaplaması, şilte kat sayısı, renkler ve doğrama seçimi kendi mevcut model alanlarını kullanır. Katalog, el yönü, tedarik ve açıklığa özel imalat ayarlarını koru. Aynı gruptaki kapı ve pencereleri birlikte düzenle. Tek ürün için kat planından seç. Ölçüler cm, teyitli atölye kesimleri mm olarak kalır. Duvar kalınlıkları, alanlar, adetler, çatı üst kotları ve giriş ölçülerini güncel çizimden al.
+- Yükseklik değişince çözülen baş makasın önceden oturduğu, açıkça bağlı direk sırasını kiriş kalınlığıyla birlikte yeni kota getir. 250 cm kotta 10 cm kiriş altında 240 cm olan direk, 280 cm kotta 270 cm olur. Bağımsız veya özel kotu zorla taşıma. Seçimin etkilediği kat birleşimlerinin onayını yenile. Dış plan ölçülerini koru.
+- Teklif için girilen iç ve dış dolgu, şilte ürün adı, marka ve kapsam notu proje dosyasında saklanır. Bu adlardan otomatik stok, fiyat, katalog değişikliği, paket alanı veya kesim kararı çıkarma. İlgili alanları ekranda ayırt et. Şilte kalınlığı mevcut sevk hesabını, pano sistemi varsayılan imalat türünü günceller. Özel imalat türü önceliklidir.
+- Her yeni müşteri çıktısında teknik sayfaları güncel projeden kat bazında üret. Eksik zorunlu seçimi uyar ve kullanıcı devam ederse ilgili satırda belirt. A3 yatay tam sunumu ve ayrı teknik PDF'yi aynı veriden hazırla. Plan ölçüleri görünür olsun. Yakın kapı etiketlerini ayır, beton sınırını pencere ölçüsünün arkasında tut. Kişisel proje ve çıktılarını genel dağıtım dışında bırak.
 
 ## 361 · Tesisat boşluğunun iç kolunu iki beton kenarından ölç
 

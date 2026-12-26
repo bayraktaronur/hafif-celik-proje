@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · 5.9.362 · DEV-PLAN-362
+
+DESKTOP-C19QNV8 · Teknik özellikleri çizimin başında ve sonradan düzenlemeyi, teklif ekini kattan üretmeyi ekledik. Yükseklik değişiminde bağlı direk kotunu ve plandaki ölçü yerleşimini düzelttik. Boş çizim, tek ve iki kat, sevk miktarı, ürün listesi, iptal, geri alma ve yeniden açma denetlendi. Ürün adıyla imalat veya maliyet hesabı yapılmıyor. Gelecekte bu eşleme için ürün kodu, birim, paket içeriği ve imalat reçetesini doğrulayın. [İnceleme](analizler/2026-12-27-plan-studio-362.md) · [Test](tests/plan-studio-362.cjs).
+
 ## 27 Aralık 2026 · 5.9.361 · DEV-PLAN-361
 
 DESKTOP-C19QNV8 · Tesisat paftasında iç kolun iki beton kenarına net uzaklıklarını ekledik. Tek, iki ve üç banyolu zeminleri ve üst kattan alınan çıktıyı kontrol ettik. Aynı çıkışa bağlı farklı kolların ölçülerini kodlarıyla ayırdık. Alt kenar detayında ağız yazısına ayrı yer açtık. Özel proje ve örnek PDF yerelde kaldı. Sahada gider merkezleri, derinlik ve taşıyıcı geçişleri teyit bekliyor. [İnceleme](analizler/2026-12-27-plan-studio-361.md) · [Test](tests/plan-studio-361.cjs).
