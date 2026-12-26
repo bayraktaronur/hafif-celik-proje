@@ -1,9 +1,10 @@
-## 26 Aralık 2026 · Plan Studio 5.9.349
+## 26 Aralık 2026 · Plan Studio 5.9.350
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-349.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-349.md) · [Test](tests/plan-studio-349.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-350.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-350.md) · [Test](tests/plan-studio-350.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-350 | Alan özeti | Kapalı alan, veranda ve toplam için ortak hesap. Sunumda görünen kat değerleri toplanır. Alan özetinden imalat miktarı türetme. İki antet, müşteri kapağı, kat planı, mobil ekran, tek ve çok kat denendi. |
 | DEV-PLAN-349 | Açık veranda alanı | Dış cephe ve paralel kiriş arasına sağ tıklayarak tanımla. Aks alanı ayrı, giriş açık kalır. Önizleme, dar ekran, antet, kat, sevk ve DXF doğrulandı. Eğik veya kesintili sınırları otomatik tamamlama. |
 | DEV-PLAN-348 | Kalıcı ürün kararı | Bütün değişiklikleri [prefabrik BIM ve üretim hazırlığı ilkelerine](kurallar/CIZIM-KURALLARI.md) göre değerlendir. Plan ve 3B seçiminden doğrama, pano ve konuma geçiş kuruldu. Konum ve stok ayrıldı. Sonraki öncelik, bağlantı parçalarının ürün kodu, üretim ölçüsü ve teyit durumunu montaj adımıyla ilişkilendirmek. Testere payı, gerçek bağlantı reçetesi ve statik onay açık. |
 | DEV-PLAN-347 | Genel özellik | Plan ve 3B’de sağ tıkla ilgili parçayı seç. Pencere ve kapı ölçüsünü merkez sabitken tek işlemde düzenle. Pano eklerini ve kesim sınırını denetle. Korkuluk için gerçek sistem verisi bekleniyor. |

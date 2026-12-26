@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.350 · DEV-PLAN-350
+
+Kapalı alan, veranda ve toplam birlikte gösterilir. Aks özeti seçili katta, müşteri paftasında ve bina sunumunda kullanılır. Ham ölçüler ve sevk hesabı korundu. [Denetim kaydı](analizler/2026-12-26-plan-studio-350.md).
+
 ## 26 Aralık 2026 · 5.9.349 · DEV-PLAN-349
 
 Açık verandaya kiriş ve dış cephe üzerinden ayrı alan tanımı eklendi. Giriş korunur. Fiziksel montaj ve malzeme değişmez. [Denetim kaydı](analizler/2026-12-26-plan-studio-349.md).

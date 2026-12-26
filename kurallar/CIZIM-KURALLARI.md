@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.349** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-349.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-349.html)
+**26 Aralık 2026 · 5.9.350** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-350.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-350.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,14 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 350 · Müşteri için alan özeti
+
+- **Kapalı alan**, **Veranda**, **Toplam** değerlerini her projede bu sırayla ve aynı yerde göster. Birim m², ölçü temeli aks alanıdır. Toplam satırını belirginleştir. İç yüz alanını teknik kontrol altında ayrı tut. Kapalı alanla veranda dışında hiçbir öğeyi toplama ekleme.
+- Hesabı güncel plandan al. Verandayı, sınırla çizilmiş mahal veya kirişe bağlı açık alan olarak tek kez say. Sanal çizgiyle geçerli biçimde ayrılan ve veranda işaretlenen bölgeyi ana odasıyla birlikte sayma. Bir proje adındaki serbest metinden metrekare çıkarma.
+- Veranda tanımlanmamışsa kapalı alanı olan katta **0,00 m²** göster. Hatalı veranda kaydını sıfır kabul etme. Alan doğrulanamıyorsa eksik değeri ve ona bağlı toplamı çizgiyle göster. Plan boşken sahte ölçü verme.
+- **Plan → Özellikler** içinde seçim yokken ve **Kontrol** içinde seçili katı göster. Sunum kapağı ve bina görünüşlerinde tüm katları, ölçülü planlarda ve iç yerleşimde ilgili katı göster. İki antet boyutunu da kontrol et. Montaj konumlarına müşteri alan bilgisini taşıma.
+- Müşterinin gördüğü iki ondalıklı kat değerlerini topla. Her katın kapalı alanını ve veranda alanını ayrı ayrı 0,01 m² hassasiyetinde göster. Sunumda bu değerlerden kat ve yapı toplamlarını oluştur. Modelin ham alanları, kaplama, üretim, montaj ve sevk hesabı bu yuvarlamayı kullanmaz.
 
 ## 349 · Açık veranda alanı
 

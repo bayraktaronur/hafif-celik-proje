@@ -1,8 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.349
+# Prefabrikten Plan Studio · 5.9.350
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-349.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-349.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-350.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-350.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Kapalı alan, veranda ve toplam** planda seçim yokken sağda ve Kontrol sekmesinde birlikte görünür. Sunum kapağında bina toplamı, her plan sayfasında o katın alanları yer alır. Üç değer de akslar üzerinden hesaplanır.
 
 **Açık verandayı belirtmek için** planda dış cephe ile ona paralel kiriş arasındaki boşluğa sağ tıklayın. **Veranda olarak tanımla** düğmesine basın. Alternatif olarak **Direk ve balkon → Veranda alanı** ile yeşil bölgeye tıklayın. Alan, kapalı odalardan ayrı hesaplanır. Tanımı kaldırmak için aynı yerde **Veranda tanımını kaldır** seçin. Serbest bir çevre çizmek için **Veranda sınırı** komutunu kullanın.
 
