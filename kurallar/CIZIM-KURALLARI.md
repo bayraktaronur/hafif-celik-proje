@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.353** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-353.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-353.html)
+**26 Aralık 2026 · 5.9.354** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-354.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-354.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,14 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 354 · Vitrifiye ve evyeye bağlı beton boşlukları
+
+- Zemin kattaki klozet, lavabo, duş ve mutfak evyesini **Su basmanı → Su tesisatı → Boşluklar** içinde aynı kimlikle, kendi yönünde, silik ve kilitli göster. Ürünün konumunu, dönüşünü ve aynasını kat planından al. Üst kat ürünlerini zemin betonuna kendiliğinden aktarma. Projeye özel sabit koordinat kullanma.
+- **Kilidi aç** sadece seçili ürünü taşınabilir yapar. Kat planının yerleşim kilidi önceliklidir. Sürükleme veya merkez girişi taslaktır. Üstteki **Uygula** ile ürünü, bağlı boşluğu ve ölçülerini tek işlemde kaydet. Kat planı ve 3B aynı ürün konumunu kullanır. **Vazgeç** konum dahil taslağı bırakır. Yeniden girişte kilitli başla. Ürün konumu ile ürüne göre gider farkını ayır. Gider farkı yalnız boşluğun başlangıcını değiştirir.
+- Giderden beton sınırına yatay veya düşey yönde en yakın çıkışı öner. Ürüne göre yön, en, derinlik ve gider merkezi düzeltmesini sakla. Mevcut elle girilmiş tesisat noktalarını ve seçilmiş uygulama yöntemlerini koru. Uygulanan boşlukların B kodunu ürün silindiğinde diğerlerine yeniden dağıtma. **Boşluk çiz** ile iki nokta arasında bağımsız kol eklenir. **Ucundan devam et** ile bağlantılı biçim çizilebilir. Kollar sonradan ayrı düzenlenir. Betonla hiç kesişmeyen yeni kolu kabul etme.
+- 2021 tek kat beton çizimleri ve iki örnek paftadaki farklı uygulamalar, 15 ve 20 cm enleri örnekler. Klozette 20, lavabo, duş ve evyede 15 cm yalnızca düzenlenebilir öneridir. Derinlik başlangıçta boş kalsın. Her ürünün gideri, özellikle duvar çıkışlı klozetin geçişi, gerçek ürün ve tesisat detayından doğrulanır. Bu değerlerden boru çapı, eğim, hatıl veya donatı kesimi türetme. Brüt betondan otomatik düşme.
+- TB paftasında O noktası ana betonun sınır kutusunun sol altıdır. X sağa, Y yukarı artar. Başlangıç ve bitiş, en, eksen boyu ve varsa derinliği cm ver. Teknik noktaların mm girişlerini koru. Örtüşen çıkışları kenarda birleşik ölçülendir, ürün kodlarını ve ayrı başlangıçlarını koru. Ortak taramayı birleşim onayı sayma. Düşük alan, direk ve flanş kesişimini, tezgâh ve mahal dışını, ürün çakışmalarını ve derinlik uyarılarını incele. Taşıyıcı ve tesisat projesi ayrıca kontrol edilir.
 
 ## 353 · Direğe bağlı su basmanı ve veranda girişi
 

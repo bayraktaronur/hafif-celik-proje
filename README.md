@@ -1,8 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.353
+# Prefabrikten Plan Studio · 5.9.354
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-353.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-353.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-354.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-354.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Beton boşluklarını ölçülendirmek** için zemin katta **Plan → Su basmanı → Su tesisatı → Boşluklar** yolunu açın. Beton yoksa önce sınırı oluşturun. Silik ürünü veya listeden B kodunu seçin. **Kilidi aç** ile sürükleyin ya da merkezini girin. Üstte **Uygula** konumu kat planı ve 3B'ye birlikte kaydeder. **Vazgeç** taslağı iptal eder.
+
+**Ürüne göre gideri ayarla** ile ürünü oynatmadan çıkışın yerini düzeltin. Yön, en ve derinliği kontrol edin. **Boşluk çiz** ve **Ucundan devam et** elle kol ekler. **Boşluk paftası / PDF** yalnız ölçülü tesisat çizimini verir. 15 ve 20 cm enler öneridir. Derinliği ve ürün bağlantısını doğrulayın. Tarama brüt betonu eksiltmez.
 
 **Veranda girişini direklere bağlamak** için zemin katta **Plan → Su basmanı** ekranını açın. Beton yoksa **Duvar ve direklerden sınır al** ile başlayın. **Giriş + merdiven → Veranda geçişi** listesinden iki direğin arasını seçip **Veranda girişi ekle** düğmesine basın. Mevcut bir giriş için **Girişi hizala** listesinden ilgili açıklığı seçin. Ölçüleri düzenleyin ve **Uygula** düğmesine basın.
 

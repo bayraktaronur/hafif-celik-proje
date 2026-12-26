@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.354 · DEV-PLAN-354
+
+DESKTOP-C19QNV8 · Zemin kat ürünleri beton planında kilitli referans olur. Ürün, gider ve elle çizilmiş boşluğun düzenleme kapsamı ayrıldı. A3 tesisat boşluk paftası ve kenar ölçüleri aynı hesaptan üretilir. Tek ve iki kat, geri alma ve A3 kontrol edildi. Sonraki adım ürün giderleri, derinlik ve yapı geçişlerini teyit etmek. Kişisel kontrol çizimi ve pafta yerel kaldı. [Denetim kaydı](analizler/2026-12-26-plan-studio-354.md) · [Test](tests/plan-studio-354.cjs).
+
 ## 26 Aralık 2026 · 5.9.353 · DEV-PLAN-353
 
 Su basmanı önizlemesinin giriş ve köşe hesabı genel programa bağlandı. Zemin katta veranda geçişini, kapı eksenini ve beton kenarı ortasını seçme, ara direği taşıma, canlı ölçü, pafta uyarıları ve birleşik hacim eklendi. [Denetim kaydı ve kapsam](analizler/2026-12-26-plan-studio-353.md) · [Tekrarlanabilir test](tests/plan-studio-353.cjs).
