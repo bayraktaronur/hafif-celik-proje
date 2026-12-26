@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · 5.9.358 · DEV-PLAN-358
+
+Tesisat boşluk planı cm etiketleri ve her kenar için ölçü başlangıcıyla güncellendi. Zemin kat, iki katlı proje, farklı kenarlar, çoklu ıslak hacim ve kalabalık detaylar denetlendi. Özel dosyalar yerelde kaldı. [İnceleme](analizler/2026-12-27-plan-studio-358.md) · [Test](tests/plan-studio-358.cjs).
+
 ## 27 Aralık 2026 · 5.9.357 · DEV-PLAN-357
 
 DESKTOP-C19QNV8 · Kullanıcının iki beton planına göre saha paftası sadeleştirildi. Tek ve iki katlı yapı, üç sayfalı deneme, ortak çıkış, farklı köşeler ve elle çizilen iç kol kontrol edildi. Kaynak, genel dağıtım ve test depoda. Özel proje ve PDF yerelde. Gider yerleri, geçiş ve derinlikler henüz teyit edilmedi. [İnceleme](analizler/2026-12-27-plan-studio-357.md) · [Test](tests/plan-studio-357.cjs).

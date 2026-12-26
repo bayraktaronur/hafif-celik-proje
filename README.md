@@ -1,12 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.357
+# Prefabrikten Plan Studio · 5.9.358
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-357.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-357.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-358.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-358.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
 
 **Su basmanı → Su tesisatı → Boşluklar** bölümünde silik ürünü seçip **Kilidi aç** ile 1 cm adımlarla taşıyın. Aynı odadaki duş ve lavabo tek beton çıkışına bağlanır. Klozet ve mutfak evyesi ayrı kalır. Ortak kolun boyu ve seçtiğiniz giderin beton kenarına uzaklığı ayrı görünür. **Uygula** zemin katını ve 3B görünümü günceller. Boşluk planında tam cm gösterilir. Ürün ve derinlik teyitlerini tamamlayın.
 
-**Beton boşluk planı / PDF** ile saha paftasını açın. Soldaki zincirde boşlukların enini ve aralarındaki mesafeleri okuyun. Sağdaki çizimde her boşluğun başlangıcını ve bitişini belirtilen köşeden ölçün. İki işaret arasında metreyi yeniden sıfırlamayın. Paftada 0 metre başlangıcıdır. Elle çizilen iç kolların X/Y ölçülerinde O işareti ana beton sınır kutusunun sol altını gösterir.
+**Beton boşluk planı / PDF** ile çalışacağınız kenarın paftasını açın. Plan her sayfada aynı yönde kalır. Metreyi yeşil **0 cm** işaretine koyup ok yönünde ilerleyin. Solda turuncu taranan boşlukların ara ölçüleri, sağda başlangıç ve bitiş değerleri bulunur. Gri kanalların ölçüleri diğer sayfalardadır. Aynı üründen iki tane varsa B kodlarını izleyin. İç kollarda O işareti ana beton sınır kutusunun sol altını gösterir.
 
 **Beton boşluklarını ölçülendirmek** için zemin katta **Plan → Su basmanı → Su tesisatı → Boşluklar** yolunu açın. Beton yoksa önce sınırı oluşturun. Silik ürünü veya listeden B kodunu seçin. **Kilidi aç** ile sürükleyin ya da merkezini girin. Üstte **Uygula** konumu kat planı ve 3B'ye birlikte kaydeder. **Vazgeç** taslağı iptal eder.
 

@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.357** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-357.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-357.html)
+**27 Aralık 2026 · 5.9.358** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-358.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-358.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,14 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 358 · Tesisat boşluklarında ölçü birimi ve farklı kenarlar
+
+- Usta tek başına bir ölçüyü okuduğunda birimini görsün. Beton boşluklarının ekran ve saha çiziminde her uzunluk, en, pay, aks, köşeden başlangıç ve bitiş, çapraz, X ve Y ölçüsünün yanına **cm** yaz. Köşe işareti **0 cm** olsun. B kodlarını, çizim numaralarını, düzenleme kutularındaki sayıları ve diğer teknik paftaların birimlerini koru. Yuvarlamayı yalnız gösterimde yap.
+- Tek bir banyonun ürün sırasını, oda sayısını veya sağ kenarı bütün projelere genelleme. Çıkışları gerçekten kestikleri beton kenarına göre ayır. Aynı kenarı ölçü başlangıcına göre sırala. Her kenarda bir başlangıç ve bir ilerleme yönü kullan. Planı sabit tut, işlenen kenarı ve taramayı öne çıkar. Diğer paftaların kanallarını gri bırak. Köşedeki ürünü iki kez sayma. Sınırın kısmen kesildiği ve birden çok kenarın kesildiği durumları ayrıca belirt.
+- Sağ ve sol kenarı alttan yukarı, üst ve alt kenarı soldan sağa ölç. Kırıklı sınırda gerçek kenarı koduyla tanıt. Elle çizilen iç kolun koordinat referansı O, ana beton sınır kutusunun sol altındadır. Farklı referansları ayrı paftalara koy.
+- Aynı kenardaki uygun düz çıkışlar birlikte büyütülebilir. Ayrı detaylarda kenarın gerçek yönünü ve dirseği koru. Tekrarlanan ürünleri kodla ayırt et. Sayfa daralırsa detayları böl. Zinciri ilgili taralı boşluklar için kur. Fiziksel olarak birleşen ağızları mükerrer toplama. Üç ve üzeri ortak giderin ölçülerini aynı kanalın ayrı görünümlerine dağıt. Her görünüşte en fazla iki gideri ölçülendir.
+- Duş ve lavabo yalnız kendi mahallinde bağlanır. Klozet ve mutfak ayrı kalır. Model, brüt hacim ve üst kat korunur. İki banyo ve ayrı mutfak, karşı köşeler, sık çıkışlar, birden fazla lavabo, tek ve iki katlı örneklerle kontrol et. Gider merkezi, derinlik ve taşıyıcı geçişleri ayrıca teyit edilir.
 
 ## 357 · Beton planını sahada okumak
 
