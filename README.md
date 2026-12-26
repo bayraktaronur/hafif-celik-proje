@@ -1,8 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.354
+# Prefabrikten Plan Studio · 5.9.355
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-354.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-354.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-355.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-355.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Beton paftasını okumak** için solda ana betonun iki çaprazına ve çıkışların bağlı olduğu kenara bakın. Sağ ve sol kenarları alttan, yatay kenarları soldan ölçün. Sağdaki her detayda başlangıç, aks, bitiş ve kenardan içeri giden boy doğrudan çizime bağlıdır. Ölçüler cm cinsindedir. Dört detayı aşan çizimde program yeni pafta açar. Gri boşlukların detayları diğer paftalardadır.
 
 **Beton boşluklarını ölçülendirmek** için zemin katta **Plan → Su basmanı → Su tesisatı → Boşluklar** yolunu açın. Beton yoksa önce sınırı oluşturun. Silik ürünü veya listeden B kodunu seçin. **Kilidi aç** ile sürükleyin ya da merkezini girin. Üstte **Uygula** konumu kat planı ve 3B'ye birlikte kaydeder. **Vazgeç** taslağı iptal eder.
 

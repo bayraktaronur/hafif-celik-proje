@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.355 · DEV-PLAN-355
+
+DESKTOP-C19QNV8 · Tesisat boşluklarını ana beton kenarından ölçülendiren genel plan ve detaylar eklendi. Tek kat, üst kat ayrımı, iki çapraz, kenar geçişi ve çok sayfalı ortak ölçü zinciri denetlendi. Sıradaki adım ürün çıkışı, derinlik ve hatıl geçişini teyit etmek. Özel kontrol projesi ve PDF yerel kaldı. [İnceleme](analizler/2026-12-26-plan-studio-355.md) · [Test](tests/plan-studio-355.cjs).
+
 ## 26 Aralık 2026 · 5.9.354 · DEV-PLAN-354
 
 DESKTOP-C19QNV8 · Zemin kat ürünleri beton planında kilitli referans olur. Ürün, gider ve elle çizilmiş boşluğun düzenleme kapsamı ayrıldı. A3 tesisat boşluk paftası ve kenar ölçüleri aynı hesaptan üretilir. Tek ve iki kat, geri alma ve A3 kontrol edildi. Sonraki adım ürün giderleri, derinlik ve yapı geçişlerini teyit etmek. Kişisel kontrol çizimi ve pafta yerel kaldı. [Denetim kaydı](analizler/2026-12-26-plan-studio-354.md) · [Test](tests/plan-studio-354.cjs).

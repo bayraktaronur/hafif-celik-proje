@@ -1,9 +1,10 @@
-## 26 Aralık 2026 · Plan Studio 5.9.354
+## 26 Aralık 2026 · Plan Studio 5.9.355
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-354.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-354.md) · [Test](tests/plan-studio-354.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-355.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-355.md) · [Test](tests/plan-studio-355.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-355 | [Beton ölçüleri ve çaprazlar](analizler/2026-12-26-plan-studio-355.md) | Seçili çıkışın kenar ölçüleri ekranda, tüm boşlukların ölçüleri A3 çizimler üzerinde. Dört detaydan sonra otomatik sayfalama. Döküm öncesi ürün ve taşıyıcı teyidi açık. |
 | DEV-PLAN-354 | [Beton boşlukları](analizler/2026-12-26-plan-studio-354.md) | Zemin ürünlerine bağlı öneri, kilit, Uygula ile ortak konum, elle kol ve ölçülü TB paftası. Ürün çıkışının, derinliğin, eğimin ve taşıyıcı geçişlerinin teyidi açık. |
 | DEV-PLAN-353 | [Bağlı su basmanı](analizler/2026-12-26-plan-studio-353.md) | SU-03 genel programa alındı. Açıklık, kenar payı, sahanlık ve basamaklar zemin katla birlikte güncellenir. Özel sınır, kapı geçişi ve taşıyıcı uygunluğunu ayrıca inceleyin. |
 | SU-03 | [Su basmanı önizleme 03](taslaklar/odak-atolyesi/su-basmani-03/index.html) | Ön ve yan boşluklar sürüklerken güncellenir. Köşede alt basamak varsayılan olarak ileri uzar. [Kontrol](analizler/2026-12-26-su-basmani-03.md) · [Test](tests/su-basmani-03.cjs). Ana sürüm 352 değişmedi. |

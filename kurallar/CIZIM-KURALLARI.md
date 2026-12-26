@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.354** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-354.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-354.html)
+**26 Aralık 2026 · 5.9.355** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-355.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-355.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,14 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 355 · Şantiyede çizim üzerinden okunan ölçüler
+
+- **Su basmanı → Su tesisatı → Boşluklar** ekranında seçili çıkışın iki yüzünü, ürün yönünde içeri giren kolun boyunu ve enini göster. Taşırken güncelle. Beton köşesinden ölçü alacak kişi paftada tabloya gitmeden başlangıcı, aksı ve bitişi görsün. Düzenli dikdörtgende sağ ve sol kenarda alttan, üst ve alt kenarda soldan ölç. Girintili planda ilgili gerçek kenarı numaralandır, o kenarın başlangıcını kullan. İçeride kalan manuel kollarda iki ucu O noktasından ver.
+- Ana betonun gerçek köşelerini birleştiren kontrol çaprazlarını göster. Dikdörtgende iki çaprazın ikisini de yaz. Sahanlık ve basamakları dahil etme. Kırıklı planda sınır kutusunun boş köşesine çizgi bağlama. Dikdörtgen dışındaki iki çaprazın aynı olması şartı yoktur.
+- Çıkışta örtüşen taramaların toplam genişliğini birleşim olarak ölç. Her kolun başlangıç, aks ve bitişi ile ilgili uyarıları ayrıca koru. Elle çizim iki yüzden taşıyorsa her iki ağzı ve içerideki eksen boyunu belirt. Eğik kesişimde kısmi ağzı belirt. Bu ölçüler taşıyıcı ve tesisat onayı yerine geçmez.
+- Yatay A3 TB paftasında solda tam plan ve cm ölçü zincirleri, sağda en çok dört ayrı ölçülü detay ver. Gerektikçe devam sayfası aç. Tüm TB sayfalarındaki ana plan aynı ölçü zincirini kullanır. Başka sayfanın boşluğunu gri göster. ZB paftalarının mm birimini ve numaralarını koru.
+- Örnek kontrol için 650 × 530 cm betonda iki köşegen 838,69 cm olur. Sağ kenarı 20 cm enle 15 cm aralıklarla kesen beş kol, 80 cm ortak ağız yapar. 335 + 80 + 115 = 530 cm zinciri iki paftada da aynı kalır.
 
 ## 354 · Vitrifiye ve evyeye bağlı beton boşlukları
 
