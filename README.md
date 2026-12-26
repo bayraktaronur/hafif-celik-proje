@@ -1,8 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.351
+# Prefabrikten Plan Studio · 5.9.352
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-351.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-351.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-352.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-352.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Balkon duvarlarının yüksekliği** için planda bir balkon duvarı seçin. Santimetre değerini girin. **Tümüne uygula** aynı kattaki mevcut balkon duvarlarını tek işlemde değiştirir. A ve B boşluklarını korur. Yalnız seçili duvarı düzenlemek için **Duvarı güncelle** düğmesini kullanın.
 
 **Sunum → Sunum / PDF → Logo ve antet** ekranında **Antet** ve **Sayfa ortası** sekmeleri için farklı logo dosyaları seçebilirsiniz. Her biri ayrı bir iş ortağı logosu da alır. Boyut, opaklık ve sıralamayı önizleyin. Filigranın basılacağı sayfaları seçip **Projeye kaydet** düğmesine basın. Aynı ayarlar plan PDF ve PNG çıktısında da bulunur. Dışarıda kullanacağınız proje dosyasını **Projeyi kaydet** ile indirin.
 

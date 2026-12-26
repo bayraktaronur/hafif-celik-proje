@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.352 · DEV-PLAN-352
+
+Plan ve 3B için ortak balkon yüksekliği komutu eklendi. Toplu işlemde kat kapsamı, açıklık kotu, pano yüksekliği, boşluklar ve geri alma denetlendi. [Denetim kaydı](analizler/2026-12-26-plan-studio-352.md).
+
 ## 26 Aralık 2026 · 5.9.351 · DEV-PLAN-351
 
 Antet ile sayfa ortası kendi ana ve iş ortağı logolarını taşır. Her sekme dosyaları ve yerleşimi ayrı kaydeder. Katlar arası tutarlılık, müşteri çıktıları, plan baskısı, hatalı görsel, iptal ve geri alma denendi. [Denetim kaydı](analizler/2026-12-26-plan-studio-351.md).

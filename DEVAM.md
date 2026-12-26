@@ -1,9 +1,10 @@
-## 26 Aralık 2026 · Plan Studio 5.9.351
+## 26 Aralık 2026 · Plan Studio 5.9.352
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-351.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-351.md) · [Test](tests/plan-studio-351.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-352.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-352.md) · [Test](tests/plan-studio-352.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-352 | Balkon duvarları | Plan ve 3B içinde Tümüne uygula etkin kattaki mevcut balkon duvarlarının yüksekliğini tek işlemde değiştirir. Giriş ve uç boşlukları korunur. Su basmanı kullanıcıyla ayrıca ele alınacak. |
 | DEV-PLAN-351 | Logo ve antet | Antet ve sayfa ortası için iki bağımsız logo çifti ve yerleşim. Müşteri paftaları, kompakt ve tam plan antetleri aynı ayarları okur. Yüklenen görselleri proje içinde tut. |
 | DEV-PLAN-350 | Alan özeti | Kapalı alan, veranda ve toplam için ortak hesap. Sunumda görünen kat değerleri toplanır. Alan özetinden imalat miktarı türetme. İki antet, müşteri kapağı, kat planı, mobil ekran, tek ve çok kat denendi. |
 | DEV-PLAN-349 | Açık veranda alanı | Dış cephe ve paralel kiriş arasına sağ tıklayarak tanımla. Aks alanı ayrı, giriş açık kalır. Önizleme, dar ekran, antet, kat, sevk ve DXF doğrulandı. Eğik veya kesintili sınırları otomatik tamamlama. |

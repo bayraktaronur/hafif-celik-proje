@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.351** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-351.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-351.html)
+**26 Aralık 2026 · 5.9.352** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-352.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-352.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,12 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 352 · Balkon duvarlarına toplu yükseklik
+
+- Plan → Direk ve balkon içinde mevcut duvar seçilince **Yükseklik (cm)** yanında **Tümüne uygula** bulunur. Aynı komutu 3B balkon düzenleyicisinde de kullan. **Duvarı güncelle** yalnız seçili duvar içindir.
+- Toplu işlem yalnız etkin kattaki mevcut balkon duvarlarının yüksekliğini değiştirir. Serbest duvarlar, kiriş açıklığına bağlı ön ve yan duvarlar ile balkon duvarına dönüştürülmüş veranda çizgileri aynı hesaba girer. Girişlere veya açık hatlara duvar ekleme. A ve B boşlukları, parça sırası, direk konumları, kat yüksekliği, su basmanı ve diğer katlar korunur. Uygulama bitince kutularda kayıtlı uç boşluklarını göster.
+- Girilen değer kat veya herhangi bir bağlı açıklığın izin verdiği sınırı aşıyorsa hiçbir duvarı değiştirme. Aynı değeri tekrar uygularsan fazladan geri alma kaydı üretme. Tek işlemle geri al ve yinele. Plan, 3B, montaj ve malzeme bilgilerini aynı kayıttan üret. Yeni duvar için 125 cm önerisini koru. Eski duvarları proje açılışında otomatik değiştirme.
 
 ## 351 · Antet ve sayfa ortası için bağımsız logo ayarları
 

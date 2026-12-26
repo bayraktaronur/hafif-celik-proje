@@ -1,0 +1,56 @@
+body.pd-on #propertiesPane>:not(#pdBox){display:none!important}
+body.pd-on #propertiesPane #pdBox{display:block!important;color:#17344a;padding:15px clamp(10px,1vw,18px);font:14px/1.45 "Segoe UI",sans-serif}
+#pdBox[hidden],#pdBox [hidden]{display:none!important}
+#pdBox *{box-sizing:border-box}
+#pdBox h2{margin:0;font:650 18px/1.24 "Segoe UI",sans-serif;letter-spacing:-.25px}
+#pdBox .pd-head,#pdBox .pd-tools,#pdBox .pd-line{display:flex;align-items:center;gap:6px;margin-bottom:12px;justify-content:space-between}
+#pdBox .pd-tools{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:9px;background:#edf3f5;gap:2px}
+body #pdBox button{display:inline-flex!important;align-items:center;justify-content:center;min-height:34px;border:1px solid #cadae1!important;border-radius:6px!important;padding:6px 10px!important;font:600 13px "Segoe UI",sans-serif!important;color:#16354a!important;background:white!important;cursor:pointer;margin:0;width:auto;gap:6px}
+body #pdBox button:hover{background:#e8f7f1!important;color:#006553!important}
+body #pdBox .pd-tools button{flex-direction:column;gap:4px;padding:7px 1px!important;border:none!important;background:transparent!important;width:100%}
+#pdBox svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+body #pdBox button[aria-pressed=true],body #pdBox button.pd-go{background:#036855!important;border-color:#036855!important;color:white!important}
+body #pdBox button.pd-go{width:100%;margin-top:10px;min-height:38px}
+body #pdBox button.pd-go:hover{background:#014f43!important}
+#pdBox p{font-size:13px;line-height:1.5;color:#466377;margin:7px 0 14px}
+#pdBox .pd-line{margin:9px 0;align-items:end}
+#pdBox label{display:block;font-size:13px;line-height:1.5;color:#476379;flex:1;min-width:0}
+body #pdBox input:not([type=checkbox]),body #pdBox select{color:#15334b!important;background:white!important;border:1px solid #bdd0da!important;min-height:36px;width:100%!important;padding:6px 8px!important;border-radius:6px;font-size:14px;margin:4px 0 0;outline-color:#007364}
+#pdBox label.pd-check{display:flex;gap:8px;align-items:center;margin:12px 0}
+#pdBox input[type=checkbox]{width:16px!important;height:16px!important;accent-color:#017260;margin:0}
+#pdBox output{display:block;margin:10px 0;padding:10px;background:#e9f6f0;border-radius:7px;color:#125845;line-height:1.45;font-size:13px}
+#pdBox output:empty{display:none}
+#pdBox output.warn{background:#fff2e2;color:#8a3c04}
+body #pdBox button.pd-del{color:#9a3921!important}
+#pdBox hr{background:#dbe6eb;height:1px;border:none;margin:14px 0}
+body #pdBox #pd-done{border-color:transparent!important;color:#036855!important}
+body #pdBox .pd-wide{width:100%!important;margin-top:8px}
+body #pdBox button[hidden]{display:none!important}
+body.pd-on #cv{touch-action:none;cursor:crosshair}
+body.pd-on.pd-pick #cv{cursor:default}
+body.pd-on #atDock{display:none!important}
+body #pdBox .pd-note{font-size:12px;color:#547080}
+#pdLayer{position:absolute;inset:0;pointer-events:none;z-index:4}
+@media(max-width:920px){body.pd-on #pdBox{position:fixed;right:5px;top:15%;max-height:80vh;background:white;z-index:2100;border:1px solid #b1c9d5;overflow:auto;width:min(256px,68vw);border-radius:10px;box-shadow:0 6px 24px #18374320}}
+#pdBox .pd-tools button[aria-pressed=true],#pdBox .pd-go{box-shadow:inset 0 -3px #007661!important}
+#pdBox .pd-go{background:#007661}
+#pdBox details summary{cursor:pointer;color:#416073;font-size:13px;padding:6px 0;font-weight:600}
+#pdBox #pd-spacing select{width:51%!important;margin:0}
+#pdBox #pd-spacing{border-top:1px solid #d7e3e7;border-bottom:1px solid #d7e3e7;margin-bottom:8px}
+body #pdBox #pd-distance{margin-top:0}
+#pdBox #pd-spacing input{font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+@media(max-width:560px){body.pd-on #pdBox{top:auto!important;bottom:22px;max-height:152px!important;left:4px;width:auto!important}}
+
+
+#pdBox #pd-area{margin:0 0 6px}
+body #pdBox #pd-area[aria-pressed=true]{background:#e5f6ef!important;border-color:#27896e!important;color:#075f50!important}
+#pd-areas .va-row{background:#f6faf9;border:1px solid #cedfdc;padding:11px;margin:10px 0;border-radius:8px}
+#pd-areas .is-selected{border-color:#138269;background:#ecf9f3}
+#pd-areas .va-row strong,#pd-areas .va-row span{display:block;text-align:left}
+#pd-areas .va-row span{font-size:12px;color:#425d6a;margin:4px 0 7px}
+#pdBox #pd-areas .va-row button{width:100%;margin:3px 0 0}
+
+body #pdBox #pd-height-all{min-height:36px;flex:1;white-space:normal;line-height:1.2!important;padding:5px!important;color:#056350!important;background:#e4f4ee!important;border-color:#aad5c7!important}
+body #pdBox #pd-height-all:hover{background:#cbe9df!important}
+body #pdBox #pd-height-all[hidden]{display:none!important}
+body #pdBox #pd-height-all:focus-visible{outline:2px solid #007562;outline-offset:2px}
