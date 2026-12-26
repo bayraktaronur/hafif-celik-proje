@@ -1,8 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.348
+# Prefabrikten Plan Studio · 5.9.349
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-348.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-348.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-349.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-349.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Açık verandayı belirtmek için** planda dış cephe ile ona paralel kiriş arasındaki boşluğa sağ tıklayın. **Veranda olarak tanımla** düğmesine basın. Alternatif olarak **Direk ve balkon → Veranda alanı** ile yeşil bölgeye tıklayın. Alan, kapalı odalardan ayrı hesaplanır. Tanımı kaldırmak için aynı yerde **Veranda tanımını kaldır** seçin. Serbest bir çevre çizmek için **Veranda sınırı** komutunu kullanın.
 
 **Ürün yönü** · Plan Studio prefabrik yapı sektörüne özel bir BIM ve üretim hazırlık platformu olarak geliştiriliyor. [Kalıcı tasarım kararları](kurallar/CIZIM-KURALLARI.md) bütün projeler için geçerlidir.
 

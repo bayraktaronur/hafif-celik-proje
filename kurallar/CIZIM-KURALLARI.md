@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.348** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-348.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-348.html)
+**26 Aralık 2026 · 5.9.349** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-349.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-349.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,14 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 349 · Açık veranda alanı
+
+- **Plan → Direk ve balkon → Veranda alanı** ile yeşil önizlemeyi seç veya açık alana sağ tıklayıp **Veranda olarak tanımla** komutunu kullan. Mevcut **Veranda sınırı** komutu serbest sınır çizimi içindir.
+- Kiriş ekseni ile aynı katta ona paralel, kesintisiz dış cephe ekseni arasındaki boşluğu kullan. Genişliği kirişin iki uç aksı belirler. Dikdörtgeni yatay veya düşey ve her iki yönde kontrol et. Eğimli, aksı kırılmış veya dış cephesi eksik açıklıkları otomatik tamamlama.
+- Tanımı kullanıcının seçimiyle kiriş hattına ve cephe kimliğine bağla. Giriş boşluğunu koru. Yeni duvar, direk, oda çevrimi, fiziksel bağlantı, çatı veya sevk miktarı üretme. Alanı kapalı odalardan ayrı, **Veranda · aks** toplamında göster. Balkon duvarının yüksekliği, duvar dış yüzü mesafesi ve çatı taşması alanın boyutları değildir.
+- Kiriş veya cephe değişince güncel akslardan hesapla. Kayıp cepheyi, araya giren duvarı ve çakışan tanımı toplama katma. Kontrol sekmesinde geçersiz kaydı bildir. Aynı alanı mevcut bir odanın üzerine veya ikinci kez sayma.
+- Etiketi planda, müşteri paftasında ve DXF'de kontrol et. Bir alanı her oda için tekrar yazma. Kaydetme, geri alma, kaldırma ve kat geçişinde fiziksel malzemeler ile kapalı alanı karşılaştır. Geometrik sınıflandırma statik veya imalat onayı vermez.
 
 ## 348 · Seçimden üretim hazırlığına
 

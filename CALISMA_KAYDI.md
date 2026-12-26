@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.349 · DEV-PLAN-349
+
+Açık verandaya kiriş ve dış cephe üzerinden ayrı alan tanımı eklendi. Giriş korunur. Fiziksel montaj ve malzeme değişmez. [Denetim kaydı](analizler/2026-12-26-plan-studio-349.md).
+
 ## 26 Aralık 2026 · 5.9.348 · DEV-PLAN-348
 
 Genel ürün kararı, ortak parça kimliği, iş grupları, stok ve konum ayrımı, teknik turdan geri dönüş, balkon ve şase konum denetimleri. [Denetim kaydı](analizler/2026-12-26-plan-studio-348.md).

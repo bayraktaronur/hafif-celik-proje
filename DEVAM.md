@@ -1,9 +1,10 @@
-## 26 Aralık 2026 · Plan Studio 5.9.348
+## 26 Aralık 2026 · Plan Studio 5.9.349
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-348.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-348.md) · [Test](tests/plan-studio-348.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-349.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-349.md) · [Test](tests/plan-studio-349.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-349 | Açık veranda alanı | Dış cephe ve paralel kiriş arasına sağ tıklayarak tanımla. Aks alanı ayrı, giriş açık kalır. Önizleme, dar ekran, antet, kat, sevk ve DXF doğrulandı. Eğik veya kesintili sınırları otomatik tamamlama. |
 | DEV-PLAN-348 | Kalıcı ürün kararı | Bütün değişiklikleri [prefabrik BIM ve üretim hazırlığı ilkelerine](kurallar/CIZIM-KURALLARI.md) göre değerlendir. Plan ve 3B seçiminden doğrama, pano ve konuma geçiş kuruldu. Konum ve stok ayrıldı. Sonraki öncelik, bağlantı parçalarının ürün kodu, üretim ölçüsü ve teyit durumunu montaj adımıyla ilişkilendirmek. Testere payı, gerçek bağlantı reçetesi ve statik onay açık. |
 | DEV-PLAN-347 | Genel özellik | Plan ve 3B’de sağ tıkla ilgili parçayı seç. Pencere ve kapı ölçüsünü merkez sabitken tek işlemde düzenle. Pano eklerini ve kesim sınırını denetle. Korkuluk için gerçek sistem verisi bekleniyor. |
 | DEV-PLAN-346 | Düzeltildi | Pencere korkuluğunu pencere merkezindeki oda sınırından dışarı yönlendir. Belirsiz yüzlerde yön seçimini göster. Eski elle çevrilmiş kayıtları koru. 3B ve planda aynı ayarı kullan. Bağlantı ve motif şematiktir. |
