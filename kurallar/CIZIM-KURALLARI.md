@@ -1,8 +1,15 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.346** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-346.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-346.html)
+**26 Aralık 2026 · 5.9.347** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-347.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-347.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 347 · Sağ tık ve doğrudan açıklık ölçüsü
+
+- Planda seçim aracında sağ tıklanan görünür parçayı seç ve özelliklerini aç. Kapı veya pencereye tıklanınca duvarın ölçü komutu araya girmesin. Özel duvar ölçüsünü duvar menüsünde tut. Kirişe sağ tıkla ara direk üretme. Çizim bitirme ve iptal işlemlerini koru. 3B’de parçanın kendi özelliklerini, boş alanda kamera menüsünü aç.
+- Kapı ve pencere açıklığının eni ve yüksekliği cm olarak plan ve 3B özelliklerinin üstünde düzenlenir. İki ölçüyü tek işlemde uygula. Merkez, duvar aksı, yön, kanat biçimi ve komşu açıklıklar korunur. Aynı ailede standart ölçüye karşılık gelen kodu kullan. Sürgülü pencereyi kendiliğinden açılır pencereye çevirme. Görsel katalog modeli değiştirirken mevcut açıklığı koru.
+- Pencere için kayıtlı alt kot yoksa üst kot 210 cm’dir. 120 × 180 cm açıklıkta alt kot 30 cm olur. Özel alt kotu koru. Negatif alt kotu, duvar üstüne veya köşeye taşmayı, komşuyla çakışmayı ve teyitli kesimle uyuşmayan ölçüyü engelle. Özel ürün ölçüsünü onaysız sıfırlama. Donanımı koru. Korkuluğun yönü ve ölçüsü ayrı kalır. Gerçek korkuluk detayı bekleniyor.
+- Prefabrik yerleşimde değiştirilen açıklığı ve kayıtlı kesim boşluğunu tek pano içinde denetle. 125,50 cm aks ile kayıtlı 1250 mm net eni ayır. 160 cm pencere için merkezde 166 cm pano oluştur. Daraltma sırasında komşuyu yerinden oynatmadan eski geniş panonun eklerini kaldır. H profili açıklığın içinde kalamaz. Yerleşim sığmazsa değişikliği uygulama. Pano, doğrama ve montaj sayısını tekrar kontrol et. Makas mesnet uyarıları ayrıca incelenir.
 
 ## 346 · Pencere korkuluğu dış yüzde
 

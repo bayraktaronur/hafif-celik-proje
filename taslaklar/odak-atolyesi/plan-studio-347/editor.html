@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr" data-system="prefabrik" data-facade="1" data-assembly="1" data-shoulder="1" data-shop-length="1" data-stair-kit="1" data-compound="1" data-gable-base="1" data-desk="1" data-atelier="1" data-panel-production="1" data-auto-bay="1" data-bay-finish="1" data-shingle-finish="1" data-ps-start="missing" data-release="347"><head><script>(()=>{
+ 'use strict';
+ const memory=()=>{
+  const bag=new Map();
+  return {getItem:k=>bag.get(k)??null,setItem:(k,v)=>bag.set(k,String(v)),removeItem:k=>bag.delete(k)};
+ };
+ window.tabMemory=memory();
+ window.tabSession=memory();
+ window.linkedStudio=parent.teamBridge;
+ // Capture inside the editor too, including when a production view has keyboard focus.
+ document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='o'){
+   e.preventDefault();e.stopImmediatePropagation();
+   if(e.repeat)return;
+   linkedStudio.browse(window);
+  }
+ },true);
+})();
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plan Studio · Prefabrik · Kat yönetimi</title>
+<style id="studioOpeningStyle">
+html[data-ps-start]{--start-bg:#f5f8f9;--start-ink:#172e3f;--start-accent:#096853;background:var(--start-bg)}
+html[data-ps-start][data-start-dark]{--start-bg:#101a26;--start-ink:#f4f8fa;--start-accent:#65d1b6}
+html[data-ps-start] body{background:var(--start-bg)!important}
+html[data-ps-start] body>:not(#studioOpening){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+html[data-ps-start] body>:not(#studioOpening) *{visibility:hidden!important}
+#studioOpening{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:var(--start-bg);color:var(--start-ink);font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+#studioOpening strong{display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:.035em}
+#studioOpening i{background:#096853;color:white;display:grid;place-items:center;border-radius:10px;font:bold 24px/1 "Segoe UI",sans-serif;width:36px;height:36px;letter-spacing:-.03em}
+#studioOpening a{color:var(--start-accent);font-weight:600;text-decoration:underline}
+#studioStartText{max-width:380px;overflow-wrap:anywhere}
+html[data-ps-start="loading"] #studioOpening :is(p,a){display:none}
+html[data-ps-start="loading"] #studioOpening::after{content:"";display:block;width:150px;height:3px;border-radius:4px;background:linear-gradient(90deg,transparent 25%,var(--start-accent) 50%,transparent 75%) 100% 0/200% 100% no-repeat #91b4ab45;animation:studioStartLine 1.15s ease-in-out infinite alternate}
+@keyframes studioStartLine{to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){html[data-ps-start="loading"] #studioOpening::after{animation:none;background-position:50% 0}}
+</style>
+<script src="studio-opening.js?v=347"></script>
+<link rel="stylesheet" href="single-engine.css?v=347"><link rel="stylesheet" href="single-storey.css?v=347"><link rel="stylesheet" href="single-reference.css?v=347"><link rel="stylesheet" href="single-wall-move.css?v=347"><link rel="stylesheet" href="single-command-ui.css?v=347"><link rel="stylesheet" href="single-roof-feedback.css?v=347"><link rel="stylesheet" href="single-roof-level.css?v=347"><link rel="stylesheet" href="drainage.css?v=347"><link rel="stylesheet" href="scene-output.css?v=347"><link rel="stylesheet" href="sheet-output.css?v=347"><link rel="stylesheet" href="single-foundation.css?v=347"><link rel="stylesheet" href="presentation.css?v=347"><link rel="stylesheet" href="roof-workspace.css?v=347"><link rel="stylesheet" href="floor-hatch.css?v=347"><link rel="stylesheet" href="plan-library.css?v=347"><link rel="stylesheet" href="building.css?v=347"><style>
+#bLayers{position:absolute;bottom:66px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;max-width:96%;width:max-content;padding:6px;background:#152731f5;color:#f0f7fb;border-radius:10px;box-shadow:0 4px 12px #132c3724}
+#bLayers label{display:inline-flex;align-items:center;gap:5px;padding:6px;background:#223940;border-radius:6px;font-size:12px;cursor:pointer}
+#bLayers input{width:auto;accent-color:#99d6bd;margin:0}#bLayers input[type=range]{width:95px}
+#bLayers i{width:8px;height:8px;border-radius:50%}#bLayers[hidden],#bLayers label[hidden]{display:none}
+</style><link rel="stylesheet" href="panel-production.css?v=347"><link rel="stylesheet" href="studio-light.css?v=347"><style>#projectTabs,.single-more{display:none!important}</style></head>
+<body>
+<div id="studioOpening" role="status" aria-live="polite" aria-label="Plan Studio açılıyor">
+ <strong><i aria-hidden="true">P.</i> PLAN STUDIO</strong>
+ <p id="studioStartText">Açılış dosyası çalışmadı. studio-opening.js dosyasını ve tarayıcının JavaScript ayarını kontrol edin.</p>
+ <a href="">Yeniden dene</a>
+</div>
+<header class="app-header">
+ <a class="identity" href="#" aria-label="Plan Studio"><span class="brand-mark">P<span></span></span><span><strong>PLAN STUDIO</strong><small>PREFABRİKTEN / TASARIM ATÖLYESİ</small></span></a>
+ <div class="project-title"><input id="projectName" aria-label="Proje adı" value="Yeni proje" maxlength="100" onchange="Studio.rename(this.value)"><span id="saveState">Yerel çalışma</span></div>
+ <div class="header-actions"><button class="tb" onclick="yeniPlan()" title="Yeni proje">＋ Yeni</button><label class="tb file-btn">Aç<input id="fi" type="file" accept=".json" onchange="dosyaYukle(event)"></label><button class="tb" onclick="planKaydet()" title="Ctrl+S">Kaydet <kbd>⌃S</kbd></button><button class="tb" onclick="Studio.showBackups()">Yedekler</button><button class="tb primary" onclick="pngIndir()">PNG çıktı ↗</button></div>
+</header>
+<nav id="projectTabs" class="project-tabs" aria-label="Açık projeler" role="tablist"></nav>
+<nav class="workspace-bar" aria-label="Çalışma alanı"><div class="workspace-tab active"><span class="status-dot"></span> Kat planı <span class="version">01</span></div><span class="workspace-description">Prefabrik panel tasarımı</span><div class="workspace-actions"><button class="tb" onclick="metrajAc()">Metraj listesi</button></div></nav>
+<div class="main studio-main">
+  <div class="sidebar" id="projectSidebar">
+    <div class="sb">
+      <div class="sb-t">Proje ayarları</div>
+      <div class="sr"><span class="sl">Kat yük. (cm)</span><input class="si" type="number" id="katYuk" value="250"></div>
+      <div class="sr"><span class="sl">Dış yük. (cm)</span><input class="si" type="number" id="disYuk" value="320"></div>
+
+      <button class="sib" id="dimRestore" style="display:none;margin-top:6px" onclick="dimHepsiniGeriGetir()">↺ Ölçüleri sıfırla</button>
+    </div>
+    <div class="sb" id="sbSel" style="display:none">
+      <div class="sb-t">✏ Seçili</div>
+      <div id="sbSelIc"></div>
+    </div>
+    <div class="sb">
+      <div class="sb-t">Mimari özet</div>
+      <div class="sr"><span class="sl">Konut tipi</span><span class="sv" id="stOda">—</span></div>
+      <div class="architectural-note">Yatak odası + salon</div>
+      <div id="roomProgram" class="room-program"></div>
+      <div id="roomProgramNote" class="architectural-note"></div>
+      <div class="sr"><span class="sl">Kapalı alan · aks</span><span class="sv" id="stAlan">0 m²</span></div>
+      <div class="sr" id="verandaAreaRow" hidden><span class="sl">Veranda · aks</span><span class="sv" id="stVerandaAlan">0 m²</span></div>
+    </div>
+    <div class="sb" id="optBox" style="display:none">
+      <div class="sb-t">Üretim ve kaplama</div>
+      <div id="optIc" style="font-size:11px"></div>
+    </div>
+    <div class="sb" id="panelBox" style="display:none">
+      <div class="sb-t">Panel metrajı</div>
+      <div id="panelMet" style="font-size:11px"></div>
+      <button class="sib p" onclick="metrajAc()" style="margin-top:6px">📋 Detaylı metraj listesi</button>
+    </div>
+    <div class="sb">
+      <div class="sb-t">Mekânlar</div>
+      <div id="odaListe"><span style="font-size:11px;color:#484f58">Kapalı alan çizince oda oluşur</span></div>
+    </div>
+    <div class="sb">
+      <div class="sb-t">Çizim rehberi</div>
+      <div style="font-size:10px;color:#6a7a9a;line-height:1.6">
+        <b>Duvar çiz:</b> D tuşu → başlangıca ve bitişe tıkla. Çizmeye devam etmek için tekrar tıkla.<br>
+        <b>Köşe:</b> Var olan düğüme (sarı) snap yap → otomatik birleşir.<br>
+        <b>Oda:</b> Kapalı alan oluşunca otomatik algılanır.<br>
+        <b>Kapı/Pencere:</b> K veya P → duvara tıkla.<br>
+        <b>Shift:</b> Yatay/dikey kilitle.
+      </div>
+    </div>
+  </div>
+
+<section class="drawing-area" aria-label="Çizim çalışma alanı">
+ <div class="tool-ribbon" role="toolbar" aria-label="Çizim araçları">
+ <div class="tool-group"><button class="t on" id="t-sec" onclick="setTool('sec')"><span>↖</span>Seç<kbd>S</kbd></button><button class="t" id="t-duvar" onclick="setTool('duvar')"><span>▰</span>Duvar<kbd>D</kbd></button><button class="t" id="t-veranda" onclick="setTool('veranda')"><span>┄</span>Veranda<kbd>V</kbd></button><button class="t" id="t-kapi" onclick="setTool('kapi')"><span>◩</span>Kapı<kbd>K</kbd></button><button class="t" id="t-pencere" onclick="setTool('pencere')"><span>⊞</span>Pencere<kbd>P</kbd></button></div>
+ <div class="tool-group history-tools"><button class="icon-btn" id="undoBtn" onclick="geriAl()" title="Geri al · Ctrl+Z" aria-label="Geri al">↶</button><button class="icon-btn" id="redoBtn" onclick="ileriAl()" title="İleri al · Ctrl+Y" aria-label="İleri al">↷</button><button class="icon-btn danger" onclick="seciliSil()" title="Seçileni sil · Delete" aria-label="Seçileni sil">⌫</button></div>
+ </div>
+ <div class="context-ribbon"><span class="ribbon-caption">DUVAR</span><span>Kalınlık · cm</span><div id="dkList"></div><button class="text-btn" onclick="topluKalinlik()">Toplu düzenle</button><span class="flex-spacer"></span><span id="systemHint">Prefabrik panel yerleşimi</span></div>
+ <div class="cwrap" id="cwrap"><canvas id="cv" aria-label="İki boyutlu kat planı"></canvas>
+  <div class="canvas-heading"><span class="eyebrow">MODEL ALANI</span><span id="canvasSystem">Prefabrik panel</span></div>
+  <div class="canvas-legend"><span><i class="legend-wall"></i>Duvar</span><span><i class="legend-opening"></i>Açıklık</span><span id="legendPanel"><i class="legend-panel"></i>Panel eki</span></div>
+  <div id="emptyState" class="empty-state"><div class="plan-glyph">⌜<span>＋</span>⌟</div><span class="eyebrow">İLK ÇİZGİDEN ÜRETİME</span><h1>Yapınızı planlayın.</h1><p>Prefabrik duvarları çizerek başlayın.<br>Odalar ve metrajlar planınızla birlikte oluşur.</p><div><button class="tb primary" onclick="setTool('duvar')">Duvar çizmeye başla <kbd>D</kbd></button><button class="tb" onclick="Studio.demo()">Örnek planı aç</button></div><small>Panel modülleri, birleşimler ve açıklıklar tek modelde.</small></div>
+  <div class="lock-ind" id="lockInd">Eksen kilitli · Shift</div>
+  <div class="view-controls"><button onclick="Studio.zoom(-1)" aria-label="Uzaklaştır">−</button><span id="zoomValue">100%</span><button onclick="Studio.zoom(1)" aria-label="Yakınlaştır">＋</button><i></i><button class="fit-btn" onclick="Studio.fit()" title="Planı ekrana sığdır · Home">Ekrana sığdır</button></div>
+  <div class="stbar" id="stbar"></div><div id="toast" role="status" aria-live="polite"></div>
+ </div>
+ <footer class="drafting-bar"><button class="t son" id="snapG-btn" onclick="toggleSnap()">Izgara</button><select class="ss" id="gridSel" aria-label="Izgara aralığı" onchange="G.gridCm=+this.value;draw()"><option value="1">1 cm</option><option value="5">5 cm</option><option value="10" selected>10 cm</option><option value="25">25 cm</option><option value="50">50 cm</option><option value="100">100 cm</option></select><button class="t son" id="snapW-btn" onclick="toggleSnapW()">Yakalama</button><button class="t" id="orthoBtn" onclick="Studio.ortho()" title="Dik çizim · F8">Dik çizim</button><span id="shiftLbl"></span><span class="flex-spacer"></span><span id="infoR">X 0 · Y 0 cm</span></footer>
+</section>
+<aside class="inspector"><div class="inspector-tabs"><button id="propertiesTab" class="active" onclick="Studio.tab('properties')">Özellikler</button><button id="analysisTab" onclick="Studio.tab('analysis')">Plan kontrolü <span id="issueCount">0</span></button></div><div class="inspector-scroll"><div id="propertiesPane"><div id="selectionEmpty" class="selection-empty"><span class="selection-symbol">↖</span><h3>Modeli düzenleyin</h3><p>Özelliklerini görmek için bir duvar, açıklık veya oda seçin.</p><span class="selection-help">Shift + tık ile çoklu duvar seçimi</span></div><div id="selectionHost"></div><div class="sb"><div class="sb-t">Görünüm</div><div class="view-options"><button class="t son" id="pnlNoBtn" onclick="pnlEtiketToggle()">Panel no.</button><button class="t" id="catiBtn" onclick="catiYonCevir()">Makas yönü</button><button class="t" id="olcuBtn" onclick="olcuModuCevir()">Ölçüler</button><button class="t son" id="makasBtn" onclick="makasToggle()">Makas</button></div></div><div class="sb"><div class="sb-t">Hassas yerleşim</div><label class="field-label" for="yakalaSel">Prefabrik duvar yakalama</label><select class="si full" id="yakalaSel" onchange="G.duvarYakala=this.value;draw()"><option value="kilit">H birleşimi / panel ortası</option><option value="serbest">Serbest · 5 cm</option></select><div class="sr" style="margin-top:12px"><label class="sl" for="elStepSel">Açıklık adımı</label><select class="si" id="elStepSel" onchange="G.elStep=+this.value"><option value="1">1 cm</option><option value="5" selected>5 cm</option><option value="10">10 cm</option></select></div></div></div><div id="analysisPane" hidden><div class="analysis-intro"><span class="eyebrow">MODEL DOĞRULAMA</span><h3>Çizim tutarlılığı</h3><p>Duvar, açıklık ve panel uyumunu kontrol edin.</p><button class="tb" onclick="Studio.analyze()">Kontrolü yenile ↻</button></div><div id="analysisResults"></div><p class="analysis-note">Bu kontrol geometrik uyum ve metraj içindir. Taşıyıcı kapasite, deprem ve yük hesabı içermez.</p></div></div><div class="inspector-footer"><span class="status-dot"></span><span>Ölçü birimi <strong>santimetre</strong></span><span>v5.9.347</span></div></aside>
+</div>
+<div id="recoveryBanner" class="recovery-banner" hidden><span>Bu tarayıcıda kaydedilmiş bir çalışma bulundu.</span><button onclick="Studio.recover()">Çalışmayı geri getir</button><button onclick="Studio.dismissRecovery()">Kapat</button></div>
+<!-- TOPLU KALINLIK -->
+<div class="mbg" id="mbgK">
+  <div class="modal">
+    <h3>📐 Toplu Kalınlık Değiştir</h3>
+    <div class="mf"><label>Yeni kalınlık (cm)</label>
+      <select id="topluK" style="width:100%;background:#1a2030;border:1px solid #2a3050;border-radius:4px;color:#eee;font-size:13px;padding:5px">
+        <option value="6">6 cm</option><option value="8">8 cm</option><option value="10">10 cm</option>
+        <option value="12">12 cm</option><option value="14" selected>14 cm</option><option value="15">15 cm</option>
+        <option value="18">18 cm</option><option value="20">20 cm</option>
+      </select></div>
+    <div class="mf"><label>Hangi segmentler?</label>
+      <select id="topluH" style="width:100%;background:#1a2030;border:1px solid #2a3050;border-radius:4px;color:#eee;font-size:13px;padding:5px">
+        <option value="hepsi">Tüm segmentler</option>
+        <option value="sec">Sadece seçili</option>
+      </select></div>
+    <div class="mbtns">
+      <button class="mok" onclick="topluKalinlikUygula()">✓ Uygula</button>
+      <button class="mcancel" onclick="document.getElementById('mbgK').classList.remove('open')">İptal</button>
+    </div>
+  </div>
+</div>
+<!-- MODAL -->
+<div class="mbg" id="mbg">
+  <div class="modal">
+    <h3 id="mTitle">Kapı Ekle</h3>
+    <div class="mf"><label>Ad</label><input type="text" id="mAd"></div>
+    <div class="mf"><label>Genişlik (cm)</label><input type="number" id="mEn" min="20" max="600"></div>
+    <div class="mf"><label>Yükseklik (cm)</label><input type="number" id="mYuk"></div>
+    <div class="mf" id="mTipRow"><label>Kapı tipi</label>
+      <select id="mTip" onchange="mTipDegis()"><option value="ic">İç kapı</option><option value="dis">Dış kapı</option><option value="surme">Sürgülü</option><option value="cift">Çift kanatlı</option></select></div>
+    <div class="mf" id="mYonRow"><label>Açılma</label>
+      <select id="mYon"><option value="ic">İçe (odaya doğru)</option><option value="dis">Dışa</option></select></div>
+    <div class="mf" id="mMenRow"><label>Menteşe tarafı (kapıya açıldığı taraftan bakınca)</label>
+      <select id="mMen"><option value="sol">Sol</option><option value="sag">Sağ</option></select></div>
+    <div id="mKapiNot" style="font-size:10px;color:#8b949e;margin:-2px 0 6px">Ekledikten sonra kapının üstündeki ⇅ ⇄ oklarıyla yönü değiştirebilirsiniz.</div>
+    <div class="mf" id="mPenRow" style="display:none"><label>Pencere tipi</label>
+      <select id="mPenTip"><option value="surme">Sürgülü</option><option value="cift-kanat">Çift kanatlı</option><option value="tek-kanat">Tek kanatlı</option><option value="sabit">Sabit</option><option value="vasistas">Vasistas</option></select></div>
+    <div class="mbtns">
+      <button class="mok" onclick="modalOk()">✓ Ekle</button>
+      <button class="mcancel" onclick="document.getElementById('mbg').classList.remove('open')">İptal</button>
+    </div>
+  </div>
+</div>
+<!-- ÇATI MAKASI YÖNÜ -->
+<div class="mbg" id="mbgCati">
+  <div class="modal" style="min-width:340px">
+    <h3>🏠 Çatı makası yönü</h3>
+    <div style="font-size:11px;color:#8b949e;margin-bottom:10px;line-height:1.5">Makas yönü köşe direklerini ve panel dizilimini belirler.<br>Sonradan araç çubuğundaki 🏠 düğmesiyle tek tıkla değiştirebilirsiniz.</div>
+    <div style="display:flex;gap:10px">
+      <button class="mok" style="flex:1;padding:14px 8px;font-size:14px" onclick="catiSecildi('yatay')">→<br><span style="font-size:11px;font-weight:500">Yatay (soldan sağa)</span></button>
+      <button class="mok" style="flex:1;padding:14px 8px;font-size:14px;background:#1f6feb" onclick="catiSecildi('dikey')">↓<br><span style="font-size:11px;font-weight:500">Dikey (yukarıdan aşağı)</span></button>
+    </div>
+  </div>
+</div>
+<!-- METRAJ -->
+<style>
+.mt{border-collapse:collapse;width:100%;font-size:12px}
+.mt th{color:#8b949e;font-weight:600;text-align:left;padding:4px 6px;border-bottom:1px solid #2a3050}
+.mt td{padding:4px 6px;border-bottom:1px solid #1c2233;color:#dfe6ee}
+.mt .mg td{color:#58a6ff;font-weight:700;padding-top:10px;border-bottom:1px solid #2a3050;font-size:11px;letter-spacing:.3px}
+</style>
+<div class="mbg" id="mbgMet">
+  <div class="modal" style="min-width:460px;max-width:620px;max-height:82vh;display:flex;flex-direction:column">
+    <h3>📋 Metraj Listesi</h3>
+          <div class="sr"><span class="sl">Alçıpan fire %</span><input class="si" type="number" id="fireYuzde" value="10" onchange="Studio.projectField('fire',this.value);metrajAc()"></div>
+    <div id="metrajIc" style="overflow:auto;flex:1"></div>
+    <div class="mbtns" style="margin-top:10px">
+      <button class="mok" onclick="metrajCSV()">⬇ Excel (CSV)</button>
+      <button class="mok" onclick="metrajYazdir()" style="background:#1f6feb">🖨 Yazdır</button>
+      <button class="mcancel" onclick="document.getElementById('mbgMet').classList.remove('open')">Kapat</button>
+    </div>
+  </div>
+</div>
+<!-- ODA RENAME -->
+<div class="mbg" id="mbgOda">
+  <div class="modal">
+    <h3>🏠 Oda Bilgileri</h3>
+    <div class="mf"><label>Oda Tipi</label>
+      <select id="odaTip">
+        <option value="">— Seçilmedi —</option>
+        <option value="salon">Salon</option>
+        <option value="salon_mutfak">Salon + Mutfak</option>
+        <option value="mutfak">Mutfak</option>
+        <option value="oturma">Oturma Odası</option>
+        <option value="yatak">Yatak Odası</option>
+        <option value="cocuk">Çocuk Odası</option>
+        <option value="ebeveyn">Ebeveyn Odası</option>
+        <option value="banyo">Banyo</option>
+        <option value="ebanyo">Ebeveyn Banyo</option>
+        <option value="wc">WC / Tuvalet</option>
+        <option value="hol">Hol / Koridor</option>
+        <option value="giris">Giriş</option>
+        <option value="veranda">Veranda</option>
+        <option value="depo">Depo / Kiler</option>
+        <option value="garaj">Garaj</option>
+      </select>
+    </div>
+    <div class="mf"><label>Özel ad (isteğe bağlı — boşsa tip adı görünür, ör. "Salon")</label><input type="text" id="odaAd" placeholder="ör. Misafir Odası"></div>
+    <div class="mbtns">
+      <button class="mok" onclick="odaKaydet()">✓ Kaydet</button>
+      <button class="mcancel" onclick="document.getElementById('mbgOda').classList.remove('open')">İptal</button>
+    </div>
+  </div>
+</div>
+
+
+<script src="drainage-model.js?v=347"></script><script src="drainage-core.js?v=347"></script><script src="scene-output.js?v=347"></script><script src="sheet-output.js?v=347"></script><script src="single-reference-core.js?v=347"></script><script src="roof-level-math.js?v=347"></script><script src="roof-role-swap.js?v=347"></script><script src="steel-door-models.js?v=347"></script><script src="other-door-models.js?v=347"></script><script src="steel-door-3d.js?v=347"></script><script src="foundation-solid.js?v=347"></script><script src="foundation-core.js?v=347"></script><script src="presentation-3d.js?v=347"></script><script src="camera-views.js?v=347"></script><script src="floor-hatch.js?v=347"></script><script src="precise-lines.js?v=347"></script><script src="face-dimensions.js?v=347"></script><script src="plan-presentation.js?v=347"></script><script src="plan-library-core.js?v=347"></script><script src="steel-wall-joins.js?v=347"></script><script src="parapet-options.js?v=347"></script><script src="drainage-mount.js?v=347"></script><script src="building-stairs.js?v=347"></script><script src="outside-stair.js?v=347"></script><script src="building-core.js?v=347"></script><script src="panel-production.js?v=347"></script><script src="auto-bay.js?v=347"></script><script src="steel-truss.js?v=347"></script><script src="project-options.js?v=347"></script><script src="single-engine.js?v=347"></script><script src="standard-ceiling.js?v=347"></script><script src="single-example.js?v=347"></script><script src="single-storey.js?v=347"></script><script src="single-ceiling.js?v=347"></script><script src="single-reference.js?v=347"></script><script src="single-selection.js?v=347"></script><script src="single-wall-move.js?v=347"></script><script src="plan-library-ui.js?v=347"></script><script src="single-command-ui.js?v=347"></script><script src="single-roof-feedback.js?v=347"></script><script src="single-roof-level.js?v=347"></script><script src="foundation-reference.js?v=347"></script><script src="foundation-entrances.js?v=347"></script><script src="single-foundation.js?v=347"></script><script src="drainage-ui.js?v=347"></script><script src="presentation-ui.js?v=347"></script><script src="roof-workspace.js?v=347"></script><script src="floor-hatch-ui.js?v=347"></script><script src="line-assist.js?v=347"></script><script src="counter-editor.js?v=347"></script><script src="kitchen-snap.js?v=347"></script><script src="face-dimensions-ui.js?v=347"></script><script src="plan-mirror.js?v=347"></script><script src="drainage-edit-3d.js?v=347"></script><script src="mounted-soffit.js?v=347"></script><script src="mounted-gable.js?v=347"></script><script src="roof-edge-finish.js?v=347"></script><script src="egepen-sliding-source.js?v=347"></script><script src="egepen-sliding-3d.js?v=347"></script><script src="egepen-sliding-ui.js?v=347"></script><script src="roof-project-finish.js?v=347"></script><script src="pvc-opening-3d.js?v=347"></script><script src="firatpen-profiles.js?v=347"></script><script src="firatpen-core.js?v=347"></script><script src="firatpen-3d.js?v=347"></script><script src="firatpen-ui.js?v=347"></script><script src="plan-veranda-beams.js?v=347"></script><script src="roof-hatch.js?v=347"></script><script src="elevation-sheet.js?v=347"></script><script src="purlin-assembly.js?v=347"></script><link rel="stylesheet" href="panel-menu.css?v=347"><script src="panel-menu.js?v=347"></script><script src="frame-reference.js?v=347"></script><script src="frame-model.js?v=347"></script><script src="floor-layers.js?v=347"></script><script src="building-assembly.js?v=347"></script><script src="building-model.js?v=347"></script><script src="building-ui.js?v=347"></script><script src="compound-gable.js?v=347"></script><link rel="stylesheet" href="desk.css?v=347"><script src="desk-geometry.js?v=347"></script><script src="desk-measure.js?v=347"></script><script src="desk-review.js?v=347"></script><script src="desk.js?v=347"></script><link rel="stylesheet" href="atelier.css?v=347"><script src="atelier-map.js?v=347"></script><script src="atelier.js?v=347"></script><script src="atelier-tour.js?v=347"></script><script src="project-review.js?v=347"></script><script src="roof-mount.js?v=347"></script><link rel="stylesheet" href="model-inspector.css?v=347"><script src="model-highlight.js?v=347"></script><link rel="stylesheet" href="panel-tools.css?v=347"><script src="panel-tools.js?v=347"></script><script src="model-inspector.js?v=347"></script><link rel="stylesheet" href="post-draw.css?v=347"><script src="post-draw.js?v=347"></script><link rel="stylesheet" href="groups.css?v=347"><script src="groups.js?v=347"></script><script>window.addEventListener("load",()=>window.linkedStudio.start(window),{once:true})</script></body></html>

@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · 5.9.347 · DEV-PLAN-347
+
+Sağ tık seçimi, plan ve 3B’de ortak kapı ve pencere ölçü düzenleyicisi, merkez koruması, özel alt kot ve pano kesimi kontrolleri. [Denetim kaydı](analizler/2026-12-26-plan-studio-347.md).
+
 ## 26 Aralık 2026 · 5.9.346 · DEV-PLAN-346
 
 Pencere korkuluğu dış yüzü mahal sınırlarından bulur. 3B'de pencere veya korkuluk üzerinden ekleme, kaldırma ve yön değişimi yapılır. [Kontroller](analizler/2026-12-26-plan-studio-346.md).

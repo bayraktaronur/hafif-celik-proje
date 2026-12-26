@@ -1,0 +1,127 @@
+// Run with Node and Playwright. Set BROWSER_PATH to use a system Chromium build.
+const {chromium} = require('playwright');
+const {pathToFileURL} = require('node:url');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_PATH||undefined});
+ try{
+ const page=await browser.newPage({viewport:{width:1450,height:905}});
+ page.setDefaultTimeout(5500);const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ const url=pathToFileURL(path.join(__dirname,'../taslaklar/odak-atolyesi/prefabrik-347.html')).href;
+ await page.goto(url);
+ await page.click('#homeNew');
+ await page.fill('#nameBox','Modül testi');
+ await page.click('#rename .primary');
+ await page.waitForSelector('iframe.active');
+ await page.waitForFunction(()=>document.querySelector('iframe.active')?.contentWindow?.Studio?.state()?.projectName==='Modül testi');
+ page.on('dialog',d=>d.accept());
+ const frame=page.locator('iframe.active').contentFrame(), L=s=>frame.locator(s), click=s=>L(s).click();
+ const run=fn=>page.evaluate('('+fn+')(document.querySelector("iframe.active").contentWindow)');
+ await run(w=>{
+  const d=w.Studio.state();
+  d.sistem='prefabrik';d.catiYon='dikey';d.opt.frameLines=[];d.roofs=[];d.opt.osb=false;
+  const v=[[0,0],[637.5,0],[637.5,690.25],[0,690.25]];
+  d.n=v.map(([x,y],i)=>({id:'n'+i,x,y}));
+  d.s=v.map((_,i)=>({id:'s'+i,n1:'n'+i,n2:'n'+((i+1)%4),k:10,elemanlar:[],kSabit:true,dis:true,pfSnap:true}));
+  d.e=[];w.Studio.loadProject(d);
+  const {run:r,item:it}=w.pfRunOf(w.getSeg('s2'));
+  const bays=r.slots.filter(p=>Math.abs(p.w-125.5)<.001);
+  const t=(p,width)=>((it.rev?it.L-(p.a+p.b)/2:(p.a+p.b)/2)-width/2)/it.L;
+  d.e=[{id:'w1',tip_:'pencere',segId:'s2',t:t(bays[1],120),en:120,yuk:120,ad:'P4',catalogId:'p4',kapiYon:'ic',penTip:'tek-kanat',windowHand:'sag',hand:'sol'},
+       {id:'d1',tip_:'kapi',segId:'s2',t:t(bays.at(-1),90),en:90,yuk:205,ad:'Sol çelik kapı',kapiYon:'ic',yan:1,mentese:'a',kapiTip:'dis',catalogId:'steel-sol',hand:'sol'}];
+  w.Studio.loadProject(d);w.Studio.fit();
+ });
+ await page.waitForTimeout(400);
+ const at=async(x,y)=>{
+  const b=await L('#cv').boundingBox(),p=await run('w=>w.toCv('+x+','+y+')');
+  return [b.x+p.x,b.y+p.y];
+ };
+ const right=async(x,y)=>{await page.mouse.click(...await at(x,y),{button:'right'});await page.waitForTimeout(220)};
+ const state=()=>run(w=>w.G.elemanlar.map(o=>[o.id,o.en,o.yuk,637.5*(1-o.t)-o.en/2,o.catalogId,o.mentese||null,o.windowHand||null,w.PanelProduction.sill(o)]));
+ const [win,door]=await state(),menu=L('#openingActions'),form=L('#atLink .oe-size');
+ const submit=async(a,b)=>{
+  await form.locator('[name=widthCm]').fill(a);await form.locator('[name=heightCm]').fill(b);
+  await form.locator('[type=submit]').click();await page.waitForTimeout(230);
+ };
+ const selected=()=>run(w=>[w.G.seciliTip,w.G.secili?.id]);
+ await right(637.5,320);
+ assert.deepEqual(await selected(),['seg','s1']);
+ await menu.getByText('Özel duvar… Ölçü gir').click();
+ assert(await L('#specialWall').isVisible());
+ await L('#specialWall').getByText('Vazgeç').click();
+ await right(win[3],690.25);
+ assert.deepEqual(await selected(),['eleman','w1']);
+ assert((await form.boundingBox()).y<400);
+ await menu.getByText('120 × 180 cm yap').click();await page.waitForTimeout(260);
+ const before=[win,door],after=await state();
+ assert.deepEqual(after,[['w1',120,180,win[3],'p4',null,'sag',30],door]);
+ assert.match(await L('#atLink h2').innerText(),/120\/180/);
+ const product=()=>run(w=>{const e=w.G.elemanlar[0],d=w.Joinery.info(e);return [d.w,d.h,w.PanelProduction.sill(e)]});
+ assert.deepEqual(await product(),[1200,1800,30]);
+ await run(w=>w.geriAl());assert.deepEqual(await state(),before);
+ await run(w=>w.ileriAl());assert.deepEqual(await state(),after);
+ await run(w=>w.Prefab.mode('panel'));await right(win[3],690.25);
+ assert.deepEqual(await selected(),['eleman','w1']);
+ await menu.getByText('Ölçüyü düzenle').click();
+ await submit('120','215');
+ assert.match(await form.locator('.oe-msg').innerText(),/Alt kot/);
+ assert.deepEqual(await state(),after);
+ await submit('500','150');assert.deepEqual(await state(),after);
+ await submit('120','120');
+ assert.equal((await state())[0][4],'p2');
+ const input=form.locator('[name=widthCm]');
+ await input.focus();await input.pressSequentially('120/180');await input.press('Enter');
+ await page.waitForTimeout(220);assert.deepEqual(await state(),after);
+ await submit('160','180');
+ assert.equal((await state())[0][1],160);
+ assert(Math.abs((await state())[0][3]-win[3])<.001);
+ assert.deepEqual(await run(w=>[w.pfRunOf(w.getSeg('s2')).run.slots.filter(p=>Math.abs(p.w-166)<.001).length,
+   w.Prefab.issues().filter(i=>i.code==='opening-joint').length]),[1,0]);
+ await submit('120','180');assert.deepEqual(await state(),after);
+ await submit('125,5','180');assert.deepEqual(await state(),after);
+ await run(w=>w.geriAl());assert.equal((await state())[0][1],160);
+ await run(w=>w.geriAl());assert.deepEqual(await state(),after);
+ await run(w=>w.Prefab.mode('wall'));
+ await right(door[3],690.25);
+ assert.deepEqual(await selected(),['eleman','d1']);
+ await menu.getByText('Ölçüyü düzenle').click();await submit('80','205');
+ const smaller=await state();
+ assert(Math.abs(smaller[1][3]-door[3])<.00001);
+ assert.deepEqual(smaller[1].slice(4),door.slice(4));assert.equal(smaller[1][1],80);
+ await run(w=>{w.Studio.loadProject(w.Studio.state());w.SingleStorey.show('model')});
+ await page.waitForTimeout(470);
+ await run(w=>w.RoofStudio.setCamera({yaw:0,pitch:16,projection:'parallel',zoom:1,panX:0,panY:0}));
+ await page.waitForTimeout(300);
+ const pick=async i=>{
+   const p=await run('w=>w.PSMeasure.scenePoint({x:'+smaller[i][3]+',y:695.25,z:135})');
+   const b=await L('#roofCanvas').boundingBox();
+   await page.mouse.click(p.x+b.x,p.y+b.y,{button:'right'});await page.waitForTimeout(240);
+ };
+ await pick(0);
+ assert.match(await run(w=>w.ModelInspector.selectedKey),/opening\/w1$/);
+ await L('#modelInspector .oe-size').getByText('120 × 120',{exact:true}).click();
+ await page.waitForTimeout(350);assert.deepEqual(await product(),[1200,1200,90]);
+ await pick(1);assert.match(await run(w=>w.ModelInspector.selectedKey),/opening\/d1$/);
+ await L('#modelInspector .oe-size').getByText('90 × 205',{exact:true}).click();await page.waitForTimeout(300);
+ assert.equal((await state())[1][1],90);
+ await click('#roofClose');
+ const result=await run(w=>{
+  const e=w.G.elemanlar[0],log=[],reject=m=>log.push(m);
+  e.production={sillMm:850,widthMm:1210,heightMm:1220};
+  const small=w.OpeningEdit.resize(e,120,180,reject);
+  e.production={sillMm:850};
+  const high=w.OpeningEdit.resize(e,120,180,reject);
+  e.production={sillMm:400,widthMm:1350,heightMm:1810};
+  const net=w.OpeningEdit.resize(e,120,180,reject);
+  e.production={sillMm:400};
+  e.joinery={basis:w.Joinery.signature(e),net:'Sineklik',trim:true,w:null,h:null};
+  const ok=w.OpeningEdit.resize(e,120,180,reject);
+  return [small,high,net,ok,w.Joinery.info(e).spec?.trim,w.PanelProduction.sill(e),log.length];
+ });
+ assert.deepEqual(result,[false,false,false,true,true,40,3]);
+ assert.deepEqual(errors,[]);
+ console.log('347 right-click target, P4, size presets, centre, sill, bay, door, history, reload and 3D OK');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

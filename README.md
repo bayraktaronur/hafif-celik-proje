@@ -1,12 +1,14 @@
-# Prefabrikten Plan Studio · 5.9.346
+# Prefabrikten Plan Studio · 5.9.347
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-346.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-346.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-347.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-347.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
 
+**Plan → Seç** ile pencereye sağ tıklayın ve **120 × 180 cm yap** komutunu seçin. Özel ölçü için üstteki **En** ve **Yükseklik** alanlarını doldurup **Uygula** düğmesine basın. Bir alana 120/180 yazıp Enter tuşuna da basabilirsiniz. Aynı alanlar 3B’de kapıya veya pencereye sağ tıklayınca açılır. **Modeli değiştir** komutu mevcut ölçüyle başka bir model seçer.
+
 **3B → Pencere korkuluğu** alanına ulaşmak için pencereyi veya korkuluğu seçin. **Dış cephe · Otomatik** seçimi kapalı odanın karşı yüzünü kullanır. **İç yüz** ile içeri alabilir, **Yok** ile kaldırabilirsiniz. Ölçüleri değiştirmek için planda pencereyi seçip **Servis / ferforje** bölümünü açın. Seçili pencere listenin başında görünür.
 
-Mahyada son iki aşık çakışırsa program o yüzde son iki aralığı otomatik eşitler. Sıra sayısı, saçak başlangıcı ve mahya payı korunur. Sonucu **Plan → Çatı ve cephe → Çatı planı → Kenarlar → Çıkma** bölümünden görebilirsiniz. Eski dosyaları 345’te **Proje Aç** ile açın. Kayıtlı pafta aksları ve daha önce açıkça seçilmiş birleştirme tercihi korunur. Sabit akslar düzeltmeyi engelliyorsa uyarı gösterilir.
+Mahyada son iki aşık çakışırsa program o yüzde son iki aralığı otomatik eşitler. Sıra sayısı, saçak başlangıcı ve mahya payı korunur. Sonucu **Plan → Çatı ve cephe → Çatı planı → Kenarlar → Çıkma** bölümünden görebilirsiniz. Eski dosyaları güncel sürümde **Proje Aç** ile açın. Kayıtlı pafta aksları ve daha önce açıkça seçilmiş birleştirme tercihi korunur. Sabit akslar düzeltmeyi engelliyorsa uyarı gösterilir.
 
 **Plan → Direk ve balkon → Kiriş** ile başlangıç ve bitişi seçin. Aks boyu yazarsanız ikinci tık yönü belirler. Boş bırakırsanız uzunluğu çizimden alır. **Direkleri de ekle** açıksa uç direkleri ve gerekiyorsa orta direği oluşturur. Kapalıysa bağımsız kiriş çizersiniz. Yeni kirişler aynı katın 3B, montaj ve malzeme kayıtlarına katılır.
 

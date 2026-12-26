@@ -1,9 +1,10 @@
-## 26 Aralık 2026 · Plan Studio 5.9.346
+## 26 Aralık 2026 · Plan Studio 5.9.347
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-346.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-346.md) · [Test](tests/plan-studio-346.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-347.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-347.md) · [Test](tests/plan-studio-347.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-347 | Genel özellik | Plan ve 3B’de sağ tıkla ilgili parçayı seç. Pencere ve kapı ölçüsünü merkez sabitken tek işlemde düzenle. Pano eklerini ve kesim sınırını denetle. Korkuluk için gerçek sistem verisi bekleniyor. |
 | DEV-PLAN-346 | Düzeltildi | Pencere korkuluğunu pencere merkezindeki oda sınırından dışarı yönlendir. Belirsiz yüzlerde yön seçimini göster. Eski elle çevrilmiş kayıtları koru. 3B ve planda aynı ayarı kullan. Bağlantı ve motif şematiktir. |
 | DEV-PLAN-345 | Genel kural | Mahya yakınında çakışma varsa son iki aralığı yüz bazında otomatik eşitle. İlk iki aksı, mahya payını ve kayıtlı pafta akslarını koru. Sabit uç çakışmalarını incelemeye bırak. Plan, kesit, 3B ve montaj aynı aşık hatlarını kullanır. |
 | DEV-PLAN-344 | Genel özellik | Mahya yakını otomatik trapez aşık aralıklarını çatıya göre düzenle. Kayıtlı paftaları koru. 800 mm üzeri aralık için doğrulama iste. Komutları planda grupla, direkli kiriş ile balkon duvarını aynı yerde tut. Yerleşim, kotlar, tekil direklerin temele aktarımı, 3B, montaj ve malzeme takibi denetlendi. Statik ve imalat onayı yok. |
