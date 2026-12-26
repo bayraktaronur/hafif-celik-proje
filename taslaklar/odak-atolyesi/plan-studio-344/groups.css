@@ -1,0 +1,109 @@
+body.at-light.at-tools .command-tabs{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin;gap:clamp(10px,1.15vw,21px)}
+body.at-light.at-tools .command-top{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px}
+body.at-light.at-tools .command-tabs button{flex:none;font:500 13px "Segoe UI",sans-serif;min-height:35px;padding:5px 0;border-bottom:2px solid transparent;background:transparent}
+body.at-light.at-tools .command-tabs button[aria-selected="true"]{font-weight:650;color:#006953;border-bottom-color:#00735f}
+body.at-light.at-tools .tool-ribbon .command-panel:not([hidden]){display:flex;gap:5px;align-items:center;overflow-x:auto;min-width:0;scrollbar-width:thin}
+body.at-light.at-tools .tool-ribbon .command-panel button{flex:none;padding:6px 9px;min-height:32px;display:flex;align-items:center;gap:7px;border-radius:5px;white-space:nowrap;color:#223f53}
+body.at-light.at-tools .tool-ribbon .command-panel button:is(:hover,.on,[aria-pressed=true]){background:#e0f3ec;color:#006952}
+body.at-light.at-tools .tool-ribbon .command-panel button:is(:hover,.on,[aria-pressed=true]) span{color:inherit}
+body.at-light.at-tools .command-helpers{display:flex;flex:none;gap:4px}
+body.at-light.at-tools .tool-ribbon .command-helpers button{color:#28475a;background:#f4f7f7}
+body.at-light.at-tools .tool-ribbon .command-helpers button span{color:inherit}
+body.at-tools #atDock :is([data-at=duvar],[data-at=kapi],[data-at=pencere],[data-at=library]),body.at-tools #atDock i+i{display:none}
+body.at-tools #atDock{margin:0 0 5px;min-height:32px;padding:3px 5px;border-radius:7px}
+body.at-tools #atDock button{flex-direction:row;gap:6px;padding:5px 10px;font-weight:500}
+body.at-tools #atDock svg{width:15px;height:15px}
+#roofDialog .ps-views{overflow-y:auto;min-height:0;scrollbar-width:thin}
+#roofDialog .ps-views h3{margin:12px 0 5px;font-size:12px;letter-spacing:.25px;text-transform:none}
+#roofDialog .ps-views h3:first-child{margin-top:2px}
+#roofDialog .ps-views h3:has(+ #psJoint[hidden] + #psSideBeams[hidden] + #psBalcony[hidden]){display:none}
+body #roofDialog .ps-views button:not([hidden]){padding:5px 9px;min-height:30px;margin:2px 0;font-size:13px;line-height:1.3}
+body #roofDialog .ps-views button[data-cam] svg{height:21px;width:31px}
+#re-tailRule{padding:10px 0;border-block:1px solid #cfdde4;margin-block:10px}
+#re-tailRule summary{cursor:pointer;font-size:13px;font-weight:650;color:inherit}
+#re-tailRule select{width:100%;margin-top:5px}
+#re-tailRule #re-tailPreview{font-size:12px;padding:8px;background:#e3f4ec;color:#095746;margin:6px 0;border-radius:4px}
+#re-tailRule #re-tailPreview.warn{background:#fff2db;color:#8d400c}
+#re-tailRule #re-tailSave{width:100%}
+#re-tailRule #re-tailSave:disabled{display:none!important}
+@media(max-width:1320px){
+ body.at-light.at-tools .command-helpers :is(kbd,span){display:none}
+ body.at-light.at-tools .command-helpers button{padding:4px;min-width:27px}
+ body.at-light.at-tools .command-top{gap:4px;padding:0 6px}
+ body.at-light.at-tools .command-tabs button{font-size:12px}
+}
+@media(max-width:780px){
+ body.at-light.at-tools .command-row .history-tools{display:none}
+ body.at-light.at-tools .command-row{padding-inline:5px}
+ body.at-light.at-tools .command-panel button{font-size:12px;padding-inline:5px}
+ body.at-light.at-tools .command-tabs{scrollbar-width:none}
+ body.at-light.at-tools .command-panels{min-width:0;overflow-x:auto}
+}
+
+body #pdBox .pd-tools{grid-template-columns:repeat(4,1fr)}
+body #pdBox .pd-tools button[aria-pressed=true]{background:#d7f0e9!important;color:#005344!important}
+body.pd-on #pdBox #pd-hint{font-size:12px;line-height:1.5;color:#335160}
+
+@media(max-width:759px){
+ html body.at-light{min-width:0!important;width:100%!important}
+ html body.at-light .main.studio-main{grid-template-columns:0 minmax(0,1fr) 0!important;min-width:0}
+ body.at-light .app-header :is(.identity,.project-title,.draft-badge),body.at-light .command-helpers{display:none!important}
+ body.at-light .app-header{gap:4px;padding:0 4px;height:44px;min-height:44px}
+ #atModes{min-width:0;overflow:auto;flex:1 1 auto;scrollbar-width:none;margin:0;padding:2px;gap:2px}
+ #atModes button{font-size:11px;min-width:0;flex:none;padding:4px 6px}
+ #atModes button svg,#atActions button span,#atActions button:not(.primary):not([data-at=save]){display:none!important}
+ #atActions:empty{display:none}
+ body.at-light .app-header #atActions button{padding:4px 7px}
+ body.at-light .app-header #atMenu button{padding:4px}
+ body.at-light #commandView{display:none!important}
+ body.at-light #atHistory{top:5px;left:4px}
+ body.at-light #atHistory [data-at=preset]{max-width:85px;font-size:11px}
+ body.at-light .view-controls{top:5px;padding:0;right:4px}
+ body.at-light .view-controls button{min-width:22px;padding:4px}
+ body.at-light .view-controls .fit-btn{font-size:11px}
+ body.at-light.at-tools .command-tabs {gap:13px}
+ body.at-light.at-tools .command-tabs button{font-size:12px}
+ body.at-light.at-tools .command-panel button{font-size:12px;gap:3px;padding:5px}
+ body.at-light.at-tools .command-panel button svg{width:14px}
+ body.at-light.at-tools .command-panel button[data-key]:after{display:none}
+ body.at-light.pd-on .drawing-area{padding-bottom:min(180px,26vh)}
+ body.at-light.pd-on #pdBox{top:auto!important;bottom:24px;left:0;right:0;width:100%!important;max-height:min(180px,26vh)!important;padding:6px 12px!important;border-radius:0!important;box-shadow:0 -3px 8px #1f425510}
+ body.at-light.pd-on #pdBox .pd-head{margin:0}
+ body.at-light.pd-on #pdBox .pd-tools{padding:1px 2px;margin-bottom:4px}
+ body.at-light.pd-on #pdBox .pd-tools button{flex-direction:row;font-size:12px!important;min-height:28px;padding:4px!important}
+ body.at-light.pd-on #pdBox .pd-tools svg{width:14px;height:14px}
+ body.at-light.pd-on #pdBox h2{font-size:15px}
+ body.at-light.pd-on #pdBox p{margin:4px 0}
+ body.at-light .inspector{visibility:hidden}
+ body.at-light.pd-on #pdBox,body.at-light.mobile-detail .inspector{visibility:visible}
+ body.at-light.mobile-detail:not(.pd-on) .inspector{position:fixed!important;top:46px;bottom:25px;right:0;z-index:1590;width:min(92vw,324px);box-shadow:0 0 20px #21435c24}
+ body.at-light:not(.pd-on) #atDock #compactDetail{display:flex!important}
+}
+#atDock #compactDetail{display:none!important}
+
+@media(max-width:759px){
+ body.at-light.at-tools .command-tabs{gap:10px}
+ body.at-light.at-tools .tool-ribbon .command-panel:not([hidden]){flex-wrap:nowrap!important;gap:2px}
+ body.at-light.at-tools .tool-ribbon .command-panel button{font-size:11.5px;gap:4px;padding-inline:6px!important}
+ body.at-light.at-tools .tool-ribbon .command-panel button svg{width:14px;height:14px}
+ body.at-light.at-tools .tool-ribbon .command-panel button kbd{display:none}
+ html body #roofDialog[data-roof-task=edges] .roof-body{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(140px,36%)!important}
+ html body #roofDialog[data-roof-task=edges] .roof-body>:first-child{display:none!important}
+ html body #roofDialog[data-roof-task=edges] .roof-body>:nth-child(2){grid-column:1;grid-row:1;min-width:0}
+ html body #roofDialog[data-roof-task=edges] .roof-right{display:block!important;visibility:visible!important;min-width:0;min-height:0;width:100%;border-top:1px solid #bbd0d9;grid-column:1;grid-row:2;overflow:auto}
+ body #roofDialog[data-roof-task=edges] #re-dock{flex-direction:row;left:6px;top:5px;padding:2px}
+ body #roofDialog[data-roof-task=edges] #re-dock button{min-height:24px;padding:4px!important;font-size:11px}
+ body #roofDialog #re-layer button{width:72px;height:33px}
+ body #roofDialog #re-layer button :is(small,b){font-size:10px}
+ body #roofDialog .roof-task-tabs{display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;gap:5px}
+ body #roofDialog .roof-task-tabs button{min-width:max-content;font-size:11.5px;padding:4px!important}
+ body #roofDialog #roof-panel-edges{padding:8px}
+ body #roofDialog #roof-panel-edges .re-sides{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+ body #roofDialog #roof-panel-edges .re-sides button{padding:4px!important;display:block}
+}
+
+@media(max-width:759px){
+ body #roofDialog[data-roof-task=edges] #re-dock button{font-size:10px;min-height:21px;padding:2px!important}
+ body #roofDialog[data-roof-task=edges] #re-dock{top:2px;padding:1px;left:2px}
+ body #roofDialog #re-dock button svg{width:12px;height:12px}
+}

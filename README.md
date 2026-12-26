@@ -1,12 +1,16 @@
-# Prefabrikten Plan Studio · 5.9.343
+# Prefabrikten Plan Studio · 5.9.344
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-343.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-343.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-344.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-26-plan-studio-344.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
 
-**Plan → Direk ve balkon** araçlarını aynı panelde kullanın. **Seç** açıkken kesik kirişe bir kez tıklayın. Yeni direği sürükleyin veya bir yandan mesafe girip Enter’a basın. Ölçü türünü **Aks arası** veya **Net açıklık** olarak seçin. Alt ile kirişten ayrılabilir, **Direk ekle** ile boş bir noktaya direk koyabilirsiniz.
+**Plan → Çatı ve cephe → Çatı planı → Kenarlar → Çıkma** bölümünde mahya yakınında çakışma varsa son iki aralığı karşılaştırın. **Son iki aralığı eşitle** ile sıra sayısını koruyabilirsiniz. **Kalanı son aralığa kat** seçeneği bir sırayı kaldırabilir. 800 mm üzeri aralık için mühendislik kontrolü gerekir. Seçiminizi **Çatıya uygula** ile kaydedin. Kayıtlı pafta aksları korunur.
 
-**Balkon** ile bir kirişe tıklayın veya iki uç seçin. Yeni duvar 125 cm yüksekliğindedir. **Seç / Taşı** ile duvara tıklayıp yüksekliği düzenleyin. Direkler arasındaki duvarlarda A ve B uçlarına boşluk verin. Girişin açık kaldığını kontrol edin.
+**Plan → Direk ve balkon → Kiriş** ile başlangıç ve bitişi seçin. Aks boyu yazarsanız ikinci tık yönü belirler. Boş bırakırsanız uzunluğu çizimden alır. **Direkleri de ekle** açıksa uç direkleri ve gerekiyorsa orta direği oluşturur. Kapalıysa bağımsız kiriş çizersiniz. Yeni kirişler aynı katın 3B, montaj ve malzeme kayıtlarına katılır.
+
+**Plan → Direk ve balkon** araçlarını aynı panelde kullanın. **Seç** açıkken kesik kirişe bir kez tıklayın. Yeni direği sürükleyin veya bir yandan mesafe girip Enter’a basın. Ölçü türünü **Aks arası** veya **Net açıklık** olarak seçin. Alt ile kirişten ayrılabilir, **Direk** ile boş bir noktaya direk koyabilirsiniz.
+
+**Balkon** ile bir kirişe tıklayın veya iki uç seçin. Yeni duvar 125 cm yüksekliğindedir. **Taşı** ile duvara tıklayıp yüksekliği düzenleyin. Direkler arasındaki duvarlarda A ve B uçlarına boşluk verin. Girişin açık kaldığını kontrol edin.
 
 **3D → boş duvar panosu → Kapı ekle / Pencere ekle** ile modeli ve ölçüyü seçin. **Panoya ekle** ile aynı açıklığı planda, 3B görünümde ve montajda kullanın. Geniş pencere pano dağılımını değiştirecekse uygulamadan önce uyarıyı okuyun.
 

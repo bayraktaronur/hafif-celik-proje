@@ -1,9 +1,10 @@
-## 26 Aralık 2026 · Plan Studio 5.9.343
+## 26 Aralık 2026 · Plan Studio 5.9.344
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-343.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-343.md) · [Test](tests/plan-studio-343.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-344.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-26-plan-studio-344.md) · [Test](tests/plan-studio-344.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-344 | Genel özellik | Mahya yakını otomatik trapez aşık aralıklarını çatıya göre düzenle. Kayıtlı paftaları koru. 800 mm üzeri aralık için doğrulama iste. Komutları planda grupla, direkli kiriş ile balkon duvarını aynı yerde tut. Yerleşim, kotlar, tekil direklerin temele aktarımı, 3B, montaj ve malzeme takibi denetlendi. Statik ve imalat onayı yok. |
 | DEV-PLAN-343 | Genel özellik | Planda kirişe tıkla, direği ölçüyle veya sürükleyerek yerleştir. Aynı panelden 125 cm balkon duvarını kirişe tek tıkla veya iki uçla çiz. Net açıklık, U ve flanş sayıları, 3B seçimi, geri alma ve kayıt denetlendi. Serbest uçlar, eğik kesim, özel pano, mesnet ve giriş açıklığı ayrıca kontrol edilir. |
 | DEV-3B-342 | Genel özellik | Dolu prefabrik panoya yeni doğrama ekle. Veranda veya baş makas kiriş açıklığına kısa duvar çiz. Yeni yükseklik önerisi 125 cm. Eski dosyada mevcut değeri koru. Serbest uç ve alt çerçeve detayları, katalog dışı kesimler ve makas mesnedi ayrıca teyit edilir. |
 | DEV-3B-341 | Genel özellik | 3D sekmesinde doğrudan parçayı seç. Turuncu imlecin altındaki, mavi seçili parçadır. Plan sekmesinde aynı pano, kapı veya pencere seçili açılır. Kat, kamera ve komşu parça örtüşmelerini denetle. |

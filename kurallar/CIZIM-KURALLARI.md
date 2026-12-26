@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.343** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-343.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-343.html)
+**26 Aralık 2026 · 5.9.344** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-344.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-344.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 344 · Mahya yakınındaki aşıklar ve komut düzeni
+
+- Önce ilgili makas ve imalat paftasını kontrol et. Geometriyle eşleşen kayıtlı aşık aksları önceliklidir. Çizimdeki sembolün genişliği ile profilin kesitini karıştırma. Aynı çatı yüzünde, boyları örtüşen paralel hatları gerçek profil eniyle karşılaştır. Çatı boyu, makas açıklığı, eğimdeki sıra aralığı ve yatay izdüşüm ayrı ölçülerdir.
+- OSB’siz otomatik trapez beşik çatıda sıralar eğim boyunca mm olarak 0 ve 342 ile başlar. Olağan ara adım 800, son sıra mahyadan 120 mm geridedir. Sırf son ölçü kısa diye tüm aralıkları değiştirme. Sabit uçların arasına eklenen son ara sıra çakışıyorsa iki yerel seçenek sun. **Son iki aralığı eşitle** yalnız sondan ikinci aksı kaydırır. **Kalanı son aralığa kat** o ara sırayı çıkarır ve 800 mm aşılırsa paftaya ve montaja uyarı ekler. Bunlar kullanıcı seçimine bağlı çizim seçenekleridir. Otomatik eşik, onaylı statik açıklık veya her projeye uygulanacak bir imalat kararı sayma.
+- Sabit ilk iki sırayı ve mahya payını bozma. Bunlar çakışırsa çözülmüş gösterme. OSB, metal kiremit, sandviç, özel kesit ve kayıtlı pafta düzenlerine bu seçimi yayma. 3B, kesit, montaj, malzeme ve kaydet/aç sonuçlarını aynı hatlarla sınayıp ölçüm sonucunu kaydet.
+- Genel programda aynı işi farklı ekranlara bölme. **Plan → Direk ve balkon** altında direk, kiriş, balkon duvarı ve veranda bulunur. **Çatı ve cephe** çatı planı, dış cephe ve menfezi toplar. Proje ve dosya işlemlerini üstte, seçili öğenin ölçülerini özelliklerinde tut. Dar ekranda ayarlar çizimin üstünü örtmesin.
+- Planda iki noktayla çizilen direkli kirişte 600 cm’ye kadar iki uç, daha uzunda ek bir orta direk kullan. Bu bir yerleşim başlangıcıdır. Mevcut serbest taşıma, ara direk, ölçü, 125 cm balkon duvarı ve yüz başına ayrı geçme U kuralı sürer. Flanş 200 × 200 × 5 mm, direk ve kiriş ön seçimi 100 × 100 mm. Üst kot, alt kot artı kiriş yüksekliğidir. Tekil direklerin gerçek yerini ve flanşı temel planında da kullan. Bağımsız kiriş için kendiliğinden U ve direk sayma. Eğik uç, mesnet, et, delik, ankraj ve kesim boyları ayrıca doğrulanır.
 
 ## 343 · Planda direk, kiriş ve balkon duvarı
 
