@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · SU-03 · Girişte canlı ölçüler ve köşe basamağı
+
+Ön yüzde iki boşluk ve aradaki boy, yan yüzde dönüşler ve arka boşluklar ayrı ölçülüyor. Alt basamağın varsayılan yönü düzeltildi. Köşe yakalama yalnız sürüklemede çalışır. [Kontrol, kapsam ve kalan işler](analizler/2026-12-26-su-basmani-03.md). Depoda genel deneme modeli bulunur. Ana sürüm 5.9.352 aynı kaldı.
+
 ## 26 Aralık 2026 · SU-02 · Köşe sahanlığı
 
 Önizlemede sağ ve sol köşeye taşma, ayarlanabilir yan uç ve bir rıht desteği eklendi. [Kontrol, sınırlar ve kalan işler](analizler/2026-12-26-su-basmani-02.md). Müşteri modeli yerelde tutuldu, ortak örnek tek odalı deneme planıdır. Ana sürüm 5.9.352 değişmedi.
