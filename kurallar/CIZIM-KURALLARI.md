@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**26 Aralık 2026 · 5.9.355** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-26-plan-studio-355.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-355.html)
+**27 Aralık 2026 · 5.9.356** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-356.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-356.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,15 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 356 · Vitrifiye sınırı, ortak çıkış ve tam cm
+
+- Genel kural tüm projelerin su basmanı için geçerlidir. Aynı kapalı mahaldeki duş ve lavabo otomatik öneride tek beton çıkışı kullanır. Birden çok duş varsa lavaboyu aynı odadaki en yakın duşa bağla. Klozeti ve mutfak evyesini ayrı tut. Oda sınırını aşarak başka bir ürünle eşleştirme. Elle çizilmiş kolları ve önceden sabitlenmiş tesisat noktalarını koru.
+- Ürün taşındığında bağlı giderin yönünü ve yerini yeniden hesapla. Duş eksenindeki ana kolun eni içindeki giderde ikinci tarama açma. Hizası farklı gideri dik bir yan kolla bağla. Dirsekte boşluk veya iç dikiş bırakma. Ortak yön, en ve derinliği iki üründen de değiştir. Ürünlere ait kod ve gider ofseti ayrı kalsın.
+- Taşınan vitrifiye gövdesinin dönmüş dört köşesini ve tüm alanını denetle. Beton düzenleyicisinde aynı oda içinde, duvar iç yüzünü, diğer vitrifiye gövdesini ve beton sınırını geçmeden taşı. Geçersiz sayısal konumu reddet. Kat planında da yeni yerleşim, kopya, taşıma, ölçü ve dönüş için gövdeyi denetle. Ürünleri başlangıçta kilitli göster. Uygula ile ilgili zemin katını ve 3B verisini birlikte güncelle.
+- Boşluklar ekranı ve TB tesisat boşluk paftaları tam cm kullanır. Sürüklemeyi başlangıca göre 1 cm adımlara oturt, sabit ekseni kaydırma. Düzenlenmeyen kayıtları, dış ölçüyü, köşegen ve metrajın gerçek hesabını koru. Zinciri yuvarlanmış komşu sınırların farkından oluştur. Diğer teknik pafta birimlerini değiştirme.
+- Çıkışın beton kenarında başlangıç, aks ve bitişini, her gidere dik uzaklığı, varsa yan kolu ve ana beton çaprazlarını çizim üzerinde göster. Örneğin sağ kenarda alttan 527–542 cm arasında 15 cm ortak ağız, duşa 54, lavaboya 173 cm okunur. Aynı hattı iki defa sayma. Yatay A3’te ortak detaya iki normal detaylık alan ayır, gerektiğinde devam sayfası aç.
+- Bu ölçüler beton boşluğu önerisidir. Temsili gider merkezlerini, geçişi ve derinliği dökümden önce teyit et. Kendiliğinden boru projesi veya beton kesim onayı oluşmaz. Brüt metrajdan boşluk düşme.
 
 ## 355 · Şantiyede çizim üzerinden okunan ölçüler
 

@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · 5.9.356 · DEV-PLAN-356
+
+DESKTOP-C19QNV8 · Aynı mahaldeki duş ve lavabo için ortak çıkış, vitrifiye gövdesi için duvar sınırı ve TB paftasına tam cm ölçüler eklendi. Tek ve iki katlı örnekte kat ayrımı, ürün taşıma, ortak kol, çok sayfalı çıktı ve metraj denetlendi. Gider merkezi, derinlik ve hatıl geçişi proje bazında teyit bekliyor. Müşteri dosyaları yerelde kaldı. [İnceleme](analizler/2026-12-27-plan-studio-356.md) · [Test](tests/plan-studio-356.cjs).
+
 ## 26 Aralık 2026 · 5.9.355 · DEV-PLAN-355
 
 DESKTOP-C19QNV8 · Tesisat boşluklarını ana beton kenarından ölçülendiren genel plan ve detaylar eklendi. Tek kat, üst kat ayrımı, iki çapraz, kenar geçişi ve çok sayfalı ortak ölçü zinciri denetlendi. Sıradaki adım ürün çıkışı, derinlik ve hatıl geçişini teyit etmek. Özel kontrol projesi ve PDF yerel kaldı. [İnceleme](analizler/2026-12-26-plan-studio-355.md) · [Test](tests/plan-studio-355.cjs).
