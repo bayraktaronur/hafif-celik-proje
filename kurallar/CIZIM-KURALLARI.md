@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.356** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-356.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-356.html)
+**27 Aralık 2026 · 5.9.357** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-357.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-357.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,13 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 357 · Beton planını sahada okumak
+
+- Kullanıcının beton planlarındaki gibi ana çizimde ardışık ölçü zinciri ve ayrı bir toplam ölçü kullan. Zinciri iki gerçek boşluk yüzüne uzatma çizgileriyle bağla. Üst üste iki sayı dizisi verme. Gerçek konumları, ana beton dış sınırını, kesikli bina izini, çaprazları ve taralı boşlukları koru. Sahanlık, basamak ve bina izi ana betonun dış ölçülerine katılmaz.
+- Ortak kenardaki boşlukları köşeden ölçülebilecek sırada göster. Dikdörtgen betonda tek kenar için metreyi o kenarın başlangıcında 0 ile göster. Sol ve sağ kenarda alttan yukarı, üst ve alt kenarda soldan sağa ilerle. Birden çok kenar varsa her detayda kendi başlangıç köşesini yaz. X/Y ile bildirilen içerideki kol varsa metre sıfırıyla karıştırmadan ana beton sınır kutusunun sol altındaki O işaretini kullan.
+- Ana çizimde ara mesafe ve boşluk eni ver. Köşeden toplam uzaklıkları büyütülmüş çizimde doğrudan başlangıç ve bitiş yüzlerine bağla. Yeterli alan olduğunda aynı düşey kenardaki düz çıkışları tek görünüşte gerçek sırasıyla büyüt. Aks bilgisi ayrıca okunur. Dirsekli, çok kenarlı veya sıkışık yerleşimde ayrı ölçülü detayları koru. Boşluk planı ve paftası aynı projeden hesaplanır.
+- Örnek ölçü zinciri alttan yukarı 376 + 15 + 136 + 15 + 99 + 20 + 309 = 970 cm. Aynı köşeden evye 376–391, duş ve lavabo 527–542, asma klozet 641–661 cm. Bu değerler kontrol örneğine aittir. Ölçüleri her projede kendi geometrisinden türet. Ana betonun hassas ölçülerini değiştirme. Teyitsiz derinlik ve gider merkezlerine uygulama onayı verme.
 
 ## 356 · Vitrifiye sınırı, ortak çıkış ve tam cm
 

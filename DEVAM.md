@@ -1,9 +1,10 @@
-## 27 Aralık 2026 · Plan Studio 5.9.356
+## 27 Aralık 2026 · Plan Studio 5.9.357
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-356.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-356.md) · [Test](tests/plan-studio-356.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-357.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-357.md) · [Test](tests/plan-studio-357.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-357 | [Beton planını sahada okumak](analizler/2026-12-27-plan-studio-357.md) | Ana çizimde tek zincir, detayda köşeden başlangıç ve bitiş. Giriş ve koordinat referansları denetlendi. Ürün, geçiş ve derinlik teyitleri açık. |
 | DEV-PLAN-356 | [Oda sınırı ve tek beton çıkışı](analizler/2026-12-27-plan-studio-356.md) | Duş ve lavabo ortak, klozet ve evye ayrı. Duvar iç yüzü ve 1 cm adım doğrulandı. Derinlik, gerçek gider yeri ve taşıyıcı geçişleri teyit bekliyor. |
 | DEV-PLAN-355 | [Beton ölçüleri ve çaprazlar](analizler/2026-12-26-plan-studio-355.md) | Seçili çıkışın kenar ölçüleri ekranda, tüm boşlukların ölçüleri A3 çizimler üzerinde. Dört detaydan sonra otomatik sayfalama. Döküm öncesi ürün ve taşıyıcı teyidi açık. |
 | DEV-PLAN-354 | [Beton boşlukları](analizler/2026-12-26-plan-studio-354.md) | Zemin ürünlerine bağlı öneri, kilit, Uygula ile ortak konum, elle kol ve ölçülü TB paftası. Ürün çıkışının, derinliğin, eğimin ve taşıyıcı geçişlerinin teyidi açık. |

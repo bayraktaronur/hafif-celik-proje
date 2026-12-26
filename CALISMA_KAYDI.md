@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · 5.9.357 · DEV-PLAN-357
+
+DESKTOP-C19QNV8 · Kullanıcının iki beton planına göre saha paftası sadeleştirildi. Tek ve iki katlı yapı, üç sayfalı deneme, ortak çıkış, farklı köşeler ve elle çizilen iç kol kontrol edildi. Kaynak, genel dağıtım ve test depoda. Özel proje ve PDF yerelde. Gider yerleri, geçiş ve derinlikler henüz teyit edilmedi. [İnceleme](analizler/2026-12-27-plan-studio-357.md) · [Test](tests/plan-studio-357.cjs).
+
 ## 27 Aralık 2026 · 5.9.356 · DEV-PLAN-356
 
 DESKTOP-C19QNV8 · Aynı mahaldeki duş ve lavabo için ortak çıkış, vitrifiye gövdesi için duvar sınırı ve TB paftasına tam cm ölçüler eklendi. Tek ve iki katlı örnekte kat ayrımı, ürün taşıma, ortak kol, çok sayfalı çıktı ve metraj denetlendi. Gider merkezi, derinlik ve hatıl geçişi proje bazında teyit bekliyor. Müşteri dosyaları yerelde kaldı. [İnceleme](analizler/2026-12-27-plan-studio-356.md) · [Test](tests/plan-studio-356.cjs).
