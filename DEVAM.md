@@ -1,9 +1,10 @@
-## 27 Aralık 2026 · Plan Studio 5.9.358
+## 27 Aralık 2026 · Plan Studio 5.9.359
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-358.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-358.md) · [Test](tests/plan-studio-358.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-359.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-359.md) · [Test](tests/plan-studio-359.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-359 | [Banyo bazında çıkışlar](analizler/2026-12-27-plan-studio-359.md) · [Test](tests/plan-studio-359.cjs) | Genel sürüm tamamlandı. Mevcut, tek çıkış ve yan yana ayarları banyo bazında. Evye bağımsız. Taşıma, farklı kenarlar, kayıt, iptal ve kat ayrımı denetlendi. Ürün ve geçiş teyitlerini projede tamamlayın. Özel örnek ve görsel kılavuz yerelde. |
 | DEV-PLAN-358 | [Ölçü birimi ve farklı kenarlar](analizler/2026-12-27-plan-studio-358.md) | Tesisat boşluklarında her ölçü cm ile yazılıyor. Her beton kenarına ayrı referans veriliyor. İki banyo, ayrı mutfak, üç ortak gider ve sıkışık köşeler denendi. Derinlik, ürün ve geçiş teyitleri açık. |
 | DEV-PLAN-357 | [Beton planını sahada okumak](analizler/2026-12-27-plan-studio-357.md) | Ana çizimde tek zincir, detayda köşeden başlangıç ve bitiş. Giriş ve koordinat referansları denetlendi. Ürün, geçiş ve derinlik teyitleri açık. |
 | DEV-PLAN-356 | [Oda sınırı ve tek beton çıkışı](analizler/2026-12-27-plan-studio-356.md) | Duş ve lavabo ortak, klozet ve evye ayrı. Duvar iç yüzü ve 1 cm adım doğrulandı. Derinlik, gerçek gider yeri ve taşıyıcı geçişleri teyit bekliyor. |

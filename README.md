@@ -1,16 +1,16 @@
-# Prefabrikten Plan Studio · 5.9.358
+# Prefabrikten Plan Studio · 5.9.359
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-358.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-358.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-359.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-359.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
 
-**Su basmanı → Su tesisatı → Boşluklar** bölümünde silik ürünü seçip **Kilidi aç** ile 1 cm adımlarla taşıyın. Aynı odadaki duş ve lavabo tek beton çıkışına bağlanır. Klozet ve mutfak evyesi ayrı kalır. Ortak kolun boyu ve seçtiğiniz giderin beton kenarına uzaklığı ayrı görünür. **Uygula** zemin katını ve 3B görünümü günceller. Boşluk planında tam cm gösterilir. Ürün ve derinlik teyitlerini tamamlayın.
+**Plan → Görünümler → Su basmanı · Zemin betonu → Su tesisatı** bölümünde sağdaki **Banyo ve mutfak** listesinden oda seçin. Eski projeler **Mevcut** ile açılır. **Tek çıkış** bir ortak beton ağzı oluşturur. **Yan yana** seçerseniz duş ve lavabo ortak, klozet ayrı olur. İki ağız arasındaki net mesafeyi cm olarak girin. İkinci banyo için listeden ona geçin. **Tüm banyolara uygula** yalnız aynı düzen istenirse kullanılır. Mutfak evyesi bağımsızdır.
 
-**Beton boşluk planı / PDF** ile çalışacağınız kenarın paftasını açın. Plan her sayfada aynı yönde kalır. Metreyi yeşil **0 cm** işaretine koyup ok yönünde ilerleyin. Solda turuncu taranan boşlukların ara ölçüleri, sağda başlangıç ve bitiş değerleri bulunur. Gri kanalların ölçüleri diğer sayfalardadır. Aynı üründen iki tane varsa B kodlarını izleyin. İç kollarda O işareti ana beton sınır kutusunun sol altını gösterir.
+**Ürün veya boşluk** listesinden veya plandan ürünü seçin. **Kilidi aç** ile ürünü sürükleyin veya merkezini yazıp **Konumu uygula** düğmesine basın. Taralı boşluk ölçüleri ürünle güncellenir. **Uygula** ile zemin katı ve 3B görünümü güncelleyin. **Vazgeç** taslağı iptal eder. Dosyayı saklamak için **Projeyi kaydet** düğmesine basın.
 
-**Beton boşluklarını ölçülendirmek** için zemin katta **Plan → Su basmanı → Su tesisatı → Boşluklar** yolunu açın. Beton yoksa önce sınırı oluşturun. Silik ürünü veya listeden B kodunu seçin. **Kilidi aç** ile sürükleyin ya da merkezini girin. Üstte **Uygula** konumu kat planı ve 3B'ye birlikte kaydeder. **Vazgeç** taslağı iptal eder.
+**Plan / PDF** ile tesisat paftalarını açın. Metreyi seçili kenardaki yeşil **0 cm** işaretine koyup ok yönünde ilerleyin. Solda ara mesafeler, sağda başlangıç ve bitiş ölçüleri bulunur. Gri kanallar diğer paftalarda ölçülendirilir. **Aynı çıkış** etiketli detaylar tek ağza aittir. İç kollarda O işareti ana beton sınır kutusunun sol altıdır.
 
-**Ürüne göre gideri ayarla** ile ürünü oynatmadan çıkışın yerini düzeltin. Yön, en ve derinliği kontrol edin. **Boşluk çiz** ve **Ucundan devam et** elle kol ekler. **Boşluk paftası / PDF** yalnız ölçülü tesisat çizimini verir. 15 ve 20 cm enler öneridir. Derinliği ve ürün bağlantısını doğrulayın. Tarama brüt betonu eksiltmez.
+**Yön, en ve derinlik** içinde ürüne göre gideri ayarlayabilirsiniz. **Elle boşluk çiz** ve **Ucundan devam et** ile özel kolları girin. Daha ayrıntılı nokta, mahal ve hat kontrolleri **Diğer tesisat araçları** içindedir. Çizimler beton boşluğu önerisidir. Brüt beton değişmez.
 
 **Veranda girişini direklere bağlamak** için zemin katta **Plan → Su basmanı** ekranını açın. Beton yoksa **Duvar ve direklerden sınır al** ile başlayın. **Giriş + merdiven → Veranda geçişi** listesinden iki direğin arasını seçip **Veranda girişi ekle** düğmesine basın. Mevcut bir giriş için **Girişi hizala** listesinden ilgili açıklığı seçin. Ölçüleri düzenleyin ve **Uygula** düğmesine basın.
 

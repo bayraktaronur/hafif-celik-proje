@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.358** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-358.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-358.html)
+**27 Aralık 2026 · 5.9.359** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-359.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-359.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,14 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 359 · Banyo bazında beton çıkışları
+
+- Genel programın her projesinde su basmanı zemin kata bağlıdır. Kapalı odaları kimliklerine göre ayır. Ürünlerin gerçek konumunu kullan. Sıra numarası, mahal adı, yakınlık ve ortak cephe farklı banyoları birleştirme gerekçesi olamaz. Veranda, mutfak evyesi, sabit tesisat noktası, kapatılmış otomatik boşluk ve elle çizilmiş kol bu gruplamaya katılmaz.
+- **Mevcut** eski projelerin ilk durumudur. Aynı banyoda uygun duş ve lavabo birlikte, klozet ayrı kalır. **Tek çıkış** seçilen banyonun uygun klozet, duş ve lavabo giderlerini ortak beton ağzında toplar. **Yan yana** klozetin yanında duş ve lavabo için ikinci bir beton ağzı açar. Net aralık iki ağız yüzü arasındadır. Örnekte kenardan 616–631 cm ve 641–661 cm arasında 10 cm boşluk kalır. 1–40 cm tam sayı aralığı bir yazılım ayarıdır. 10 cm başlangıç örneğidir.
+- Tercih her banyo için ayrı saklanır. **Tüm banyolara uygula** yalnız uygun banyolara düzeni ve yan yana modunda aralığı aktarır. Diğer odanın özel yönünü kopyalama. Tek çıkış ağzının eni ve duş/lavabo kolunun eni ayrı tutulur. Farklı derinlikler ortak bir değermiş gibi basılmaz.
+- Bir ürün taşındığında veya düzen değiştiğinde gider konumundan yeniden hesapla. Beton planındaki ürün başlangıçta kilitlidir. Kilidi açıp sürükleme veya cm ile taşıma taslakta kalır. Uygula ile zemin kat planı, 3B ve pafta aynı kaydı kullanır. Vazgeç ve geri alma korunur. Dosyayı ayrıca kaydet.
+- Uygun geçiş bulunamıyorsa uyar ve mevcut düzeni göster. Ortak kolu başka odaya taşıma. Giderler için her görünüşte aynı beton ağzını belirt. Sık ölçüleri çizgilerin üzerine bindirme. Taralı alan brüt hacimden düşülmez. Ürün çıkışı, derinlik, eğim, boru ve taşıyıcı geçişleri ayrıca doğrulanır.
 
 ## 358 · Tesisat boşluklarında ölçü birimi ve farklı kenarlar
 

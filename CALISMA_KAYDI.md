@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · 5.9.359 · DEV-PLAN-359
+
+DESKTOP-C19QNV8 · Banyo çıkış düzeni seçimi genel programa alındı. Banyo ve mutfak seçimi ilk panelde. Bir, iki ve üç banyolu zemin, üst kat ayrımı, ürün taşıma ve pafta kontrolleri tamamlandı. Bağımsız incelemelerde saptanan kol, derinlik, ölçü çizgisi ve erişim sorunları giderildi. Özel proje ve görsel kılavuz yerelde saklanır. Sıradaki iş ürünlerin gerçek gider yerlerini ve geçişleri teyit etmek. [İnceleme](analizler/2026-12-27-plan-studio-359.md) · [Test](tests/plan-studio-359.cjs).
+
 ## 27 Aralık 2026 · 5.9.358 · DEV-PLAN-358
 
 Tesisat boşluk planı cm etiketleri ve her kenar için ölçü başlangıcıyla güncellendi. Zemin kat, iki katlı proje, farklı kenarlar, çoklu ıslak hacim ve kalabalık detaylar denetlendi. Özel dosyalar yerelde kaldı. [İnceleme](analizler/2026-12-27-plan-studio-358.md) · [Test](tests/plan-studio-358.cjs).
