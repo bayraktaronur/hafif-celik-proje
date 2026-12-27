@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[373 · Öncelikli 11 düzeltme, komut yolları, kontrol kayıtları ve geri dönüş](../analizler/2026-12-27-plan-studio-373.md)
+
 [372 · Çatı birleşimi, sundurma ve veranda](../analizler/2026-12-27-plan-studio-372.md)
 
 [371 · Veranda kotları ve standart prefabrik çatılar](../analizler/2026-12-27-plan-studio-371.md)

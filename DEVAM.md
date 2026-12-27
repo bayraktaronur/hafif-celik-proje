@@ -1,3 +1,13 @@
+## 27 Aralık 2026 · Plan Studio 5.9.373
+
+[Program](taslaklar/odak-atolyesi/prefabrik-373.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Adım kaydı](analizler/2026-12-27-plan-studio-373.md) · [Test](tests/plan-studio-373.cjs) · [Yerleşim](tests/plan-studio-373-yerlesim.cjs)
+
+11 öncelikli işlev düzeltmesi tamamlandı. Ardından şerit, arama, çıktı, tavan, 3D ve imalat kapsamı sadeleştirildi. 21 başlıkta 33 çalıştırma ile önceki 8 sürümün kontrolleri geçti. 8 yerel örneğin 12 katında imalat ve montaj satır sayıları korundu. Hatalı uzantı uyarısı tek örnekte kaldırıldı. Sonraki işlemde önce adım kaydını ve ilgili testi okuyun.
+
+Dubleks sunumunda planlar iki kata ayrı gelir. İç yerleşim görüntüsü hâlâ etkin kata bağlıdır. İki iç görünüşü aynı sunuma koymak için sayfa ve kamera kaydının eski projelerle uyumu ayrıca sınanmalı. Klasik komutlar ve eski çatı yolları silinmedi. Dar ekranda seçim ve arama denendi, gerçek telefonla tam çizim testi yapılmadı.
+
+Önceki denetimde açık kalan taşıyıcı, mesnet, yağmur inişi, makas aksı, kaplama birleşimi ve net kesim teyitleri sürüyor. Üretim kurallarında yeni bir kabul yapılmadı. Arşivdeki PDF, Excel ve bağımsız montaj çıktıları yeniden üretilmedi.
+
 ## 27 Aralık 2026 · Plan Studio 5.9.372
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-372.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-372.md) · [Test](tests/plan-studio-372.cjs)

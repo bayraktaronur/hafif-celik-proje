@@ -1,8 +1,31 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.372** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-372.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-372.html)
+**27 Aralık 2026 · 5.9.373** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-373.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-373.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## Değişikliği kalıcılaştırma ve arayüz denetimi · 373
+
+Her çalışma öncesinde son devir kaydını, ilgili teknik kuralı ve bu kuralı sınayan testi oku. Önce sorunu yeniden üret, etkilenen ekranları ve hesapları belirle. Her adımda beklenen sonucu, yapılan değişikliği, denemeyi ve açık riski aynı kayıt altında tut. Hata bulunursa yeniden sınamadan kapatma. Öncelikli işlevleri doğrulamadan sadeleştirmeye geçme.
+
+Gelecek sürümlerde yeni komutu veya değişen kuralı iki kural defterine, kaynak dizinine, devir ve çalışma kaydına işle. Geçerli uygulama bağlantısını güncelle. İlgili testi sürüme taşı. Kaldırılan bir düğmeye bağlı işlemi, klavyeyi ve eski dosya açmayı ayrıca sına. Geçen ekran testi, üretim veya uygulama onayı sayılmaz. Yalnız boş program, kaynak, test ve anonim kontrol kaydı ortak depoya girer. Önceki sürümü geri dönüş için koru.
+
+1. **Sayısal duvar girişi** Girişte pano ve cm ayrımını göster. İmleç, önizleme ve Enter aynı aks hesabını kullanır. Tuval köşegenini aşan girişte veya 100 ve üzeri panoda çizmeden önce sor. İptalde sayı düzenlenebilir kalır. Bu eşikler yalnızca yanlış girişi önler. Sınama 1, 17.
+2. **Alın ve uzantı ölçüsü** Uzantıyı makasın tanımlı ucundan ve gerçek yönünden al. Gövde boyu ve yatay uzantıyı ayrı göster. Belirsiz ucu sıfır kabul etme. Sınama 2.
+3. **Ortak çatı kaplaması** Etkin katta etkilenen bölümleri adlarıyla göster. Trapez ve sandviç türü veya eni diğer bölümlere yayılıyorsa önce onay al. Otomatik cumba ile başka shingle örtüleri koru. Renk tercihi kat kapsamındadır. Sınama 3, 16, 18.
+4. **Kat ve bina metrajı** 3D kamera seçimi çıktı kapsamını belirlemez. Etkin kat ve bina için ayrı yollar sun. İki komşu katta görünen ara kat satırlarını işaretle, bina hesabında bir kere say. Sınama 4, 18, 19.
+5. **Proje ve takım kaydı** Etkin projeyi JSON olarak indirme ile uygulamayı içeren proje veya takım HTML kaydını ayır. Takım boyutunu göster. Etkin proje kopyası kalan projeleri kaydedilmiş saymaz. Sınama 5, 11.
+6. **Eksik fiyatlar** Fiyat girilmemiş satırı sıfır sayma. Fiyatı bilinen satır adedini ve kısmi toplamı göster. Excel’de boş bedeli boş bırak. Kat maliyetinde kat adını belirt. Sınama 6, 19.
+7. **Katman erişimi** Görünüm ayarları ve yakınlaştırma düğmelerinin tıklama alanlarını ayır. Ayarları açıp kapatmak çizimi veya geçmişi değiştirmesin. Sınama 7.
+8. **Aynı görünüm, aynı katmanlar** Hazır görünümlerde pano ayrıntısı, mahal renkleri ve sade plan durumu aynı kaynaktan okunur. İlk görünüme dön komutu kat açıldığında alınan görünümü geri getirir. Sınama 8.
+9. **Çatı notunun yeri** Ölçü ve imalat uyarısında aynı makas ucu bilgisini kullan. Orta verandayı sağ alın olarak etiketleme. Uzantı yoksa uyarı üretme. Sınama 9.
+10. **Sunumda kalma** Menü açma, panel değiştirme ve aramadan çıkma sunumu kapatmaz. Sunumu bitir veya bilinçli ana bölüm değişimiyle çıkılır. Sınama 10.
+11. **Kaydetme ve komut arama** Plan, imalat, montaj, 3D, sunum ve çatı planında Ctrl+S mevcut proje veya takım kaydını çalıştırır. Ctrl+K bulunduğun ekranda arama açar. Esc öncelikle üstteki menüyü kapatır. Su basmanı düzenleme akışını koru. Sınama 11.
+12. **Dosya ve görünüm** Oturum yedekleriyle tarayıcı kopyalarını ayır. Son indirme isteğini göster. Tek arama ve görünür tek geri alma çifti bırak. Klasik görünümde kullanılan komutları tut. Dar pencerede Planlar seçicisini sun. Sınama 12, 20.
+13. **Çizim komutları** Aks ve pano Yapı’ya, balkon korkuluğu Direk ve balkon’a, hazır set Donatı’ya, elektrik ve su Tesisat’a bağlanır. Korkuluk üst kattaki uygun kenarlara topluca uygulanır ve sadece sunum içindir. Su tesisatı zemine geçer. Sınama 13, 16, 20.
+14. **Tavan, 3D ve sayaçlar** Tavanda omega, etkin kat, levha ve Mini H bilgisi göster. Çatı ve pencere düzenlemesini kendi alanında tut. 3D ve kat yönetiminde veranda sınırlarını duvardan ayır. Hesaplanırken eski katın sayısı yerine bekleme işareti göster. Sınama 14, 16, 21.
+15. **Müşteri ve teknik çıktılar** Çıktı menüsünde müşteri sunumunu ilk sırada göster. Kat planı, çatı montajı ve teknik 3D dosyasını ayrı adlandır. Telefonda dikey sayfa boyutunu belirt. İç yerleşimde etkin kat adını başa al. Montajda teyit sayısını malzemeden ayır. Sınama 15, 20.
+16. **Katalog karşılaştırması** Arayüz değişse bile her yapının her katını ayrı kontrol et. Duvar, veranda, mahal, donatı, elektrik, çatı, plan ve imalat kontrolleri, montaj ve bina satırlarını karşılaştır. Sınama 21.
 
 ## Zorunlu kontrol · Çatı birleşimi, sundurma ve veranda · 372
 

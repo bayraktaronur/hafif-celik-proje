@@ -1,6 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.372
+# Prefabrikten Plan Studio · 5.9.373
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-372.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-372.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-373.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-373.md)
+
+**Çıktı → Müşteri sunumu** ile A3 veya telefon için sayfa seçin. **Sunum → Sunum / PDF** de aynı düzenleyiciyi açar. Çalışma HTML’si maliyet içerebilir. Müşteriye göndermeden önce sunum çıktısını inceleyin.
+
+**Plan → Yapı → Aks ve pano** ile aks ve pano dizisine ulaşın. **Donatı → Mutfak ve banyo seti** hazır yerleşimi, **Tesisat** elektrik ve su yollarını açar. Su tesisatı zemin kata geçer. **Direk ve balkon → Korkuluk** kat ayarını açar. Uygun üst katın açık kenarları topluca etkilenir.
+
+**İmalat → İmalat işlemleri** altında etkin kat metrajı, çok katlı yapılarda bina toplamı, kat maliyeti, yükleme ve imalat kontrolü bulunur. **Dosya** menüsünde oturum ve tarayıcı yedekleri ayrıdır. **Ctrl+K** komut arar. **Ctrl+S** tek projeyi veya açık takımı HTML olarak indirir.
 
 **Balkon korkuluğu** için üst kattaki açık kenarları Veranda sınırı ile çizin. Katlar bölümünde ilgili katı seçin. Etkin kat altında **Balkon korkuluğunu şematik göster** seçeneğini açıp kaydedin. Kotları, alt çatının ana alınla birleşimini, sundurma yan kaplamasını ve yeşil veranda tavanını 3B görünüşte kontrol edin.
 
@@ -10,7 +16,7 @@
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
 
-**Sunum → Sunum / PDF → Telefon · 9:16** ile tüm seçili sayfaları dikey önizleyin. **PDF indir** telefonda okunacak çok sayfalı dosyayı, **Hikâye JPG · ZIP** sıralı 1080 × 1920 görselleri, **Kaydırmalı HTML** çevrimdışı sunumu hazırlar. H.264 kodlayıcısı olan destekli tarayıcılarda **Reels MP4** ile sessiz video alın. **Düzenlemeye dön** ile çıktıyı değiştirebilirsiniz. **A3 PDF önizle** yatay baskı içindir.
+**Sunum → Sunum / PDF → Telefon PDF · 9:16** ile tüm seçili sayfaları dikey önizleyin. **PDF indir** telefonda okunacak çok sayfalı dosyayı, **Sayfalar · JPG / ZIP** sıralı 1080 × 1920 görselleri, **Kaydırmalı HTML** çevrimdışı sunumu hazırlar. **Düzenlemeye dön** ile çıktıyı değiştirebilirsiniz. **A3 PDF önizle** yatay baskı içindir.
 
 Bağımsız 3D montajı daha yüksek netlikle görmek için proje içinden yeniden **İndir · HTML** seçin. Önceden indirilmiş dosyalar kendi görüntüleyicilerini taşır.
 
