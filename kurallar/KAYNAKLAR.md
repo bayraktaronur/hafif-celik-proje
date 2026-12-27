@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[371 · Veranda kotları ve standart prefabrik çatılar](../analizler/2026-12-27-plan-studio-371.md)
+
 [370 · Karga burnu, ön kiriş ve sağ veranda](../analizler/2026-12-27-plan-studio-370.md)
 
 [369 · Çatı birleşimi, iç dere, alın, veranda ve inişler](../analizler/2026-12-27-plan-studio-369.md)

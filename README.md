@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.370
+# Prefabrikten Plan Studio · 5.9.371
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-370.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-370.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-371.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-371.md)
+
+**Çatı planı → Standart prefabrik çatılar** ile karga burnu, kademeli beşik, balkon çevresi veya dışa eğimli sundurma seçin. Önizlemede döşemeden direk üstünü ve kiriş altını karşılaştırın. Yan sundurmada **Üst birleşim kotu** alanını boş bırakarak otomatik kotu kullanın veya cm girin.
 
 **Çatı → Karga burnu · sağ veranda** ile uyumlu tek katlı planda yatay uzantıyı ve eğimi girin. Önizlemede kaç makasın uzadığını ve kiriş altı kotunu kontrol edin. Kayıtlı birleşimi **Karga burnunu düzenle** ile değiştirin. [370 kontrolü](analizler/2026-12-27-plan-studio-370.md)
 

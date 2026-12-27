@@ -1,3 +1,9 @@
+## 27 Aralık 2026 · Plan Studio 5.9.371
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-371.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-371.md) · [Test](tests/plan-studio-371.cjs)
+
+Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön sundurma üst balkonu izler. Yan girişin eğimi, saçağı ve üst kotu ayrı düzenlenir. Taşıyıcısı çözülmemiş örtüyü, net kesimi bekleyen birleşimi ve yağmur suyu uyarısını imalata kapatma. Tek bir örneğin ölçülerini ortak varsayılan yapma.
+
 ## 27 Aralık 2026 · Plan Studio 5.9.370
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-370.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-370.md) · [Test](tests/plan-studio-370.cjs)

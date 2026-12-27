@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.370** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-370.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-370.html)
+**27 Aralık 2026 · 5.9.371** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-371.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-371.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## Veranda kotları ve standart prefabrik çatılar · 371
+
+- Veranda için 250 cm zorunluluğu yok. Ölçü başlangıcı ilgili katın döşeme üstü. Kat duvarı, çatı üst birleşimi, saçak ucu, direk üstü ve net kiriş altını ayır. Duvar boyunu veranda açıklığına kopyalama. Beton kalınlığını yeniden ekleme.
+- Çatı planı → Standart prefabrik çatılar altında önce biçimi seç. Tek eğimli sundurmada üç açık kenarı olan verandayı ve yönünü doğrula. Üst birleşim kotu boşsa tek katta duvar üstünü, ara kat bulunan katta döşeme üstünü izle. Elle girilen kot yalnız seçilen sundurmaya aittir. Köşe dönüşlü sundurmada üst balkonun iki yanı ve ön yüzü belirleyicidir. Alt verandadan daha dar ve kısa, aynı duvara oturan balkon gerekir. Yan girişin eğimi, saçağı ve varsa sabit kotu korunur.
+- Bu iki sundurma tipinde yatay gidiş, üst birleşimden dış saçak ucuna kadar ölçülür. Düşüm = gidiş × yüzde eğim / 100. Modelde direk üstü = üst birleşim − düşüm − 12 cm alın payı. Kiriş altı = direk üstü − 10 cm kiriş yüksekliği. Bu model paylarını diğer çatı tiplerine genelleme. Çatı eğimi, saçak, şase, duvar veya üst balkon değişince ilişkiyi yeniden hesapla. Bağlanamayan çizime yanlış bir sabit kot atama.
+- Karga burnunda ana eğim ön kirişe kadar kesintisiz sürer. Orta verandada yalnız iki alın arasındaki üst başlıkları uzat. Ana gövde, alt başlık, yan alın ve cumba sınırlarını koru. Sağ veranda düzeninde de gerçek kiriş kesitini kullan. Kademeli beşikte geri çekilen arka köşe, ön saçak ve kısa makasları ayrı denetle. Plan aksı ile atölye detayı farklıysa farkı göster.
+- Aynı kotları tavan, Mini H, omega, şase, direk, kiriş, montaj ve Excel ile karşılaştır. Cephede veranda tarafına kiriş altını koy. Zemin kat duvarı ile üst kat bandını ayır. Ön ve yan giriş direklerini oda bazında ayrı tut. Stok boyu, yerleşim ve flanşlı net kesim ayrı kayıtlardır. Stok yetmiyorsa sevk adedini verme. Bu hesaplar statik, imalat veya montaj onayı vermez.
+- Değişiklikten sonra hem düzenlenen verandayı hem diğer veranda ve katları ölç. Taslağı yeniden aç. Otomatik kot, sabit kot, başka bir sundurmanın düzenlenmesi, yetersiz stok ve geçersiz eğim durumlarını dene. Dört cepheyi, montajdaki düzeyleri ve kontrol satırlarını her modelde ayrı karşılaştır.
 
 ## Karga burnu ve sağ veranda · 370
 
