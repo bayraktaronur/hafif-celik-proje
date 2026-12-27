@@ -1,8 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.365
+# Prefabrikten Plan Studio · 5.9.366
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-365.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-365.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-366.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-366.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Sunum → Sunum / PDF** ile müşteri sunumunu açın. Solda sayfa adına tıklayın. Kutular PDF’ye giren sayfaları, oklar sıralamayı belirler. Görseli sürükleyerek döndürün, tekerlekle yakınlaşın. **Kaydır** ile konumlandırın. **Hazır açı** ve **Perspektif / Paralel** görünümü her 3D sayfada ayrı seçebilirsiniz. **Dört cephe** sayfasında **Mimari ölçüler** kutusunu, **Teknik özellikler** sayfasında basılacak bölümleri ve satırları seçin. Üstteki **Teknik özellikler** düğmesi projedeki gerçek ürün ve ölçüleri değiştirir.
+
+**PDF önizle → Yazdır / PDF kaydet** ile A3 yatay PDF alın. Önizlemeden **Düzenlemeye dön** ile değişiklik yapın. **Uygula** sunum ayarlarını projeye işler. Kalıcı dosya için **Projeyi kaydet** kullanın. Önceden dışa aktarılan HTML veya PDF kopyaları yeniden üretilmelidir.
 
 **Montaj → 3D montajı izle** bölümünde **Oynat** ile başlayın. Varsa zemin betonu, sahanlık ve beton basamaklar ilk adımda birlikte görünür. Girişli betonun dış ölçüsü basamak çıkmasını da kapsar. **Zemin betonu** adımında **İndir · HTML** ile animasyonu bu adımda açılacak şekilde kaydedebilirsiniz.
 

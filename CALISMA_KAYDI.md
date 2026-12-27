@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · Plan Studio 5.9.366
+
+Genel sürümde proje bazında müşteri sunumu düzenleme, ölçülü dört cephe ve 3D perspektif seçimi eklendi. [Denetim](analizler/2026-12-27-plan-studio-366.md) · [Test](tests/plan-studio-366.cjs). Kişisel çizimler ve örnek PDF yerelde tutuldu. Omega teyidi bu sürümün dışında kaldı.
+
 ## 27 Aralık 2026 · DEV-OMEGA-MINIH · Tavan H’ı ve omega
 
 DESKTOP-C19QNV8 · [Dokuz siparişin karşılaştırması](analizler/2026-12-27-omega-aciklik-denetimi.md). SP251’de iki yerleşim paftası ve 75 adet Tavan H’ı doğrulandı. Profil eniyle aks aralığı ayrı incelendi. 60 cm akslı örneklerde Tavan H’ı kaydı bulunamadı. İnceleme projeye özgü montajı doğrulamaz. Uygulama, proje ve arşivler değişmedi. Alaplı tavan detayı için önceki teyit işi açık.

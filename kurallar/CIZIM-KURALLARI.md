@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.365** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-365.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-365.html)
+**27 Aralık 2026 · 5.9.366** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-366.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-366.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,13 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 366 · Müşteri sunumu ve ölçülü cepheler
+
+- Sunum → Sunum / PDF içinde sayfa başlığını, sırasını, PDF’ye dahil olmasını ve gösterilecek bilgileri proje bazında seç. Veranda ve giriş paftası, teknik özelliklerdeki Direkler ve giriş bölümü ve çatı görselindeki yükseklik özeti başlangıçta kapalıdır. İstendiğinde ayrı ayrı açılır. Veranda alanı plan ve toplamda korunur. Aynı ebat ve adetteki farklı doğrama grupları birbirinden bağımsız gizlenebilir.
+- Genel 3D, montaj ve indirilen 3D dosyasında perspektif ve paralel görünüm arasında geçiş sağla. Kapak, çatı, iç yerleşim ve isteğe bağlı giriş görsellerinde açı, izdüşüm, yakınlık ve kaydırmayı ayrı tut. Çatıyı iki cepheyle birlikte göster. Çok katlı yapıda iç yerleşimin hangi kata ait olduğunu belirt.
+- Dört cephe mimari ölçüleri için paralel izdüşüm kullan. Beton altı, kat tabanı, duvar üstü, kat arası ve hesaplanan en üst çatı kotu aynı modelden ve ilgili cephenin sabit kamera dönüşümünden alınır. Toplam yükseklik ve zemin kat dış duvar boyu cm ile gösterilir. Çatı kaplaması ve saçak çıkmasını duvar ölçüsüne ekleme. Olmayan beton veya çatı için yükseklik ekleme. Karşılıklı cepheleri plan ölçüleriyle denetle.
+- Görünürlük seçimleri çizim, üretim, metraj, stok, maliyet ve sevk verilerini değiştirmez. Teknik değerler proje kaydından gelir. Görünen eksik seçimleri çıktıdan önce bildir. Yalnız önizleme geri alma kaydı açmaz. Yazdırma ve çevrimdışı sunum aynı seçimi ve ardışık sayfa numaralarını kullanır.
 
 ## 365 · Montajda tek adımda zemin betonu
 

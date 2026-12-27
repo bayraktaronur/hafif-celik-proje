@@ -1,9 +1,10 @@
-## 27 Aralık 2026 · Plan Studio 5.9.365
+## 27 Aralık 2026 · Plan Studio 5.9.366
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-365.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-365.md) · [Test](tests/plan-studio-365.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-366.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-366.md) · [Test](tests/plan-studio-366.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-366 | [Müşteri sunumu ve ölçülü cepheler](analizler/2026-12-27-plan-studio-366.md) · [Test](tests/plan-studio-366.cjs) | Sunum → Sunum / PDF. PDF öncesi sayfalar, görünür satırlar ve kameralar seçilir. Eski proje dosyalarını 366 ile açıp yeniden kaydedin. Tek kat, çatısız, iki kat ve çevrimdışı görünüm denetlendi. |
 | DEV-OMEGA-MINIH | [Tavan H’ı ve omega karşılaştırması](analizler/2026-12-27-omega-aciklik-denetimi.md#dev-omega-minih--27-aralık-2026) | Arşiv incelemesi tamamlandı. SP251 iki yerleşimi birlikte gösteriyor. 60 cm akslı dört örnekte Tavan H’ı kaydı bulunamadı. Otomatik karar verilmedi. |
 | DEV-OMEGA-365 | [Duvar arası 60 mm hatlar](analizler/2026-12-27-omega-aciklik-denetimi.md) | İmalat teyidi açık. 364 ve 365 aynı 23 ara hattı üretiyor. Proje paftası ve bağlantı detayıyla aks aralığını, ıslak hacimdeki profil örtüşmesini ve montaj sırasını kontrol et. Yazılım değişmedi. |
 | DEV-PLAN-365 | [Montajda zemin betonu](analizler/2026-12-27-plan-studio-365.md) · [Test](tests/plan-studio-365.cjs) | Tamamlandı. Beton, sahanlık, basamaklar ve kenarlar tek sabit adım. Temelsiz proje, iki kat, köşe dönüşü, malzeme bağlantıları ve çevrimdışı dosya doğrulandı. Eski animasyonlar için 365 üzerinden yeniden HTML indirin. Müşteri çizimleri yerelde kaldı. |
