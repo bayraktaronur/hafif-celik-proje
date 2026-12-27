@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.366** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-366.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-366.html)
+**27 Aralık 2026 · 5.9.367** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-367.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-367.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,13 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 367 · Telefonda müşteri sunumu ve montaj netliği
+
+- Sunum → Sunum / PDF içinde A3 yatay ve Telefon · 9:16 seçeneklerini birlikte sun. Her projede aynı sayfa seçimini, sırayı, başlıkları, teknik satırları, anteti, filigranı ve kamera tercihlerini kullan. Dikey sayfayı proje verisinden yeniden oluştur. Çizim, üretim, metraj ve sevk verilerini değiştirme.
+- Dikey çıktı 1080 × 1920 piksel. Ölçülü planı kat bazında yerleştir, kısa mahal listesini planın altına yaz. Cepheleri ön/arka ve sol/sağ olarak ikişer göster. Açık olan ölçüleri paralel görünüşten al. Teknik bilgileri okunur satırlarla devam sayfalarına böl.
+- Telefon PDF’i, kaydırmalı çevrimdışı HTML ve sıralı JPG arşivi aynı sayfaları içermeli. Destek varsa MP4 videoda aynı sıra ve kadrajı kullan. Farklı ekran oranlarında sayfayı kırpmadan sığdır.
+- Uygulamadaki ve çevrimdışı montajdaki 3D görünümü ekran yoğunluğuna göre çiz. Hareket bitince kenarların daha düzgün görünmesi için yüksek çözünürlükte yeniden çiz. Sabit parçaları tekrar kullanırken kamera, görünürlük veya işaretleme değişmişse yenile. Hareketli parçayı ve camları güncel konumlarında çiz.
 
 ## 366 · Müşteri sunumu ve ölçülü cepheler
 

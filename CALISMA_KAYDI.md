@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · Plan Studio 5.9.367
+
+Telefon için dikey müşteri çıktısı ve bağımsız 3D montaj netliği genel programa eklendi. Tek katlı, çatısız ve iki katlı örnekler, ekran yoğunluğu, çıktı eşleşmesi, eski proje ve montaj testleri denetlendi. [Kontrol kaydı](analizler/2026-12-27-plan-studio-367.md) ve [test](tests/plan-studio-367.cjs). Müşteri belgeleri bu bilgisayarda kaldı. Eski bağımsız montaj dosyası gerekirse yeni sürümden yeniden indirilir. Önceki açık imalat kayıtları sürüyor.
+
 ## 27 Aralık 2026 · Plan Studio 5.9.366
 
 Genel sürümde proje bazında müşteri sunumu düzenleme, ölçülü dört cephe ve 3D perspektif seçimi eklendi. [Denetim](analizler/2026-12-27-plan-studio-366.md) · [Test](tests/plan-studio-366.cjs). Kişisel çizimler ve örnek PDF yerelde tutuldu. Omega teyidi bu sürümün dışında kaldı.
