@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · 5.9.363 · DEV-PLAN-363
+
+Teknik özelliklerdeki iç ve dış duvar yalıtımını imalat, metraj, stok ihtiyacı, maliyet, hazır panel sevki ve müşteri sunumuna bağladık. Farklı malzeme ve yoğunlukları ayrı izliyoruz. Bir ve iki kat, eski kayıtlar, eksik fiyat, çelişen seçim, geri alma ve müşteri gizliliği denetlendi. Proje stoğu için gerçek depo fişi üretilmez. [İnceleme](analizler/2026-12-27-plan-studio-363.md) · [Test](tests/plan-studio-363.cjs).
+
 ## 27 Aralık 2026 · 5.9.362 · DEV-PLAN-362
 
 DESKTOP-C19QNV8 · Teknik özellikleri çizimin başında ve sonradan düzenlemeyi, teklif ekini kattan üretmeyi ekledik. Yükseklik değişiminde bağlı direk kotunu ve plandaki ölçü yerleşimini düzelttik. Boş çizim, tek ve iki kat, sevk miktarı, ürün listesi, iptal, geri alma ve yeniden açma denetlendi. Ürün adıyla imalat veya maliyet hesabı yapılmıyor. Gelecekte bu eşleme için ürün kodu, birim, paket içeriği ve imalat reçetesini doğrulayın. [İnceleme](analizler/2026-12-27-plan-studio-362.md) · [Test](tests/plan-studio-362.cjs).

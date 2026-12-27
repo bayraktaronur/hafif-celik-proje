@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.362** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-362.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-362.html)
+**27 Aralık 2026 · 5.9.363** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-363.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-363.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -14,12 +14,20 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
 
+## 363 · Duvar yalıtımı, fabrika stoğu ve panel sevki
+
+- Tüm prefabrik projelerde yalıtım, fabrikada iki pano yüzü arasına giren malzemedir. EPS ve taş yününü **TL/m³** ile fiyatla. Hazır panoyu adet olarak yükle. İçindeki yalıtımı ikinci kez sevke, montaja veya maliyete ekleme. Önceki kesim düzenine göre 125 cm enindeki bir tam stok pano, sahada iki 62,5 cm parçaya ayrılacaksa bir adet pano sevk edilir. Kesim listesinde iki konum görünür.
+- **Plan → Ayarlar → Teknik özellikler** ve **Sunum → Teknik özellikler** aynı kaydı açar. İç ve dış duvar seçimini kat bazında tut. Balkon panolarını dış duvara bağla. Çatı şiltesi ve ara kat yalıtımını bağımsız tut. Aynı malzeme ve varsa aynı taş yünü yoğunluğu için fiyat ile projeye ayrılan stok tüm katlarda ortaktır. Tekrar girmeyi gerektirme. İptal, geri alma, kat değişimi ve yeniden açmada kontrol et.
+- Bu kural prefabrik pano için eski bağımsız taş yünü işaretinin ve 362'deki yalnız teklif amaçlı dolgu adının yerini alır. Eski imalat seçimi ve teklif çelişirse o duvarı tekrar seçtir. Malzeme seçilmeden fiyatı kayıtlı diye EPS kullanma. Eksik fiyatı veya stoku sıfır sayma. Eski, farklı birimle girilmiş bir bedeli TL/m³ olarak kullanma.
+- Net m³ için pano yüzeyinden kapı, pencere ve servis açıklıklarını sadece kesiştiği kadar bir kez düş. 6, 10 ve 15 cm panolarda modeldeki 40, 80 ve 130 mm iç katmanı kullan. 125 × 250 cm, 10 cm kalınlığında dolu bir panoda 1,25 × 2,50 × 0,08 = 0,25 m³ yalıtım vardır. İmalat ihtiyacında stok dağılımını kullan. Birbirine uymayan yalıtımı, kesiti, yüksekliği veya pano sistemini aynı stoktan kesme. Özel balkon kesiminde net en belli değilse yerleşim enini yalnız ön hesapta kullan.
+- Malzeme bedelini fabrika ihtiyacı ile birim fiyatın çarpımından al. Aynı yalıtımı gövde reçetesinden tekrar fiyatlama. Projeye ayrılan m³ ile ihtiyacı karşılaştır. Bu miktar gerçek depo hareketi oluşturmaz. Müşteri çıktısında malzeme ve seçilmiş yoğunluk gösterilir. Stok, maliyet ve fiyatlar iç kullanımda kalır.
+
 ## 362 · Teknik özellikler ve müşteriye verilen teklif eki
 
 - Teknik özellikleri boş çizimde, çalışma sırasında ve sunumdan önce aynı ekranda düzenle. **Plan → Ayarlar** ve **Sunum → Teknik özellikler** aynı kaydı açar. Proje ve kat ayrımını koru. Hiçbir müşterinin malzemesini genel varsayılan yapma. Uygula tek işlem olsun. Geçersiz ölçüde tüm işlemi geri çevir. Vazgeç ile modeli değiştirme. Yeni kata önceki katın teklif notunu taşıma.
 - Duvar yüksekliği, pano sistemi, tavan, çatı kaplaması, şilte kat sayısı, renkler ve doğrama seçimi kendi mevcut model alanlarını kullanır. Katalog, el yönü, tedarik ve açıklığa özel imalat ayarlarını koru. Aynı gruptaki kapı ve pencereleri birlikte düzenle. Tek ürün için kat planından seç. Ölçüler cm, teyitli atölye kesimleri mm olarak kalır. Duvar kalınlıkları, alanlar, adetler, çatı üst kotları ve giriş ölçülerini güncel çizimden al.
 - Yükseklik değişince çözülen baş makasın önceden oturduğu, açıkça bağlı direk sırasını kiriş kalınlığıyla birlikte yeni kota getir. 250 cm kotta 10 cm kiriş altında 240 cm olan direk, 280 cm kotta 270 cm olur. Bağımsız veya özel kotu zorla taşıma. Seçimin etkilediği kat birleşimlerinin onayını yenile. Dış plan ölçülerini koru.
-- Teklif için girilen iç ve dış dolgu, şilte ürün adı, marka ve kapsam notu proje dosyasında saklanır. Bu adlardan otomatik stok, fiyat, katalog değişikliği, paket alanı veya kesim kararı çıkarma. İlgili alanları ekranda ayırt et. Şilte kalınlığı mevcut sevk hesabını, pano sistemi varsayılan imalat türünü günceller. Özel imalat türü önceliklidir.
+- 363 ile prefabrik duvar yalıtımı yukarıdaki hesaba bağlandı. Teklif için girilen hafif çelik duvar yalıtımı, şilte ürün adı, marka ve kapsam notu proje dosyasında saklanır. Bu adlardan otomatik stok, fiyat, katalog değişikliği, paket alanı veya kesim kararı çıkarma. İlgili alanları ekranda ayırt et. Şilte kalınlığı mevcut sevk hesabını, pano sistemi varsayılan imalat türünü günceller. Özel imalat türü önceliklidir.
 - Her yeni müşteri çıktısında teknik sayfaları güncel projeden kat bazında üret. Eksik zorunlu seçimi uyar ve kullanıcı devam ederse ilgili satırda belirt. A3 yatay tam sunumu ve ayrı teknik PDF'yi aynı veriden hazırla. Plan ölçüleri görünür olsun. Yakın kapı etiketlerini ayır, beton sınırını pencere ölçüsünün arkasında tut. Kişisel proje ve çıktılarını genel dağıtım dışında bırak.
 
 ## 361 · Tesisat boşluğunun iç kolunu iki beton kenarından ölç

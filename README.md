@@ -1,12 +1,14 @@
-# Prefabrikten Plan Studio · 5.9.362
+# Prefabrikten Plan Studio · 5.9.363
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-362.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-362.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-363.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-363.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
 
 **Plan → Ayarlar → Teknik özellikler** ile yeni çizimin ilk seçimlerini yapın veya mevcut katı düzenleyin. Sunumda da aynı ekranı açabilirsiniz. **Uygula** güncel katı değiştirir. **Projeyi kaydet** ile dosyayı saklayın. **Sunum → Sunum / PDF → PDF önizle** ile paftaları yeniden üretin. Tam dosya için **Yazdır / PDF kaydet**, yalnız teklif eki için **Teknik PDF** kullanın.
 
-Dolgu ve şilte ürün adları ile yazdığınız teklif markası müşteriye verilecek metne girer. Bunlar katalog, paket alanı veya fiyat seçmez. Şilte kat sayısı sevk miktarını etkiler. Aynı tür ve ölçüdeki doğramaları birlikte, tek bir pencere veya kapıyı plandan düzenleyebilirsiniz.
+**Duvar yalıtımı** bölümünde dış ve iç malzemeyi seçin. Her malzeme için bir kez TL/m³ fiyatı ile projeye ayırdığınız m³ stoğu yazın. Aynı fiyat tüm katlarda geçerlidir. Stok ihtiyacı, kalan veya eksik miktar ve doğrudan malzeme bedeli burada görünür. Değişiklikleri uygulayınca imalat ve sevk satırları güncellenir. Yalıtım fabrikada panoya girer. Sevkte yalnız panolar sayılır. İç maliyet ve stok bilgileri müşteri sunumuna girmez.
+
+Şilte ürün adı ve yazdığınız teklif markası müşteriye verilecek metne girer. Bunlar katalog, paket alanı veya fiyat seçmez. Şilte kat sayısı sevk miktarını etkiler. Aynı tür ve ölçüdeki doğramaları birlikte, tek bir pencere veya kapıyı plandan düzenleyebilirsiniz.
 
 **Plan → Görünümler → Su basmanı · Zemin betonu → Su tesisatı** bölümünde sağdaki **Banyo ve mutfak** listesinden oda seçin. Eski projeler **Mevcut** ile açılır. **Tek çıkış** bir ortak beton ağzı oluşturur. **Yan yana** seçerseniz duş ve lavabo ortak, klozet ayrı olur. İki ağız arasındaki net mesafeyi cm olarak girin. İkinci banyo için listeden ona geçin. **Tüm banyolara uygula** yalnız aynı düzen istenirse kullanılır. Mutfak evyesi bağımsızdır.
 

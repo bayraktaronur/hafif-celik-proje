@@ -1,9 +1,10 @@
-## 27 Aralık 2026 · Plan Studio 5.9.362
+## 27 Aralık 2026 · Plan Studio 5.9.363
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-362.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-362.md) · [Test](tests/plan-studio-362.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-363.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-363.md) · [Test](tests/plan-studio-363.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-363 | [Duvar yalıtımı ve hazır pano](analizler/2026-12-27-plan-studio-363.md) · [Test](tests/plan-studio-363.cjs) | Tüm prefabrik projelerde iç ve dış yalıtım tek ekrandan seçilir. TL/m³ bedel ve ayrılan stok katlar arasında ortaktır. Fabrika malzemesi panel içinde gider. Açık işler arasında özel balkon kesimlerinin ve fabrika fiyatlarının doğrulanması var. Müşteri kayıtları yerelde. |
 | DEV-PLAN-362 | [Teknik özellikler ve teklif eki](analizler/2026-12-27-plan-studio-362.md) · [Test](tests/plan-studio-362.cjs) | Tamamlandı. Plan ayarları ile sunum aynı kat kaydını kullanıyor. Boş proje, iki kat, imalat ve sevk etkileri, bağlı direkler, kaydetme, geri alma ve iki PDF biçimi denetlendi. Teklif alanları stok veya fiyat seçmez. Özel müşteri dosyaları yerelde. |
 | DEV-PLAN-361 | [Beton kenarından iç kola net ölçü](analizler/2026-12-27-plan-studio-361.md) · [Test](tests/plan-studio-361.cjs) | Genel uygulama tamamlandı. Tesisat paftasında yatay ve düşey iç kolların iki yüzü otomatik ölçülendiriliyor. Sıkışık çizimde ilgili detay satırına bakın. Paralel kollar, kat ayrımı, konum değişimi ve kayıt denetlendi. Gerçek ürün ve saha geçişlerini teyit edin. |
 | DEV-PLAN-360 | [Hat ve gider hareketi](analizler/2026-12-27-plan-studio-360.md) · [Test](tests/plan-studio-360.cjs) | Genel uygulama tamamlandı. Otomatik hat ve dönüşleri sürükleme, net duvar mesafesi, üründen bağımsız gider hareketi, sabit ağız, pafta, kayıt ve kat ayrımı denetlendi. Özel örnek yerelde. Kesin ürün konumlarını ve imalat geçişlerini sahaya vermeden önce teyit edin. |
