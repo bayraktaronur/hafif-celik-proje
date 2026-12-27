@@ -1,3 +1,9 @@
+## 27 Aralık 2026 · Plan Studio 5.9.369
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-369.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-369.md) · [Test](tests/plan-studio-369.cjs)
+
+Çatı kesişimleri, tek eğim yan alınları, iç dere ve açık alan kirişleri güncellendi. Eski planları otomatik yeniden biçimlendirme. Saçak önerisini kontrol ederek uygula, örtü sınırını ve tepe kotunu ayrıca doğrula. Bağımsız örnekler ve eğitim teslimi yerel klasörde kalır. Birleşim, drenaj ve mesnetler uygulama öncesi teyit bekler.
+
 ## 27 Aralık 2026 · Plan Studio 5.9.368
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-368.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-368.md) · [Test](tests/plan-studio-368.cjs)

@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.368** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-368.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-368.html)
+**27 Aralık 2026 · 5.9.369** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-369.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-369.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## Çatı ve cephe kontrolü · 369
+
+- Müşteriye çıkmadan önce her bina ve kat için dört cepheyi, üstten çatı birleşimlerini ve montajı aynı modelden denetle. Telefon ve A3’te alın boyunca geçen sac, kopuk profil, boşta iniş ve gereksiz tekrar ara. Düzeltmeyi geometri kaynağında yap.
+- Üst zarf hesabında kırpılan sacı 3B’de yeniden tam boy çizme. Aynı hat üzerindeki alın ile yan saçakların dış uçlarını karşılaştır. Aynı birleşim grubunda ana yüzle birleşmeden biten tali mahya ve tek eğim üst kenarlarını kontrol et. Bağımsız kademeler ile gerçek dere ve mahyaları koru. Saçak değişikliklerini kullanıcı seçer. Ana çatı sınırı değişirse tepe kotu farkını bildir.
+- Tek eğim yan alın kapaması seçildiyse görünüş ve Betopan metrajını birlikte güncelle. İç dere sacını eğimli net hat boyu olarak dış yağmur oluğundan ayrı göster. Çizimdeki şematik genişlikten stok, açınım veya sipariş çıkarma.
+- Aynı açık veranda sınırını paylaşan odalarda kiriş tek sayılır. Hazır kiriş ve direk üstüne ikinci çerçeve ekleme. Mesnet ucunu açık sınırın kiriş aksından denetle. Bu eşleşme taşıma gücünü doğrulamaz.
+- Bina bütününde inişleri kat yüksekliği, alt çatı ve açıklıklarla karşılaştır. Bir otomatik konum çakışıyorsa kontrol listesine yaz. Kayıtlı elle seçilmiş inişi sessizce silme. Kesin bağlantı, adet ve çıkış detayı için teyit gerekir.
 
 ## Proje araçları · 368
 
