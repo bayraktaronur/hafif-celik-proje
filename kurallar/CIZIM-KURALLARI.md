@@ -1,8 +1,19 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.373** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-373.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-373.html)
+**27 Aralık 2026 · 5.9.374** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-374.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-374.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## Plan komut grupları ve yarım işlemler · 374
+
+**Kapsam**  Yapı, Direk ve balkon, Çatı ve cephe, Donatı, Tesisat, Ölçü ve not, Düzenle. Yeni Plan grupları da aynı geçiş işlevini kullanır. Sekmeye özel gizli bir araç başlatma.
+
+1. Başka sekmeye geçince önceki araç kapanır. Yeni grup **Seç** ile açılır. Etkin sekmeye yeniden basmak çizimi kesmez. Arama veya kısayolla belirli bir komut istenmişse geçişten sonra yalnızca o komut çalışır.
+2. Kullanıcı bir başlangıç noktası, ilk köşe, ölçü, sayı veya yerleştirme taslağı bıraktıysa geçişten önce sor. Aynı grup içinde başka bir şerit aracına geçerken de yarım işi koru. Bitmiş duvarın otomatik zincir ucu tek başına yarım iş sayılmaz.
+3. **Devam et** veya sorudaki **Esc** eski grubu, başlangıcı ve sayıyı korur. İlk odak Devam et üzerindedir. **Vazgeç ve geç** yalnız geçici işlemi temizler. Eski sayı, yakalama, önizleme veya seçim penceresi yeni araçta kullanılamaz.
+4. Fare, ok tuşları, Home, End, Enter ve boşlukla sekme seçimi aynı sonucu verir. Sekme odağında Home planı yakınlaştırmaz. Soru açıkken alttaki çizim ve geçmiş kısayolları çalışmaz.
+5. Sekme değişimi kayıtlı parçayı, katı, metrajı ve geri alma geçmişini değiştirmez. Bir komutun kendi işlevi ayrıca korunur. Örneğin Tesisat sekmesine bakmak katı değiştirmez. Su tesisatı komutunun hedefi zemin betonudur.
+6. Yeni araç eklerken başlangıcın nerede tutulduğunu, geçici verinin nasıl temizlendiğini ve tamamlanmış işlemin sınırını tanımla. Sadece görünür sekmeyi değiştirme. [Grup geçiş testini](../tests/plan-studio-374.cjs) yeni araçla genişlet. Her çıkıştan sonra plana tıklayarak eski komutun parça eklemediğini de denetle.
 
 ## Değişikliği kalıcılaştırma ve arayüz denetimi · 373
 

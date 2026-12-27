@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.373
+# Prefabrikten Plan Studio · 5.9.374
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-373.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-373.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-374.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-374.md)
+
+**Plan** içinde sekme değiştirince yeni grup Seç ile açılır. Başladığınız işi korumak için soruda **Devam et** veya **Esc** kullanın. **Vazgeç ve geç** yalnızca yarım işlemi bırakır. Aramayla seçtiğiniz komut geçişten sonra açılır.
 
 **Çıktı → Müşteri sunumu** ile A3 veya telefon için sayfa seçin. **Sunum → Sunum / PDF** de aynı düzenleyiciyi açar. Çalışma HTML’si maliyet içerebilir. Müşteriye göndermeden önce sunum çıktısını inceleyin.
 

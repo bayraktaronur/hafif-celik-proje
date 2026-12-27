@@ -10,7 +10,7 @@ const app=process.env.PS_APP||path.resolve(__dirname,'../taslaklar/odak-atolyesi
   const ctx=await browser.newContext({offline:true,viewport:{width:1440,height:900}}),p=await ctx.newPage(),errors=[],dialogs=[],wait=ms=>p.waitForTimeout(ms);
   p.setDefaultTimeout(4800);p.on('pageerror',e=>errors.push(e.message));p.on('dialog',async e=>{dialogs.push(e.message());if(p.confirmChange&&e.type()==='confirm')await e.accept();else await e.dismiss()});
   try{
-   let file=id==='team'?path.join(catalog,'../Plan-Studio-Katalog-373.html'):id?path.join(catalog,fs.readdirSync(catalog).find(i=>i.startsWith(id+'-')),id+'-Plan-Studio.html'):app;
+   let file=id==='team'?(process.env.PS_TEAM||path.join(catalog,'../Plan-Studio-Katalog-373.html')):id?path.join(catalog,fs.readdirSync(catalog).find(i=>i.startsWith(id+'-')),id+'-Plan-Studio.html'):app;
    await p.goto(pathToFileURL(file).href,{timeout:25000});
    if(!id){await p.click('#homeNew');await p.fill('#nameBox','Ölçü testi');await p.click('#rename .primary')}
    if(id==='team')await p.click('#homeTeam');
@@ -81,7 +81,9 @@ const app=process.env.PS_APP||path.resolve(__dirname,'../taslaklar/odak-atolyesi
   const state=()=>f.evaluate(()=>[JSON.stringify(ViewFilters.current()),document.querySelector('[data-at="layer:panos"]').getAttribute('aria-pressed'),document.querySelector('#quickViewPreset').value]);
   const before=await state();const preset=async x=>{await click('#atHistory [data-at=preset]');await click('#atPopup [data-at="'+x+'"]');await wait(120)};
   await preset('view:presentation');const shown=await state();assert.equal(shown[1],'false');await preset('saved');assert.deepEqual(await state(),before);
-  await f.selectOption('#quickViewPreset','full',{force:true});await f.selectOption('#quickViewPreset','presentation',{force:true});await wait(160);assert.deepEqual(await state(),shown);
+  await f.selectOption('#quickViewPreset','full',{force:true});await f.selectOption('#quickViewPreset','presentation',{force:true});// The layer control updates on a separate animation frame.
+  await f.waitForFunction(expected=>document.querySelector('[data-at="layer:panos"]').getAttribute('aria-pressed')===expected,shown[1],{timeout:3000});
+  assert.deepEqual(await state(),shown);
  },'P718');
  for(const [id,expected] of [['P538',null],['P528',/Orta veranda\s*Veranda üst profilinin yatay uzantısı 126,5 cm/],['P531',/Sağ alın\s*Veranda üst profilinin yatay uzantısı 130 cm/]])await test(9,async({click,txt})=>{
    await click('#atNavigation [data-at=control]');let s=await txt('#psReviewDialog');if(expected)assert.match(s,expected);else assert.doesNotMatch(s,/yatay uzantısı|uç noktaları doğrulanamadı/);

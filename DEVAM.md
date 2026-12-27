@@ -1,3 +1,11 @@
+## 27 Aralık 2026 · Plan Studio 5.9.374
+
+[Program](taslaklar/odak-atolyesi/prefabrik-374.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Adım kaydı](analizler/2026-12-27-plan-studio-374.md) · [Geçiş denetimi](tests/plan-studio-374.cjs)
+
+DEV-PLAN-374 tamamlandı. Yedi Plan grubunda sekme değişince Seç etkinleşir. Yarım iş varsa karar alınır. Devam et, başlangıcı ve girilen sayıyı korur. Vazgeç ve geç yalnızca yarım işlemi bırakır. Arama ve komut kısayolu ile istenen araç geçişten sonra açılır. P538’de eski sayı ve alan seçimi, P718’in iki katında geçmiş, 390 ve 1280 px genişliklerde seçim görünümü tekrar denetlendi. Boş projede 42 geçiş, 12 katta 84 geçiş ve önceki 33 senaryo geçti.
+
+Önceki açık imalat, montaj, mesnet, kesim, iniş ve dubleks iç görünüş konuları 373 kaydında izleniyor. Yeni çizim veya üretim kararı yok. Örnek ve müşteri verileri dağıtıma eklenmedi. Sonraki yeni aracı ortak geçiş denemesine ekleyin. Diğer bilgisayarda çalıştırma doğrulanmadı.
+
 ## 27 Aralık 2026 · Plan Studio 5.9.373
 
 [Program](taslaklar/odak-atolyesi/prefabrik-373.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Adım kaydı](analizler/2026-12-27-plan-studio-373.md) · [Test](tests/plan-studio-373.cjs) · [Yerleşim](tests/plan-studio-373-yerlesim.cjs)
@@ -1538,6 +1546,7 @@ Ev veya iş fark etmez:git kontrolü/fetch ve güvenli güncelleme,bu dosya,CALI
 
 | Kimlik | İş | Durum / tamamlanma koşulu |
 | --- | --- | --- |
+| DEV-PLAN-374 | Yedi Plan grubunda ortak komut geçişi | TAMAM · [Adımlar](analizler/2026-12-27-plan-studio-374.md) · [Sınama](tests/plan-studio-374.cjs) |
 | DEV-184 | Rayon orijinal kütüphanesine erişim ve kullanım kapsamı | ARAŞTIRMA TAMAM — resmî DWG/DXF yolu doğrulandı; toplu gömme/dağıtım lisansı ve aktarım hattı henüz yok. [Rapor](analizler/2026-10-29-rayon-kutuphanesi-erisim.txt). |
 | DEV-183 | Sıcak eskiz sunumu ve ev/iş yeri 2B donatı kütüphanesi | TAMAM — taslak183: 60 sembol, arama/favori/sürükleme, ölçü ve dönüş; dört çıktı paleti ve ana akış kontrolleri geçti. [Rapor](analizler/2026-10-29-plan-kutuphanesi.txt). |
 | DEV-169 | Gerçek STL yağmur deresi ve inişler | TAMAM — taslak169; açık saçak boyunca STL dere, yüksekliğe bağlı dirsekli iniş, duvar/veranda köşesi, elle konum/renk/kot, ortak 3D/4K/metraj/JSON. [Rapor](analizler/2026-10-26-dere-inis.txt), [test](taslaklar/odak-atolyesi/drainage-browser-check.cjs). |

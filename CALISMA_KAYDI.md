@@ -1,3 +1,11 @@
+## 27 Aralık 2026 · Plan Studio 5.9.374
+
+[Program](taslaklar/odak-atolyesi/prefabrik-374.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Adım kaydı](analizler/2026-12-27-plan-studio-374.md) · [Geçiş denetimi](tests/plan-studio-374.cjs)
+
+DEV-PLAN-374 tamamlandı. Yedi Plan grubunda sekme değişince Seç etkinleşir. Yarım iş varsa karar alınır. Devam et, başlangıcı ve girilen sayıyı korur. Vazgeç ve geç yalnızca yarım işlemi bırakır. Arama ve komut kısayolu ile istenen araç geçişten sonra açılır. P538’de eski sayı ve alan seçimi, P718’in iki katında geçmiş, 390 ve 1280 px genişliklerde seçim görünümü tekrar denetlendi. Boş projede 42 geçiş, 12 katta 84 geçiş ve önceki 33 senaryo geçti.
+
+Önceki açık imalat, montaj, mesnet, kesim, iniş ve dubleks iç görünüş konuları 373 kaydında izleniyor. Yeni çizim veya üretim kararı yok. Örnek ve müşteri verileri dağıtıma eklenmedi. Sonraki yeni aracı ortak geçiş denemesine ekleyin. Diğer bilgisayarda çalıştırma doğrulanmadı.
+
 ## 27 Aralık 2026 · Plan Studio 5.9.373
 
 [Program](taslaklar/odak-atolyesi/prefabrik-373.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Adım kaydı](analizler/2026-12-27-plan-studio-373.md) · [Test](tests/plan-studio-373.cjs) · [Yerleşim](tests/plan-studio-373-yerlesim.cjs)

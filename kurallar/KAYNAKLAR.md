@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[374 · Yedi Plan grubu, yarım işlem ve güvenli geçiş](../analizler/2026-12-27-plan-studio-374.md) · [Test](../tests/plan-studio-374.cjs)
+
 [373 · Öncelikli 11 düzeltme, komut yolları, kontrol kayıtları ve geri dönüş](../analizler/2026-12-27-plan-studio-373.md)
 
 [372 · Çatı birleşimi, sundurma ve veranda](../analizler/2026-12-27-plan-studio-372.md)
