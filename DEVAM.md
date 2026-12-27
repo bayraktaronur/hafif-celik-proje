@@ -1,9 +1,10 @@
-## 27 Aralık 2026 · Plan Studio 5.9.364
+## 27 Aralık 2026 · Plan Studio 5.9.365
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-364.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-364.md) · [Test](tests/plan-studio-364.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-365.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-365.md) · [Test](tests/plan-studio-365.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-365 | [Montajda zemin betonu](analizler/2026-12-27-plan-studio-365.md) · [Test](tests/plan-studio-365.cjs) | Tamamlandı. Beton, sahanlık, basamaklar ve kenarlar tek sabit adım. Temelsiz proje, iki kat, köşe dönüşü, malzeme bağlantıları ve çevrimdışı dosya doğrulandı. Eski animasyonlar için 365 üzerinden yeniden HTML indirin. Müşteri çizimleri yerelde kaldı. |
 | DEV-PLAN-364 | [Hazır pano birim fiyatı](analizler/2026-12-27-plan-studio-364.md) · [Test](tests/plan-studio-364.cjs) | Teknik özellikler ürün seçer. Hazır panolar diğer ürünlerle aynı ekranda TL/adet olarak fiyatlanır. Sipariş Excel bağlantısı, iki kat ve müşteri gizliliği doğrulandı. Özel kesim ve güncel fiyat teyidi açık. Müşteri projeleri ve sipariş dosyaları yerelde. |
 | DEV-PLAN-363 | [Duvar yalıtımı ve hazır pano](analizler/2026-12-27-plan-studio-363.md) · [Test](tests/plan-studio-363.cjs) | Tüm prefabrik projelerde iç ve dış yalıtım tek ekrandan seçilir. Fiyat yöntemi 364 ile değişti. Fabrika malzemesi panel içinde gider. Açık işler arasında özel balkon kesimlerinin ve fabrika fiyatlarının doğrulanması var. Müşteri kayıtları yerelde. |
 | DEV-PLAN-362 | [Teknik özellikler ve teklif eki](analizler/2026-12-27-plan-studio-362.md) · [Test](tests/plan-studio-362.cjs) | Tamamlandı. Plan ayarları ile sunum aynı kat kaydını kullanıyor. Boş proje, iki kat, imalat ve sevk etkileri, bağlı direkler, kaydetme, geri alma ve iki PDF biçimi denetlendi. Teklif alanları stok veya fiyat seçmez. Özel müşteri dosyaları yerelde. |

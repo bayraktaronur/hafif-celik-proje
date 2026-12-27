@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · 5.9.365 · DEV-PLAN-365
+
+DESKTOP-C19QNV8 · Kullanıcı montajda zemin betonunu tek seferde görmek istedi. İlk adımda giriş dahil tüm beton yüzleri kendi kotlarında birlikte görünür. Üst görünüm ve dış ölçü girişe göre düzeltildi. Genel program ve çevrimdışı müşteri animasyonu, tek ve iki kat, temelsiz yapı ve 327 ile 353 denetimleri geçti. Bu istek için açık uygulama işi kalmadı. Eski HTML kopyalarını kullanacaklar 365 ile yeniden indirmeli. [Kayıt](analizler/2026-12-27-plan-studio-365.md) · [Test](tests/plan-studio-365.cjs).
+
 ## 27 Aralık 2026 · 5.9.364 · DEV-PLAN-364
 
 DESKTOP-C19QNV8 · Kullanıcının düzeltmesiyle teknik özelliklerden maliyet ve stok girişi kaldırıldı. İmalatta hazır pano birim fiyatı diğer ürünlerle birlikte girilir. Adet, fiyat, Excel karşılaştırması, eski kayıtlar, farklı ürün ve katlar, mobil tablo ve müşteri gizliliği denetlendi. Özel kesim ölçüleri ve güncel fiyatlar üretim öncesi doğrulanacak. [Kayıt](analizler/2026-12-27-plan-studio-364.md) · [Test](tests/plan-studio-364.cjs).

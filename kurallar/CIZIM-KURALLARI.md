@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.364** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-364.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-364.html)
+**27 Aralık 2026 · 5.9.365** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-365.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-365.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -13,6 +13,12 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 3. **Komut hangi işe ait?** Tasarımda plan ve 3B aynı yapının görünüşleridir. Oluşturma araçlarını parça grubunda, düzenleme araçlarını seçilen parçanın özelliklerinde topla. İmalat hazırlığında ürün, ölçü, stok, kesim ve sevk çalışılır. Montajda konum, birleşim, sıra ve teknik paftalar incelenir. Müşteri sunumunu teknik incelemeden ayır. Bir komuta farklı yerlerden erişilirse tek işlem çalışsın.
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
+
+## 365 · Montajda tek adımda zemin betonu
+
+- Montaj animasyonunda ana betonun üst, alt ve yan yüzleriyle bütün beton sahanlıkları ve basamakları ilk karede, nihai kotunda birlikte göster. **Zemin betonu** tek adımdır. Parça hareketi açıkken de beton sabit kalır. Beton tanımlı değilse adım ekleme. Üst katta zemin betonunu tekrarlama. Ara kat döşemesi, çelik dış merdiven, direk ve alt çerçeve gibi diğer parçaları bu adımın dışında tut.
+- Tek adımı modelin yüzlerinden oluştur. Geometri, kot, imalat, metraj ve sevk hesaplarını koru. Örneğin 30 cm yüksekliğindeki zemin ve 15 cm kotundaki beton basamak aynı anda kendi kotlarında görünür. Giriş varsa dış ölçünün girişi de kapsadığını belirt. Küçük planda çıkmayı gerçek biçimiyle göster. Beton için malzeme satırı yoksa metraj kontrolünü Su basmanı paftasına yönlendir.
+- Oynatıcı, parça listesi, ileri ve geri geçiş, başa sarma ve indirilen HTML aynı sıra ve adım numaralarını kullanır. Bu karar yalnız görsel montaj sırası içindir. Sahadaki beton döküm yöntemini belirlemez.
 
 ## 364 · Hazır pano fiyatı ve teknik özellikler
 

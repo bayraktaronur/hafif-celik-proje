@@ -1,8 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.364
+# Prefabrikten Plan Studio · 5.9.365
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-364.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-364.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-365.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-365.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
+
+**Montaj → 3D montajı izle** bölümünde **Oynat** ile başlayın. Varsa zemin betonu, sahanlık ve beton basamaklar ilk adımda birlikte görünür. Girişli betonun dış ölçüsü basamak çıkmasını da kapsar. **Zemin betonu** adımında **İndir · HTML** ile animasyonu bu adımda açılacak şekilde kaydedebilirsiniz.
 
 **Plan → Ayarlar → Teknik özellikler** ile yeni çizimin ilk seçimlerini yapın veya mevcut katı düzenleyin. Sunumda da aynı ekranı açabilirsiniz. **Uygula** güncel katı değiştirir. **Projeyi kaydet** ile dosyayı saklayın. **Sunum → Sunum / PDF → PDF önizle** ile paftaları yeniden üretin. Tam dosya için **Yazdır / PDF kaydet**, yalnız teklif eki için **Teknik PDF** kullanın.
 
