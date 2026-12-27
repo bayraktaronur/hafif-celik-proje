@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[368 · Duvar ve pano, mutfak, banyo, giderler, merdiven ve elektrik yerleşimi](../analizler/2026-12-27-plan-studio-368.md)
+
 [SU-03 · Sürüklerken kenar ölçüleri ve köşe basamağının yönü](../analizler/2026-12-26-su-basmani-03.md)
 
 [SU-02 · Sahanlık köşe dönüşü ve tek rıht](../analizler/2026-12-26-su-basmani-02.md)

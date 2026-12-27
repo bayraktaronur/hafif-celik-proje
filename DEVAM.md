@@ -1,9 +1,10 @@
-## 27 Aralık 2026 · Plan Studio 5.9.367
+## 27 Aralık 2026 · Plan Studio 5.9.368
 
-[Uygulama](taslaklar/odak-atolyesi/prefabrik-367.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-367.md) · [Test](tests/plan-studio-367.cjs)
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-368.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-368.md) · [Test](tests/plan-studio-368.cjs)
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-PLAN-368 | [Denetim](analizler/2026-12-27-plan-studio-368.md) · [Test](tests/plan-studio-368.cjs) | Plan araçları tüm projelerde. Yerel ders ve örnekler dağıtımdan ayrı. Şematik merdiven, tesisat ve elektrik ön çalışma. Kırma çatı, çıkma, pano kesimleri ve düşey geçişler teyit bekliyor. |
 | DEV-PLAN-367 | Tamamlandı · [Denetim](analizler/2026-12-27-plan-studio-367.md) · [Test](tests/plan-studio-367.cjs) | Sunum → Sunum / PDF → Telefon · 9:16 ile PDF, HTML, JPG ve desteklenen tarayıcıda MP4 alınır. Montaj netliği için eski HTML yeniden dışa aktarılır. Müşteri belgeleri yerel kaldı. |
 | DEV-PLAN-366 | [Müşteri sunumu ve ölçülü cepheler](analizler/2026-12-27-plan-studio-366.md) · [Test](tests/plan-studio-366.cjs) | Sunum → Sunum / PDF. PDF öncesi sayfalar, görünür satırlar ve kameralar seçilir. Eski proje dosyalarını 366 ile açıp yeniden kaydedin. Tek kat, çatısız, iki kat ve çevrimdışı görünüm denetlendi. |
 | DEV-OMEGA-MINIH | [Tavan H’ı ve omega karşılaştırması](analizler/2026-12-27-omega-aciklik-denetimi.md#dev-omega-minih--27-aralık-2026) | Arşiv incelemesi tamamlandı. SP251 iki yerleşimi birlikte gösteriyor. 60 cm akslı dört örnekte Tavan H’ı kaydı bulunamadı. Otomatik karar verilmedi. |

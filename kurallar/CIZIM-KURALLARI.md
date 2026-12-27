@@ -1,8 +1,18 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.367** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-367.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-367.html)
+**27 Aralık 2026 · 5.9.368** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-368.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-368.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## Proje araçları · 368
+
+- Plan görünümündeki Duvar ve pano, Mutfak ve banyo ve Elektrik planı her projede etkin kat üzerinde çalışır. Katalog adına göre özel hesap veya otomatik kabul ekleme. Katalog kayıtlarını genel uygulamadan ayrı tut.
+- Normal aks girişinde modül kontrolü açık kalır. Özel aks ve cumba aktarımı kullanıcı seçimiyle boş katta çalışır. Satır başına X1 Y1 X2 Y2 ve kalınlık veya veranda girilir. 502 × 376,5 cm dikdörtgen dört kenardan kapanır. Eğik prefabrik yüzler tanınan cumbaya ait olmalıdır. Özel eni ve aks sapmasını teslim öncesi ayrıca kontrol et. Birleşimi açıklıktan geçirme, yerleşimi net kesim olarak kabul etme.
+- Mutfak ve ıslak mahal donatıları gerçek plan ürünleri olarak kaydedilir. Mevcut eşya ve tezgâhlar korunur. Tezgâh derinliği 60 cm, örnek 190 cm boyda evye ve ocak yer değiştirebilir. Islak hacimde kapı yayını, pencereyi ve geçişi kontrol et. Açık mahalde geri dönen bölme çizgisi alan hesabında çift sayılmaz. Duvar gövdesi engel olarak kalır.
+- Su basmanı ve su tesisatı zemin ürünlerini izler. Üst kat giderleri otomatik beton deliği oluşturmaz. Bağlantı konumu, derinlik, kot ve düşey geçiş teyit gerektirir. Tek çıkış kararı mahal bazındadır. Otomatik sevk veya boru metrajı üretme.
+- Elektrik yerleşimi katla kaydedilir. L aydınlatma, A anahtar, P priz, C cihaz, D pano ve T TV/veri noktasıdır. Çizgi iki nokta arasındaki ilişkiyi gösterir. Önerileri kullanıcı düzenler. Merdiven boşluğuna otomatik ışık koyma. Kablo, sigorta, devre ve yük hesabı için onaylı elektrik projesi gerekir.
+- Şematik U merdiven gerçek kat farkını kullanır. Başlangıç kolu, doğrultu ve çift rıht sayısı seçimdir. Örneğin 271,6 cm ve 16 rıht için model adımı 16,975 cm olur. Bu oran hazır merdiven imalat kuralı değildir. Mesnet, açıklık ve korkuluk teyit edilmeden kesime veya sevke ekleme.
+- Aynı dikdörtgen çatı bölgesinde gerçek son aksa 51 mm’den yakın otomatik ara aksın mükerrerini kaldır. Başlangıç ve gerçek uç, özel ray veya elle ötelenen aks korunur. Şase dışında veya boşlukta kalan üst duvar orta noktalarını bildir. Kırma çatıda teyitsiz baş makas omegası ve Z sacı, ara katta mesnet teyidi bekleyen bağlı Z sacı otomatik sevke girmez.
 
 ## Kalıcı ürün kararı · Prefabrik BIM ve üretim hazırlığı
 
