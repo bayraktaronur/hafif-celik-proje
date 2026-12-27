@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · DEV-OMEGA-MINIH · Tavan H’ı ve omega
+
+DESKTOP-C19QNV8 · [Dokuz siparişin karşılaştırması](analizler/2026-12-27-omega-aciklik-denetimi.md). SP251’de iki yerleşim paftası ve 75 adet Tavan H’ı doğrulandı. Profil eniyle aks aralığı ayrı incelendi. 60 cm akslı örneklerde Tavan H’ı kaydı bulunamadı. İnceleme projeye özgü montajı doğrulamaz. Uygulama, proje ve arşivler değişmedi. Alaplı tavan detayı için önceki teyit işi açık.
+
 ## 27 Aralık 2026 · DEV-OMEGA-365 · Ara omega kontrolü
 
 DESKTOP-C19QNV8 · [İnceleme](analizler/2026-12-27-omega-aciklik-denetimi.md). Duvar üstü ile odalar arasındaki 60 mm profil hesabı ayrıştırıldı. İki sürümde bütün uçlar, makas aksları ve sevk sayıları incelendi. Projeye ait üretim paftası bulunamadı. Bağlantı ve kenar çakışması teyit bekliyor. Program ve müşteri kayıtları değiştirilmedi.
