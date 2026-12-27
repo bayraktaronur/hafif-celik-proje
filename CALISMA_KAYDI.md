@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · 5.9.364 · DEV-PLAN-364
+
+DESKTOP-C19QNV8 · Kullanıcının düzeltmesiyle teknik özelliklerden maliyet ve stok girişi kaldırıldı. İmalatta hazır pano birim fiyatı diğer ürünlerle birlikte girilir. Adet, fiyat, Excel karşılaştırması, eski kayıtlar, farklı ürün ve katlar, mobil tablo ve müşteri gizliliği denetlendi. Özel kesim ölçüleri ve güncel fiyatlar üretim öncesi doğrulanacak. [Kayıt](analizler/2026-12-27-plan-studio-364.md) · [Test](tests/plan-studio-364.cjs).
+
 ## 27 Aralık 2026 · 5.9.363 · DEV-PLAN-363
 
 Teknik özelliklerdeki iç ve dış duvar yalıtımını imalat, metraj, stok ihtiyacı, maliyet, hazır panel sevki ve müşteri sunumuna bağladık. Farklı malzeme ve yoğunlukları ayrı izliyoruz. Bir ve iki kat, eski kayıtlar, eksik fiyat, çelişen seçim, geri alma ve müşteri gizliliği denetlendi. Proje stoğu için gerçek depo fişi üretilmez. [İnceleme](analizler/2026-12-27-plan-studio-363.md) · [Test](tests/plan-studio-363.cjs).

@@ -1,12 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.363
+# Prefabrikten Plan Studio · 5.9.364
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-363.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-363.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-364.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-364.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
 
 **Plan → Ayarlar → Teknik özellikler** ile yeni çizimin ilk seçimlerini yapın veya mevcut katı düzenleyin. Sunumda da aynı ekranı açabilirsiniz. **Uygula** güncel katı değiştirir. **Projeyi kaydet** ile dosyayı saklayın. **Sunum → Sunum / PDF → PDF önizle** ile paftaları yeniden üretin. Tam dosya için **Yazdır / PDF kaydet**, yalnız teklif eki için **Teknik PDF** kullanın.
 
-**Duvar yalıtımı** bölümünde dış ve iç malzemeyi seçin. Her malzeme için bir kez TL/m³ fiyatı ile projeye ayırdığınız m³ stoğu yazın. Aynı fiyat tüm katlarda geçerlidir. Stok ihtiyacı, kalan veya eksik miktar ve doğrudan malzeme bedeli burada görünür. Değişiklikleri uygulayınca imalat ve sevk satırları güncellenir. Yalıtım fabrikada panoya girer. Sevkte yalnız panolar sayılır. İç maliyet ve stok bilgileri müşteri sunumuna girmez.
+**İmalat → Birim fiyatlar** bölümünde hazır panoları diğer ürünlerle birlikte fiyatlandırın. İç ve dış duvar yalıtımını teknik özelliklerden seçin. Yalıtım ve gövde dahil pano birim fiyatını TL/adet olarak yazın. İsterseniz **Sipariş Excel’i aç** üzerinden bir sipariş seçip ilgili ürünün yanındaki **Excel’den seç** ile kayıtlı birim fiyatını kullanın. Eski fiyatın uygunluğunu kontrol edin. **Projeye kaydet** ile fiyatı uygulayın. **Fiyat dosyası** ve **Fiyat yükle** ile başka bir projede de kullanabilirsiniz.
 
 Şilte ürün adı ve yazdığınız teklif markası müşteriye verilecek metne girer. Bunlar katalog, paket alanı veya fiyat seçmez. Şilte kat sayısı sevk miktarını etkiler. Aynı tür ve ölçüdeki doğramaları birlikte, tek bir pencere veya kapıyı plandan düzenleyebilirsiniz.
 

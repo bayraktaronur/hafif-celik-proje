@@ -1,6 +1,6 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.363** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-363.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-363.html)
+**27 Aralık 2026 · 5.9.364** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-364.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-364.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
@@ -14,13 +14,19 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 4. **Ölçü neyi gösteriyor?** Aks, yerleşim, ürün, net kesim, stok ve sevk farklı bilgilerdir. Her birinin birimini, kaynağını ve teyit durumunu koru. Modeldeki konum sayısını sevk adedi olarak kullanma. Eksik bilgiye kesin değer verme. Program kontrolü, statik hesap, imalat ve saha onayı farklı süreçlerdir.
 5. **Genel kural mı, proje tercihi mi?** Kullanıcının genel kararını ortak hesapta, kural kaydında ve tekrarlanabilir testte uygula. Özel siparişi ilgili projede tut. Yeni özelliği ilk kez çizen kişi, üretim hazırlığı, montaj ve müşteri sunumu açısından incele. Tek ve çok katlı örnekleri ayrı denetle.
 
-## 363 · Duvar yalıtımı, fabrika stoğu ve panel sevki
+## 364 · Hazır pano fiyatı ve teknik özellikler
 
-- Tüm prefabrik projelerde yalıtım, fabrikada iki pano yüzü arasına giren malzemedir. EPS ve taş yününü **TL/m³** ile fiyatla. Hazır panoyu adet olarak yükle. İçindeki yalıtımı ikinci kez sevke, montaja veya maliyete ekleme. Önceki kesim düzenine göre 125 cm enindeki bir tam stok pano, sahada iki 62,5 cm parçaya ayrılacaksa bir adet pano sevk edilir. Kesim listesinde iki konum görünür.
-- **Plan → Ayarlar → Teknik özellikler** ve **Sunum → Teknik özellikler** aynı kaydı açar. İç ve dış duvar seçimini kat bazında tut. Balkon panolarını dış duvara bağla. Çatı şiltesi ve ara kat yalıtımını bağımsız tut. Aynı malzeme ve varsa aynı taş yünü yoğunluğu için fiyat ile projeye ayrılan stok tüm katlarda ortaktır. Tekrar girmeyi gerektirme. İptal, geri alma, kat değişimi ve yeniden açmada kontrol et.
+- Teknik özellikler ürün seçimi içindir. Buraya fiyat veya stok giriş alanı koyma. Tüm prefabrik projelerde iç ve dış duvar yalıtımı, pano sistemi ve varsa taş yünü yoğunluğu ürünün tanımına girer. İmalat, metraj, stok ihtiyacı, sevk ve sunumu bu seçimle yenile. Balkon panoları dış duvarı izler. Çatı ve ara kat yalıtımı ayrıdır.
+- **İmalat → Birim fiyatlar** diğer ürünlerle ortak fiyat ekranıdır. Pano malzemesini, ölçüsünü, adedini, TL/adet fiyatını, tutarını ve varsa kaynağını aynı satırda göster. Dolu pano, pencere veya vasistas açıklıklı pano, kapılı pano ve özel panolar farklı ürünlerdir. Kalınlık, en, boy, üretim sistemi, yalıtım türü, yoğunluk, açıklık, kasa ve imalat detayı ayrımını koru. Aynı ürün fiyatını katlar arasında paylaş.
+- Hazır pano tutarı = adet × pano birim fiyatı. Örneğin 3 pano ve deneme fiyatı 800 TL/adet için 2.400 TL hesapla. Yalıtım, levha, tutkal ve palet için ikinci bir bedel oluşturma. Kapı ve pencere takımları ayrı kalır. Pano için bir kez stok/sevk adedi kullan. İki yarım parça aynı tam stoktan çıkıyorsa tam panoyu bir kez say. Yalıtımın m³ metrajını üretim bilgisi olarak tut. Sahaya yalıtım ayrıca gitmez.
+- Eski m³ fiyatı veya yalnız gövde fiyatı hazır panoya aktarılmaz. Eksik fiyatı sıfır sayma. Sipariş Excel'ini açmak tek başına fiyatları değiştirmez. Uygun birim fiyatı kullanıcı kendi seçer. Ürün ile sipariş satırının bağını karşılaştırmada koru. Farklı kesit, açıkça farklı yalıtım veya yoğunluk bilgisini eşleştirme. Üretim ve teklif bilgisi eksik satırları ayrıca kontrol et. Güncel birim fiyatın kaynağını göster. Müşteri sunumuna iç fiyat, maliyet, stok ve sipariş kayıtlarını ekleme.
+
+## 363 · Duvar yalıtımı metrajı
+
+364 kararı uyarınca önceki ham madde fiyatlandırması ve proje stok girişi kaldırıldı. Aşağıdaki metraj ve kayıt esasları sürer.
+
 - Bu kural prefabrik pano için eski bağımsız taş yünü işaretinin ve 362'deki yalnız teklif amaçlı dolgu adının yerini alır. Eski imalat seçimi ve teklif çelişirse o duvarı tekrar seçtir. Malzeme seçilmeden fiyatı kayıtlı diye EPS kullanma. Eksik fiyatı veya stoku sıfır sayma. Eski, farklı birimle girilmiş bir bedeli TL/m³ olarak kullanma.
 - Net m³ için pano yüzeyinden kapı, pencere ve servis açıklıklarını sadece kesiştiği kadar bir kez düş. 6, 10 ve 15 cm panolarda modeldeki 40, 80 ve 130 mm iç katmanı kullan. 125 × 250 cm, 10 cm kalınlığında dolu bir panoda 1,25 × 2,50 × 0,08 = 0,25 m³ yalıtım vardır. İmalat ihtiyacında stok dağılımını kullan. Birbirine uymayan yalıtımı, kesiti, yüksekliği veya pano sistemini aynı stoktan kesme. Özel balkon kesiminde net en belli değilse yerleşim enini yalnız ön hesapta kullan.
-- Malzeme bedelini fabrika ihtiyacı ile birim fiyatın çarpımından al. Aynı yalıtımı gövde reçetesinden tekrar fiyatlama. Projeye ayrılan m³ ile ihtiyacı karşılaştır. Bu miktar gerçek depo hareketi oluşturmaz. Müşteri çıktısında malzeme ve seçilmiş yoğunluk gösterilir. Stok, maliyet ve fiyatlar iç kullanımda kalır.
 
 ## 362 · Teknik özellikler ve müşteriye verilen teklif eki
 
