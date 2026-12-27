@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[370 · Karga burnu, ön kiriş ve sağ veranda](../analizler/2026-12-27-plan-studio-370.md)
+
 [369 · Çatı birleşimi, iç dere, alın, veranda ve inişler](../analizler/2026-12-27-plan-studio-369.md)
 
 [368 · Duvar ve pano, mutfak, banyo, giderler, merdiven ve elektrik yerleşimi](../analizler/2026-12-27-plan-studio-368.md)

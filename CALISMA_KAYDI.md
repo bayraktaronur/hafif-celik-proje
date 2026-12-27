@@ -1,3 +1,9 @@
+## 27 Aralık 2026 · Plan Studio 5.9.370
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-370.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-370.md) · [Test](tests/plan-studio-370.cjs)
+
+Çatı → Karga burnu · sağ veranda. Düzenlemede sac, bindirme, fire, oluk ve alın V ayarlarını koru. Katalog ve CAD zarfı arasında 5 mm en ve 50 mm derinlik farkı var. Yerel örnekte 199,39 cm geçiş, sağ baş makasın tek dudak teması, kısa oluğun tahliyesi ve cumba kesimi açık. Uygulama veya sevk onayı yok. Genel dağıtım boş açılır. Projeler ve kişisel kaynaklar yerel kalır.
+
 ## 27 Aralık 2026 · Plan Studio 5.9.367
 
 Telefon için dikey müşteri çıktısı ve bağımsız 3D montaj netliği genel programa eklendi. Tek katlı, çatısız ve iki katlı örnekler, ekran yoğunluğu, çıktı eşleşmesi, eski proje ve montaj testleri denetlendi. [Kontrol kaydı](analizler/2026-12-27-plan-studio-367.md) ve [test](tests/plan-studio-367.cjs). Müşteri belgeleri bu bilgisayarda kaldı. Eski bağımsız montaj dosyası gerekirse yeni sürümden yeniden indirilir. Önceki açık imalat kayıtları sürüyor.

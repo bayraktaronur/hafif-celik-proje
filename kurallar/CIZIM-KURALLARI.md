@@ -1,8 +1,15 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.369** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-369.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-369.html)
+**27 Aralık 2026 · 5.9.370** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-370.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-370.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## Karga burnu ve sağ veranda · 370
+
+- Önü soldan alınlı, sağında iki açık kenarlı verandası olan tek katlı prefabrik düzende önce ürünün 3B referansında alın, duvar, saçak ve ön direği karşılaştır. Yatay makas ilerleme yönünü ve çatı detayını doğrula. Karga burnunda gövde sonunu sabit tut. Yalnız veranda tarafındaki üst başlığı ana yüzle aynı eğimde ve kesintisiz uzat. Alt başlığı uzatma. Bütün çatıyı tam dikdörtgene tamamlayıp mahyayı yükseltme.
+- Yatay uzantıyı ölçülü makas detayından al. Veranda derinliği, ön kiriş aksı ve aks dışı örtü payını ayır. Düşüm = yatay uzantı × yüzde eğim / 100. Kullanıcının talebi gereği kotu eğim belirler. 225,5 cm önceki ön tahmindir, sabit kot olarak kullanma. Ön aks saçak altı, saçak ucu altı ve net kiriş altını döşemeden ayrı ölç. Düşük açıklık varsa bildir.
+- Örnek kontrolünde 918 cm gövde, 130 cm yatay uzantı, %28,82 eğim ve 22 cm ilave örtü payı var. 250 cm duvarda 37,466 cm düşüm, 212,53 cm aks ve 206,19 cm uç alt kotu çıkar. Örnekteki 15 cm kiriş ve mevcut çatı katmanlarıyla geçiş 199,39 cm. Bu sayıları diğer işlerin ayarı yapma.
+- Cumbayı gövde sonundan dereye doğru kur. Ana makas aralığından sahte bir son makas türetme. Modelde kesişen U profilleri ile tavanı birleşim iç yüzünde bitir. Aks, yerleşim, stok boyu ve net atölye kesimini ayrı tut. Direk oturması, flanş, su aktarımı ve düşük geçiş için teyit al. Müşteri paftası ile montajı birlikte incele.
 
 ## Çatı ve cephe kontrolü · 369
 

@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.367
+# Prefabrikten Plan Studio · 5.9.370
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-367.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-367.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-370.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-370.md)
+
+**Çatı → Karga burnu · sağ veranda** ile uyumlu tek katlı planda yatay uzantıyı ve eğimi girin. Önizlemede kaç makasın uzadığını ve kiriş altı kotunu kontrol edin. Kayıtlı birleşimi **Karga burnunu düzenle** ile değiştirin. [370 kontrolü](analizler/2026-12-27-plan-studio-370.md)
 
 HTML dosyasını indirip tarayıcıda açın. **Yeni Proje** ile bağımsız çizim başlatın veya **Proje Aç** ile mevcut dosyanızı bu sürüme alın. İlk pano yerleşimlerini **Katmanlar → Referans aksları → İç pano uçları** üzerinden kontrol edebilirsiniz.
 
