@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.371
+# Prefabrikten Plan Studio · 5.9.372
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-371.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-371.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-372.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-27-plan-studio-372.md)
+
+**Balkon korkuluğu** için üst kattaki açık kenarları Veranda sınırı ile çizin. Katlar bölümünde ilgili katı seçin. Etkin kat altında **Balkon korkuluğunu şematik göster** seçeneğini açıp kaydedin. Kotları, alt çatının ana alınla birleşimini, sundurma yan kaplamasını ve yeşil veranda tavanını 3B görünüşte kontrol edin.
 
 **Çatı planı → Standart prefabrik çatılar** ile karga burnu, kademeli beşik, balkon çevresi veya dışa eğimli sundurma seçin. Önizlemede döşemeden direk üstünü ve kiriş altını karşılaştırın. Yan sundurmada **Üst birleşim kotu** alanını boş bırakarak otomatik kotu kullanın veya cm girin.
 

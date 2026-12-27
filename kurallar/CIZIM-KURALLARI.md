@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.371** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-371.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-371.html)
+**27 Aralık 2026 · 5.9.372** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-372.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-372.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## Zorunlu kontrol · Çatı birleşimi, sundurma ve veranda · 372
+
+- Aynı gruptaki farklı kotlu paralel beşikler alın yönünde birleşiyorsa alt çatının iki yamacı üst saçak altında ana alın duvarına kadar sürer. Saçak ucunda kesilen sac, açıkta görünen tavan veya duvar önünde açık şerit kabul edilmez. Aynı izdüşümde iki ayrı yükseklikteki mahyayı birleştirme. Alt mahya ve aşık uçları ile örtü metrajını birlikte kontrol et. Birleşim içinde serbest alın profili oluşturma. Ayrı gruplara, eş düzlemlere ve mesnede yetişmeyen bağımsız çatılara hayalî uzatma verme.
+- Tek eğimli sundurmanın iki yan Betopanını duvar ile dış saçak ucu arasında gerçek eğimle bitir. Direk aksında yarım bırakma. Üst döşeme ve balkon direği hacimlerini levhadan düş. Kaplama dönüşü, sac, mesnet ve net kesim için birleşim detayı doğrulanmadan imalata onay verme. Cumba çatısından ilgisiz veranda kirişine kot taşıma.
+- Her katta veranda ve açık balkon tavanı yeşil alçıpandır. Cephe rengi tavanı boyayamaz. Montajda ve malzemede veranda tavanını banyo ve WC tavanından ayrı izle. Levha ve yerleşim modülü sayılarını karıştırma.
+- Üst katta açık kenarları Veranda sınırı ile çiz. Katlar → 1. kat → Etkin kat → Balkon korkuluğunu şematik göster → Kaydet. Bu ayar ilgili kattaki uygun yatay ve düşey kenarlara birlikte uygulanır. Balkon duvarlarına ve dış merdiven geçişine korkuluk ekleme. Cam veya dikmeli görünüşü ve montaj katını koru. Sunum korkuluğu imalat hesabı vermez.
+- Teslim öncesi iki taraftan eğik yakın görünüş, veranda altı, sundurma uçları, duvar birleşimi, 3B montaj ve malzeme satırını karşılaştır. Açık şerit, yarım levha, yanlış renk veya yanlış kat varsa çizimi tamamlandı sayma. Önceki kalıcı kurallar geçerlidir.
 
 ## Veranda kotları ve standart prefabrik çatılar · 371
 

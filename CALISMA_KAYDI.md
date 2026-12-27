@@ -1,3 +1,9 @@
+## 27 Aralık 2026 · Plan Studio 5.9.372
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-372.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-372.md) · [Test](tests/plan-studio-372.cjs)
+
+Paralel beşik birleşimi, tek eğimli sundurma yan kaplaması, döşeme ve direk çakışması, veranda kiriş kotu, tavan rengi ve malzeme bağlantısı ortak hesapta güncellendi. Korkuluk üst katta izlenir. Yakın görünüşleri ve kesim teyitlerini kontrol edin. Bu sürüm taşıyıcı veya imalat onayı vermez.
+
 ## 27 Aralık 2026 · Plan Studio 5.9.371
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-371.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-27-plan-studio-371.md) · [Test](tests/plan-studio-371.cjs)
