@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · DEV-OMEGA-365 · Ara omega kontrolü
+
+DESKTOP-C19QNV8 · [İnceleme](analizler/2026-12-27-omega-aciklik-denetimi.md). Duvar üstü ile odalar arasındaki 60 mm profil hesabı ayrıştırıldı. İki sürümde bütün uçlar, makas aksları ve sevk sayıları incelendi. Projeye ait üretim paftası bulunamadı. Bağlantı ve kenar çakışması teyit bekliyor. Program ve müşteri kayıtları değiştirilmedi.
+
 ## 27 Aralık 2026 · 5.9.365 · DEV-PLAN-365
 
 DESKTOP-C19QNV8 · Kullanıcı montajda zemin betonunu tek seferde görmek istedi. İlk adımda giriş dahil tüm beton yüzleri kendi kotlarında birlikte görünür. Üst görünüm ve dış ölçü girişe göre düzeltildi. Genel program ve çevrimdışı müşteri animasyonu, tek ve iki kat, temelsiz yapı ve 327 ile 353 denetimleri geçti. Bu istek için açık uygulama işi kalmadı. Eski HTML kopyalarını kullanacaklar 365 ile yeniden indirmeli. [Kayıt](analizler/2026-12-27-plan-studio-365.md) · [Test](tests/plan-studio-365.cjs).

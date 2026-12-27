@@ -4,6 +4,7 @@
 
 | İş | Durum | Sonuç ve sonraki adım |
 | --- | --- | --- |
+| DEV-OMEGA-365 | [Duvar arası 60 mm hatlar](analizler/2026-12-27-omega-aciklik-denetimi.md) | İmalat teyidi açık. 364 ve 365 aynı 23 ara hattı üretiyor. Proje paftası ve bağlantı detayıyla aks aralığını, ıslak hacimdeki profil örtüşmesini ve montaj sırasını kontrol et. Yazılım değişmedi. |
 | DEV-PLAN-365 | [Montajda zemin betonu](analizler/2026-12-27-plan-studio-365.md) · [Test](tests/plan-studio-365.cjs) | Tamamlandı. Beton, sahanlık, basamaklar ve kenarlar tek sabit adım. Temelsiz proje, iki kat, köşe dönüşü, malzeme bağlantıları ve çevrimdışı dosya doğrulandı. Eski animasyonlar için 365 üzerinden yeniden HTML indirin. Müşteri çizimleri yerelde kaldı. |
 | DEV-PLAN-364 | [Hazır pano birim fiyatı](analizler/2026-12-27-plan-studio-364.md) · [Test](tests/plan-studio-364.cjs) | Teknik özellikler ürün seçer. Hazır panolar diğer ürünlerle aynı ekranda TL/adet olarak fiyatlanır. Sipariş Excel bağlantısı, iki kat ve müşteri gizliliği doğrulandı. Özel kesim ve güncel fiyat teyidi açık. Müşteri projeleri ve sipariş dosyaları yerelde. |
 | DEV-PLAN-363 | [Duvar yalıtımı ve hazır pano](analizler/2026-12-27-plan-studio-363.md) · [Test](tests/plan-studio-363.cjs) | Tüm prefabrik projelerde iç ve dış yalıtım tek ekrandan seçilir. Fiyat yöntemi 364 ile değişti. Fabrika malzemesi panel içinde gider. Açık işler arasında özel balkon kesimlerinin ve fabrika fiyatlarının doğrulanması var. Müşteri kayıtları yerelde. |
