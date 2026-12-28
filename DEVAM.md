@@ -1,10 +1,14 @@
+## 28 Aralık 2026 · SP251 · Veranda 2 ön omega hatları
+
+DESKTOP-C19QNV8 · [SP251-VERANDA-10 · Ölçüler ve kaynaklar](analizler/2026-12-28-sp251-veranda-omega.md). Üç çizgi aynı duvar yüzünden başlıyor. DXF dış sınırda, 376 kiriş iç yüzünde bitiyor. Düşey 10 cm buradan geliyor. Sağdaki çizgi DXF’te 5 cm daha sağda. Yerel DXF ve 376 önizlemesi, 3B hatları ve eski CSV kontrol edildi. Sıradaki iş kiriş üstü oturma ve son aks detayını doğrulamak. Kesim ve program değişmedi. Önceki açık işler korunuyor.
+
 ## 28 Aralık 2026 · Plan Studio 5.9.376
 
 [Program](taslaklar/odak-atolyesi/prefabrik-376.html) · [Kural defteri](kurallar/CIZIM-KURALLARI.md) · [Denetim ve açık işler](analizler/2026-12-28-plan-studio-376.md) · [Yerleşim](tests/plan-studio-376.cjs) · [Kat denetimi](tests/plan-studio-376-katlar.cjs)
 
 DEV-OMEGA-376 tamamlandı. Standartta 125,50 cm tam pano adımı, özel iş ve ters tavanda ayrı kaydedilen 60 cm yerleşimleri kullanılır. İlk aksı ancak aynı adet ve net boylarla tek bir karşılıklı H dizisi oluşuyorsa hizala. Elle belirlenmiş ilk akslar ve arşiv ölçüleri korunur. Üç bağımsız inceleme, 8 yapı, 12 kat ve beş yerel örnek kontrol edildi. Standartta 149 parçanın 18’i iki uçta H hizasında. Dördü bu sürümde otomatik hizalandı. Özel iş ile ters tavanın her birinde 410 parça hesaplandı. Müşteri projeleri ve yerel karşılaştırmalar dağıtıma eklenmedi.
 
-Sıradaki iş SP251 Veranda 2’deki üç ucun kiriş yüzü ve son aksını ölçülü detayla doğrulamak. Tek kat örneğinin 60 cm düzeninde banyo profili kenarını, merdiven mesnetlerini ve önceki açık imalat ve montaj konularını koru. DXF eşleştirmesi imalat onayı vermez.
+SP251’de yüz ve aks farkı açıklandı. Kiriş üstü oturma ve kesim teyidi bekliyor. Tek kat örneğinin 60 cm düzeninde banyo profili kenarını, merdiven mesnetlerini ve önceki açık imalat ve montaj konularını koru. DXF eşleştirmesi imalat onayı vermez.
 
 ## 28 Aralık 2026 · Plan Studio 5.9.375
 
@@ -66,6 +70,7 @@ Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön 
 | DEV-PLAN-367 | Tamamlandı · [Denetim](analizler/2026-12-27-plan-studio-367.md) · [Test](tests/plan-studio-367.cjs) | Sunum → Sunum / PDF → Telefon · 9:16 ile PDF, HTML, JPG ve desteklenen tarayıcıda MP4 alınır. Montaj netliği için eski HTML yeniden dışa aktarılır. Müşteri belgeleri yerel kaldı. |
 | DEV-PLAN-366 | [Müşteri sunumu ve ölçülü cepheler](analizler/2026-12-27-plan-studio-366.md) · [Test](tests/plan-studio-366.cjs) | Sunum → Sunum / PDF. PDF öncesi sayfalar, görünür satırlar ve kameralar seçilir. Eski proje dosyalarını 366 ile açıp yeniden kaydedin. Tek kat, çatısız, iki kat ve çevrimdışı görünüm denetlendi. |
 | DEV-OMEGA-MINIH | [Tavan H’ı ve omega karşılaştırması](analizler/2026-12-27-omega-aciklik-denetimi.md#dev-omega-minih--27-aralık-2026) | Arşiv incelemesi tamamlandı. SP251 iki yerleşimi birlikte gösteriyor. 60 cm akslı dört örnekte Tavan H’ı kaydı bulunamadı. Otomatik karar verilmedi. |
+| SP251-VERANDA-10 | [Veranda 2 · Karşılaştırma](analizler/2026-12-28-sp251-veranda-omega.md) | Fark açıklandı. Kiriş üstü oturma, kesim ve sağ hat bağlantısı teyit bekliyor. |
 | DEV-OMEGA-376 | [Tam pano adımı ve özel iş](analizler/2026-12-28-plan-studio-376.md) | Uygulandı. Mesnet ve kenar teyitleri açık. |
 | DEV-OMEGA-375 | [Tavan aralığı ve ilk aks](analizler/2026-12-28-plan-studio-375.md) | Uygulandı. Üç veranda ucu ve mesnetler ayrıca teyit edilecek. |
 | DEV-OMEGA-365 | [Duvar arası hatlar](analizler/2026-12-27-omega-aciklik-denetimi.md) | 375’te kullanıcı ara profili ve iki aralığı doğruladı. Eski 23 hat ters tavanda, 10 hat normal tavanda. Islak hacim kenarı ve projeye ait ölçüler açık. |

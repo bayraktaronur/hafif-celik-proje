@@ -1,3 +1,7 @@
+## 28 Aralık 2026 · SP251 · Veranda 2 ön omega hatları
+
+DESKTOP-C19QNV8 · [SP251-VERANDA-10 · Ölçüler ve kaynaklar](analizler/2026-12-28-sp251-veranda-omega.md). Üç çizgi aynı duvar yüzünden başlıyor. DXF dış sınırda, 376 kiriş iç yüzünde bitiyor. Düşey 10 cm buradan geliyor. Sağdaki çizgi DXF’te 5 cm daha sağda. Yerel DXF ve 376 önizlemesi, 3B hatları ve eski CSV kontrol edildi. Sıradaki iş kiriş üstü oturma ve son aks detayını doğrulamak. Kesim ve program değişmedi. Önceki açık işler korunuyor.
+
 ## 28 Aralık 2026 · Plan Studio 5.9.376
 
 [Program](taslaklar/odak-atolyesi/prefabrik-376.html) · [Kural defteri](kurallar/CIZIM-KURALLARI.md) · [Denetim ve açık işler](analizler/2026-12-28-plan-studio-376.md) · [Yerleşim](tests/plan-studio-376.cjs) · [Kat denetimi](tests/plan-studio-376-katlar.cjs)
