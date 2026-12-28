@@ -1,3 +1,11 @@
+## 28 Aralık 2026 · Plan Studio 5.9.375
+
+[Program](taslaklar/odak-atolyesi/prefabrik-375.html) · [Kural defteri](kurallar/CIZIM-KURALLARI.md) · [İnceleme ve dosya özeti](analizler/2026-12-28-plan-studio-375.md) · [Yerleşim](tests/plan-studio-375.cjs) · [Kat denetimi](tests/plan-studio-375-katlar.cjs)
+
+DEV-OMEGA-375 tamamlandı. Normal tavan 125,50 cm, ters tavan 60 cm. Kayıtlı aralığı bulunmayan çizimlerde önceki 60 cm varsayımı değişir. Mahal bazında ilk aks, duvar merkezleriyle DXF karşılaştırması, etkin kat, merdiven ve profil kenarı kontrolleri eklendi. 8 yapı ve 12 katta iki tip sınandı. Dört referansın kendi aralıklarında 75/106 olan uç eşleşmesi, kullanıcı onayı gerektiren ilk aks önerileriyle 103/106 oldu. Özgün projeler ve kişisel referanslar dağıtıma eklenmedi.
+
+Sıradaki iş SP251 Veranda 2’deki üç ucun kiriş yüzünü ve son aksı ölçülü detaydan doğrulamak. Profil kenarı ve merdiven oturması teyitlerini, önceki imalat ve montaj açıklarını koru. 375 bunlara mühendislik onayı vermez.
+
 ## 27 Aralık 2026 · Plan Studio 5.9.374
 
 [Program](taslaklar/odak-atolyesi/prefabrik-374.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Adım kaydı](analizler/2026-12-27-plan-studio-374.md) · [Geçiş denetimi](tests/plan-studio-374.cjs)

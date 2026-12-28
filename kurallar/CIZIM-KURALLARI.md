@@ -1,8 +1,19 @@
 # Plan Studio çizim kuralları
 
-**27 Aralık 2026 · 5.9.374** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-27-plan-studio-374.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-374.html)
+**28 Aralık 2026 · 5.9.375** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-28-plan-studio-375.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-375.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 375 · 60 mm duvar omegası ve tavan aralığı
+
+28 Aralık 2026 · Kullanıcı kararı. Duvar olmayan açıklıkta da ara omega bulunabilir. Mevcut kesit ve duvar üstü hesabı korunur. **60 mm profil enidir. Normal tavanda 125,50 cm, ters tavan istendiğinde 60 cm aks aralığı kullan.** Tavan levhası, Mini H, ıslak hacim ve veranda altındaki yeşil alçıpan kararlarını bundan türetme. Çatı aşığına veya farklı genişlikteki profile uygulama.
+
+1. Tavan tipini etkin kata kaydet. Kayıtsız aralıkta normal tavan kullan ve varsayımı göster. Önceden yazılmış 60 ve 125,50 cm korunur. Arşivdeki farklı bir kayıt, örneğin 50 cm, o dosyanın ölçüsüdür. Yeni bir standart sayılmaz. Tipi değiştirmek duvarı, mahal sınırını ve başka katın seçimini oynatmaz.
+2. Yönü ve ilk aksı aralıktan ayrı denetle. İç dönüş referansı varsa koru. Mahal için ilk aks, seçilen net yüzden pozitif ve bir aralıktan fazla olmayacak mesafedir. Hatları aynı adımla sürdür ve karşılıklı gerçek yüzlerde bitir. Özel başlangıcı yalnız aynı mahal kimliği, yön ve aralığa uygula. Boş veya kısmi kat kopyasına özel aks ve özel sevk kaydı taşıma.
+3. AutoCAD karşılaştırmasında aynı katın iki yöndeki pano merkezlerine göre ötele. Omega çizgilerini birbirine kaydırarak farkı gizleme. Her hat için iki uç ve aks eşleşsin. Yalnız aynı adet ve net boylar korunursa, mahalin tamamı uyuyorsa ilk aksı öner. Öneri önizlemede kalır. Boy, kiriş yüzü, yön veya mesnet farkını kendiliğinden değiştirme. Net açıklık, kesim ve sevk farklı değerlerdir.
+4. Yalnız alt katın tavanında, o katın üstündeki açıkça işaretli merdiven boşluğunu dünya koordinatına taşı. Tamamen boşlukta kalan hattı sayma. Kesilen hattın kalan ucu ve boşluğa taşan profil için mesnet teyidi olmadan sevk verme. Sıradan şase girintisi veya sundurma bu kuralın dışında kalır. Üst katın kendi tavanını kesme.
+5. Görsel modelde 6 cm gövde ve iki yanda 1,2 cm dudak için aksın iki yanında 4,2 cm zarfı denetle. Bu, montaj toleransı veya statik hesap değildir. Kenara yakın hattı göster, ölçü olmadan kendiliğinden kaydırma. Ekran, 3B montaj, metraj, stok ve sevk aynı hatlardan türetilsin. Mahal adı tekrarında ekranda sıra göster, kayıtlı adı değiştirme.
+6. Her yeni sürümde 375 yerleşim ve kat denetimlerini çalıştır. SP251 veranda ucu ve kiriş teyidi, SP263 eski aralığı ve SP264 ters tavan karşılaştırması örneğe aittir. Bunları tüm yapılara yayma.
 
 ## Plan komut grupları ve yarım işlemler · 374
 

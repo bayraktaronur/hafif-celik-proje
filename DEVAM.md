@@ -1,3 +1,11 @@
+## 28 Aralık 2026 · Plan Studio 5.9.375
+
+[Program](taslaklar/odak-atolyesi/prefabrik-375.html) · [Kural defteri](kurallar/CIZIM-KURALLARI.md) · [İnceleme ve dosya özeti](analizler/2026-12-28-plan-studio-375.md) · [Yerleşim](tests/plan-studio-375.cjs) · [Kat denetimi](tests/plan-studio-375-katlar.cjs)
+
+DEV-OMEGA-375 tamamlandı. Normal tavan 125,50 cm, ters tavan 60 cm. Kayıtlı aralığı bulunmayan çizimlerde önceki 60 cm varsayımı değişir. Mahal bazında ilk aks, duvar merkezleriyle DXF karşılaştırması, etkin kat, merdiven ve profil kenarı kontrolleri eklendi. 8 yapı ve 12 katta iki tip sınandı. Dört referansın kendi aralıklarında 75/106 olan uç eşleşmesi, kullanıcı onayı gerektiren ilk aks önerileriyle 103/106 oldu. Özgün projeler ve kişisel referanslar dağıtıma eklenmedi.
+
+Sıradaki iş SP251 Veranda 2’deki üç ucun kiriş yüzünü ve son aksı ölçülü detaydan doğrulamak. Profil kenarı ve merdiven oturması teyitlerini, önceki imalat ve montaj açıklarını koru. 375 bunlara mühendislik onayı vermez.
+
 ## 27 Aralık 2026 · Plan Studio 5.9.374
 
 [Program](taslaklar/odak-atolyesi/prefabrik-374.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Adım kaydı](analizler/2026-12-27-plan-studio-374.md) · [Geçiş denetimi](tests/plan-studio-374.cjs)
@@ -50,7 +58,8 @@ Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön 
 | DEV-PLAN-367 | Tamamlandı · [Denetim](analizler/2026-12-27-plan-studio-367.md) · [Test](tests/plan-studio-367.cjs) | Sunum → Sunum / PDF → Telefon · 9:16 ile PDF, HTML, JPG ve desteklenen tarayıcıda MP4 alınır. Montaj netliği için eski HTML yeniden dışa aktarılır. Müşteri belgeleri yerel kaldı. |
 | DEV-PLAN-366 | [Müşteri sunumu ve ölçülü cepheler](analizler/2026-12-27-plan-studio-366.md) · [Test](tests/plan-studio-366.cjs) | Sunum → Sunum / PDF. PDF öncesi sayfalar, görünür satırlar ve kameralar seçilir. Eski proje dosyalarını 366 ile açıp yeniden kaydedin. Tek kat, çatısız, iki kat ve çevrimdışı görünüm denetlendi. |
 | DEV-OMEGA-MINIH | [Tavan H’ı ve omega karşılaştırması](analizler/2026-12-27-omega-aciklik-denetimi.md#dev-omega-minih--27-aralık-2026) | Arşiv incelemesi tamamlandı. SP251 iki yerleşimi birlikte gösteriyor. 60 cm akslı dört örnekte Tavan H’ı kaydı bulunamadı. Otomatik karar verilmedi. |
-| DEV-OMEGA-365 | [Duvar arası 60 mm hatlar](analizler/2026-12-27-omega-aciklik-denetimi.md) | İmalat teyidi açık. 364 ve 365 aynı 23 ara hattı üretiyor. Proje paftası ve bağlantı detayıyla aks aralığını, ıslak hacimdeki profil örtüşmesini ve montaj sırasını kontrol et. Yazılım değişmedi. |
+| DEV-OMEGA-375 | [Tavan aralığı ve ilk aks](analizler/2026-12-28-plan-studio-375.md) | Uygulandı. Üç veranda ucu ve mesnetler ayrıca teyit edilecek. |
+| DEV-OMEGA-365 | [Duvar arası hatlar](analizler/2026-12-27-omega-aciklik-denetimi.md) | 375’te kullanıcı ara profili ve iki aralığı doğruladı. Eski 23 hat ters tavanda, 10 hat normal tavanda. Islak hacim kenarı ve projeye ait ölçüler açık. |
 | DEV-PLAN-365 | [Montajda zemin betonu](analizler/2026-12-27-plan-studio-365.md) · [Test](tests/plan-studio-365.cjs) | Tamamlandı. Beton, sahanlık, basamaklar ve kenarlar tek sabit adım. Temelsiz proje, iki kat, köşe dönüşü, malzeme bağlantıları ve çevrimdışı dosya doğrulandı. Eski animasyonlar için 365 üzerinden yeniden HTML indirin. Müşteri çizimleri yerelde kaldı. |
 | DEV-PLAN-364 | [Hazır pano birim fiyatı](analizler/2026-12-27-plan-studio-364.md) · [Test](tests/plan-studio-364.cjs) | Teknik özellikler ürün seçer. Hazır panolar diğer ürünlerle aynı ekranda TL/adet olarak fiyatlanır. Sipariş Excel bağlantısı, iki kat ve müşteri gizliliği doğrulandı. Özel kesim ve güncel fiyat teyidi açık. Müşteri projeleri ve sipariş dosyaları yerelde. |
 | DEV-PLAN-363 | [Duvar yalıtımı ve hazır pano](analizler/2026-12-27-plan-studio-363.md) · [Test](tests/plan-studio-363.cjs) | Tüm prefabrik projelerde iç ve dış yalıtım tek ekrandan seçilir. Fiyat yöntemi 364 ile değişti. Fabrika malzemesi panel içinde gider. Açık işler arasında özel balkon kesimlerinin ve fabrika fiyatlarının doğrulanması var. Müşteri kayıtları yerelde. |
