@@ -1,3 +1,7 @@
+## 28 Aralık 2026 · DEV-KONTROL-376 · Güncel açık işler
+
+DESKTOP-C19QNV8 · [Açık işler ve katlar](analizler/2026-12-28-plan-studio-376-acik-isler.md) · [Ölçüm](tests/plan-studio-376-acik-isler.cjs). 8 yapı, 12 kat. 601 panoda 242 kesim ve bu grubun içinde 47 sevk miktarı yazılı pano. 114 makas yerleşimi ve 95 ayrı üst başlık adımı. 31 şase boyu, 5 en, 10 duvar geçiş uyarısı, 13 otomatik iniş yeri açık. 43 katalog kirişi 3B’de mevcut. SP251 ayrıca kontrol edildi. 5 listeli kiriş 3B’de eksik, 19 makas yerleşiminde ayrı üst başlık adımı yok. Üç bağımsız inceleme yapıldı. Kullanıcı SP251 ön omega ucunun AutoCAD dış yüzüne uymasını istedi. Sıradaki iş ilgili kirişte uç seçimini uygulamak ve diğer katları karşılaştırmak. Yerel rapor ve özel çizimler depoya eklenmedi.
+
 ## 28 Aralık 2026 · SP251 · Standart aks ve sağ ara kiriş
 
 DESKTOP-C19QNV8 · [Ölçüler ve 3B kontrolü](analizler/2026-12-28-sp251-veranda-omega.md) · [Test](tests/plan-studio-376-veranda.cjs). Kullanıcı 125,50 cm ile devam etmeyi ve sağ yatay hattın kiriş olduğunu doğruladı. X758 korunuyor. Mahal ilk aksı iki yönde bağımsız. 376 ve veranda testleri geçti. Proje ile uygulama değişmedi. Ön omeganın 10 cm uç ve kesim teyidi açık. Sağ ara kiriş listede tek, 3B ve montajda ayrı gövde eksik. Sıradaki iş bu kirişin mesnet, üst profil yönü ve tekil model kaydını kontrol etmek. Önceki açık işler korunuyor. Müşteri dosyaları yerelde.

@@ -1,3 +1,7 @@
+## 28 Aralık 2026 · DEV-KONTROL-376 · Güncel açık işler
+
+DESKTOP-C19QNV8 · [Açık işler ve katlar](analizler/2026-12-28-plan-studio-376-acik-isler.md) · [Ölçüm](tests/plan-studio-376-acik-isler.cjs). 8 yapı, 12 kat. 601 panoda 242 kesim ve bu grubun içinde 47 sevk miktarı yazılı pano. 114 makas yerleşimi ve 95 ayrı üst başlık adımı. 31 şase boyu, 5 en, 10 duvar geçiş uyarısı, 13 otomatik iniş yeri açık. 43 katalog kirişi 3B’de mevcut. SP251 ayrıca kontrol edildi. 5 listeli kiriş 3B’de eksik, 19 makas yerleşiminde ayrı üst başlık adımı yok. Üç bağımsız inceleme yapıldı. Kullanıcı SP251 ön omega ucunun AutoCAD dış yüzüne uymasını istedi. Sıradaki iş ilgili kirişte uç seçimini uygulamak ve diğer katları karşılaştırmak. Yerel rapor ve özel çizimler depoya eklenmedi.
+
 ## 28 Aralık 2026 · SP251 · Standart aks ve sağ ara kiriş
 
 DESKTOP-C19QNV8 · [Ölçüler ve 3B kontrolü](analizler/2026-12-28-sp251-veranda-omega.md) · [Test](tests/plan-studio-376-veranda.cjs). Kullanıcı 125,50 cm ile devam etmeyi ve sağ yatay hattın kiriş olduğunu doğruladı. X758 korunuyor. Mahal ilk aksı iki yönde bağımsız. 376 ve veranda testleri geçti. Proje ile uygulama değişmedi. Ön omeganın 10 cm uç ve kesim teyidi açık. Sağ ara kiriş listede tek, 3B ve montajda ayrı gövde eksik. Sıradaki iş bu kirişin mesnet, üst profil yönü ve tekil model kaydını kontrol etmek. Önceki açık işler korunuyor. Müşteri dosyaları yerelde.
@@ -1575,6 +1579,9 @@ Ev veya iş fark etmez:git kontrolü/fetch ve güvenli güncelleme,bu dosya,CALI
 
 | Kimlik | İş | Durum / tamamlanma koşulu |
 | --- | --- | --- |
+| DEV-KONTROL-376 | [Sekiz yapı ve SP251](analizler/2026-12-28-plan-studio-376-acik-isler.md) | Denetim tamam. Kapanışları yapı ve kat bazında takip et. |
+| SP251-KIRIS-3B | Beş veranda kirişi ve makaslar | Açık. İki farklı montaj gruplamasını eksik gövdeyle karıştırma. |
+| DEV-PANO-SEVK-376 | 47 kapılı veya pencereli pano | Açık. Yerleşim adedi ile net kesim ve sevk teyidini ayır. |
 | DEV-PLAN-374 | Yedi Plan grubunda ortak komut geçişi | TAMAM · [Adımlar](analizler/2026-12-27-plan-studio-374.md) · [Sınama](tests/plan-studio-374.cjs) |
 | DEV-184 | Rayon orijinal kütüphanesine erişim ve kullanım kapsamı | ARAŞTIRMA TAMAM — resmî DWG/DXF yolu doğrulandı; toplu gömme/dağıtım lisansı ve aktarım hattı henüz yok. [Rapor](analizler/2026-10-29-rayon-kutuphanesi-erisim.txt). |
 | DEV-183 | Sıcak eskiz sunumu ve ev/iş yeri 2B donatı kütüphanesi | TAMAM — taslak183: 60 sembol, arama/favori/sürükleme, ölçü ve dönüş; dört çıktı paleti ve ana akış kontrolleri geçti. [Rapor](analizler/2026-10-29-plan-kutuphanesi.txt). |
