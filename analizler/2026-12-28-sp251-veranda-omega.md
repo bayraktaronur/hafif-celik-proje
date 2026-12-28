@@ -2,7 +2,18 @@
 
 28 Aralık 2026 · DESKTOP-C19QNV8 · SP251-VERANDA-10 · Plan Studio 5.9.376 (`781436c`)
 
-## Kullanıcının istediği karşılaştırma
+## 28 Aralık 2026 · Kullanıcı kararı ve sağ ara kiriş
+
+**SP251-VERANDA-AKS kapandı.** Kullanıcı standart 125,50 cm ile devam edilmesini istedi. Veranda 2 ön şeridi X507, X632,50, X758 olarak kalır. DXF’teki X763 ve 130,50 cm son aralık kaynak farkıdır. Bu projede son hattı sağa kaydırma. İlk aksın net yüzden mesafesi solda 120,50 cm, sağda 125,50 cm. Soldan 125,50 cm ilk aks girmek bütün diziyi 5 cm kaydırır. Otomatik düzeni koru. Diğer projelere bu başlangıç koordinatlarını taşıma.
+
+**SP251-KIRIS-19 açık.** Kullanıcının işaretlediği sağ yatay hat Veranda 1 ile Veranda 2 arasındaki tek ara kiriştir. Y376,50 üzerinde b4 (X763) ile b16 (X888,50) arasındaki wall19, iki mahalde de aynı kimlikle beam=true ve inner=false. Ortak kenar duvar panosu veya duvar birleşimi sayılmaz. Çizim karşılaştırmasındaki nötr gri sınırlar eleman türünü ayırt ettirmiyordu. Ön kenardaki wall22 ve bu ara kiriş ayrıdır.
+
+- Standart hesapta aks 125,50 cm. Duvar ve direk taraflarında 5’er cm ile net 115,50 cm. Yükleme hesabı beam:wall19 için bir kere 100 × 100 × 1.255 mm veranda kirişi üretiyor. 100 mm sevk payı bu kirişe aittir. Ara omeganın ucuna uygulanmaz. Aynı hattın üst profili için omega:wall19 yön kontrolü ayrıca açıktır.
+- Plan Studio 376’ta ilgili iki veranda da ayrı çatı bölgelerine bağlı. PlanVerandaBeams.build bu mahalleri atlıyor. Çatı bölgelerinde verandaMembers için kiriş seçimleri etkin değil. İki yol da ayrı ara kiriş gövdesi üretmiyor. 3B montaj parça türlerinde beam kaydı yok. Bu durum doğru olan aks kararıyla kapanmaz. Sonraki kontrol, gerçek mesnet kotu ve yönünü kaynakla karşılaştırıp 3B, montaj ve metrajda aynı kirişin yalnız bir kez oluşmasını doğrulamak.
+- [Ortak hesap testi](../tests/plan-studio-376-veranda.cjs) L biçimli veranda, ortak ara kiriş ve komşu mahalde ilk aksın iki yönde bağımsızlığını denetler. 376 ana testi ile birlikte geçti. Yerel SP251’in altı mahali ve 11 gerçek koordinatıyla da denendi. Sadece verandanın ilk aksı denemede değiştirildiğinde diğer sekiz hat sabit kaldı. İçeride ilk aks değiştirildiğinde veranda dizisi değişmedi. Özgün projeye kayıt yapılmadı. Yerleşim zaten istenen biçimde olduğundan 376 uygulama dosyaları değişmedi.
+- SP251-VERANDA-10 kapsamında ön ara omeganın 10 cm uç farkı, kiriş üstüne oturma ve kesin kesim teyit edilmeli. 125,50 cm kararı yalnız aks aralığı içindir. Arşivdeki stok listesiyle model arasındaki 3.800 / 3.660 mm ve 2.500 mm boy adedi farkları ayrıca incelenmeli. İmalat veya montaj onayı verilmedi.
+
+## İlk karşılaştırma
 
 Veranda önündeki üç omega çizgisini AutoCAD ve Plan Studio’da yan yana inceleyip 10 cm farkı açıklamak. Bu inceleme kaynak projeyi, programı, metrajı veya imalat kuralını değiştirmedi. İncelenen dosya 266 kayıtlı proje kopyasıdır. Güncel müşteri revizyonu olduğu varsayılmadı.
 
@@ -24,7 +35,7 @@ Her üç çizgi salonun dış yüzünde başlıyor. AutoCAD, veranda dış sın�
 4. Program sağ kenardaki 888,50 aksından 5 cm içerideki 883,50 yüzünden başlayarak 125,50 cm adımla 758, 632,50 ve 507 akslarını buluyor. AutoCAD’de sağdaki çizgi 763’te, sağ duvar ekseninde. Son aralık 130,50 cm. İlk iki çizgiyi kaydırmak farkı çözmez.
 5. Mimar, mühendis ve yapı kontrolü incelemeleri aynı üç ucu ve son aks farkını doğruladı. Yerel karşılaştırmada DXF pano ve dış sınırları, 11 gerçek LINE, programın omega önizlemesindeki duvar ve hat koordinatları kullanıldı. Kesik iç yüz, karşılaştırma kılavuzudur. Tüm kat ve ön şerit 320–1024 pikselde kontrol edildi. Görseller ve müşteriye ait dosyalar yerelde kaldı.
 
-## Açık karar
+## İlk incelemedeki açık karar
 
 Programda net 1.782,5 mm ve yuvarlanmış 1.780 mm kesim görünüyor. Eski CSV’de de 6–8 sıra numaraları aynı. İmalat listesindeki stok boyları bu üç hattın atölye kesimini tek tek doğrulamıyor. DXF’teki 188,25 cm yerleşim ölçüsü ile kesim boyunu ayrı tut. Profilin ön kiriş üzerindeki oturmasını ve üçüncü hattın duvar eksenine bağlanma biçimini ölçülü detayla doğrula. Toplu 10 cm ekleme veya otomatik aks kaydırması yapma.
 

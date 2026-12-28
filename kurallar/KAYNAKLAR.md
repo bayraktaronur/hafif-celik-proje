@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[SP251 · Veranda aksı ve ara kiriş](../analizler/2026-12-28-sp251-veranda-omega.md) · [Mahal bağımsızlığı testi](../tests/plan-studio-376-veranda.cjs)
+
 [376 · Standart H adımı, özel iş ve ters tavan](../analizler/2026-12-28-plan-studio-376.md) · [Hesap](../tests/plan-studio-376.cjs) · [Katlar](../tests/plan-studio-376-katlar.cjs)
 
 [375 · Normal ve ters tavan, ilk omega aksı, merdiven ve DXF](../analizler/2026-12-28-plan-studio-375.md) · [Hesap](../tests/plan-studio-375.cjs) · [Katlar](../tests/plan-studio-375-katlar.cjs)

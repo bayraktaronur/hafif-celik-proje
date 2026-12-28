@@ -1,3 +1,7 @@
+## 28 Aralık 2026 · SP251 · Standart aks ve sağ ara kiriş
+
+DESKTOP-C19QNV8 · [Ölçüler ve 3B kontrolü](analizler/2026-12-28-sp251-veranda-omega.md) · [Test](tests/plan-studio-376-veranda.cjs). Kullanıcı 125,50 cm ile devam etmeyi ve sağ yatay hattın kiriş olduğunu doğruladı. X758 korunuyor. Mahal ilk aksı iki yönde bağımsız. 376 ve veranda testleri geçti. Proje ile uygulama değişmedi. Ön omeganın 10 cm uç ve kesim teyidi açık. Sağ ara kiriş listede tek, 3B ve montajda ayrı gövde eksik. Sıradaki iş bu kirişin mesnet, üst profil yönü ve tekil model kaydını kontrol etmek. Önceki açık işler korunuyor. Müşteri dosyaları yerelde.
+
 ## 28 Aralık 2026 · SP251 · Veranda 2 ön omega hatları
 
 DESKTOP-C19QNV8 · [SP251-VERANDA-10 · Ölçüler ve kaynaklar](analizler/2026-12-28-sp251-veranda-omega.md). Üç çizgi aynı duvar yüzünden başlıyor. DXF dış sınırda, 376 kiriş iç yüzünde bitiyor. Düşey 10 cm buradan geliyor. Sağdaki çizgi DXF’te 5 cm daha sağda. Yerel DXF ve 376 önizlemesi, 3B hatları ve eski CSV kontrol edildi. Sıradaki iş kiriş üstü oturma ve son aks detayını doğrulamak. Kesim ve program değişmedi. Önceki açık işler korunuyor.
