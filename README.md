@@ -1,6 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.377
+# Prefabrikten Plan Studio · 5.9.378
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-377.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-28-plan-studio-377.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-378.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-28-plan-studio-378.md)
+
+**Plan → Katmanlar → Referans aksları → Göster** ile sapma bulunan noktaya gidin. Birden fazla nokta varsa **Önceki** ve **Sonraki** ile gezin. **Önceki görünüme dön** ilk baktığınız alanı geri getirir. Sol panel kapalıysa aks düğmesi alt çubukta görünür. İnceleme sırasında parçalar yer değiştirmez. [Kullanım ve kontroller](analizler/2026-12-28-plan-studio-378.md)
+
+**F7** nokta ızgarasını gösterir veya gizler. **F9** boş alanda yakalama adımını açar veya kapatır. Prefabrik alt çubuğundaki adım listesi kaldırıldı. Eski bir projede farklı bir adım varsa kilit yanında görünür. Referans akslarında 62,75 cm’ye dönüş geri alınabilir.
 
 **Tavan planı → 60 mm omega yerleşimi → Omega düzeni** yolunda Standart (125,50 cm), Özel iş (60 cm) veya Ters tavan (60 cm) seçin. Standart adım bir tam panodur. **Mahal, ilk aks, kiriş yüzü, H hizası ve AutoCAD karşılaştırması** bölümünde ilk aksın net yüzden mesafesini ve karşılıklı H’leri kontrol edin. Sarı noktalar pano birleşimlerini gösterir. DXF önerisini planda inceleyin. **Projeye uygula** ile etkin kata işleyip dosyayı kaydedin. Mesnet teyitlerini ayrıca inceleyin.
 

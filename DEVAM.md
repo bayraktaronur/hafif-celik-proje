@@ -1,3 +1,11 @@
+## 28 Aralık 2026 · Plan Studio 5.9.378 · Aks sapmasını göster
+
+DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-378.html) · [Kontrol ve dosyalar](analizler/2026-12-28-plan-studio-378.md) · [Kat testi](tests/plan-studio-378.cjs) · [Kural defteri](kurallar/CIZIM-KURALLARI.md)
+
+**DEV-PLAN-378 tamamlandı.** Prefabrik planda alt adım listesi kaldırıldı. Kayıtlı değerler, hafif çelik adımları, F7 ve F9 korundu. Referans akslarında sapmaya git, sırayla incele ve ilk görünüme dön eklendi. Akslar kapanırken dönüş kaybı ve ekran küçülünce ölçü kırpılması giderildi. Üç bağımsız inceleme yapıldı. SP251 zemin ve katalogdaki 12 katta 291 sapma, 14 pencere ve 1 yerel fark. Konumlar 377 ile aynı. Katalog imalat ve omega kayıtları değişmedi.
+
+Yerel sürüm `outputs/Plan-Studio-378`. Proje `SP251/SP251-Plan-Studio-378.html`, kontrol `Acik-Isler.html`. Arşiv ve proje dosyaları yerelde. Diğer bilgisayardaki kullanıcı kayıtları doğrulanmadı. Önceki imalat işleri açık. Öncelik SP251-O27 geçişi ile SP251-KIRIS-3B. Dar görünümde alt zincir ölçü etiketlerinin birbirine yakınlığını ayrıca izle. [Önceki açık işler](analizler/2026-12-28-plan-studio-377.md)
+
 ## 28 Aralık 2026 · Plan Studio 5.9.377 · SP251 ön veranda
 
 DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-377.html) · [Karar, testler ve dosya kayıtları](analizler/2026-12-28-plan-studio-377.md) · [Kat ve proje dökümü](analizler/2026-12-28-plan-studio-376-acik-isler.md) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Ortak hesap](tests/plan-studio-377.cjs) · [3B ve imalat testi](tests/plan-studio-377-veranda.cjs)
@@ -91,6 +99,8 @@ Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön 
 | SP251-VERANDA-AKS | [Standart aks](analizler/2026-12-28-sp251-veranda-omega.md) | 125,50 cm korundu. [Bağımsız mahal testi](tests/plan-studio-376-veranda.cjs) geçti. |
 | SP251-KIRIS-19 | [Sağ ara kiriş](analizler/2026-12-28-sp251-veranda-omega.md) | Plan ve listede kiriş. 3B gövdesi, montaj adımı ve üst profil yönü açık. |
 | SP251-VERANDA-10 | [Dış yüze uzatma](analizler/2026-12-28-plan-studio-377.md) | Yerleşim kapandı. Üç uç Y820,75. Birleşim ve kesim SP251-O27’de açık. |
+| DEV-PLAN-378 | [Alt çubuk ve aks sapması](analizler/2026-12-28-plan-studio-378.md) · [Test](tests/plan-studio-378.cjs) | Kapandı. Prefabrik adım listesi kaldırıldı. Sapmaları inceleyip ilk görünüme dönme ve eski adım uyumu sınandı. |
+| DEV-OLCU-YAKIN-378 | [SP251 alt ölçü zinciri](analizler/2026-12-28-plan-studio-378.md) | Düşük yakınlaştırmada 381,5 ve 502 cm etiketleri yakın. Otomatik yerleşim incelenecek. Sabit kullanıcı ölçülerini oynatma. |
 | DEV-OMEGA-377 | [Kiriş yüzü komutu](tests/plan-studio-377.cjs) · [Tarayıcı denetimi](tests/plan-studio-377-veranda.cjs) | Uygulandı. Hesap ve kat kopyası denetlendi. |
 | SP251-O27 | [Ön saçak birleşimi](analizler/2026-12-28-plan-studio-377.md) | Açık. O13–O15 ile O27 aynı kotta örtüşüyor. Ölçülü kesit, mesnet ve atölye kesimi teyit edilmeli. |
 | SP251-STOK-377 | [Arşiv ve güncel miktarlar](analizler/2026-12-28-plan-studio-377.md) | Açık. 3.660 / 3.800 mm stok, kesim kaybı ve artık seçimi. Dokuz boy için otomatik sevk bekliyor. |

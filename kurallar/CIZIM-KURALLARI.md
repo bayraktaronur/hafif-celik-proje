@@ -1,8 +1,19 @@
 # Plan Studio çizim kuralları
 
-**28 Aralık 2026 · 5.9.377** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-28-plan-studio-377.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-377.html)
+**28 Aralık 2026 · 5.9.378** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-28-plan-studio-378.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-378.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 378 · Prefabrik planda adım seçicisi ve aks incelemesi
+
+28 Aralık 2026 · Kullanıcı isteğiyle prefabrik plan alt çubuğundan 62,75 / 125,50 / 10 cm açılır listesi kaldırıldı. Aynı sade alt çubuk tüm plan araç gruplarında geçerlidir.
+
+1. Yeni prefabrik projede boş alandaki varsayılan adım 62,75 cm. Eski dosyayı açarken kayıtlı adımı değiştirme. Farklı değer varsa adım kilidinde göster. Standart adıma dönüş açık işlemle yapılır ve geri alınabilir. F7 nokta ızgarasının görünürlüğünü, F9 boş alanda adım yakalamayı yönetir. Standart duvar çiziminde pano, köşe, ortak aks ve doğrultu kurallarını koru. Hafif çeliğin cm ızgarası bağımsızdır.
+2. Sol paneldeki 125,50 ve 62,75 cm referans çizgilerini, duvarın tam / yarım pano düzenini ve tavan omegası adımını birbirinden bağımsız tut. Bu düzenleme tavanın standart 125,50 cm, özel iş veya ters tavan 60 cm kararını etkilemez.
+3. **Plan → Katmanlar → Referans aksları → Göster** yalnız etkin kattaki aks sapmalarını dolaşır. Özel U, tanımlı pencere ve yerel farkları ayrı değerlendir. Sapmayı imalat hatası kabul edip profili kendiliğinden kaydırma. Kat, parça, konum, referans ve yönü birlikte kontrol et.
+4. Önceki görünüme dön komutu ilk yakınlaştırma ve kaydırmayı korur. Pencere küçülürse aynı alanı sığdır. Aks çizgilerini kapatınca dönüş yolu kaybolmasın. Dar ekranda sol sütun gizlenirse inceleme alt çubuktan erişilir. Kat veya proje değişince önceki odağı temizle. Gezinme çizim geçmişini, metrajı, paftayı ve seçimi değiştirmez.
+
+[378 kontrolü](../analizler/2026-12-28-plan-studio-378.md) · [Kat ve etkileşim testi](../tests/plan-studio-378.cjs)
 
 ## 377 · Veranda kirişinde omega bitiş yüzü
 
