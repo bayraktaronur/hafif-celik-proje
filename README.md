@@ -1,8 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.376
+# Prefabrikten Plan Studio · 5.9.377
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-376.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-28-plan-studio-376.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-377.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-28-plan-studio-377.md)
 
-**Tavan planı → 60 mm omega yerleşimi → Omega düzeni** yolunda Standart (125,50 cm), Özel iş (60 cm) veya Ters tavan (60 cm) seçin. Standart adım bir tam panodur. **Mahal, ilk aks, H hizası ve AutoCAD karşılaştırması** bölümünde ilk aksın net yüzden mesafesini ve karşılıklı H’leri kontrol edin. Sarı noktalar pano birleşimlerini gösterir. DXF önerisini planda inceleyin. **Projeye uygula** ile etkin kata işleyip dosyayı kaydedin. Mesnet teyitlerini ayrıca inceleyin.
+**Tavan planı → 60 mm omega yerleşimi → Omega düzeni** yolunda Standart (125,50 cm), Özel iş (60 cm) veya Ters tavan (60 cm) seçin. Standart adım bir tam panodur. **Mahal, ilk aks, kiriş yüzü, H hizası ve AutoCAD karşılaştırması** bölümünde ilk aksın net yüzden mesafesini ve karşılıklı H’leri kontrol edin. Sarı noktalar pano birleşimlerini gösterir. DXF önerisini planda inceleyin. **Projeye uygula** ile etkin kata işleyip dosyayı kaydedin. Mesnet teyitlerini ayrıca inceleyin.
+
+**Veranda kirişi** için aynı bölümde mahali seçin. Önerilen kenarı ve etkilenen omega sayısını kontrol edin. **İç yüzde bitir** veya **Dış yüze uzat** seçin. Önizlemede açıklığı ve yerleşimi karşılaştırıp **Projeye uygula** ile kaydedin. Kiriş yüzü seçimi aks aralığını değiştirmez. Dış yüz için profil birleşimiyle kesim teyidi bekleyen stok satırında sevk adedi boş kalır. [Katalog ve diğer açık işler](analizler/2026-12-28-plan-studio-376-acik-isler.md)
 
 **Plan** içinde sekme değiştirince yeni grup Seç ile açılır. Başladığınız işi korumak için soruda **Devam et** veya **Esc** kullanın. **Vazgeç ve geç** yalnızca yarım işlemi bırakır. Aramayla seçtiğiniz komut geçişten sonra açılır.
 

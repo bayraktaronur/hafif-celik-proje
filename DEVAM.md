@@ -1,3 +1,13 @@
+## 28 Aralık 2026 · Plan Studio 5.9.377 · SP251 ön veranda
+
+DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-377.html) · [Karar, testler ve dosya kayıtları](analizler/2026-12-28-plan-studio-377.md) · [Kat ve proje dökümü](analizler/2026-12-28-plan-studio-376-acik-isler.md) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Ortak hesap](tests/plan-studio-377.cjs) · [3B ve imalat testi](tests/plan-studio-377-veranda.cjs)
+
+**DEV-OMEGA-377 ve SP251-VERANDA-10 tamamlandı.** Kullanıcı üç ucun AutoCAD dış yüzüne uymasını istedi. Veranda 2 ön kirişinde 125,50 cm aralık korundu. 178,25 cm net açıklık, 188,25 cm yerleşim, 1.880 mm hesaplanan boy. Son X758 ile DXF X763 arasındaki 5 cm adım kararı nedeniyle korundu. Geri al, yeniden aç, CSV, 3B ve metraj denetlendi. 8 yapı ve 12 katın karşılaştırması geçti. Üç bağımsız kontrol tamamlandı.
+
+**Sıradaki iş** SP251-O27 üç geçiş için ölçülü birleşim detayı ve SP251-KIRIS-3B beş kirişin model ve montaj kaydı. 60 × 2.500 mm satırına dokuz boy hesaplanıyor. Teyide kadar otomatik sevk boş. Ardından 47 katalog panosunda sevk durumu ve 19 makas adımı farkı incelenecek. Diğer açık işler önceki denetimde kayıtlı. İmalat ve montaj onayı verilmedi.
+
+Yerel rapor `outputs/Plan-Studio-377/Acik-Isler.html`, proje `outputs/Plan-Studio-377/SP251/SP251-Plan-Studio-377.html`. Kaynak 266 yedeği korundu. Müşteri çizimleri ve katalog projeleri yalnız yerelde. Başka bilgisayardaki dosyaların durumu doğrulanmadı.
+
 ## 28 Aralık 2026 · DEV-KONTROL-376 · Güncel açık işler
 
 DESKTOP-C19QNV8 · [Açık işler ve katlar](analizler/2026-12-28-plan-studio-376-acik-isler.md) · [Ölçüm](tests/plan-studio-376-acik-isler.cjs). 8 yapı, 12 kat. 601 panoda 242 kesim ve bu grubun içinde 47 sevk miktarı yazılı pano. 114 makas yerleşimi ve 95 ayrı üst başlık adımı. 31 şase boyu, 5 en, 10 duvar geçiş uyarısı, 13 otomatik iniş yeri açık. 43 katalog kirişi 3B’de mevcut. SP251 ayrıca kontrol edildi. 5 listeli kiriş 3B’de eksik, 19 makas yerleşiminde ayrı üst başlık adımı yok. Üç bağımsız inceleme yapıldı. Kullanıcı SP251 ön omega ucunun AutoCAD dış yüzüne uymasını istedi. Sıradaki iş ilgili kirişte uç seçimini uygulamak ve diğer katları karşılaştırmak. Yerel rapor ve özel çizimler depoya eklenmedi.
@@ -80,9 +90,12 @@ Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön 
 | DEV-OMEGA-MINIH | [Tavan H’ı ve omega karşılaştırması](analizler/2026-12-27-omega-aciklik-denetimi.md#dev-omega-minih--27-aralık-2026) | Arşiv incelemesi tamamlandı. SP251 iki yerleşimi birlikte gösteriyor. 60 cm akslı dört örnekte Tavan H’ı kaydı bulunamadı. Otomatik karar verilmedi. |
 | SP251-VERANDA-AKS | [Standart aks](analizler/2026-12-28-sp251-veranda-omega.md) | 125,50 cm korundu. [Bağımsız mahal testi](tests/plan-studio-376-veranda.cjs) geçti. |
 | SP251-KIRIS-19 | [Sağ ara kiriş](analizler/2026-12-28-sp251-veranda-omega.md) | Plan ve listede kiriş. 3B gövdesi, montaj adımı ve üst profil yönü açık. |
-| SP251-VERANDA-10 | [Veranda 2 · Karşılaştırma](analizler/2026-12-28-sp251-veranda-omega.md) | Aks kararı tamam. Ön kiriş üstünde oturma ve kesim teyidi açık. |
+| SP251-VERANDA-10 | [Dış yüze uzatma](analizler/2026-12-28-plan-studio-377.md) | Yerleşim kapandı. Üç uç Y820,75. Birleşim ve kesim SP251-O27’de açık. |
+| DEV-OMEGA-377 | [Kiriş yüzü komutu](tests/plan-studio-377.cjs) · [Tarayıcı denetimi](tests/plan-studio-377-veranda.cjs) | Uygulandı. Hesap ve kat kopyası denetlendi. |
+| SP251-O27 | [Ön saçak birleşimi](analizler/2026-12-28-plan-studio-377.md) | Açık. O13–O15 ile O27 aynı kotta örtüşüyor. Ölçülü kesit, mesnet ve atölye kesimi teyit edilmeli. |
+| SP251-STOK-377 | [Arşiv ve güncel miktarlar](analizler/2026-12-28-plan-studio-377.md) | Açık. 3.660 / 3.800 mm stok, kesim kaybı ve artık seçimi. Dokuz boy için otomatik sevk bekliyor. |
 | DEV-OMEGA-376 | [Tam pano adımı ve özel iş](analizler/2026-12-28-plan-studio-376.md) | Uygulandı. Mesnet ve kenar teyitleri açık. |
-| DEV-OMEGA-375 | [Tavan aralığı ve ilk aks](analizler/2026-12-28-plan-studio-375.md) | Uygulandı. Üç veranda ucu ve mesnetler ayrıca teyit edilecek. |
+| DEV-OMEGA-375 | [Tavan aralığı ve ilk aks](analizler/2026-12-28-plan-studio-375.md) | Uygulandı. Üç uç 377’de dış yüz olarak belirlendi. Mesnetler açık. |
 | DEV-OMEGA-365 | [Duvar arası hatlar](analizler/2026-12-27-omega-aciklik-denetimi.md) | 375’te kullanıcı ara profili ve iki aralığı doğruladı. Eski 23 hat ters tavanda, 10 hat normal tavanda. Islak hacim kenarı ve projeye ait ölçüler açık. |
 | DEV-PLAN-365 | [Montajda zemin betonu](analizler/2026-12-27-plan-studio-365.md) · [Test](tests/plan-studio-365.cjs) | Tamamlandı. Beton, sahanlık, basamaklar ve kenarlar tek sabit adım. Temelsiz proje, iki kat, köşe dönüşü, malzeme bağlantıları ve çevrimdışı dosya doğrulandı. Eski animasyonlar için 365 üzerinden yeniden HTML indirin. Müşteri çizimleri yerelde kaldı. |
 | DEV-PLAN-364 | [Hazır pano birim fiyatı](analizler/2026-12-27-plan-studio-364.md) · [Test](tests/plan-studio-364.cjs) | Teknik özellikler ürün seçer. Hazır panolar diğer ürünlerle aynı ekranda TL/adet olarak fiyatlanır. Sipariş Excel bağlantısı, iki kat ve müşteri gizliliği doğrulandı. Özel kesim ve güncel fiyat teyidi açık. Müşteri projeleri ve sipariş dosyaları yerelde. |

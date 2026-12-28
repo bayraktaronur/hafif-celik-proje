@@ -1,8 +1,19 @@
 # Plan Studio çizim kuralları
 
-**28 Aralık 2026 · 5.9.376** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-28-plan-studio-376.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-376.html)
+**28 Aralık 2026 · 5.9.377** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-28-plan-studio-377.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-377.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 377 · Veranda kirişinde omega bitiş yüzü
+
+28 Aralık 2026 · SP251 ön verandasında kullanıcı, üç omega ucunun AutoCAD çizimindeki gibi kirişin dış yüzüne ulaşmasını istedi. Önceki **125,50 cm standart aks aralığı** kararı sürüyor. Bitiş yüzü ile aks düzeni ayrı seçimlerdir.
+
+1. **Tavan planı → 60 mm omega yerleşimi → Mahal, ilk aks, kiriş yüzü, H hizası ve AutoCAD karşılaştırması** içinde mahal ve kiriş seç. Varsayılan **İç yüzde bitir**. Uygun detay varsa **Dış yüze uzat** ile önizle. Kirişin plandaki yönünü, aks boyunu, etkilenen hat sayısını ve boylarını incele. **Projeye uygula** etkin kata işler. Kaydet. Eski çizimleri kendiliğinden uzatma.
+2. Seçimi mahal ve dış sınır kirişi kimliği ile tut. Akslar, iç dönüş ve boşluk kesimleri belirlendikten sonra yalnız uygun dik bitişleri kiriş iç yüzünden dış yüzüne uzat. Programın standart veranda kirişi 100 × 100 mm. Karşı duvar kalınlığı değişse de bu iki yüz arası 10 cm kalır. Bu farkı diğer omegaların boyuna ekleme. Duvara, ortak ara kirişe, belirsiz sınıra, bölünmüş veya merdivenle kesilen hatta uygulama. Geçersiz seçimi başka bir kenara taşıma. Kısmi kat kopyasında eski uç kararını aktarma.
+3. İç yüzler arası açıklığı, dış yüze ulaşan yerleşimi ve yuvarlanan hesap boyunu ayrı göster. 3B, imalat listesi ve CSV aynı hatları izlesin. Üst profil geçişi, mesnet ve kesim teyidi bekleyen dış yüzün bağlı olduğu stok satırına otomatik sevk adedi verme. Elle girilen siparişleri koru. Arşivde görülen stok boyunu diğer işlerin varsayılanı yapma.
+4. **SP251 zemin, Veranda 2** ön kirişinde X507 / 632,50 / 758 cm korunur. Y632,50 başlangıcından Y820,75 dış yüzüne gidilir. Y810,75 iç yüzü ile net açıklık 178,25 cm, yeni yerleşim 188,25 cm, hesaplanan kesim 1.880 mm. Son aksın DXF’ten 5 cm farkı bilinçlidir. Sağdaki iki verandanın ortak ara kirişi ayrı kalır. O13–O15 ile O27 örtüşmesi ve atölye kesimi açık.
+
+[377 kontrolü](../analizler/2026-12-28-plan-studio-377.md) · [Ortak hesap testi](../tests/plan-studio-377.cjs) · [Çıktı karşılaştırması](../tests/plan-studio-377-veranda.cjs)
 
 ## 376 · Standart omega adımı ve karşılıklı H aksı
 
@@ -12,7 +23,7 @@ Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesin
 2. Adım ardışık akslar arasındadır. İlk aksın net yüzden uzaklığı farklı olabilir. Standartta karşılıklı gerçek H, üçlü ve dörtlü pano birleşimlerini ve her duvarın kendi kalınlığını kullan. Tek tarafta birleşim bulunması yeterli değildir. Izgara, köşe direği ve veranda kirişi H sayılmaz. İki uçtaki hizayı her mahal ve kat için göster. Bu sayı bir uygunluk veya taşıma kapasitesi puanı değildir.
 3. Yalnız bütün mahalde tek bir dizi iki uçtan doğrulanıyorsa, parça sayısı ve net boylar değişmiyorsa otomatik hizala. Manuel ilk aksı, iç dönüşü, merdiven kesintisini, bölünmüş hattı, verandayı ve belirsiz geometrileri koru. Yeni kenar taşması oluşturma. Duvarı ve panoyu kaydırma. 60 cm seçimlerinde H hizası arama. Örnek olarak iki hat karşılıklı H’lerden 62,75 cm kaçıyorsa aralarındaki 125,50 cm korunarak başlangıç düzeltilebilir.
 4. Mahal adını, gerçek kenar mesafelerini ve kat toplamını ayır. Önizleme ve DXF önerisi ancak uygulanınca projeye işlensin. Katı kaydet, aç, geri al ve yinele. Plan, 3B, metraj, CSV ve stok aynı hesabı izlesin. Net açıklık, kesim ve sevk boyunu ayrı tut. Merdiven ve mesnet teyitlerini kaldırma. Yeni sürümlerde 376 yerleşim ve kat denetimlerini de çalıştır.
-5. Standart prefabrik verandada da ara omega adımı 125,50 cm devam eder. Gerekirse verandanın ilk aksını kendi mahalinde ayarla. İçerideki ilk aksı verandaya veya verandadakini içeriye taşıma. 60 cm özel iş ve ters tavan seçimleri ayrı kalır. SP251 zemin kat Veranda 2 örneğinde X507 → X632,50 → X758 korunur. DXF’teki 130,50 cm son aralığı zorla uygulama. Bu karar 10 cm uç farkını veya kesim boyunu onaylamaz.
+5. Standart prefabrik verandada da ara omega adımı 125,50 cm devam eder. Gerekirse verandanın ilk aksını kendi mahalinde ayarla. İçerideki ilk aksı verandaya veya verandadakini içeriye taşıma. 60 cm özel iş ve ters tavan seçimleri ayrı kalır. SP251 zemin kat Veranda 2 örneğinde X507 → X632,50 → X758 korunur. DXF’teki 130,50 cm son aralığı zorla uygulama. Uç için 377’deki kullanıcı kararı geçerli. Kesim teyidi ayrı.
 6. İki açık veranda arasında tek ortak kiriş varsa iki tarafta da aynı kiriş olarak izle. Duvar panosu ve H birleşimi üretme, ikinci kiriş sayma. SP251 örneğinde sağdaki Y376,50 ara kirişi ile ön kenar farklıdır. Aks 125,50 cm, iki yüz arası 115,50 cm. Kiriş sevk payını omega boyuna taşıma. Model ve montajda kirişin varlığını ayrıca doğrula.
 
 ## 375 · 60 mm duvar omegası ve tavan aralığı

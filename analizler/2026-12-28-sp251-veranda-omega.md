@@ -1,5 +1,7 @@
 # SP251 · Zemin kat · Veranda 2 ön şeridinde ara omega
 
+**[377 güncellemesi](2026-12-28-plan-studio-377.md)** · Üç uç dış yüzde. 125,50 cm adım korundu. Aşağıdaki 178,25 cm, iç yüzler arası açıklıktır. Yeni yerleşim 188,25 cm. O27 birleşimi ve kesim açık.
+
 28 Aralık 2026 · DESKTOP-C19QNV8 · SP251-VERANDA-10 · Plan Studio 5.9.376 (`781436c`)
 
 ## 28 Aralık 2026 · Kullanıcı kararı ve sağ ara kiriş

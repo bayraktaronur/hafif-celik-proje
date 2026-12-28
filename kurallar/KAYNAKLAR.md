@@ -1,5 +1,9 @@
 # Çizim ve üretim notları dizini
 
+[377 · Veranda kirişi bitiş yüzü, net açıklık ve stok](../analizler/2026-12-28-plan-studio-377.md) · [Ortak hesap](../tests/plan-studio-377.cjs) · [3B, stok, CSV, geri al ve DXF](../tests/plan-studio-377-veranda.cjs)
+
+[376–377 · Katalogdaki açık işlerin dökümü](../analizler/2026-12-28-plan-studio-376-acik-isler.md) · [Kat, imalat ve montaj kontrolü](../tests/plan-studio-376-acik-isler.cjs)
+
 [SP251 · Veranda aksı ve ara kiriş](../analizler/2026-12-28-sp251-veranda-omega.md) · [Mahal bağımsızlığı testi](../tests/plan-studio-376-veranda.cjs)
 
 [376 · Standart H adımı, özel iş ve ters tavan](../analizler/2026-12-28-plan-studio-376.md) · [Hesap](../tests/plan-studio-376.cjs) · [Katlar](../tests/plan-studio-376-katlar.cjs)
