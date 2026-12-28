@@ -1,3 +1,11 @@
+## 28 Aralık 2026 · Plan Studio 5.9.376
+
+[Program](taslaklar/odak-atolyesi/prefabrik-376.html) · [Kural defteri](kurallar/CIZIM-KURALLARI.md) · [Denetim ve açık işler](analizler/2026-12-28-plan-studio-376.md) · [Yerleşim](tests/plan-studio-376.cjs) · [Kat denetimi](tests/plan-studio-376-katlar.cjs)
+
+DEV-OMEGA-376 tamamlandı. Standartta 125,50 cm tam pano adımı, özel iş ve ters tavanda ayrı kaydedilen 60 cm yerleşimleri kullanılır. İlk aksı ancak aynı adet ve net boylarla tek bir karşılıklı H dizisi oluşuyorsa hizala. Elle belirlenmiş ilk akslar ve arşiv ölçüleri korunur. Üç bağımsız inceleme, 8 yapı, 12 kat ve beş yerel örnek kontrol edildi. Standartta 149 parçanın 18’i iki uçta H hizasında. Dördü bu sürümde otomatik hizalandı. Özel iş ile ters tavanın her birinde 410 parça hesaplandı. Müşteri projeleri ve yerel karşılaştırmalar dağıtıma eklenmedi.
+
+Sıradaki iş SP251 Veranda 2’deki üç ucun kiriş yüzü ve son aksını ölçülü detayla doğrulamak. Tek kat örneğinin 60 cm düzeninde banyo profili kenarını, merdiven mesnetlerini ve önceki açık imalat ve montaj konularını koru. DXF eşleştirmesi imalat onayı vermez.
+
 ## 28 Aralık 2026 · Plan Studio 5.9.375
 
 [Program](taslaklar/odak-atolyesi/prefabrik-375.html) · [Kural defteri](kurallar/CIZIM-KURALLARI.md) · [İnceleme ve dosya özeti](analizler/2026-12-28-plan-studio-375.md) · [Yerleşim](tests/plan-studio-375.cjs) · [Kat denetimi](tests/plan-studio-375-katlar.cjs)

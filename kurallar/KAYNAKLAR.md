@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[376 · Standart H adımı, özel iş ve ters tavan](../analizler/2026-12-28-plan-studio-376.md) · [Hesap](../tests/plan-studio-376.cjs) · [Katlar](../tests/plan-studio-376-katlar.cjs)
+
 [375 · Normal ve ters tavan, ilk omega aksı, merdiven ve DXF](../analizler/2026-12-28-plan-studio-375.md) · [Hesap](../tests/plan-studio-375.cjs) · [Katlar](../tests/plan-studio-375-katlar.cjs)
 
 [374 · Yedi Plan grubu, yarım işlem ve güvenli geçiş](../analizler/2026-12-27-plan-studio-374.md) · [Test](../tests/plan-studio-374.cjs)

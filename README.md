@@ -1,8 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.375
+# Prefabrikten Plan Studio · 5.9.376
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-375.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-28-plan-studio-375.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-376.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-28-plan-studio-376.md)
 
-**Tavan planı → 60 mm omega yerleşimi** yolunda kat için Normal tavan (125,50 cm) veya Ters tavan (60 cm) seçin. Kayıtlı aralık yoksa 375 normal tavanı esas alır. **Mahale göre ilk aks ve AutoCAD karşılaştırması** bölümünde net yüzden ilk aksı ölçün veya DXF dosyasını karşılaştırın. Önizlemeyi kontrol edip **Projeye uygula** ile kaydedin. Merdiven kenarında oturma teyidi bekleyen parçaları inceleyin.
+**Tavan planı → 60 mm omega yerleşimi → Omega düzeni** yolunda Standart (125,50 cm), Özel iş (60 cm) veya Ters tavan (60 cm) seçin. Standart adım bir tam panodur. **Mahal, ilk aks, H hizası ve AutoCAD karşılaştırması** bölümünde ilk aksın net yüzden mesafesini ve karşılıklı H’leri kontrol edin. Sarı noktalar pano birleşimlerini gösterir. DXF önerisini planda inceleyin. **Projeye uygula** ile etkin kata işleyip dosyayı kaydedin. Mesnet teyitlerini ayrıca inceleyin.
 
 **Plan** içinde sekme değiştirince yeni grup Seç ile açılır. Başladığınız işi korumak için soruda **Devam et** veya **Esc** kullanın. **Vazgeç ve geç** yalnızca yarım işlemi bırakır. Aramayla seçtiğiniz komut geçişten sonra açılır.
 

@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**28 Aralık 2026 · 5.9.375** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-28-plan-studio-375.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-375.html)
+**28 Aralık 2026 · 5.9.376** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-28-plan-studio-376.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-376.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 376 · Standart omega adımı ve karşılıklı H aksı
+
+28 Aralık 2026 · Güncel kullanıcı kararı. **Standart prefabrik çizimde ara omega aksları 125,50 cm aralıkla, bir tam pano adımıyla ilerler. Özel iş veya ters tavan istendiğinde 60 cm aralık kullanılır.** 60 mm profil eni üç düzende de aynıdır. Bu karar 375’teki iki seçenekli tanımı günceller. Duvar üstü profili, Mini H ve tavan levhası, veranda altında yeşil alçıpan, çatı ve makas kuralları ayrı kalır.
+
+1. Tavan planı → 60 mm omega yerleşimi → Omega düzeni. Kayıtsız projede Standart kullan. Özel iş ve Ters tavan ayrı seçeneklerdir. Seçimi etkin katta sakla. Özel iş seçmek tavan tipini kendiliğinden değiştirmez. Eski açık seçimleri ve kayıtlı aralığı koru. Türü belirtilmeyen eski 60 cm kaydını arşiv olarak göster. 50 cm gibi arşiv ölçülerini yeni projeye yayma.
+2. Adım ardışık akslar arasındadır. İlk aksın net yüzden uzaklığı farklı olabilir. Standartta karşılıklı gerçek H, üçlü ve dörtlü pano birleşimlerini ve her duvarın kendi kalınlığını kullan. Tek tarafta birleşim bulunması yeterli değildir. Izgara, köşe direği ve veranda kirişi H sayılmaz. İki uçtaki hizayı her mahal ve kat için göster. Bu sayı bir uygunluk veya taşıma kapasitesi puanı değildir.
+3. Yalnız bütün mahalde tek bir dizi iki uçtan doğrulanıyorsa, parça sayısı ve net boylar değişmiyorsa otomatik hizala. Manuel ilk aksı, iç dönüşü, merdiven kesintisini, bölünmüş hattı, verandayı ve belirsiz geometrileri koru. Yeni kenar taşması oluşturma. Duvarı ve panoyu kaydırma. 60 cm seçimlerinde H hizası arama. Örnek olarak iki hat karşılıklı H’lerden 62,75 cm kaçıyorsa aralarındaki 125,50 cm korunarak başlangıç düzeltilebilir.
+4. Mahal adını, gerçek kenar mesafelerini ve kat toplamını ayır. Önizleme ve DXF önerisi ancak uygulanınca projeye işlensin. Katı kaydet, aç, geri al ve yinele. Plan, 3B, metraj, CSV ve stok aynı hesabı izlesin. Net açıklık, kesim ve sevk boyunu ayrı tut. Merdiven ve mesnet teyitlerini kaldırma. Yeni sürümlerde 376 yerleşim ve kat denetimlerini de çalıştır.
 
 ## 375 · 60 mm duvar omegası ve tavan aralığı
 
