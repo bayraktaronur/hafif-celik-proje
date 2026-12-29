@@ -1,3 +1,7 @@
+## 29 Aralık 2026 · 5.9.381 · Duvar yüksekliği ve çatı rengi denetimi
+
+DESKTOP-C19QNV8 · [Denetim kaydı](analizler/2026-12-29-plan-studio-381-yukseklik-renk.md). Program ve çizimler korundu. Tek katlı örneğin 37 duvar panosu ve ilgili hesaplar 250 → 280 cm geçişini izledi. RAL 7016 ve 3009 sunum ve metraja geçti. İmalat ve montajdaki trapez satırında kod eksik. DEV-RENK-SATIR-381 açık. Sonraki adım RAL satır bilgisini özel fiyat kuralından bağımsız denetlemek. SP251-O27 ve SP251-KIRIS-3B açık kalıyor. Diğer bilgisayarın çizimleri doğrulanmadı.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.381 · Proje başında ve çizimde teknik özellikler
 
 DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-381.html) · [Denetim](analizler/2026-12-29-plan-studio-381.md) · [Test](tests/plan-studio-381.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)

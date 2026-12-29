@@ -1,3 +1,7 @@
+## 29 Aralık 2026 · 5.9.381 · Duvar yüksekliği ve çatı rengi denetimi
+
+DESKTOP-C19QNV8 · [Denetim kaydı](analizler/2026-12-29-plan-studio-381-yukseklik-renk.md). Program ve çizimler korundu. Tek katlı örneğin 37 duvar panosu ve ilgili hesaplar 250 → 280 cm geçişini izledi. RAL 7016 ve 3009 sunum ve metraja geçti. İmalat ve montajdaki trapez satırında kod eksik. DEV-RENK-SATIR-381 açık. Sonraki adım RAL satır bilgisini özel fiyat kuralından bağımsız denetlemek. SP251-O27 ve SP251-KIRIS-3B açık kalıyor. Diğer bilgisayarın çizimleri doğrulanmadı.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.381 · Proje başında ve çizimde teknik özellikler
 
 DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-381.html) · [Denetim](analizler/2026-12-29-plan-studio-381.md) · [Test](tests/plan-studio-381.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
@@ -127,6 +131,7 @@ Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön 
 | SP251-VERANDA-AKS | [Standart aks](analizler/2026-12-28-sp251-veranda-omega.md) | 125,50 cm korundu. [Bağımsız mahal testi](tests/plan-studio-376-veranda.cjs) geçti. |
 | SP251-KIRIS-19 | [Sağ ara kiriş](analizler/2026-12-28-sp251-veranda-omega.md) | Plan ve listede kiriş. 3B gövdesi, montaj adımı ve üst profil yönü açık. |
 | SP251-VERANDA-10 | [Dış yüze uzatma](analizler/2026-12-28-plan-studio-377.md) | Yerleşim kapandı. Üç uç Y820,75. Birleşim ve kesim SP251-O27’de açık. |
+| DEV-RENK-SATIR-381 | [Kontrol](analizler/2026-12-29-plan-studio-381-yukseklik-renk.md) | Açık. Teknik seçimdeki trapez renginin imalat ve montaj satırında gösterimi. |
 | DEV-TEKNIK-381 | [Teknik özellikler](analizler/2026-12-29-plan-studio-381.md) · [Test](tests/plan-studio-381.cjs) | Kapandı. Çizimde ortak düzenleme, kata göre eksikler ve 14 kat kontrolü. |
 | DEV-TELEFON-YAZI-380 | [Telefon sunumu](analizler/2026-12-29-plan-studio-380.md) · [Test](tests/plan-studio-380.cjs) | Kapandı. Ortak Poppins düzeni ve 14 kat kontrolü. |
 | DEV-VERANDA-379 | [Beden ölçüleri](analizler/2026-12-29-plan-studio-379.md) · [Test](tests/plan-studio-379.cjs) | Kapandı. Çerçeve ve mahalden dış ölçü, gerçek çıkma ve toplam. 14 kat denetlendi. |
