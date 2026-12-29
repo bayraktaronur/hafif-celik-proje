@@ -1,3 +1,11 @@
+## 29 Aralık 2026 · Plan Studio 5.9.381 · Proje başında ve çizimde teknik özellikler
+
+DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-381.html) · [Denetim](analizler/2026-12-29-plan-studio-381.md) · [Test](tests/plan-studio-381.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
+
+**DEV-TEKNIK-381 kapandı.** Yeni projede ilk adım isteğe bağlı. Çizim ekranındaki Teknik özellikler, sunum ve proje ayarları aynı seçimleri düzenler. Konum, müşteri ve proje numarası tüm katlarda ortaktır. Yapı ve malzeme değişiklikleri ilgili kata, teklif alanları müşteri bilgilerine işlenir. Teknik satırları gizlemek hesapları etkilemez. 10 yapı örneğinin 14 katında kontroller yapıldı. P717 ve P725 zemin sundurma kotu bağlantısı, P725 yanlış kat erişimi, katalog renkleri ve sunum ile antet uyumu düzeltildi. Makas kaybına yol açan yükseklik değişikliği uygulanmaz.
+
+Yerel paket `outputs/Plan-Studio-381`. Masaüstü kısayolu bu sürümü seçti. Örnek ve katalog dosyaları yerelde kaldı. Arşiv örneği ve SP251'de beşer eksik seçim korundu. Kullanıcının tarayıcıdaki güncel planı ve diğer bilgisayardaki kayıtlar doğrulanmadı. Önceki açık işler sürüyor. Sırada SP251-O27 birleşimi ve SP251-KIRIS-3B kapsamında beş kirişin 3D gövde ve montaj eşlemesi var. [Önceki kayıt](analizler/2026-12-29-plan-studio-380.md)
+
 ## 29 Aralık 2026 · Plan Studio 5.9.380 · Telefon sunumunda yazı düzeni
 
 DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-380.html) · [Denetim](analizler/2026-12-29-plan-studio-380.md) · [Test](tests/plan-studio-380.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)

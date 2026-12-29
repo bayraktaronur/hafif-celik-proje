@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.380
+# Prefabrikten Plan Studio · 5.9.381
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-380.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-380.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-381.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-381.md)
+
+**Teknik özellikler** çizim ekranında proje adının yanındadır. Başlangıçta açmak için **Yeni Proje → Önce teknik özellikleri aç** kutusunu işaretleyin. Katı seçin, eksik seçim sayısına basın ve ilgili alanları tamamlayın. **Uygula** ile proje güncellenir. Dosyayı saklamak için **Projeyi kaydet** düğmesine basın. Bağlı çatı biçimi için **Diğer ayarlar → Çatı planı** yolunu izleyin. [Seçimlerin hangi hesapları etkilediği ve kontroller](analizler/2026-12-29-plan-studio-381.md)
 
 **Sunum → Sunum / PDF → Telefon PDF · 9:16** ile 1080 × 1920 sayfa hazırlayın. Oda, balkon ve veranda adları Poppins ile 26 piksel, alanları 20 piksel yazılır. Yazı tipi çevrimdışı çalışır. Dar mahallerdeki numaraları mahal listesinde bulabilirsiniz. [Örnekler ve testler](analizler/2026-12-29-plan-studio-380.md)
 

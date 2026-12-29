@@ -1,8 +1,18 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.380** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-380.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-380.html)
+**29 Aralık 2026 · 5.9.381** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-381.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-381.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 381 · Teknik özellikler ve ortak proje bilgileri
+
+29 Aralık 2026 · **Yeni Proje → Önce teknik özellikleri aç** veya çizim ekranında proje adının yanındaki **Teknik özellikler**. Aynı düzenleyici sunumdan da açılır. Yeni teknik seçim eklerken şu kuralları uygula.
+
+1. Her seçimi ait olduğu proje, kat veya parçaya yaz. Plan, 3D, hesap, imalat, sevk, montaj ve sunum ilgili değerleri aynı kayıttan okumalı. Müşteri, konum ve proje numarasını katlar arasında paylaş. Kat seçimini açıkça göster. Düzenlenmeyen katların malzemelerini veya geometrisini değiştirme.
+2. Yeni projede başlangıç formu isteğe bağlıdır. Eksik seçimleri say, ilgili grupta göster ve seçime git. Kullanıcının karar vermediği malzemeyi kendiliğinden belirleme. Kapı ve pencere gruplarını tip ve ölçüyle ayır. İşareti kaldırılan sunum satırı proje değerini değiştirmemeli.
+3. Çatı henüz çizilmemişse başlangıç tipi, saçak ve eğim yeni çatıyı besler. Mevcut bağlı çatıda bölüm geometrisini çatı planında düzenle. Duvar yüksekliği değişince duvara bağlı sundurmanın kiriş ilişkisini koru. Eğimle çözülen ve özel kot verilen çatılara sabit yükseklik dayatma. Geçersiz birleşimi veya makas kaybını kaydetme.
+4. Sabit kalınlık, özel kasa, tanımlı renk, izinli özel kaplama ve diğer katı koru. Tavan omegası standartta 125,50 cm, ters tavan ve özel işte 60 cm. Veranda altında yeşil alçıpan kalır. Özel teklifteki marka, ürün adı ve kapsam notu üretime otomatik malzeme eklemez. Şilte hesabında kat brüt alanı ve katman sayısı esastır.
+5. Uygula işlemi birlikte geri alınabilmeli. Vazgeç, hatalı giriş, boş form, kat değişimi ve yeniden yükleme sınanmalı. Yeni seçimleri ilgili plan, 3D, metraj, maliyet, imalat, montaj ve müşteri çıktılarıyla kontrol et. Eksik seçim sayısı imalat uygunluğu puanı değildir.
 
 ## 380 · Telefon sunumunda mahal yazıları
 

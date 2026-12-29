@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[381 · Proje başında teknik özellikler ve ortak veri](../analizler/2026-12-29-plan-studio-381.md) · [Seçim ve entegrasyon testi](../tests/plan-studio-381.cjs)
+
 [380 · Telefon planı, mahal adları ve Poppins](../analizler/2026-12-29-plan-studio-380.md) · [Çevrimdışı yazı ve yerleşim testi](../tests/plan-studio-380.cjs)
 
 [379 · Veranda beden ölçüsü, çıkma ve dış toplam](../analizler/2026-12-29-plan-studio-379.md) · [Plan, pafta ve DXF testi](../tests/plan-studio-379.cjs)
