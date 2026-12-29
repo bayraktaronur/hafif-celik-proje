@@ -1,0 +1,82 @@
+#bathStudio{width:min(1190px,96vw);max-width:96vw;padding:0;height:min(760px,92dvh);max-height:94dvh;margin:auto;border:1px solid #c9d9db;background:#fff;box-shadow:0 18px 70px #052c3d42;border-radius:14px;color:#173747;font:14px/1.43 "Segoe UI",Arial,sans-serif}
+#bathStudio[open]{display:flex;flex-direction:column}
+#bathStudio::backdrop{background:rgba(18,45,55,.52)}
+#bathStudio *{box-sizing:border-box}
+#bathStudio [hidden]{display:none!important}
+#bathStudio button,#bfInspect{color:#254553!important;line-height:1.35!important;font-size:13px!important;font-family:inherit;cursor:pointer;font-weight:550!important;padding:9px 13px!important;min-height:36px;height:auto!important;width:auto!important;display:inline-flex;gap:7px;justify-content:center;align-items:center;background:#fff!important;border:1px solid #ccdbde!important;border-radius:7px!important;box-shadow:none!important}
+#bathStudio button:hover:not(:disabled){background:#f0f8f6!important;border-color:#639c90!important}
+#bathStudio button:focus-visible{outline:2px solid #197b6d;outline-offset:1px}
+#bathStudio button[aria-pressed=true]{border-color:#388b7c!important;color:#07584e!important;background:#e3f3ee!important}
+#bathStudio button:disabled{opacity:.5;cursor:auto}
+#bathStudio header,#bathStudio footer{margin:0!important;display:flex!important;align-items:center;padding:14px 22px!important;gap:12px;background:white!important;flex-shrink:0;position:static;height:auto}
+#bathStudio header{border-bottom:1px solid #dce6e8}
+#bathStudio h2,#bathStudio h3{margin:0;color:#183741;font-weight:650;font-size:21px;line-height:1.15;letter-spacing:-.5px}
+#bathStudio #bfClose{font-size:21px!important;line-height:1!important;padding:5px 10px!important;border:0!important;margin-left:auto}
+#bfTabs,#bfModes{display:flex;gap:3px;padding:3px;background:#f0f4f5;border-radius:9px}
+#bfTabs{margin-left:15px}
+#bathStudio :is(#bfTabs,#bfModes) button{border:1px solid transparent!important;background:transparent!important;padding:6px 12px!important;min-height:30px}
+#bathStudio :is(#bfTabs,#bfModes) button[aria-pressed=true]{background:white!important;box-shadow:0 1px 4px #28424c20!important;color:#006456!important}
+#bfMain{display:grid;grid-template-columns:230px minmax(0,1fr) 264px;flex:1;min-height:0}
+#bathStudio #bfList{padding:10px;overflow:auto;min-height:0;background:white;display:block;border-right:1px solid #dae5e6}
+#bathStudio #bfList button{display:flex;gap:10px;justify-content:flex-start;text-align:left;padding:7px 5px!important;border-color:transparent!important;width:100%!important;margin:0 0 4px;white-space:normal}
+#bathStudio #bfList button[aria-pressed=true]{border-color:#86bbae!important}
+#bfList small{display:block;color:#526d7b;margin-top:4px;font:12px "Segoe UI",sans-serif}
+#bathStudio #bfList canvas{width:62px;height:62px;display:block;flex:none;background:linear-gradient(145deg,#edf2f2,#dfe7e8);border-radius:6px}
+#bathStudio #bfView{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) 45px;padding:16px 12px 8px;background:radial-gradient(ellipse at 48% 38%,#fcfdfd,#ebf0f0 90%)}
+#bathStudio #bfModes{margin:auto;background:#dce6e7}
+#bfCanvas{width:100%;height:100%;display:block;touch-action:none}
+#bfTools{display:flex;align-items:center;padding:0 10px;justify-content:space-between;color:#486472;font-size:13px}
+#bfInfo{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bathStudio #bfReset{font-size:18px!important;line-height:1!important;padding:5px 10px!important}
+#bathStudio #bfEdit{padding:25px 18px;border-left:1px solid #dae5e6;overflow:auto;min-height:0;background:#fff}
+#bfEdit p{margin:7px 0 20px;color:#547080}
+#bathStudio fieldset{display:flex;flex-wrap:wrap;border:none;padding:0;margin:20px 0;gap:6px}
+#bathStudio legend{padding:0;color:#345261;font-weight:650;font-size:13px;margin-bottom:8px}
+#bathStudio fieldset button{padding:8px 9px!important;white-space:normal}
+#bathStudio fieldset i{height:15px;width:15px;box-shadow:inset 0 0 0 1px #203c4529;border-radius:50%}
+#bathStudio footer{border-top:1px solid #dce6e8}
+#bfStatus{margin-right:auto;color:#556f7d;font-size:13px}
+#bathStudio #bfApply,#bfInspect{background:#096858!important;color:white!important;border-color:#096858!important}
+#bathStudio #bfApply:hover:not(:disabled),#bfInspect:hover{background:#095348!important}
+#bfInspect{width:100%!important;margin-bottom:10px!important}
+@media(max-width:970px){#bfMain{grid-template-columns:176px minmax(0,1fr) 205px}#bathStudio #bfEdit{padding:16px 10px}#bathStudio #bfList canvas{width:43px;height:51px}#bathStudio #bfList{padding:5px}#bathStudio #bfModes button{padding:5px!important}}
+@media(max-width:790px){
+ #bathStudio{height:95dvh;max-height:95dvh}
+ #bathStudio header,#bathStudio footer{padding:8px!important;gap:5px;flex-wrap:wrap}
+ #bathStudio h2{display:none}
+ #bfTabs{margin:0}
+ #bfMain{grid-template-columns:minmax(0,1fr);grid-template-rows:76px minmax(155px,1fr) minmax(100px,29%);overflow:auto}
+ #bathStudio #bfList{display:flex;overflow:auto;border-right:0}
+ #bathStudio #bfList button{width:150px!important;flex:none;margin:0}
+ #bathStudio #bfView{padding:6px;grid-template-rows:auto minmax(0,1fr) 33px}
+ #bathStudio #bfEdit{border:none;padding:10px}
+ #bathStudio #bfEdit h3,#bfEdit p{display:inline;font-size:16px;margin-right:8px}
+ #bathStudio fieldset{margin:8px 0}
+ #bfStatus{width:100%;font-size:12px}
+ #bathStudio #bfCancel{margin-left:auto}
+ #bfTools{font-size:12px}
+}
+
+#bathStudio #bfView,#bathStudio #bfView #bfCanvas{background-color:#edf1f1!important}
+#bathStudio #bfView #bfCanvas{background:radial-gradient(ellipse at 52% 32%,#f9fafa,#e7eeee 91%)!important}
+#bathStudio #bfView{background:#edf1f1!important}
+#sbSelIc #bfPart{display:grid;gap:10px;color:#1c3f50;line-height:1.42;font:13px/1.43 "Segoe UI",sans-serif}
+#bfPart .bfSummary{display:flex;align-items:center;gap:13px}
+#bfPart .bfSummary canvas{width:72px;height:76px;border-radius:8px;background:#ecf2f2}
+#bfPart strong{display:block;font-size:16px}
+#bfPart small{font-size:13px;color:#526976}
+#sbSelIc #bfPart .bfPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#sbSelIc #bfPart .bfCheck{display:grid;gap:8px;margin:4px 0;padding:12px 0;border-block:1px solid #d7e4e5}
+#sbSelIc #bfPart label{display:grid!important;gap:4px;color:#385369;align-items:center;font-size:13px!important;min-width:0}
+#sbSelIc #bfPart .bfCheck label{display:flex!important;gap:7px}
+#sbSelIc #bfPart input[type=number],#sbSelIc #bfPart select{width:100%!important;min-width:0;padding:7px 8px!important;border:1px solid #ccdade;border-radius:6px;height:36px!important;font-size:14px!important;background:#fff!important;color:#264259!important;box-sizing:border-box}
+#sbSelIc #bfPart .bfCheck select{width:86px!important;margin-left:auto}
+#sbSelIc #bfPart button{font-size:13px!important;font-weight:500!important;margin:0!important;min-height:36px;white-space:normal}
+#sbSelIc #bfPart #bfInspect{background:#086653!important;color:white!important}
+#sbSelIc #bfPart .bfPair button[onclick*="resize"]{grid-column:1/-1}
+#sbSelIc #bfPart .bfDelete{color:#9c3a33!important}
+
+#bathStudio #bfEdit #bfGap{font-size:13px;margin-top:12px;line-height:1.55;border-left:3px solid #ce9e50;padding-left:10px;color:#78501b}
+#bathStudio #bfMain #bfView{background:#edf1f1!important}
+#bathStudio #bfMain #bfView #bfCanvas{background:radial-gradient(ellipse at 52% 32%,#f9fafa,#edf1f1 77%)!important}
+@media(max-width:790px) and (max-height:560px){#bathStudio #bfMain{grid-template-columns:160px minmax(0,1fr) 185px;grid-template-rows:minmax(0,1fr)}#bathStudio #bfList{display:block}#bathStudio #bfStatus{width:auto;flex:1}#bathStudio #bfModes button{padding:3px!important;font-size:12px!important}}

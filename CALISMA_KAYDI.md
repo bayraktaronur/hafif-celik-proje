@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.393 · Banyo ve vitrifiye
+
+DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-393.html) · [İnceleme](analizler/2026-12-29-plan-studio-393.md) · [Test](tests/plan-studio-393.cjs)
+
+**DEV-PLAN-393** Tamamlandı. Ürün kataloğu, plandaki ürünleri düzenleme, plan ve 3B görünüşler ortak ürün verisini kullanıyor. 327, 361 ve 390–393 kontrolleri geçti. Kaynak, boş uygulama, kurallar ve test ortak depoya hazırlandı.
+
+**Yerel örnek** Ev-74 zemin kat, outputs/Banyo/Ev-74-Banyo-393.html. 392 mutfak örneğinden alındı. Duş, klozet ve lavabo görünümü değişti. Duvarlar, mutfak, beş gider ve tüm tefriş konumları korundu. Örnek ve görseller yalnız bu bilgisayarda. Diğer bilgisayardaki çizim doğrulanmadı. Yerel dosya özetleri work/ps393/yerel-kayit.txt içinde.
+
+**Sıradaki kontrol** Pencere açıklığıyla duş arasındaki 2,50 cm için seçilen ürünün kasa ve profil ölçülerini karşılaştırın. Önceki açık işler ve mutfak imalatının kapalı kalması kararı geçerli.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.392 · Modül düzenleme ve cihaz yerleşimi
 
 DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-392.html) · [İnceleme](analizler/2026-12-29-plan-studio-392.md) · [Test](tests/plan-studio-392.cjs)

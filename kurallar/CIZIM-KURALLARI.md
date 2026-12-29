@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.392** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-392.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-392.html)
+**29 Aralık 2026 · 5.9.393** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-393.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-393.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 393 · Banyo ve vitrifiye
+
+29 Aralık 2026 · [Vitrifiye denetimi](../analizler/2026-12-29-plan-studio-393.md)
+
+- Vitrifiye biçimini ve malzemesini ürün bazında sakla. Plan, ürün, banyo ve bina görünüşlerini aynı seçimden üret. Stil değişikliği ürün türünü, yerleşimi, ölçüyü, yönü ve gideri değiştirmesin. Eski projelerde mevcut ürünler korunsun.
+- Örnekte 90 × 90 cm köşe kabin, 36 × 54 cm asma klozet ve 45 × 39 cm ayaklı lavabo var. Mat siyah donanım bu örneğe ait. Yeni projelerde ürün seçimini kullanıcı yapar.
+- Duşun pencereyle ilişkisini aynı duvar üzerindeki açıklık sınırından ölç. Örnekteki 2,50 cm aralık, kasa ve duş profilinin sığacağını doğrulamaz. Ürün ölçülerini ayrıca kontrol et.
 
 ## 392 · Mutfak modülleri ve bulaşık makinesi
 

@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.392
+# Prefabrikten Plan Studio · 5.9.393
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-392.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-392.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-393.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-393.md)
+
+**Banyo tefrişini düzenlemek için** Donatı → Vitrifiye bölümünü açın. Katalog ile yeni ürün ekleyin. Mevcut ürünü Plandakiler listesinden veya planda seçip Vitrifiyeyi düzenle düğmesinden açın. Modele göre biçim, ölçü ve malzeme seçin. Plan ve Ürün 3B ile karşılaştırın. Banyo veya WC içinde yerleşmiş ürünleri Banyo 3B ile birlikte görün. Uygula ile kaydedin.
 
 **Mutfak dolaplarını düzenlemek için** planda tezgâhı seçin ve sağdan Ön görünüşü açın. L ve U tezgâhta önce kolu seçin.
 

@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.393 · Banyo ve vitrifiye
+
+DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-393.html) · [İnceleme](analizler/2026-12-29-plan-studio-393.md) · [Test](tests/plan-studio-393.cjs)
+
+**DEV-PLAN-393** Tamamlandı. Ürün kataloğu, plandaki ürünleri düzenleme, plan ve 3B görünüşler ortak ürün verisini kullanıyor. 327, 361 ve 390–393 kontrolleri geçti. Kaynak, boş uygulama, kurallar ve test ortak depoya hazırlandı.
+
+**Yerel örnek** Ev-74 zemin kat, outputs/Banyo/Ev-74-Banyo-393.html. 392 mutfak örneğinden alındı. Duş, klozet ve lavabo görünümü değişti. Duvarlar, mutfak, beş gider ve tüm tefriş konumları korundu. Örnek ve görseller yalnız bu bilgisayarda. Diğer bilgisayardaki çizim doğrulanmadı. Yerel dosya özetleri work/ps393/yerel-kayit.txt içinde.
+
+**Sıradaki kontrol** Pencere açıklığıyla duş arasındaki 2,50 cm için seçilen ürünün kasa ve profil ölçülerini karşılaştırın. Önceki açık işler ve mutfak imalatının kapalı kalması kararı geçerli.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.392 · Modül düzenleme ve cihaz yerleşimi
 
 DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-392.html) · [İnceleme](analizler/2026-12-29-plan-studio-392.md) · [Test](tests/plan-studio-392.cjs)
@@ -235,6 +245,7 @@ Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön 
 | DEV-CUMBA-CEPHE-383 | [Denetim](analizler/2026-12-29-plan-studio-383.md) | Kapandı. Çıkma dönüşü, üst kapama ve ortak kenar hesabı. |
 | CUMBA-DUVAR-DIBI-383 | [Net hatlar](analizler/2026-12-29-plan-studio-383.md) | Açık. Bitiş türü, sac varsa kesit ve bindirme, net kesim bilgisi. |
 | DEV-PLAN-387 | [Sonuç](analizler/2026-12-29-plan-studio-387.md) · [Test](tests/plan-studio-387.cjs) | Kapandı. Tezgâhtan taşma önlendi. L ve U için kalacak kol seçiliyor. |
+| DEV-PLAN-393 | [Banyo ve vitrifiye](analizler/2026-12-29-plan-studio-393.md) · [Test](tests/plan-studio-393.cjs) | Kapandı. Kasa ve profil ölçüsü yerel örnekte ayrıca kontrol edilecek. |
 | DEV-PLAN-392 | [Mutfak modülleri ve cihazlar](analizler/2026-12-29-plan-studio-392.md) · [Test](tests/plan-studio-392.cjs) | Kapandı. Dolaplar ve tefriş bağlandı. |
 | DEV-PLAN-391 | [Dolaplar ve ön görünüş](analizler/2026-12-29-plan-studio-391.md) · [Test](tests/plan-studio-391.cjs) | Kapandı. Plan, ön görünüş ve 3B bağlandı. |
 | DEV-PLAN-390 | [Mutfak imalatı](analizler/2026-12-29-plan-studio-390.md) · [Test](tests/plan-studio-390.cjs) | Kapandı. Yalnız bilgi düğmesi eklendi. |
