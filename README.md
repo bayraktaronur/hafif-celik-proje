@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.388
+# Prefabrikten Plan Studio · 5.9.389
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-388.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-388.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-389.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-389.md)
+
+**Mutfak tefrişleri** için Donatı → Mutfak → Mutfak tefrişleri yolunu izleyin. [Ölçülü listeyi](analizler/mutfak-tefrisleri-389.html) çevrimdışı açabilirsiniz. Ocak altına fırın koymak için tezgâhı seçin. Yerleşim → Ocak → Altına fırın ekle komutunu kullanın. Üstten planda ocak görünür. Fırın ayarlarına aynı satırdaki Ankastre fırın düğmesinden erişin.
 
 **Mutfak yerleşimini değiştirmek** için tezgâhı veya bitişik buzdolabını seçin. Sağda Yerleşim bölümünde düz tezgâhın üst veya alt ucunu seçin. Yatay tezgâhta sol ve sağ uçlar görünür. Ürünlerin sırasını oklarla değiştirin. Evyenin de yerini değiştirecekseniz sabitleme işaretini kaldırıp yeni gider konumunu kontrol edin.
 

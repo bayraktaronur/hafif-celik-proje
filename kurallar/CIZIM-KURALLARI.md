@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.388** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-388.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-388.html)
+**29 Aralık 2026 · 5.9.389** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-389.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-389.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 389 · Tezgâh altı fırın
+
+29 Aralık 2026 · [Mutfak tefrişleri ve kontroller](../analizler/2026-12-29-plan-studio-389.md).
+
+1. Tezgâh veya ada altında kalan ankastre fırını üstten planda ve müşteri planında gösterme. DXF'de de yüzeyde ikinci bir cihaz simgesi çizme. Fırın seçimi, kayıt ve düzenleme sağ menüde kalır. Tezgâh dışında duran bağımsız fırının simgesini koru.
+2. 60 × 50 cm ocakla eş merkezli 60 × 60 cm ankastre fırını üst ve alt cihaz olarak ayrı kaydet. Ocak taşınırken ve ürünler sıralanırken eşini birlikte hareket ettir. Evye, diğer cihazlar, gövde dışı taşma ve kilitli konum için çakışma kontrolünü sürdür. Fırın tezgâhtan alan düşmez.
+3. Fırın kapağı odaya bakan tek bir açık dolap yüzüne bütünüyle sığmalı. L ve U dönüşünde kör köşeyi kullanma. Örnek olarak derinliği 60 cm olan bir L'nin dönüşü X0–60 cm'yi dolduruyorsa ana kolda 60 cm fırının ilk uygun merkezi X90 cm'dir. Bu bir çizim kontrolüdür. Ürün nişi, kapak açılımı ve kurulum payları ayrıca doğrulanır.
 
 ## 388 · Mutfak yerleşimi, buzdolabı ucu ve sağ panel
 

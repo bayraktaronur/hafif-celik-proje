@@ -1,0 +1,69 @@
+/* Kitchen inspector, scoped to the plan selection. */
+#selectionHost #sbSel:has(#kitchenPane)>.sb-t{display:none!important}
+#selectionHost #sbSelIc:has(#kitchenPane){display:block!important;width:100%;min-width:0}
+#sbSelIc #kitchenPane{--sea:#066953;--ink:#183348;--line:#d6e2e7;--soft:#e6f5ef;--muted:#506a7b;display:block;width:100%;min-width:0;font:13px/1.4 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);text-align:left;letter-spacing:normal;container-type:inline-size}
+#sbSelIc #kitchenPane *{box-sizing:border-box;min-width:0;max-width:100%;letter-spacing:normal}
+#sbSelIc #kitchenPane [hidden],#sbSelIc #kitchenPane #ceError:empty{display:none!important}
+#sbSelIc #kitchenPane svg{width:18px!important;height:18px!important;flex:0 0 18px;fill:none!important;stroke:currentColor}
+#sbSelIc #kitchenPane :is(header,.kpIcon,nav,.kpRow,.kpLine,.kpInline,.kpWidth,.kpCheck){display:flex!important;align-items:center;gap:8px}
+#sbSelIc #kitchenPane header{background:transparent;box-shadow:none;height:auto;position:static;padding:0;border:0;margin:0 0 12px}
+#sbSelIc #kitchenPane .kpIcon{background:var(--soft);color:var(--sea);width:36px;height:36px;border-radius:8px;justify-content:center}
+#sbSelIc #kitchenPane strong{display:block;font-size:16px;font-weight:650;line-height:1.3;color:var(--ink)}
+#sbSelIc #kitchenPane :is(small,p){font-size:12px!important;line-height:1.45!important;color:var(--muted)!important;display:block;margin:5px 0;text-align:left}
+#sbSelIc #kitchenPane header small,#sbSelIc #kitchenPane .kpLine small{margin:1px 0}
+#sbSelIc #kitchenPane label{display:block;font-size:13px;color:var(--ink);margin:0 0 9px;line-height:1.45;font-weight:500}
+#sbSelIc #kitchenPane :is(button,select,input:not([type=checkbox])){display:flex!important;align-items:center;justify-content:center;gap:5px;width:100%;min-height:34px;height:auto!important;color:var(--ink)!important;border:1px solid var(--line)!important;background:white!important;border-radius:6px;box-shadow:none!important;padding:6px 8px!important;margin:0!important;font:500 13px/1.35 "Segoe UI",Arial,sans-serif!important;text-transform:none;text-align:center;white-space:normal!important}
+#sbSelIc #kitchenPane :is(select,input:not([type=checkbox])){display:block!important;text-align:left;min-height:36px;margin-top:4px!important}
+#sbSelIc #kitchenPane input[type=checkbox]{accent-color:var(--sea);width:15px;height:15px;flex:none;margin:0}
+#sbSelIc #kitchenPane .kpCheck{cursor:pointer;min-height:34px;margin:6px 0;flex:1}
+#sbSelIc #kitchenPane .kpInline{margin:8px 0 0;justify-content:space-between;flex-wrap:wrap}
+#sbSelIc #kitchenPane .kpWidth{flex:0 0 auto;margin:0}
+#sbSelIc #kitchenPane .kpWidth select{width:auto;min-height:32px;margin:0!important}
+#sbSelIc #kitchenPane button{cursor:pointer}
+#sbSelIc #kitchenPane button:disabled{cursor:default;opacity:.4}
+#sbSelIc #kitchenPane button:not(:disabled):hover{background:#f0f8f5!important;border-color:#7ebdac!important}
+#sbSelIc #kitchenPane :is(button,select,input):focus-visible{outline:2px solid #098372!important;outline-offset:1px}
+#sbSelIc #kitchenPane nav{background:#edf2f3;padding:3px;border-radius:7px;margin:0 0 14px;gap:2px}
+#sbSelIc #kitchenPane nav button{flex:1;border-color:transparent!important;background:transparent!important;font-weight:600!important;min-height:30px}
+#sbSelIc #kitchenPane nav [aria-pressed=true]{background:white!important;color:var(--sea)!important;box-shadow:0 1px 3px #14374e24!important}
+#sbSelIc #kitchenPane .kpTitle,#sbSelIc #kitchenPane .kpLine b{font-weight:650;font-size:13px;margin-bottom:6px}
+#sbSelIc #kitchenPane :is(.kpPair,.kpFields,.kpActions){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:5px}
+#sbSelIc #kitchenPane .kpPair button[aria-pressed=true]{background:var(--soft)!important;border-color:#61aa95!important;color:#065844!important;font-weight:650!important}
+#sbSelIc #kitchenPane .kpLine{border-top:1px solid var(--line);margin:10px 0 4px;padding-top:12px;justify-content:space-between}
+#sbSelIc #kitchenPane .kpLine b{margin:0}
+#sbSelIc #kitchenPane .kpRow{min-height:39px;border-bottom:1px solid #e6edef;gap:3px}
+#sbSelIc #kitchenPane .kpRow[data-active=true]{background:#edf8f4;color:var(--sea)}
+#sbSelIc #kitchenPane .kpPick{flex:1;text-align:left;justify-content:flex-start;padding:4px 2px!important;border-color:transparent!important;background:transparent!important;gap:8px}
+#sbSelIc #kitchenPane .kpPick svg{color:var(--sea)}
+#sbSelIc #kitchenPane :is(.kpStep,#kpFocus){width:30px!important;min-height:30px;flex:none;padding:3px!important}
+#sbSelIc #kitchenPane #kpFocus{margin-left:auto!important}
+#sbSelIc #kitchenPane .kpStep svg{width:15px!important;height:15px!important}
+#sbSelIc #kitchenPane .kpMeasure{margin-top:10px!important;justify-content:flex-start!important;gap:7px;color:var(--sea)!important;background:#f4faf8!important}
+#sbSelIc #kitchenPane .kpMeasure b{margin-left:auto;font-size:12px}
+#sbSelIc #kitchenPane :is(.kpActions,#kpProduct,#ceDelete){margin-top:10px!important}
+#sbSelIc #kitchenPane .kpDanger{color:#a43f32!important}
+#sbSelIc #kitchenPane form button[type=submit]{background:var(--sea)!important;color:white!important}
+#sbSelIc #kitchenPane form button[type=submit]:hover{background:#045444!important}
+#sbSelIc #kitchenPane :is(#kpNote,#ceError:not(:empty)){color:#914216!important;font-size:12px!important;line-height:1.4;padding:8px 10px;margin:8px 0;background:#fff4e4;border-left:3px solid #cf7c25}
+@container (max-width:235px){#sbSelIc #kitchenPane :is(.kpActions,.kpFields){grid-template-columns:1fr}#sbSelIc #kitchenPane .kpLine small{display:none}#sbSelIc #kitchenPane .kpMeasure{flex-wrap:wrap}}
+
+#sbSelIc #kitchenPane nav button[data-tab][aria-pressed=false]{border-color:transparent!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important}
+#sbSelIc #kitchenPane nav button[data-tab][aria-pressed=true]{background:#fff!important;color:var(--sea)!important;border-color:#cee1dc!important;box-shadow:0 1px 3px #14374e17!important;font-weight:650!important}
+#sbSelIc #kitchenPane .kpRow button.kpPick{justify-content:flex-start!important;text-align:left!important;gap:9px!important;background:transparent!important;border-color:transparent!important;padding:5px 2px!important}
+#sbSelIc #kitchenPane .kpRow button.kpPick:hover{background:#edf8f4!important}
+#sbSelIc #kitchenPane .kpRow button.kpStep{min-height:28px!important;padding:4px!important;width:28px!important}
+#sbSelIc #kitchenPane .kpRow button.kpStep:disabled{opacity:.32}
+#sbSelIc #kitchenPane button.kpDanger.sib{color:#a33e27!important;border-color:#e2cbc6!important}
+#sbSelIc #kitchenPane .kpActions button:last-child:nth-child(odd){grid-column:1/-1}
+#sbSelIc #kitchenPane #kpMeasure{background:#eff8f5!important;border-color:#c7e3db!important;color:var(--sea)!important}
+#sbSelIc #kitchenPane .kpRow small{padding-right:6px}
+#sbSelIc #kitchenPane .kpPair button[aria-pressed=true]:not(:disabled):hover{background:#def2ea!important}
+#sbSelIc #kitchenPane .kpActions button{font-size:12px!important}
+#sbSelIc #kitchenPane .kpActions .kpDanger{grid-column:1/-1;order:2}
+#sbSelIc #kitchenPane .kpActions .kpDanger~button:last-child{grid-column:auto}
+
+#sbSelIc #kitchenPane button.kpCatalog{margin:0 0 12px!important;font-weight:600!important;background:var(--sea)!important;color:white!important;border-color:var(--sea)!important}
+#sbSelIc #kitchenPane button.kpCatalog:hover{background:#075043!important}
+#sbSelIc #kitchenPane button.kpOven{justify-content:flex-start!important;padding:4px 6px 4px 12px!important;background:#f1f8f6!important;border:0!important;border-left:2px solid #88c3b5!important;color:var(--sea)!important;font-size:12px!important;margin:1px 0 6px!important;gap:6px!important;flex-wrap:wrap;text-align:left}
+#sbSelIc #kitchenPane button.kpOven:hover{background:#def2ea!important}
+#sbSelIc #kitchenPane button.kpOven small{margin:0 1px 0 auto}

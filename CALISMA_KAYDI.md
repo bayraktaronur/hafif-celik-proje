@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.389 · Mutfak tefrişleri ve ankastre fırın
+
+DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-389.html) · [İnceleme](analizler/2026-12-29-plan-studio-389.md) · [Ölçülü liste](analizler/mutfak-tefrisleri-389.html) · [Test](tests/plan-studio-389.cjs)
+
+**DEV-PLAN-389** Mutfak kitaplığında 10 tefriş ve bir tezgâh aracı var. Tezgâh altı fırın planda ve DXF'de gizli, sağdan seçilebilir. Ocakla birlikte taşınır. Müşteri sunumunda fırın için dolap ön yüzü açıldı. Kör köşe düzeltildi. Ev-74 zemin ile sentetik zemin örneklerinde yeniden denetim, 18 yön ve yüz, 224 yerleşim ve önceki 327, 387, 388 kontrolleri geçti.
+
+**Yerel örnek** outputs/Mutfak-Taslak/Ev-74-Mutfak-389.html eski denemenin fırın eklenmiş kopyasıdır. Asıl proje ve açık sekmeler değişmedi. Örnek müşteri verisi içerdiği için ortak dağıtıma girmedi. Diğer bilgisayarda yerel proje doğrulanmadı.
+
+**Açık işler** MUTFAK-DOLAP-387 için alt ve üst dolap üretim ayrıntıları açık. Sonraki öneri, dolap ve çamaşır makinesinin üç boyutlu gösterimi ile ocakla birlikte hareket eden davlumbaz. Ürün nişi, montaj payı ve taşınan evyenin gideri ayrıca doğrulanmalı. EV74-URETIM-386 ve önceki açık kayıtlar korunuyor.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.388 · Mutfak yerleşimi ve buzdolabı yönü
 
 DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-388.html) · [İnceleme](analizler/2026-12-29-plan-studio-388.md) · [Test](tests/plan-studio-388.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)

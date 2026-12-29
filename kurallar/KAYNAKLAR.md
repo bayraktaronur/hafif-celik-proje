@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[389 · Tezgâh altı fırın](../analizler/2026-12-29-plan-studio-389.md) · [Tefriş listesi](../analizler/mutfak-tefrisleri-389.html) · [Denetim](../tests/plan-studio-389.cjs)
+
 [388 · Mutfak düzeni ve buzdolabı yönü](../analizler/2026-12-29-plan-studio-388.md) · [Denetim](../tests/plan-studio-388.cjs)
 
 [387 · Tezgâh sınırı ve kalacak kol](../analizler/2026-12-29-plan-studio-387.md) · [Denetim](../tests/plan-studio-387.cjs)
