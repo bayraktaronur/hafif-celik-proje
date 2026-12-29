@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.396** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-396.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-396.html)
+**30 Aralık 2026 · 5.9.397** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-397.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-397.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 397 · Su basmanı ölçüleri ve boru şeması
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-397.md)
+
+- Ortak kanal son giderde dönüyorsa betonun çıkış kenarından dönen kolun yakın yüzüne ve gider merkezine olan iki ayrı ölçüyü kırmızı göster. Ekran, yan panel ve pafta aynı kesit geometrisini kullanır. Küsuratı sakla. Örneğin 15 cm enli ve ortalanmış bir kolda üstten merkeze 223 cm, yakın yüze 215,5 cm gelir. Sabit fark varsayma. Çaprazda veya gerçek bir dönüş kolu yoksa hayali bir kenar üretme. Klozet ölçüsünü ve iki taraftaki net payları koru.
+- Beton boşlukları, bağlantı noktaları ve boru şeması ayrı işlerdir. B kodu bir beton boşluğuna, N kodu su veya gider bağlantısına aittir. Kendiliğinden öneri borusu çizme. Boru şeması isteğe bağlıdır. Aynı hat ters yönde ikinci kez eklenemez. Başlangıç ve bitişi plandan veya listeden seç, yönü göster, sadece uygun uçları sun. Şematik hat beton miktarını ve kanal geometrisini değiştirmez.
+- Ürünle gelen noktayı yanlışlıkla sürükleyerek üründen koparma. Sabit nokta ayrıca taşınabilir. Yeniden bağlarken numara, not ve boru bağlantılarını koru. Önizleme ve sürüklemeyi Esc ile iptal et. Su basmanı açıkken arkadaki planda seçilen parçaya kısayol gönderme.
+- Tesisat editöründe ekipten sayısal koordinat çifti isteme. Ana iş beton boşluklarıdır. Nokta, boru çizimi, oda kotu ve kesit ayrıntıları gerektiğinde açılır. Dikdörtgen düşük alan aracı kaldırıldı. Gerçek beton geometrisi, kesit, metraj ve çıktı birlikte çözüldüğünde tekrar değerlendir. Eski bölgesel kayıtları yok etme. Kullanılmadığını paftada bildir. Odanın bitmiş zemin, şap ve sifon hesabını bölgesel çizimden ayrı tut.
 
 ## 396 · Su basmanı ölçüleri, çamaşır makinesi ve çapraz kanal
 

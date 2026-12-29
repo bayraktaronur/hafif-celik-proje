@@ -1,8 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.396
+# Prefabrikten Plan Studio · 5.9.397
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-396.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-30-plan-studio-396.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-397.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-30-plan-studio-397.md)
 
-**Su basmanı → Su tesisatı** Ürünü gövdesinden tutun. Plandaki ölçüye santimetre yazıp Enter’a basın. Sarı nokta gideri, turuncu tarama kanalı ayarlar. Kırmızı ölçüler kanalın iki yanında kalan payı ve klozet giderinin beton kenarına mesafesini gösterir.
+**Su basmanı → Su tesisatı** Beton boşluklarında ürünü gövdesinden taşıyın. Sarı noktadan gideri, turuncu taramadan kanalı ayarlayın. Plandaki ölçüyü cm olarak yazıp Enter'a basın. Köşeli kolun yakın kenarı ve son giderin merkezi için beton kenarından iki kırmızı ölçü gösterilir.
+
+**Noktalar ve boru şeması** N kodları tesisat bağlantılarıdır. Mavi temiz suyu, turuncu gideri, mor ortak bağlantıyı, kırmızı sıcak suyu gösterir. Boru şeması gerekiyorsa tür seçin, sırasıyla başlangıca ve bitişe tıklayın, Hat ekle'ye basın. Esc seçimi temizler. Bu işlem beton kanalını değiştirmez. Ürüne bağlı bir işareti taşımak için ürünü taşıyın. Sabit işaretleri Noktalar bölümünden ürüne yeniden bağlayabilirsiniz.
+
+**Kontrol** Uyarılar, saha röperi ve hatıl kesit bilgileri bu bölümdedir. Oda kotlarında zemin ile tesisat yüksekliklerini karşılaştırın. Eski bölgesel kot çizimi devreden çıkarıldı. Bu kaydı içeren dosyaları önceki paftayla birlikte kontrol edin.
 
 **Çamaşır makinesi** Gövdeyi sürükleyin. Plan üzerindeki 90° düğmesiyle çevirin veya Duvara yasla ile uygun duvara dayayın. Sabit bir giderin yeniden birlikte hareket etmesi için Gideri makineye bağla düğmesine basın. Su girişi ayrı bağlanır. Uygula ile plana aktarın.
 

@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[397 · Su basmanı ölçüleri ve boru şeması](../analizler/2026-12-30-plan-studio-397.md) · [Denetim](../tests/plan-studio-397.cjs)
+
 [396 · Su basmanı, makine ve çapraz kanal](../analizler/2026-12-30-plan-studio-396.md) · [Denetim](../tests/plan-studio-396.cjs)
 
 [395 · Vitrifiye ve gider taşıma](../analizler/2026-12-29-plan-studio-395.md) · [Denetim](../tests/plan-studio-395.cjs)

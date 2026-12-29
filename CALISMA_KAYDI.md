@@ -1,3 +1,13 @@
+## 30 Aralık 2026 · Plan Studio 5.9.397 · Su basmanı ölçüleri ve boru şeması
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-397.html) · [İnceleme](analizler/2026-12-30-plan-studio-397.md) · [Test](tests/plan-studio-397.cjs)
+
+**DEV-PLAN-397** Kanalın yakın kenarı ile son gider merkezi ayrı ölçülür. Boru çizimi plandan veya listeden yapılır. Ürüne bağlı noktanın yanlışlıkla ayrılması ve arkadaki plana tuş gönderilmesi önlendi. Bölgesel düşük alan çizimi çıkarıldı. Eski kayıtta pafta uyarısını koru.
+
+**Yerel deneme** outputs/Banyo/Ev-74-Banyo-397.html zemin kat su tesisatında köşeli yerleşimle açılır. Ev-74 dosyaları ve iki ayrı PDF yereldedir. Kontrol kaydı work/ps397/yerel-kayit.txt dosyasındadır.
+
+**Açık konular** Boru şeması ve kotlar ön kontrol içindir. Uygulama öncesinde çıkışları ve ürün ölçülerini doğrula. Bölgesel kot aracı ancak kesit, beton geometrisi ve metraj birlikte çözüldükten sonra ele alınacak. Mutfak imalatı kapalıdır.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.396 · Su basmanı ve giderler
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-396.html) · [İnceleme](analizler/2026-12-30-plan-studio-396.md) · [Test](tests/plan-studio-396.cjs)
