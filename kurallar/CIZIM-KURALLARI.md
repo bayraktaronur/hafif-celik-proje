@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.386** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-386.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-386.html)
+**29 Aralık 2026 · 5.9.387** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-387.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-387.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 387 · Tezgâha oturan ürünler ve düz kola dönüş
+
+29 Aralık 2026 · [Yerleşim ve kol denetimi](../analizler/2026-12-29-plan-studio-387.md).
+
+1. Ocak ve evyeyi, çift gözlü evye dahil, gerçek eni, derinliği ve dönüş açısıyla tezgâh veya ada içinde tut. İç köşeyi ve buzdolabının kapladığı alanı boş tezgâh sayma. Tüm ürün ayak izini denetle. Önizleme, sürükleme, döndürme, kopyalama ve tezgâh ölçüsü değişirken aynı sınırları kullan.
+2. Tezgâha yerleşmiş fırın modülünü, bulaşık ve kahve makinesini yarı dışarıda bırakma. Bağımsız ürünle yeni kısmi örtüşmeyi de önle. Buzdolabı tezgâhtan daha derin olabilir. Ürün sığmıyorsa konumunu veya enini sessizce değiştirme.
+3. L veya U tezgâh düzleşirken kalacak kolu göster. Duvar yüzünü, yönü, boyu ve ürünlerin konumunu koru. Kaldırılacak kol üzerinde ürün kalırsa işlemi durdur. Örneğin 148,7 × 288,5 cm L tezgâhta düşey kol seçilince 288,5 × 60 cm kalır. Bunlar örnek ölçülerdir. Üreticinin montaj ve kesim payları ayrıca belirlenir.
 
 ## 386 · Görsel katalogdaki çelik giriş kapısı
 

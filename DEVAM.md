@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.387 · Mutfakta tezgâh sınırı ve düz kola dönüş
+
+DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-387.html) · [İnceleme](analizler/2026-12-29-plan-studio-387.md) · [Test](tests/plan-studio-387.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
+
+Evye ve ocak için döndürülmüş ürünün tamamı tezgâhta kalır. L veya U biçiminden Düz'e geçerken yatay veya dikey kol seçilebilir. Ev-74 zemin katta 148,7 cm kolu kaldırıp 288,5 cm kolu koruma, geri alma, yeniden açma ve buzdolabıyla kısaltma geçti. Deneme katında 224 yerleşim, 8 kol ve 3B sunum kontrol edildi. Önceki 327 ve 386 testleri güncel programda geçti.
+
+**Yerel denemeler** outputs/Mutfak-Taslak/Ev-74-Plan-Studio-Test-387.html ve Ev-74-Duz-387.html. Ekran ölçüleriyle oluşturulan bu iki kopya ve buzdolabı sürükleme çubuğu yerelde. Açık 386 sekmesindeki kaydedilmemiş çalışma aktarılmadı. Dağıtım boş başlar. Diğer bilgisayarda yerel dosyaların varlığı doğrulanmadı.
+
+**Sıradaki iş** Buzdolabı bağlantısının ve dolap planlamasının genel davranışı kullanıcı denemesi sonrasında netleşecek. EV74-URETIM-386, CATI-OMEGA-YON-384, CUMBA-DUVAR-DIBI-383, DEV-CUMBA-MAKAS ve SP251 yan lata takibi sürüyor.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.386 · Çelik giriş kapısı ve 2+1 ön proje
 
 DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-386.html) · [İnceleme](analizler/2026-12-29-plan-studio-386.md) · [Test](tests/plan-studio-386.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
@@ -176,6 +186,8 @@ Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön 
 | DEV-H-LATA-382 | [Karar ve kontrol](analizler/2026-12-29-plan-studio-382.md) | Kapandı. H, pencere ve köşe kuralı ortak hesapta. |
 | DEV-CUMBA-CEPHE-383 | [Denetim](analizler/2026-12-29-plan-studio-383.md) | Kapandı. Çıkma dönüşü, üst kapama ve ortak kenar hesabı. |
 | CUMBA-DUVAR-DIBI-383 | [Net hatlar](analizler/2026-12-29-plan-studio-383.md) | Açık. Bitiş türü, sac varsa kesit ve bindirme, net kesim bilgisi. |
+| DEV-PLAN-387 | [Sonuç](analizler/2026-12-29-plan-studio-387.md) · [Test](tests/plan-studio-387.cjs) | Kapandı. Tezgâhtan taşma önlendi. L ve U için kalacak kol seçiliyor. |
+| MUTFAK-DOLAP-387 | [Yerel deneme](analizler/2026-12-29-plan-studio-387.md) | Açık. Tezgâha bağlı buzdolabını bütün mutfak tiplerine genellemeden önce Ev-74 deneme geri bildirimini değerlendir. |
 | CELIK-KAPI-386 | [Denetim](analizler/2026-12-29-plan-studio-386.md) · [Test](tests/plan-studio-386.cjs) | Kapandı. Çelik kapıyı seçip kaydetme ve yeniden açma doğrulandı. |
 | EV74-PLAN-386 | [Kroki ve alan](analizler/2026-12-29-plan-studio-386.md) | Ön proje tamamlandı. Düzenlenebilir HTML, JSON ve pafta yerel kaldı. |
 | EV74-URETIM-386 | [Açık konular](analizler/2026-12-29-plan-studio-386.md) | Üretime geçmeden malzeme, tesisat, kapı, pano, makas ve trapez ölçülerini doğrula. |

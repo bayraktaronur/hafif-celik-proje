@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.386
+# Prefabrikten Plan Studio · 5.9.387
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-386.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-386.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-387.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-387.md)
+
+**L veya U tezgâhı düzleştirmek** için planda tezgâhı seçin. Özellikler bölümünde Biçim → Düz yolunu izleyin. Kalacak kolu yön ve uzunluğuna göre seçip Ölçüleri uygula düğmesine basın. Kaldırdığınız kolda ürün varsa önce onu taşıyın. Ocak ve evye sürüklenirken tezgâhın içinde kalır.
 
 **Çelik giriş kapısı** için 3B görünümünde kapıyı seçip **Görsel katalogdan değiştir** düğmesine basın. Örneğin 90 × 200 cm açıklıkta model uyarlanır ve ölçü korunur. Özel ölçüyü sipariş öncesi doğrulayın.
 
