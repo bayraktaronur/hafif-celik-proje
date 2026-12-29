@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.379
+# Prefabrikten Plan Studio · 5.9.380
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-379.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-379.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-380.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-380.md)
+
+**Sunum → Sunum / PDF → Telefon PDF · 9:16** ile 1080 × 1920 sayfa hazırlayın. Oda, balkon ve veranda adları Poppins ile 26 piksel, alanları 20 piksel yazılır. Yazı tipi çevrimdışı çalışır. Dar mahallerdeki numaraları mahal listesinde bulabilirsiniz. [Örnekler ve testler](analizler/2026-12-29-plan-studio-380.md)
 
 **Plan → Katmanlar → Ölçüler** açıkken veranda beden ölçüleri otomatik görünür. Kiriş ve direklerle oluşturulan verandayı **Direk ve balkon → Veranda alanı** ile cepheye bağlayın. Örnek planda 700,25 cm kapalı gövdeye 183 cm çıkma eklenir. Dış toplam 883,25 cm olur. [Ölçü örnekleri ve sınırlar](analizler/2026-12-29-plan-studio-379.md)
 

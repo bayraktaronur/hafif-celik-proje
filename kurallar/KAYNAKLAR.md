@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[380 · Telefon planı, mahal adları ve Poppins](../analizler/2026-12-29-plan-studio-380.md) · [Çevrimdışı yazı ve yerleşim testi](../tests/plan-studio-380.cjs)
+
 [379 · Veranda beden ölçüsü, çıkma ve dış toplam](../analizler/2026-12-29-plan-studio-379.md) · [Plan, pafta ve DXF testi](../tests/plan-studio-379.cjs)
 
 [378 · Prefabrik alt çubuk ve aks incelemesi](../analizler/2026-12-28-plan-studio-378.md) · [Görünüm dönüşü ve kayıt uyumu](../tests/plan-studio-378.cjs)

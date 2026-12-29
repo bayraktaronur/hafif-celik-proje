@@ -1,8 +1,18 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.379** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-379.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-379.html)
+**29 Aralık 2026 · 5.9.380** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-380.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-380.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 380 · Telefon sunumunda mahal yazıları
+
+29 Aralık 2026 · **Sunum → Sunum / PDF → Telefon PDF · 9:16**. Telefon planı 1080 × 1920 sayfaya özgü boyutlarla hazırlanır. Çizim ekranındaki yakınlaştırma veya bilgisayardaki yazı tipleri sayfa düzenini etkilememeli.
+
+1. Oda, balkon, kapalı sınırla çizilen veranda, direk sırasına atanmış veranda ve bölünmüş mahal aynı yazı düzenini kullanır. Ad üstte 26 piksel Poppins SemiBold, iki ondalıklı m² altta 20 piksel Poppins Medium. Adı ve alanı dar verandada tek satırda birleştirme. Dar uzun balkonda ikisini birlikte döndür. Çok sözcüklü ad gerekirse iki satıra ayrılır. Fontu mahal bazında küçültme.
+2. Poppins 400, 500 ve 600 sürümlerini lisansla birlikte program içine al. Sayfayı ölçmeden önce yazı tiplerinin yüklenmesini bekle. Plan ve cephe çizimleri ile sayfa düzeni çevrimdışı çalışır. PDF, çevrimdışı HTML ve JPG aynı sayfa resimlerini kullanır.
+3. Etiketleri sınır, kapı açılışı, pencere ölçüsü, tezgâh, donatı, merdiven ve diğer yazıları dikkate alarak yerleştir. Açıklıkta en/yükseklik bilgisini koru. Küçük ıslak hacimlerde veya ad ve alanın sığmadığı yerlerde kod ile mahal listesini eşleştir. Kodu verirken mahal adını ve m² değerini listede eksiksiz bırak. Sığmazsa devam sayfası kullan. Serbest yazılardan mahal veya alan türetme.
+4. Telefon özetinde yalnız balkon varsa Balkon, veranda ve balkon birlikteyse Veranda + balkon başlığı kullan. Kapalı alan, veranda sınıflandırması, toplam ve metraj kaynakları korunur. Planın kullanıcı kayıtlarını, standart paftayı ve DXF’yi telefon yazısına göre değiştirme.
+5. Denetim örneğinde 11,67 m² veranda ve 20,36 m² oda aynı düzeni izler. Üç verandalı P725 zemin katında üç ad ve değer de plandadır. Üst katta 5,90 m² balkon için planda ve özette aynı ad yer alır.
 
 ## 379 · Veranda beden ölçüleri
 

@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.380 · Telefon sunumunda yazı düzeni
+
+DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-380.html) · [Denetim](analizler/2026-12-29-plan-studio-380.md) · [Test](tests/plan-studio-380.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
+
+**DEV-TELEFON-YAZI-380 kapandı.** Telefon sunumunda Poppins programla gelir. Mahal ve veranda adı 26 piksel, ikinci satırdaki m² 20 piksel. Ölçüler, numara karşılıkları ve balkon özeti denetlendi. 14 katta 88 mahal ve açık alan ile 175 açıklık kontrol edildi. Önceki sürümün standart pafta planlarıyla karşılaştırma aynı sonucu verdi.
+
+Yerel paket `outputs/Plan-Studio-380`. Arşivden alınan örneğin 8 sayfalık çıktıları `Veranda/Alapli-Telefon-380` adıyla PDF, HTML ve JPG arşivi olarak hazırlandı. Teknik seçimler eksik, kullanıcıya ait güncel çizim olduğu doğrulanmadı. Ortak depoya kullanıcı projeleri ve sunumları eklenmedi. Diğer bilgisayardaki yerel çizim durumu doğrulanmadı.
+
+Önceki üretim işleri açık kalıyor. Öncelik SP251-O27 birleşimi ve SP251-KIRIS-3B için beş kirişin 3B ve montaj eşlemesi. [379 kaydı](analizler/2026-12-29-plan-studio-379.md)
+
 ## 29 Aralık 2026 · Plan Studio 5.9.379 · Veranda beden ölçüleri
 
 DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-379.html) · [Ölçüler ve denetim](analizler/2026-12-29-plan-studio-379.md) · [Test](tests/plan-studio-379.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
@@ -109,6 +119,7 @@ Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön 
 | SP251-VERANDA-AKS | [Standart aks](analizler/2026-12-28-sp251-veranda-omega.md) | 125,50 cm korundu. [Bağımsız mahal testi](tests/plan-studio-376-veranda.cjs) geçti. |
 | SP251-KIRIS-19 | [Sağ ara kiriş](analizler/2026-12-28-sp251-veranda-omega.md) | Plan ve listede kiriş. 3B gövdesi, montaj adımı ve üst profil yönü açık. |
 | SP251-VERANDA-10 | [Dış yüze uzatma](analizler/2026-12-28-plan-studio-377.md) | Yerleşim kapandı. Üç uç Y820,75. Birleşim ve kesim SP251-O27’de açık. |
+| DEV-TELEFON-YAZI-380 | [Telefon sunumu](analizler/2026-12-29-plan-studio-380.md) · [Test](tests/plan-studio-380.cjs) | Kapandı. Ortak Poppins düzeni ve 14 kat kontrolü. |
 | DEV-VERANDA-379 | [Beden ölçüleri](analizler/2026-12-29-plan-studio-379.md) · [Test](tests/plan-studio-379.cjs) | Kapandı. Çerçeve ve mahalden dış ölçü, gerçek çıkma ve toplam. 14 kat denetlendi. |
 | DEV-PLAN-378 | [Alt çubuk ve aks sapması](analizler/2026-12-28-plan-studio-378.md) · [Test](tests/plan-studio-378.cjs) | Kapandı. Prefabrik adım listesi kaldırıldı. Sapmaları inceleyip ilk görünüme dönme ve eski adım uyumu sınandı. |
 | DEV-OLCU-YAKIN-378 | [SP251 alt ölçü zinciri](analizler/2026-12-29-plan-studio-379.md) | Kapandı. 381,50 cm ile 507 cm ayrı satırlarda. Eski 502 cm sınır düzenlemesinde korunur. |
