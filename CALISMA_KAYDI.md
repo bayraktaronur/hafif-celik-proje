@@ -1,3 +1,11 @@
+## 29 Aralık 2026 · Plan Studio 5.9.385 · Cumba köşelerinin cephe bitişi
+
+DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-385.html) · [İnceleme](analizler/2026-12-29-plan-studio-385.md) · [Test](tests/plan-studio-385.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
+
+P528’de ön camın sağında ve solunda kalan beyaz profil uçları için bitmiş cephe birleşimi düzeltildi. P528 ve P724’ün beş çıkması, 15 pencere, 20 dönüş ve toplam 14 kat denetlendi. Düz ana cephede 220 cm kotunda sahte çizgi kaldırıldı. Ahşap desen ve kullanıcı boyası sınandı. Köşe direkleri ile üretim, sevk ve montaj bağlantıları korundu. Bu karar profil kesiti veya pano kesim boyu tanımlamaz.
+
+**Sonraki inceleme** Cumba dışındaki çatı yönü ve sevk kapsamı için CATI-OMEGA-YON-384 kaydını izleyin. CUMBA-DUVAR-DIBI-383, DEV-CUMBA-MAKAS ve SP251’in dar yan lata payları açık. Fotoğraflar ve P528 deneme kopyası yerel kaldı. Diğer bilgisayarda doğrulama yapılmadı.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.384 · Cumba pencereleri ve yatay omega
 
 DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-384.html) · [İnceleme](analizler/2026-12-29-plan-studio-384.md) · [Test](tests/plan-studio-384.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)

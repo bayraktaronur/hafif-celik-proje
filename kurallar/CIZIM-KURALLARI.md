@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.384** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-384.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-384.html)
+**29 Aralık 2026 · 5.9.385** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-385.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-385.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 385 · Üç yüzlü cumba köşelerinde bitmiş cephe
+
+29 Aralık 2026 · [Fotoğraflarla karşılaştırma ve kat kontrolleri](../analizler/2026-12-29-plan-studio-385.md). P528 salon ve yatak odasındaki ön pencerenin iki yanında kullanıcının işaretlediği beyaz uçlar saha örneklerinde yoktur.
+
+1. Üç yüzlü çıkmanın ön ve eğik yan panoları dönüşte cephe renginde birleşir. Pencerenin kendi kasası korunur. Yanlarda, parapet ile kasa arasında veya kasanın üstünde dışarı taşan düz köşe kanadı, ilave beyaz şerit ve söve gösterme. Düz dış köşeleri, gerçek H birleşimlerini ve diğer pencere kurallarını koru.
+2. Dönüşü iki panonun gerçek iç ve dış yüzlerinin kesişiminden hesapla. Pencere genişliği, proje adı, yön veya otomatik çatının varlığı belirleyici değildir. Ön panodaki düz ara ekleri açılı köşeye dönüştürme. Cumba kotunda düz ana duvar boyunca yapay derz oluşturma. Şingıl ile üst yatay omega arasındaki kapamanın dış yüzü seçili cephe rengini, ahşap desenli cephede bağımsız boya yoksa levha rengini izler.
+3. P528 ön pano aksı 124 cm, kasa 120 cm, iki yanda 2 cm aks payı var. P724 ön pencere 80 cm ve iki yanda 22 cm pay var. Bu ölçüler kaplama kuralını değiştirmez. Her dönüşü kendi köşe kaydı ile göster. İmalatta konuma bakıldığında ve montajda profil kesitleri incelenebilir. Pano aksını, kasayı, direk sayısını ve kesim listesini bitmiş görünümden türetme. Bu detay 384’teki kot, sövesiz pencere ve kesintisiz omega kuralını tamamlar.
 
 ## 384 · Üç yüzlü cumba, sövesiz doğrama ve baş makas omegası
 
