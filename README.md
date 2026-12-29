@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.393
+# Prefabrikten Plan Studio · 5.9.394
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-393.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-393.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-394.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-394.md)
+
+**Banyo tesisatını düzenlemek için** Donatı → Vitrifiye üzerinden çamaşır makinesi ekleyin. Duşta ölçüyü, batarya duvarını ve gider köşesini seçin. Su basmanı → Su tesisatı ekranında Çamaşır makinesi → Kilidi aç ile sürükleyin veya konum girin. Su girişi ve gider için ayrı not yazabilir, Hat çiz ile diğer bağlantı noktasını seçebilirsiniz. Duşu seçtiğinizde iki duvardan mesafe girip Gideri uygula düğmesine basın. Üstteki Uygula ile taslağı projeye aktarın.
 
 **Banyo tefrişini düzenlemek için** Donatı → Vitrifiye bölümünü açın. Katalog ile yeni ürün ekleyin. Mevcut ürünü Plandakiler listesinden veya planda seçip Vitrifiyeyi düzenle düğmesinden açın. Modele göre biçim, ölçü ve malzeme seçin. Plan ve Ürün 3B ile karşılaştırın. Banyo veya WC içinde yerleşmiş ürünleri Banyo 3B ile birlikte görün. Uygula ile kaydedin.
 

@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.394 · Banyo ve su tesisatı
+
+DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-394.html) · [İnceleme](analizler/2026-12-29-plan-studio-394.md) · [Test](tests/plan-studio-394.cjs)
+
+**DEV-PLAN-394** Prefabrik varsayılanı dış duvarda vasistas altında ayaklı klozet. Asma model özel seçim. Vitrifiye, duş ölçüsü ve su bağlantısı ayarları, çamaşır makinesi, hareketli öneri noktaları ve sabit nokta koruması eklendi. Zemin tesisatında makine taşıma, iki bağımsız not ve hat, duş gideri için iki mesafe ve köşe seçimi denetlendi.
+
+**Yerel örnek** Ev-74 zemin kat, outputs/Banyo/Ev-74-Banyo-394.html. 393 yedeği ayrı. 90 × 90 cm duş, sol duvar bataryası, 20 × 20 cm gider önerisi, ayaklı klozet ve 60 × 60 cm çamaşır makinesi. Duvar, mutfak ve dış ölçüler korunur. Sekiz tesisat noktası, dört ürün boşluğu ve mevcut düzende üç çıkış. Kişisel dosya ve resimler dağıtıma alınmadı. Yerel özetler work/ps394/yerel-kayit.txt içinde. İkinci bilgisayarın yerel çalışması doğrulanmadı.
+
+**Sonraki kontrol** Pencere açıklığına kalan 2,50 cm için duş profili ve kasa detayı, gerçek sifon ölçüsü, hat kotları ve saha yerleşimi doğrulanacak. Önceki açık işler devam ediyor. Mutfak imalatı kapalı kalacak.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.393 · Banyo ve vitrifiye
 
 DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-393.html) · [İnceleme](analizler/2026-12-29-plan-studio-393.md) · [Test](tests/plan-studio-393.cjs)

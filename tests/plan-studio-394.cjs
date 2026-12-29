@@ -1,0 +1,171 @@
+// Run with Node and Playwright. Uses only synthetic cm geometry.
+const path=require('node:path'),{chromium}=require('playwright');
+const assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
+const {BROWSER_PATH,PS_APP}=process.env;
+(async()=>{
+ const b=await chromium.launch({headless:true,executablePath:BROWSER_PATH||undefined});
+ try{
+  const page=await b.newPage({offline:true,viewport:{width:1560,height:940}}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.setDefaultTimeout(20000);
+  await page.goto(pathToFileURL(PS_APP||path.resolve(__dirname,'../taslaklar/odak-atolyesi/prefabrik-394.html')).href);
+  await page.click('#homeNew');await page.fill('#nameBox','Veranda');await page.check('#psStartSpecs');await page.click('#rename .primary');
+  await page.waitForFunction(()=>document.querySelector('iframe.active')?.contentWindow?.PlanExport);
+  const f=await(await page.$('iframe.active')).contentFrame();
+  page.on('dialog',d=>d.accept());
+  await f.locator('#customerEditor').waitFor();await f.click('#customerEditor footer [data-cancel]');
+  const report=await f.evaluate(()=>{
+   const $=id=>document.getElementById(id),B=BathFittings;
+   const assert=(v,msg)=>{if(!v)throw Error(msg)};
+   const base=Studio.state(),lib=PlanLibraryCore.items;
+   const size=(w,d)=>w+' × '+d+' cm';
+   const ctx=document.createElement('canvas').getContext('2d');
+   let count=0,faces=0;
+   for(const kind of B.types){
+    if(!lib[kind]||['wallwc','basin'].includes(kind))continue;
+    for(const [w,d] of lib[kind].sizes)for(const model of Object.keys(B.models(kind))){
+     const f={id:'f',x:106,y:155,angle:90,mirror:true,w,d,kind,bathFinish:{model,metal:'brass',wood:'walnut'}};
+     const state=PlanProject.validate(JSON.parse(JSON.stringify({...base,fixtures:[f]})));
+     assert(state.fixtures[0]?.bathFinish.model===model,'reload '+kind);
+     assert(B.paint(ctx,f,PlanLibraryCore.palette,{technical:true,drainOverlay:true}),'paint '+kind);
+     const items=[];B.mesh(f,items,false);
+     assert(items.length>0&&items.every(s=>s.partId==='display:f'&&s.poly.every(p=>Number.isFinite(p.z)&&p.z>=0&&Math.abs(p.x-f.x)<=d/2+.001&&Math.abs(p.y-f.y)<=w/2+.001)),'footprint '+kind);
+     if(kind==='prefWallWC')assert(items.every(s=>s.poly.every(p=>p.z>=14.99)),'suspended WC');
+     if(kind==='shower')assert(items.some(s=>s.alpha<1)===(['corner','walk'].includes(model)),'glass '+model);
+     faces+=items.length;count++;
+    }
+   }
+   const n=[[0,0],[350,0],[350,320],[0,320]].map(([x,y],i)=>({id:'n'+i,x,y}));
+   const s=n.map(({id},i)=>({id:'s'+i,n1:id,n2:n[(i+1)%4].id,dis:true,k:10,kSabit:true}));
+   const r=[{id:'room',nodeIds:n.map(x=>x.id),ad:'Banyo',tip:'banyo',sig:'n0,n1,n2,n3',cx:175,cy:160,area:11.2}];
+   const fixtures=[['prefWallWC',36,54,318,80,90],['shower',90,90,50,50,0],['prefPedestal',45,39,325.5,213,90]].map(([kind,w,d,x,y,angle],j)=>({kind,w,d,x,y,angle,id:'a'+j,mirror:false,locked:false}));
+   Studio.loadProject(PlanProject.validate(JSON.parse(JSON.stringify({...base,n,s,r,fixtures,counters:[],e:[]}))));
+   const first=JSON.stringify(Studio.state());
+   const begin=()=>BathStudio.open(G.fixtures[1]);
+   const select=(p,v)=>document.querySelector('#bfEdit [data-property="'+p+'"][data-value="'+v+'"]').click();
+   begin();select('model','corner');select('metal','black');$('bfCancel').click();
+   assert(JSON.stringify(Studio.state())===first,'cancel');
+   begin();select('model','corner');select('metal','black');
+   document.querySelector('#bfList [data-index="2"]').click();select('model','oval');$('bfApply').click();
+   const saved=Studio.state();
+   assert(saved.fixtures[1].bathFinish.model==='corner'&&saved.fixtures[2].bathFinish.model==='oval','batch');
+   for(const [i,f] of saved.fixtures.entries())for(const key of ['id','x','y','w','d','angle','mirror','kind'])assert(f[key]===fixtures[i][key],'datum '+key);
+   const view=[];AtelierTour.furnish(view);const items=[];B.furnish(items);
+   assert(items.length===view.filter(i=>i.partId.startsWith('display:')).length,'one shared set of faces');
+   assert(view.filter(i=>i.partId==='display:a1'&&i.alpha<1).length===2,'customer glass');
+   geriAl();assert(!G.fixtures[1].bathFinish&&!G.fixtures[2].bathFinish,'batch undo');
+   Studio.loadProject(PlanProject.validate(JSON.parse(JSON.stringify(saved))));
+   assert(B.spec(G.fixtures[1]).metal==='black','saved properties');
+   Studio.edit(()=>{G.fixtures[1].locked=true});begin();
+   assert([...$('bfEdit').querySelectorAll('button')].every(b=>b.disabled),'lock');$('bfClose').click();
+   return {count,faces,version:Studio.state().revision};
+  });
+  await f.getByText('Donatı',{exact:true}).filter({visible:true}).first().click();
+  await f.click('#t-fixture');
+  await f.click('#bfList [data-index="2"]');
+  for(const [n,w] of [[2,120],[1,80]]){
+   await f.click('#bfEdit [data-property=size][data-value="'+n+'"]');
+   assert((await f.innerText('#bfInfo')).includes(w+' × 50 cm'));
+  }
+  await f.click('[data-property=model][data-value=oval]');await f.click('[data-property=metal][data-value=brass]');
+  await f.click('[data-property=wood][data-value=walnut]');await f.click('#bfApply');
+  const placed=await f.evaluate(()=>{
+   const ok=Fixtures.placeLibraryAt({x:145,y:280});
+   const a=PlanProject.validate(JSON.parse(JSON.stringify(Studio.state())));
+   Studio.loadProject(a);return ok&&G.fixtures.at(-1);
+  });
+  assert.equal(placed.kind,'vanity');assert.equal(placed.w,80);
+  assert.deepEqual(placed.bathFinish,{model:'oval',wood:'walnut',metal:'brass'});
+  const ports=await f.evaluate(()=>{
+   const $=id=>document.getElementById(id),Q=sel=>document.querySelector(sel);
+   const check=(v,m)=>{if(!v)throw Error(m)};
+   const update=(id,v)=>{const input=$('bf'+id);input.value=v;input.dispatchEvent(new Event('input'))};
+   const base=Studio.state();
+   const e=[{id:'upper',segId:'s0',t:145/350,en:60,yuk:40,tip_:'pencere',penTip:'vasistas',catalogId:'v',hand:'sol'}];
+   const load=(fixtures=[])=>Studio.loadProject(PlanProject.validate(structuredClone({...base,e,fixtures,counters:[],foundation:null})));
+   load();
+   check(!$('fixtureDialog'),'obsolete dialog');
+   BathStudio.open();check(Q('#bfList button strong,#bfList button span').textContent.includes('Ayaklı klozet'),'prefab WC default');
+   check($('bfList').textContent.includes('Asma klozet')&&$('bfList').textContent.includes('Çamaşır makinesi'),'optional products');
+   $('bfCancel').click();
+   const plan=ProjectTools.plan(G.rooms[0],'bath');
+   const wc=plan.fixtures.find(x=>x.kind==='wc');
+   check(wc&&wc.angle===0&&Math.abs(wc.x-175)<.01&&BathPorts.issue(wc)==='','WC centre '+JSON.stringify(plan));
+   check(ProjectTools.suggest({ad:'WC'})==='wc2','prefab WC suggestion');
+   const wash={id:'washer',kind:'washer',x:315,y:35,angle:0,w:60,d:60,mirror:false};
+   const shower={id:'s',kind:'shower',x:50,y:50,angle:0,w:90,d:90,mirror:false};
+   const sink={id:'basin',kind:'vanity',x:320,y:196,angle:90,w:80,d:50,mirror:false};
+   load([shower,wc,sink,wash]);
+   check(G.fixtures[1].kind==='wc','floor toilet converted on reload');
+   check(!FoundationUI.allowFixture({...wash,x:50,y:50})&&!FoundationUI.allowFixture({...wash,x:1000}),'washer placement');
+   BathStudio.open(G.fixtures[0]);
+   check(Q('[data-property=side][data-value=right]').disabled,'wall required');
+   update('Width','98,5');update('Depth','113,75');
+   Q('[data-property=side][data-value=left]').click();
+   update('Axis','0');check($('bfApply').disabled,'mixer edge');
+   update('Axis','35');update('DrainX','32');update('DrainY','56');
+   Q('[data-property=model][data-value=open]').click();
+   Q('#bfList [data-index="1"]').click();update('DrainY','23');
+   Q('#bfList [data-index="2"]').click();update('DrainX','35');update('DrainY','12');
+   Q('#bfList [data-index="3"]').click();update('Axis','12');update('DrainX','46');
+   check(!$('bfApply').disabled,'valid edit '+$('bfStatus').textContent);
+   $('bfApply').click();
+   const state=Studio.state();
+   check(state.fixtures[0].w===98.5&&state.fixtures[0].d===113.75,'custom dimensions');
+   check(state.fixtures[0].bathFinish.model==='open','open shower');
+   geriAl();check(G.fixtures[0].w===90&&!G.fixtures[3].bathPort,'batch undo');
+   Studio.loadProject(PlanProject.validate(structuredClone(state)));
+   const expected={s:[37,61],'water:s':[5,40],washer:[331,5],'water:washer':[297,5],basin:[333,191],[wc.id]:[175,28]};
+   FoundationUI.open();$('fdWater').click();
+   const verify=()=>{
+    const m=FoundationUI.waterModel();
+    check(m.points.length===6&&m.reservations.length===3,'six points, three reservations');
+    for(const [source,[x,y]] of Object.entries(expected)){
+     const p=m.points.find(q=>q.source===source);check(p&&Math.hypot(p.x-x,p.y-y)<.001,'point '+source+' '+JSON.stringify(p));
+    }
+    return m;
+   };
+   const m=verify();
+   $('wpPorts').click();check($('wpChoose')?.options.length===6,'points shortcut');
+   $('wpImport').click();verify();
+   const sheet=FoundationUI.waterHtml(false);
+   check(sheet.includes('Duş bataryası')&&sheet.includes('Makine gideri'),'service sheet');
+   FoundationUI.apply();FoundationUI.close();
+   const saved=Studio.state();check(saved.foundation?.plumbing?.points?.length===6,'saved services');
+   Studio.loadProject(PlanProject.validate(structuredClone(saved)));FoundationUI.open();$('fdWater').click();verify();FoundationUI.close();
+   const choose=key=>{const c=$('rvChoose');c.value=key;check(c.value===key,'missing '+key);c.dispatchEvent(new Event('change'))};
+   const water=()=>FoundationUI.waterModel(),pt=source=>water().points.find(p=>p.source===source);
+   FoundationUI.open();$('fdWater').click();
+   $('rvMachine').click();check($('rvChoose').value==='machine:washer','washer shortcut');$('rvLock').click();
+   $('rvInNote').value='Makine vanası';$('rvOutNote').value='Sifon kontrol';$('rvSave').click();
+   check(pt('washer').note==='Sifon kontrol'&&pt('water:washer').note==='Makine vanası','washer notes');
+   $('rvX').value=String(Number($('rvX').value.replace(',','.'))-60.25);$('rvMove').click();
+   check(pt('washer').x===270.75&&pt('water:washer').x===236.75,'washer move '+JSON.stringify(pt('washer')));
+   $('rvOutLine').click();check($('wfrom').value===pt('washer').id,'waste source');
+   $('wto').value=pt('s').id;$('wpConnect').click();
+   Q('[data-wtab="Boşluklar"]').click();choose('machine:washer');$('rvInLine').click();
+   check($('wto').value===pt('water:washer').id&&$('wnet').value==='Temiz su','feed target');
+   $('wfrom').value=pt('water:s').id;$('wpConnect').click();
+   Q('[data-wtab="Boşluklar"]').click();choose('f:s');$('rvNear').click();
+   check($('rvEdgeX').value==='20'&&$('rvEdgeY').value==='20','wall corner');
+   $('rvEdgeX').value='14,25';$('rvEdgeY').value='17';$('rvDrainApply').click();
+   check(pt('s').x===19.25&&pt('s').y===22,'corner adjustment '+JSON.stringify(pt('s')));
+   FoundationUI.apply();FoundationUI.close();
+   const draft=Studio.state();check(draft.foundation.plumbing.lines.length===2,'washer lines');
+   Studio.loadProject(PlanProject.validate(structuredClone(draft)));FoundationUI.open();$('fdWater').click();
+   check(pt('washer').x===270.75&&pt('washer').note==='Sifon kontrol'&&pt('s').x===19.25&&water().reservations.length===3,'reopen washer');
+   FoundationUI.close();Studio.loadProject(PlanProject.validate(structuredClone(saved)));
+   const xy=BathPorts.connection({...G.fixtures[0],angle:90,mirror:true}).pos;
+   check(Math.abs(xy.x-76.125)<.001&&Math.abs(xy.y-111.125)<.001,'mirrored feed '+JSON.stringify(xy));
+   const fixed=structuredClone(saved);
+   const pinned=fixed.foundation.plumbing.points.find(p=>p.source==='s');pinned.origin='Elle ölçü';pinned.x=19;
+   Studio.loadProject(PlanProject.validate(fixed));BathStudio.open(G.fixtures[0]);
+   check($('bfDrainX').disabled&&$('bfDrainX').value==='14','fixed point');
+   $('bfCancel').click();
+   return {points:m.points.length,openings:m.reservations.length};
+  });
+  console.log('PASS WC, service walls, washer, ports, fixed points, sheet, save/reopen',ports);
+  assert.equal(report.version,'5.9.394');assert.deepEqual(errors,[]);
+  console.log('PASS bath catalog, plan, 3D, dimensions, edit, lock, cancel, undo, load, placement',report);
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

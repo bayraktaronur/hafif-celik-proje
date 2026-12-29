@@ -1,8 +1,18 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.393** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-393.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-393.html)
+**29 Aralık 2026 · 5.9.394** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-394.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-394.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 394 · Prefabrik banyo ve su tesisatı
+
+29 Aralık 2026 · [Banyo ve tesisat denetimi](../analizler/2026-12-29-plan-studio-394.md)
+
+- Prefabrikte varsayılan klozet **ayaklı ve zemine oturan** modeldir. Asma klozet özel seçimdir. Bu son karar, önceki asma klozet örneğine göre önceliklidir. Mevcut projedeki açık seçimi koru. Önce dış duvarda vasistasın altına ve eksenine yerleştir. Sığmıyorsa veya vasistas yoksa kontrol iste. Kullanıcının özel yerleşim kararını sakla.
+- Duş için en ve derinlik bağımsızdır. Tekneli kabinsiz, teknesiz kabinli ve teknesiz yalnız duvar bataryalı seçenekleri koru. Sabit cam ayrıca seçilebilir. Her birinde batarya duvarını ve aksını, sıcak ve soğuk su bağlantısını ve gider merkezini birlikte denetle. Kapı, pencere ve kasa paylarına dikkat et.
+- Duş gideri için öncelik iki duvarın birleştiği köşeye yakın konumdur. İki mesafeyi ayrı gir ve referans kenarlarını göster. Yeni üründeki 20 × 20 cm başlangıç önerisidir. Kullanıcının ölçüsü, doğrulanmış tesisat noktası ve seçilen ürünün teknik çizimi önceliklidir. Klozet, lavabo ve lavabolu dolap giderlerini de ürünle izle.
+- Çamaşır makinesi geçerli başka bir konuma taşınabilsin. Temiz su girişi ve atık su gideri için ayrı noktalar, notlar ve hatlar kullan. Taşınan veya döndürülen ürünle öneri noktaları birlikte hareket eder. Elle sabitlenenler yerinde kalır. Makine otomatik beton boşluğu oluşturmaz.
+- Ürün ve tesisat noktalarını taşıma, döndürme, aynalama, kayıt ve geri alma sonrası karşılaştır. Su basmanı yalnız zemin kattadır. Üst katlar zeminin bağlantılarını değiştirmez. Tesisat şeması, ürün ve saha doğrulamasını gerektirir.
 
 ## 393 · Banyo ve vitrifiye
 

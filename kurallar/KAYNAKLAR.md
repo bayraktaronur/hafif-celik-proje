@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[394 · Banyo ve su tesisatı](../analizler/2026-12-29-plan-studio-394.md) · [Denetim](../tests/plan-studio-394.cjs)
+
 [393 · Banyo ve vitrifiye](../analizler/2026-12-29-plan-studio-393.md) · [Denetim](../tests/plan-studio-393.cjs)
 
 [392 · Mutfak modülleri, ankastre cihazlar ve köşeler](../analizler/2026-12-29-plan-studio-392.md) · [Denetim](../tests/plan-studio-392.cjs)
