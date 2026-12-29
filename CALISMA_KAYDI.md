@@ -1,3 +1,11 @@
+## 29 Aralık 2026 · Plan Studio 5.9.384 · Cumba pencereleri ve yatay omega
+
+DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-384.html) · [İnceleme](analizler/2026-12-29-plan-studio-384.md) · [Test](tests/plan-studio-384.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
+
+Kullanıcı üç yüzlü cumbada sövesiz pencere, yatay omeganın devamı ve standart 220 cm kotu istedi. 15 pencere, dört etkin çatı, üç baş makas geçişi incelendi. P528 dar söve konusu kapandı. 14 kat denetiminde H kapak açıkken 56 gereksiz parça kaldırıldı. Sığmayanı uyar. Otomatik kesim boyu veya duvar dibi sacı varsayma.
+
+**Sonraki inceleme** Cumba dışındaki komşu çatı kesişimlerinde 3B ile yükleme kapsamını karşılaştır. CUMBA-DUVAR-DIBI-383, DEV-CUMBA-MAKAS ve SP251 dar yan payları açık. Eski müşteri dosyaları korunmuştur. Yerel karşılaştırma ve çizimler dağıtıma eklenmedi. İkinci bilgisayar doğrulanmadı.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.383 · Cumba ve ana cephe
 
 DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-383.html) · [İnceleme](analizler/2026-12-29-plan-studio-383.md) · [Test](tests/plan-studio-383.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)

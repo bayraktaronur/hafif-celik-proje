@@ -1,8 +1,18 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.383** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-383.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-383.html)
+**29 Aralık 2026 · 5.9.384** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-384.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-384.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 384 · Üç yüzlü cumba, sövesiz doğrama ve baş makas omegası
+
+29 Aralık 2026 · [P528 ve P724 kontrolü](../analizler/2026-12-29-plan-studio-384.md). Kullanıcının saha fotoğrafları ve açık kararları. Aşağıdaki kurallar bu tip cumbada 382 ve 383 örneklerinden önce gelir.
+
+1. Ön ve iki eğik yan panodaki pencerelerde kasa kalır. Üst, alt, sağ ve sol pencere latası veya sövesi yoktur. Standart H kapak açıkken de ahşap desenli cephede de geçerlidir. Odanın diğer duvarları ve gerçek H birleşimleri kendi kuralını izler. Çıkmayı planda tanı. Ayrı cumba çatısı kapatılınca söve ekleme.
+2. Otomatik cumba kotu kat döşemesinden **220 cm**. Elle belirlenmiş veya kilitli kotları koru. Ana duvarı ve ana köşe gövdesini kısaltma. Cumbaya dönen kanat ve ön direkler çıkmanın kotunu izler. Ana cephede örtünün yukarısında görülen kısa dönüşler cephe rengindedir.
+3. Baş makas alınındaki yatay omega gerçek arka eksenler arasında kesintisiz sürer. Şingıl bu hattı bölmez. Yalnız alın düzlemiyle eşleşen hatta uygula. Baş makas bulunmayan ara kata baş makas omegası ekleme. Kesintisiz yerleşim ve tek stok boyu farklı bilgilerdir.
+4. Pencere veya kapı üstü yerleşime sığmıyorsa mahal, görünür numara ve kotları bildir. Şingılın tepesini gerçek yüzeylerden ölç. Omega altına değiyor veya taşıyorsa uyar. Omegasız katta duvar üstünü kontrol et. Ölçü veya eğimi kendiliğinden değiştirme. Çizimdeki farktan atölye toleransı, sac açınımı veya taşıyıcı kararı türetme.
+5. Söve istisnası, kot ve omega hatlarını 3B, sunum, metraj, imalat ve montajda aynı hesaptan oku. Yalnız bu istisnaya giren pencerelerin dar yan lata uyarısını kaldır. P528 örneğinde şingıl 246,2 cm, omega altı 247 cm. 8 mm bu modele özgü geometrik farktır.
 
 ## 383 · Otomatik cumba çatısının cepheyle birleşimi
 

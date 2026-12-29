@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[384 · Üç yüzlü cumbalar, söve ve yatay omega](../analizler/2026-12-29-plan-studio-384.md) · [Denetim](../tests/plan-studio-384.cjs)
+
 [383 · Otomatik cumba çatısı, köşeler ve duvar hattı](../analizler/2026-12-29-plan-studio-383.md) · [Geometri ve metraj testi](../tests/plan-studio-383.cjs)
 
 [382 · H kapak, pencere çevresi ve trapez rengi](../analizler/2026-12-29-plan-studio-382.md) · [Yerleşim ve ortak metraj testi](../tests/plan-studio-382.cjs)

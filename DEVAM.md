@@ -1,3 +1,11 @@
+## 29 Aralık 2026 · Plan Studio 5.9.384 · Cumba pencereleri ve yatay omega
+
+DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-384.html) · [İnceleme](analizler/2026-12-29-plan-studio-384.md) · [Test](tests/plan-studio-384.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
+
+Kullanıcı üç yüzlü cumbada sövesiz pencere, yatay omeganın devamı ve standart 220 cm kotu istedi. 15 pencere, dört etkin çatı, üç baş makas geçişi incelendi. P528 dar söve konusu kapandı. 14 kat denetiminde H kapak açıkken 56 gereksiz parça kaldırıldı. Sığmayanı uyar. Otomatik kesim boyu veya duvar dibi sacı varsayma.
+
+**Sonraki inceleme** Cumba dışındaki komşu çatı kesişimlerinde 3B ile yükleme kapsamını karşılaştır. CUMBA-DUVAR-DIBI-383, DEV-CUMBA-MAKAS ve SP251 dar yan payları açık. Eski müşteri dosyaları korunmuştur. Yerel karşılaştırma ve çizimler dağıtıma eklenmedi. İkinci bilgisayar doğrulanmadı.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.383 · Cumba ve ana cephe
 
 DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-383.html) · [İnceleme](analizler/2026-12-29-plan-studio-383.md) · [Test](tests/plan-studio-383.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
@@ -150,7 +158,9 @@ Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön 
 | DEV-H-LATA-382 | [Karar ve kontrol](analizler/2026-12-29-plan-studio-382.md) | Kapandı. H, pencere ve köşe kuralı ortak hesapta. |
 | DEV-CUMBA-CEPHE-383 | [Denetim](analizler/2026-12-29-plan-studio-383.md) | Kapandı. Çıkma dönüşü, üst kapama ve ortak kenar hesabı. |
 | CUMBA-DUVAR-DIBI-383 | [Net hatlar](analizler/2026-12-29-plan-studio-383.md) | Açık. Bitiş türü, sac varsa kesit ve bindirme, net kesim bilgisi. |
-| CEPHE-DAR-PAY-382 | [Köşe kontrolü](analizler/2026-12-29-plan-studio-382.md) | Açık. P528 iki, SP251 dört pencere. Yan bitiş teyidi bekleniyor. |
+| CUMBA-OMEGA-384 | [Kontrol](analizler/2026-12-29-plan-studio-384.md) | Kapandı. 220 cm, sövesiz pencere, yatay baş omega ve kot uyarısı. |
+| CATI-OMEGA-YON-384 | [Hat listesi](analizler/2026-12-29-plan-studio-384.md) | Açık. Cumba dışı çatı sınırlarında yükleme ve 3B sınıflandırması. |
+| CEPHE-DAR-PAY-382 | [Köşe kontrolü](analizler/2026-12-29-plan-studio-382.md) | P528 kapandı. SP251’de dört pencere için yan bitiş teyidi bekleniyor. |
 | DEV-RENK-SATIR-381 | [Renk kontrolü](analizler/2026-12-29-plan-studio-382.md) | 382 ile kapandı. Trapez satırında RAL ve özel fiyat ayrımı doğrulandı. |
 | DEV-TEKNIK-381 | [Teknik özellikler](analizler/2026-12-29-plan-studio-381.md) · [Test](tests/plan-studio-381.cjs) | Kapandı. Çizimde ortak düzenleme, kata göre eksikler ve 14 kat kontrolü. |
 | DEV-TELEFON-YAZI-380 | [Telefon sunumu](analizler/2026-12-29-plan-studio-380.md) · [Test](tests/plan-studio-380.cjs) | Kapandı. Ortak Poppins düzeni ve 14 kat kontrolü. |

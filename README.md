@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.383
+# Prefabrikten Plan Studio · 5.9.384
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-383.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-383.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-384.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-384.md)
+
+**Üç yüzlü cumba** pencereleri sövesizdir. Teknik özelliklerde H kapak seçildiğinde kaç pencerenin sövesiz kaldığını görebilirsiniz. Standart çıkma kotu 220 cm. Çatı ekranında ve imalat kontrolünde doğrama ile şingılın sığmadığı yerleri inceleyin. Baş makas bulunan cephede yatay omega cumba arkasında da sürer.
 
 **Cumba çatısı** olan katlarda **İmalat** ve **Montaj** bölümlerinde “Cumba · duvar birleşimi” satırını arayın. İki uç konumu planda, eğimli toplam boy metrajda görünür. Bitiş detayı teyit beklediği için sevk adedi boştur.
 
