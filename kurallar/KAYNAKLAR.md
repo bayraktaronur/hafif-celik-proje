@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[395 · Vitrifiye ve gider taşıma](../analizler/2026-12-29-plan-studio-395.md) · [Denetim](../tests/plan-studio-395.cjs)
+
 [394 · Banyo ve su tesisatı](../analizler/2026-12-29-plan-studio-394.md) · [Denetim](../tests/plan-studio-394.cjs)
 
 [393 · Banyo ve vitrifiye](../analizler/2026-12-29-plan-studio-393.md) · [Denetim](../tests/plan-studio-393.cjs)

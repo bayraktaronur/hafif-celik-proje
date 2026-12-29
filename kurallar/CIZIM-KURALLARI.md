@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.394** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-394.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-394.html)
+**29 Aralık 2026 · 5.9.395** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-395.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-395.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 395 · Vitrifiye ve tesisat birlikte taşınır
+
+29 Aralık 2026 · [Gider ve gövde denetimi](../analizler/2026-12-29-plan-studio-395.md)
+
+- Su basmanı → Su tesisatı → Boşluklar ekranında duşu, klozeti, lavaboyu ve evyeyi doğrudan gövdesinden sürükle. Ayrı kilit açma adımı yoktur. Ürünün içindeki gider ölçüsünü, kimliğini ve tesisat bağlantısını koru. Sarı merkez ürünle taşınır. Turuncu boşluğu ortak kollar dahil hareket sırasında yeniden hesapla. Mutfak çıkışını banyo grubuna katma. Evye tezgâhtan taşmamalı.
+- Sarı merkezden sürükleme yalnız gider konumunu değiştirir. Turuncu hattı tutmak yalnız güzergâhı düzenler. Konum gir seçildiğinde ürünün tamamı gövdeden tutma alanıdır. Çakışma, duvar, oda ve beton sınırlarını kontrol et. Kullanıcının plan kilidini ve elle sabitlediği tesisat noktalarını koru. Makinede öneri noktaları taşınır, sabit nokta yerinde kalır. Makineye otomatik beton boşluğu açılmaz.
+- Banyo ve vitrifiye → Plan ekranında ve mutfak gider düzenleyicisinde turuncu gideri 1 cm adımla sürükle veya yön tuşlarıyla taşı. Başlangıcın küsuratını, ürünün dönüşünü ve aynasını koru. Hareket boyunca gerçek ölçüleri çizimde ve ilgili alanlarda göster. Esc sürüklemeyi iptal eder. Su basmanı ekranındaki değişiklikleri Uygula ile plana aktar. Geri alma, yeniden açma, 3B, sunum ve tesisat paftasını karşılaştır.
+- Aktif katın 3B görünümünde görünen vitrifiye üzerinde sağ tıkla ürüne ulaş. Uyumlu tip değişiminde ürün kimliğini ve dayandığı duvarı koru. Değişen ölçüde bağlantıyı yeniden kontrol et. Prefabrik varsayılanı ayaklı klozettir. Tesisat şeması tek başına saha, imalat veya montaj onayı vermez.
 
 ## 394 · Prefabrik banyo ve su tesisatı
 

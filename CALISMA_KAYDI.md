@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.395 · Vitrifiye ve gider taşıma
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-395.html) · [İnceleme](analizler/2026-12-29-plan-studio-395.md) · [Test](tests/plan-studio-395.cjs)
+
+**DEV-PLAN-395** Su basmanında vitrifiye gövdesi doğrudan sürüklenir. Bağlı gider merkezleri ve otomatik turuncu kanallar aynı önizlemede izlenir. Gider ve hat ayrı da tutulabilir. Banyo ve mutfak giderinde 1 cm adım, canlı ölçü ve yön tuşları kullanılabilir. Aktif katta 3B sağ tık ile vitrifiye seçimi ve uyumlu tip değişimi eklendi.
+
+**Yerel örnek** outputs/Banyo/Ev-74-Banyo-395.html doğrudan zemin kat su tesisatına açılır. Plan, dış ölçüler ve eski sürüm korunur. Çizim ve deneme görselleri dağıtıma eklenmedi. Özetler work/ps395/yerel-kayit.txt içindedir.
+
+**Sonraki kontrol** Saha öncesinde ürün ve sifon ölçüleri, kasa payı, hat kotları ve duvar bağlantılarını doğrula. Elle işaretlenmiş sabit noktaları taşımadan göster. Mutfak imalatı kapalı kalacak. Önceki açık işler korunur.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.394 · Banyo ve su tesisatı
 
 DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-394.html) · [İnceleme](analizler/2026-12-29-plan-studio-394.md) · [Test](tests/plan-studio-394.cjs)
