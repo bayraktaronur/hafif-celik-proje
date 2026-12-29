@@ -1,8 +1,14 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.389** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-389.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-389.html)
+**29 Aralık 2026 · 5.9.390** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-390.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-390.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 390 · Mutfak imalatı ertelendi
+
+29 Aralık 2026 · [Menü kontrolü](../analizler/2026-12-29-plan-studio-390.md).
+
+Mutfak panelinde ve Donatı → Mutfak menüsünde İmalat düğmesi yalnızca “Henüz aktif değil” bilgisini gösterir. Tezgâh, ürün, taslak ölçü, hesap ve seçim değişmez. Mutfak imalatı sonraki bir çalışmaya bırakıldı. Ana İmalat bölümü çalışmaya devam eder.
 
 ## 389 · Tezgâh altı fırın
 

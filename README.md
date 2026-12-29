@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.389
+# Prefabrikten Plan Studio · 5.9.390
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-389.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-389.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-390.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-390.md)
+
+**Mutfak panelindeki İmalat düğmesi** şimdilik “Henüz aktif değil” bilgisini gösterir. Tekrar tıklayınca bilgi kapanır. Ana menüdeki İmalat bölümü çalışmaya devam eder.
 
 **Mutfak tefrişleri** için Donatı → Mutfak → Mutfak tefrişleri yolunu izleyin. [Ölçülü listeyi](analizler/mutfak-tefrisleri-389.html) çevrimdışı açabilirsiniz. Ocak altına fırın koymak için tezgâhı seçin. Yerleşim → Ocak → Altına fırın ekle komutunu kullanın. Üstten planda ocak görünür. Fırın ayarlarına aynı satırdaki Ankastre fırın düğmesinden erişin.
 

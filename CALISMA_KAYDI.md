@@ -1,3 +1,11 @@
+## 29 Aralık 2026 · Plan Studio 5.9.390 · Mutfak imalatı ertelendi
+
+DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-390.html) · [Denetim](analizler/2026-12-29-plan-studio-390.md) · [Test](tests/plan-studio-390.cjs)
+
+**DEV-PLAN-390** Sağ panelde ve Donatı → Mutfak menüsünde İmalat düğmesi yalnızca “Henüz aktif değil” bilgisini gösterir. Ana İmalat bölümüne geçilmez. Ev-74 zemin ve örnek zeminde menüler, taslak ölçü ve seçim korunumu kontrol edildi. 327 ve 389 testleri geçti. Yerel deneme outputs/Mutfak-Taslak/Ev-74-Mutfak-390.html içinde, ortak dağıtım boş. Diğer bilgisayarda kişisel proje doğrulanmadı.
+
+**MUTFAK-DOLAP-387** Kullanıcı mutfak imalatını sonraya bıraktı. Yeni talimat gelene kadar üretim, kesim ve maliyet işlemi ekleme. Önceki açık işler geçerli.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.389 · Mutfak tefrişleri ve ankastre fırın
 
 DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-389.html) · [İnceleme](analizler/2026-12-29-plan-studio-389.md) · [Ölçülü liste](analizler/mutfak-tefrisleri-389.html) · [Test](tests/plan-studio-389.cjs)
