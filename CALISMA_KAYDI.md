@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.386 · Çelik giriş kapısı ve 2+1 ön proje
+
+DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-386.html) · [İnceleme](analizler/2026-12-29-plan-studio-386.md) · [Test](tests/plan-studio-386.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
+
+Katalogdaki 90 × 205 cm çelik model, 90 × 200 cm açıklıkta düz kapı görünümüne düşüyordu. Özel ebatlarda kasa, kanat ve donanım korunarak görsel uyarlama gösteriliyor. On kontrol yapısının 14 katı ve yeni zemin kat incelendi. Eski projeleri değiştirmeden 386 ile açın.
+
+Kroki ölçüsüz. Yerel Ev-74 ön projesi dıştan 74,19 m², akslardan 72,48 m². İki 14 m² oda, banyo/WC, açık mutfak ve salon, düz cephe ortasında içe açılan 90 × 205 cm çelik kapı ve iki rıhtlı sahanlık var. M02–M03 hizası ve 4940 mm’ye inen iki tavan omegası tekrar kontrol edildi. Düzenlenebilir dosyalar ve pafta yerel outputs/Plan-Studio-386/Ev-74 klasöründe. Kişisel kroki ve konut dosyaları dağıtıma girmedi. Diğer bilgisayarda açılış doğrulanmadı.
+
+**Sonraki inceleme** EV74-URETIM-386 için teknik seçimler ile özel pano, kapı sipariş ölçüsü, makas ve örtü sevk detayları teyit bekliyor. Önceki CATI-OMEGA-YON-384, CUMBA-DUVAR-DIBI-383, DEV-CUMBA-MAKAS ve SP251 yan lata konuları açık kalıyor.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.385 · Cumba köşelerinin cephe bitişi
 
 DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-385.html) · [İnceleme](analizler/2026-12-29-plan-studio-385.md) · [Test](tests/plan-studio-385.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)

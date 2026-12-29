@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.386 · Çelik giriş kapısı ve 2+1 ön proje
+
+DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-386.html) · [İnceleme](analizler/2026-12-29-plan-studio-386.md) · [Test](tests/plan-studio-386.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
+
+Katalogdaki 90 × 205 cm çelik model, 90 × 200 cm açıklıkta düz kapı görünümüne düşüyordu. Özel ebatlarda kasa, kanat ve donanım korunarak görsel uyarlama gösteriliyor. On kontrol yapısının 14 katı ve yeni zemin kat incelendi. Eski projeleri değiştirmeden 386 ile açın.
+
+Kroki ölçüsüz. Yerel Ev-74 ön projesi dıştan 74,19 m², akslardan 72,48 m². İki 14 m² oda, banyo/WC, açık mutfak ve salon, düz cephe ortasında içe açılan 90 × 205 cm çelik kapı ve iki rıhtlı sahanlık var. M02–M03 hizası ve 4940 mm’ye inen iki tavan omegası tekrar kontrol edildi. Düzenlenebilir dosyalar ve pafta yerel outputs/Plan-Studio-386/Ev-74 klasöründe. Kişisel kroki ve konut dosyaları dağıtıma girmedi. Diğer bilgisayarda açılış doğrulanmadı.
+
+**Sonraki inceleme** EV74-URETIM-386 için teknik seçimler ile özel pano, kapı sipariş ölçüsü, makas ve örtü sevk detayları teyit bekliyor. Önceki CATI-OMEGA-YON-384, CUMBA-DUVAR-DIBI-383, DEV-CUMBA-MAKAS ve SP251 yan lata konuları açık kalıyor.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.385 · Cumba köşelerinin cephe bitişi
 
 DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-385.html) · [İnceleme](analizler/2026-12-29-plan-studio-385.md) · [Test](tests/plan-studio-385.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
@@ -166,6 +176,9 @@ Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön 
 | DEV-H-LATA-382 | [Karar ve kontrol](analizler/2026-12-29-plan-studio-382.md) | Kapandı. H, pencere ve köşe kuralı ortak hesapta. |
 | DEV-CUMBA-CEPHE-383 | [Denetim](analizler/2026-12-29-plan-studio-383.md) | Kapandı. Çıkma dönüşü, üst kapama ve ortak kenar hesabı. |
 | CUMBA-DUVAR-DIBI-383 | [Net hatlar](analizler/2026-12-29-plan-studio-383.md) | Açık. Bitiş türü, sac varsa kesit ve bindirme, net kesim bilgisi. |
+| CELIK-KAPI-386 | [Denetim](analizler/2026-12-29-plan-studio-386.md) · [Test](tests/plan-studio-386.cjs) | Kapandı. Çelik kapıyı seçip kaydetme ve yeniden açma doğrulandı. |
+| EV74-PLAN-386 | [Kroki ve alan](analizler/2026-12-29-plan-studio-386.md) | Ön proje tamamlandı. Düzenlenebilir HTML, JSON ve pafta yerel kaldı. |
+| EV74-URETIM-386 | [Açık konular](analizler/2026-12-29-plan-studio-386.md) | Üretime geçmeden malzeme, tesisat, kapı, pano, makas ve trapez ölçülerini doğrula. |
 | CUMBA-KOSE-385 | [Kontrol](analizler/2026-12-29-plan-studio-385.md) · [Test](tests/plan-studio-385.cjs) | Kapandı. Ön ve yan yüzlerde beyaz taşma giderildi. Teknik köşe kayıtları korundu. |
 | CUMBA-OMEGA-384 | [Kontrol](analizler/2026-12-29-plan-studio-384.md) | Kapandı. 220 cm, sövesiz pencere, yatay baş omega ve kot uyarısı. |
 | CATI-OMEGA-YON-384 | [Hat listesi](analizler/2026-12-29-plan-studio-384.md) | Açık. Cumba dışı çatı sınırlarında yükleme ve 3B sınıflandırması. |

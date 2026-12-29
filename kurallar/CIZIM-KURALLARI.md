@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.385** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-385.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-385.html)
+**29 Aralık 2026 · 5.9.386** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-386.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-386.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 386 · Görsel katalogdaki çelik giriş kapısı
+
+29 Aralık 2026 · [Kapı ve proje denetimi](../analizler/2026-12-29-plan-studio-386.md). Görsel katalogdan seçilen çelik kapıyı plan, 3B, sunum, metraj ve sevkte aynı açıklığa bağla.
+
+1. Var olan açıklıkta model değiştirirken ölçüyü, duvarı, konumu, açılış yönünü ve menteşeyi koru. 90 × 205 cm modelini seçmek 90 × 200 cm açıklığı kendiliğinden büyütmez. Yeni projede ölçü belirtilmemişse katalog ölçüsüyle başlanabilir.
+2. 10 cm prefabrik duvarda uygun açıklık için katalogdaki kasa, kanat ve donanımı göster. Özel ölçüye görsel uyarlamayı modelde açıkça belirt. Pano kesimini ve siparişi bu görselden türetme. İmalat ölçüsü ve donanım teyidi ayrı kayıttır. Çakışan veya uyumsuz açıklıkta uyarıyı koru.
+3. Katalogda başka ürüne geçip tekrar çeliği seç. Dış yüzü, kol ve menteşe tarafını, sevk satırını ve kaydedip yeniden açılan modeli kontrol et. Üst katta ve başka bağımsız birimde giriş kapısını çoğaltma.
 
 ## 385 · Üç yüzlü cumba köşelerinde bitmiş cephe
 

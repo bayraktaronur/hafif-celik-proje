@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[386 · Görsel katalogda çelik giriş kapısı](../analizler/2026-12-29-plan-studio-386.md) · [Denetim](../tests/plan-studio-386.cjs)
+
 [385 · Cumba köşeleri ve bitmiş cephe](../analizler/2026-12-29-plan-studio-385.md) · [Denetim](../tests/plan-studio-385.cjs)
 
 [384 · Üç yüzlü cumbalar, söve ve yatay omega](../analizler/2026-12-29-plan-studio-384.md) · [Denetim](../tests/plan-studio-384.cjs)

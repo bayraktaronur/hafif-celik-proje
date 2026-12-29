@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.385
+# Prefabrikten Plan Studio · 5.9.386
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-385.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-385.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-386.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-386.md)
+
+**Çelik giriş kapısı** için 3B görünümünde kapıyı seçip **Görsel katalogdan değiştir** düğmesine basın. Örneğin 90 × 200 cm açıklıkta model uyarlanır ve ölçü korunur. Özel ölçüyü sipariş öncesi doğrulayın.
 
 **Cumba köşelerinde** cephe kaplaması pencere kasasına kadar sürer. 3B ve müşteri sunumunda ön ve yan panolar açılı birleşir. Profilleri incelemek için İmalat bölümünde konumu açın veya Montaj görünümüne geçin.
 
