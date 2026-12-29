@@ -1,3 +1,11 @@
+## 29 Aralık 2026 · Plan Studio 5.9.382 · H kapak ve pencere lataları
+
+DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-382.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Kanıt](analizler/2026-12-29-plan-studio-382.md) · [Test](tests/plan-studio-382.cjs)
+
+**DEV-H-LATA-382 ve DEV-RENK-SATIR-381 kapandı.** Kullanıcı iki H arasına yatay lata, bağımsız pencereye dört lata ve köşede iç yüzde bitiş istedi. Metraj ve 3D ortak. 10 yapı ve 14 katta 601 parça doğrulandı. Trapez rengi malzeme satırında görünür. 381'in geçmiş denetimindeki renk eksikliğini bu sürüm giderir.
+
+**Sıradaki adım** P528'de salonun 7 ve yatak odasının 12 numaralı pencerelerindeki 2 cm yan boşlukları kullanıcıyla incele. SP251'de dört pencerede 0,25 cm dar pay var. SP251-O27, SP251-STOK-377 ve SP251-KIRIS-3B dahil önceki açık kayıtları koru. Diğer bilgisayardaki kurulum ve son müşteri çizimi doğrulanmadı. Kontrol örnekleri bu bilgisayarda kaldı.
+
 ## 29 Aralık 2026 · 5.9.381 · Duvar yüksekliği ve çatı rengi denetimi
 
 DESKTOP-C19QNV8 · [Denetim kaydı](analizler/2026-12-29-plan-studio-381-yukseklik-renk.md). Program ve çizimler korundu. Tek katlı örneğin 37 duvar panosu ve ilgili hesaplar 250 → 280 cm geçişini izledi. RAL 7016 ve 3009 sunum ve metraja geçti. İmalat ve montajdaki trapez satırında kod eksik. DEV-RENK-SATIR-381 açık. Sonraki adım RAL satır bilgisini özel fiyat kuralından bağımsız denetlemek. SP251-O27 ve SP251-KIRIS-3B açık kalıyor. Diğer bilgisayarın çizimleri doğrulanmadı.

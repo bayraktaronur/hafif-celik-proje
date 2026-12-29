@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[382 · H kapak, pencere çevresi ve trapez rengi](../analizler/2026-12-29-plan-studio-382.md) · [Yerleşim ve ortak metraj testi](../tests/plan-studio-382.cjs)
+
 [381 · Proje başında teknik özellikler ve ortak veri](../analizler/2026-12-29-plan-studio-381.md) · [Seçim ve entegrasyon testi](../tests/plan-studio-381.cjs)
 
 [380 · Telefon planı, mahal adları ve Poppins](../analizler/2026-12-29-plan-studio-380.md) · [Çevrimdışı yazı ve yerleşim testi](../tests/plan-studio-380.cjs)

@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.381
+# Prefabrikten Plan Studio · 5.9.382
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-381.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-381.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-382.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-382.md)
+
+**Pencere lataları** için **Teknik özellikler → Tavan ve cephe → H kapak lata** bölümünde **Betopan · 6 × 2 cm** seçin. Parça sayılarını ve varsa dar yan pay uyarılarını okuyup **Uygula** düğmesine basın. 3D görünümde pencereyi kontrol edin. Montajda **Dış cephe · H kapak ve pencere lataları** grubunu açın.
 
 **Teknik özellikler** çizim ekranında proje adının yanındadır. Başlangıçta açmak için **Yeni Proje → Önce teknik özellikleri aç** kutusunu işaretleyin. Katı seçin, eksik seçim sayısına basın ve ilgili alanları tamamlayın. **Uygula** ile proje güncellenir. Dosyayı saklamak için **Projeyi kaydet** düğmesine basın. Bağlı çatı biçimi için **Diğer ayarlar → Çatı planı** yolunu izleyin. [Seçimlerin hangi hesapları etkilediği ve kontroller](analizler/2026-12-29-plan-studio-381.md)
 

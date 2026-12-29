@@ -1,8 +1,18 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.381** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-381.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-381.html)
+**29 Aralık 2026 · 5.9.382** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-382.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-382.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 382 · Dış pencere ve H kapak latası
+
+29 Aralık 2026 · **Teknik özellikler → Tavan ve cephe → H kapak lata → Betopan · 6 × 2 cm**. Seçim etkin kattaki standart prefabrik dış cephe için geçerlidir. Seçim kapalıyken yeni kalem üretme. Ahşap desenli cephe kendi sistemini kullanır.
+
+1. Düşey H kapaklarını bir kez say. Dış pencerenin iki yanında mevcut H kapakları kasaya dayanıyorsa yalnız üst ve alt yatayları ekle. 125,50 cm aksta içten içe 119,50 cm kalır. Kasa için mevcut birleşimi veya duvar aksını kaydırma.
+2. İki yanda yer varsa pencere çevresinde dört ayrı lata yap. Yanlar açıklık yüksekliğinde, yataylar yanların dıştan dışa eninde olsun. 80 × 120 cm için yanlar 2 × 120 cm, yataylar 2 × 92 cm, toplam 4,24 m. Tek yan zaten kapakla birleşiyorsa yalnız boş yana lata ekle. Aynı yere iki parça bindirme.
+3. Köşe direği veya cumba dönüşünde sınır, gerçek kesitin pencereye bakan iç yüzüdür. Kasa ile birleşim arasında 6 cm'den dar boşluk kalırsa üst ve altı o yüze uzat, yan bitişi teyit için uyar. Yüz belirsizse, açıklıklar çakışıyorsa veya kot yetersizse ölçü uydurma. Uyarıda ekrandaki pencere numarası, ölçüsü ve varsa mahalin plandaki adını kullan.
+4. Kapı, iç pencere ve tesisat açıklığını bu hesaba ekleme. Her parçanın kimliği, boyu ve alt-üst kotu 3D, sunum, metraj, imalat, sevk ve montajda aynı hesaptan gelir. Maliyette aynı kesite tek metre fiyatı uygula. Bilgi amaçlı alanı ikinci kez fiyatlama. Yerleşim boyu tek başına net atölye kesimi vermez.
+5. Teknik özelliklerden seçilen trapez rengini ilgili sac satırlarında göster. RAL 9002 özel fiyat kuralını, diğer renklerde ortak birim fiyatı koru. Renk değişimi sacın sayısını veya boyunu değiştirmesin.
 
 ## 381 · Teknik özellikler ve ortak proje bilgileri
 

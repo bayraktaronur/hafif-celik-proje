@@ -1,3 +1,11 @@
+## 29 Aralık 2026 · Plan Studio 5.9.382 · H kapak ve pencere lataları
+
+DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-382.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Kanıt](analizler/2026-12-29-plan-studio-382.md) · [Test](tests/plan-studio-382.cjs)
+
+**DEV-H-LATA-382 ve DEV-RENK-SATIR-381 kapandı.** Kullanıcı iki H arasına yatay lata, bağımsız pencereye dört lata ve köşede iç yüzde bitiş istedi. Metraj ve 3D ortak. 10 yapı ve 14 katta 601 parça doğrulandı. Trapez rengi malzeme satırında görünür. 381'in geçmiş denetimindeki renk eksikliğini bu sürüm giderir.
+
+**Sıradaki adım** P528'de salonun 7 ve yatak odasının 12 numaralı pencerelerindeki 2 cm yan boşlukları kullanıcıyla incele. SP251'de dört pencerede 0,25 cm dar pay var. SP251-O27, SP251-STOK-377 ve SP251-KIRIS-3B dahil önceki açık kayıtları koru. Diğer bilgisayardaki kurulum ve son müşteri çizimi doğrulanmadı. Kontrol örnekleri bu bilgisayarda kaldı.
+
 ## 29 Aralık 2026 · 5.9.381 · Duvar yüksekliği ve çatı rengi denetimi
 
 DESKTOP-C19QNV8 · [Denetim kaydı](analizler/2026-12-29-plan-studio-381-yukseklik-renk.md). Program ve çizimler korundu. Tek katlı örneğin 37 duvar panosu ve ilgili hesaplar 250 → 280 cm geçişini izledi. RAL 7016 ve 3009 sunum ve metraja geçti. İmalat ve montajdaki trapez satırında kod eksik. DEV-RENK-SATIR-381 açık. Sonraki adım RAL satır bilgisini özel fiyat kuralından bağımsız denetlemek. SP251-O27 ve SP251-KIRIS-3B açık kalıyor. Diğer bilgisayarın çizimleri doğrulanmadı.
@@ -131,7 +139,9 @@ Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön 
 | SP251-VERANDA-AKS | [Standart aks](analizler/2026-12-28-sp251-veranda-omega.md) | 125,50 cm korundu. [Bağımsız mahal testi](tests/plan-studio-376-veranda.cjs) geçti. |
 | SP251-KIRIS-19 | [Sağ ara kiriş](analizler/2026-12-28-sp251-veranda-omega.md) | Plan ve listede kiriş. 3B gövdesi, montaj adımı ve üst profil yönü açık. |
 | SP251-VERANDA-10 | [Dış yüze uzatma](analizler/2026-12-28-plan-studio-377.md) | Yerleşim kapandı. Üç uç Y820,75. Birleşim ve kesim SP251-O27’de açık. |
-| DEV-RENK-SATIR-381 | [Kontrol](analizler/2026-12-29-plan-studio-381-yukseklik-renk.md) | Açık. Teknik seçimdeki trapez renginin imalat ve montaj satırında gösterimi. |
+| DEV-H-LATA-382 | [Karar ve kontrol](analizler/2026-12-29-plan-studio-382.md) | Kapandı. H, pencere ve köşe kuralı ortak hesapta. |
+| CEPHE-DAR-PAY-382 | [Köşe kontrolü](analizler/2026-12-29-plan-studio-382.md) | Açık. P528 iki, SP251 dört pencere. Yan bitiş teyidi bekleniyor. |
+| DEV-RENK-SATIR-381 | [Renk kontrolü](analizler/2026-12-29-plan-studio-382.md) | 382 ile kapandı. Trapez satırında RAL ve özel fiyat ayrımı doğrulandı. |
 | DEV-TEKNIK-381 | [Teknik özellikler](analizler/2026-12-29-plan-studio-381.md) · [Test](tests/plan-studio-381.cjs) | Kapandı. Çizimde ortak düzenleme, kata göre eksikler ve 14 kat kontrolü. |
 | DEV-TELEFON-YAZI-380 | [Telefon sunumu](analizler/2026-12-29-plan-studio-380.md) · [Test](tests/plan-studio-380.cjs) | Kapandı. Ortak Poppins düzeni ve 14 kat kontrolü. |
 | DEV-VERANDA-379 | [Beden ölçüleri](analizler/2026-12-29-plan-studio-379.md) · [Test](tests/plan-studio-379.cjs) | Kapandı. Çerçeve ve mahalden dış ölçü, gerçek çıkma ve toplam. 14 kat denetlendi. |
