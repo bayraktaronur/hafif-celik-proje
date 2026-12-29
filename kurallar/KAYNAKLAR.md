@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[379 · Veranda beden ölçüsü, çıkma ve dış toplam](../analizler/2026-12-29-plan-studio-379.md) · [Plan, pafta ve DXF testi](../tests/plan-studio-379.cjs)
+
 [378 · Prefabrik alt çubuk ve aks incelemesi](../analizler/2026-12-28-plan-studio-378.md) · [Görünüm dönüşü ve kayıt uyumu](../tests/plan-studio-378.cjs)
 
 [377 · Veranda kirişi bitiş yüzü, net açıklık ve stok](../analizler/2026-12-28-plan-studio-377.md) · [Ortak hesap](../tests/plan-studio-377.cjs) · [3B, stok, CSV, geri al ve DXF](../tests/plan-studio-377-veranda.cjs)

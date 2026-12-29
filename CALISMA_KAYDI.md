@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.379 · Veranda beden ölçüleri
+
+DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-379.html) · [Ölçüler ve denetim](analizler/2026-12-29-plan-studio-379.md) · [Test](tests/plan-studio-379.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
+
+**DEV-VERANDA-379 ve DEV-OLCU-YAKIN-378 kapandı.** Açık çerçeve ve veranda mahali aynı dış ölçü düzenini kullanır. Örnek planda 700,25 + 183 = 883,25 cm. SP251 ön sınırı 507 cm, sağ çıkma 125,50 cm. Kiriş metrajı korunur. Plan, müşteri paftası, baskı ve DXF ölçüleri 14 katta sınandı. Önceki imalat ve omega kontrol kayıtları sürüm haricinde değişmedi. Üç bağımsız incelemede görülen ölçü, etiket ve DXF sorunları düzeltildi.
+
+Yerel paket `outputs/Plan-Studio-379`. Veranda ölçü örneği `Veranda/Alapli-Veranda-379.html`, SP251 `SP251/SP251-Plan-Studio-379.html`. Arşivden alınan örnek kullanıcının son kaydı olarak kabul edilmedi. Müşteri dosyaları, örnekler ve ekran görüntüleri yerelde. Diğer bilgisayardaki çizim kayıtları doğrulanmadı. Ortak depoya uygulama, kaynak, test ve karar kayıtları girer.
+
+Önceki açık imalat işleri sürüyor. Öncelik SP251-O27 birleşimi ve SP251-KIRIS-3B beş kirişin 3B ve montaj eşlemesi. [Önceki denetim](analizler/2026-12-28-plan-studio-378.md)
+
 ## 28 Aralık 2026 · Plan Studio 5.9.378 · Aks sapmasını göster
 
 DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-378.html) · [Kontrol ve dosyalar](analizler/2026-12-28-plan-studio-378.md) · [Kat testi](tests/plan-studio-378.cjs) · [Kural defteri](kurallar/CIZIM-KURALLARI.md)

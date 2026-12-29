@@ -1,8 +1,20 @@
 # Plan Studio çizim kuralları
 
-**28 Aralık 2026 · 5.9.378** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-28-plan-studio-378.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-378.html)
+**29 Aralık 2026 · 5.9.379** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-379.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-379.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 379 · Veranda beden ölçüleri
+
+29 Aralık 2026 · Prefabrik kat planında veranda derinliği ile veranda dahil dış toplam otomatik gösterilir. Ölçü birimi cm.
+
+1. Her katı ve birbirinden bağımsız her gövdeyi kendi bağlantılarıyla çöz. Ön, arka veya yan yerleşimde hem veranda mahallerini hem **Direk ve balkon → Veranda alanı** ile cepheye bağlanmış direk sırasını dikkate al. Atanmamış bir kirişten kendiliğinden veranda üretme.
+2. Kapalı beden ölçüsünü koru. Çıkmayı cephe dış yüzünden karşı direk veya kirişin dış sınırına kadar ölç. Örnek planda duvar ve ön direk aksları 690,25 ve 873,25 cm. Dış yüzler 695,25 ve 878,25 cm. Derinlik 183 cm. Karşı uç −5 cm olduğundan kapalı boy 700,25 cm, toplam 883,25 cm. En 647,50 cm. 90 cm balkon duvarı yüksekliği bu hesaba girmez.
+3. Girintide veranda derinliğinin yalnız mevcut dış sınırı aşan kısmını toplamda say. L dönüşünde ortadaki kirişi iki kez ölçme. Ortak kirişte devam ararken duvarın aynı doğrultuda bulunduğunu doğrula. SP251 ön yatay kenarı 507 cm, sağ çıkma 125,50 cm. 507 cm ön hattı arka cepheye yansıtma.
+4. Dış ölçüleri cephe dışında sırala. Gövde, çıkma ve birleşik toplamların ölçü uçlarını sade plan, müşteri paftası, baskı ve DXF arasında koru. Elle taşınmış sınır ölçüsünün yerini ve görünürlüğünü gözet. Ölçüler kapatıldığında otomatik zinciri de gizle.
+5. Beden ölçüsü ile aks alanı, düzenlenen sınır uzunluğu, net kiriş açıklığı, profil sevki, saçak ve su basmanı hesabı ayrı kalır. 183 cm örneğinde direk iç yüzüne kadar net açıklık 173 cm. Akslara göre alan 11,67 m². Beden ölçüsü çizerek üretim kaydını değiştirme. Standart 125,50 cm ile özel ve ters tavanda 60 cm omega kararları korunur.
+
+[Ölçü denetimi](../analizler/2026-12-29-plan-studio-379.md) · [Ortak test](../tests/plan-studio-379.cjs)
 
 ## 378 · Prefabrik planda adım seçicisi ve aks incelemesi
 

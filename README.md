@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.378
+# Prefabrikten Plan Studio · 5.9.379
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-378.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-28-plan-studio-378.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-379.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-379.md)
+
+**Plan → Katmanlar → Ölçüler** açıkken veranda beden ölçüleri otomatik görünür. Kiriş ve direklerle oluşturulan verandayı **Direk ve balkon → Veranda alanı** ile cepheye bağlayın. Örnek planda 700,25 cm kapalı gövdeye 183 cm çıkma eklenir. Dış toplam 883,25 cm olur. [Ölçü örnekleri ve sınırlar](analizler/2026-12-29-plan-studio-379.md)
 
 **Plan → Katmanlar → Referans aksları → Göster** ile sapma bulunan noktaya gidin. Birden fazla nokta varsa **Önceki** ve **Sonraki** ile gezin. **Önceki görünüme dön** ilk baktığınız alanı geri getirir. Sol panel kapalıysa aks düğmesi alt çubukta görünür. İnceleme sırasında parçalar yer değiştirmez. [Kullanım ve kontroller](analizler/2026-12-28-plan-studio-378.md)
 
