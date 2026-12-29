@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[392 · Mutfak modülleri, ankastre cihazlar ve köşeler](../analizler/2026-12-29-plan-studio-392.md) · [Denetim](../tests/plan-studio-392.cjs)
+
 [391 · Mutfak dolapları, ön görünüş ve 3B](../analizler/2026-12-29-plan-studio-391.md) · [Denetim](../tests/plan-studio-391.cjs)
 
 [390 · Mutfak imalatı için bilgi düğmesi](../analizler/2026-12-29-plan-studio-390.md) · [Denetim](../tests/plan-studio-390.cjs)

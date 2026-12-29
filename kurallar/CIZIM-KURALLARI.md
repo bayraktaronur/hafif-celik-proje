@@ -1,8 +1,20 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.391** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-391.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-391.html)
+**29 Aralık 2026 · 5.9.392** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-392.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-392.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 392 · Mutfak modülleri ve bulaşık makinesi
+
+29 Aralık 2026 · [Yerleşim denetimi](../analizler/2026-12-29-plan-studio-392.md).
+
+**Kalıcı karar** Kullanıcı yeniden açılmasını açıkça isteyene kadar mutfak imalatı, kesim listesi ve maliyet hesabı bekler. Mutfak menüsünde ve sağ panelde İmalat düğmesi yalnızca “Henüz aktif değil” bilgisini gösterir. Yapının genel İmalat işlevini koru. Sürüm değişikliklerinde bu ayrımı ve önceki mutfak kurallarını yeniden test et.
+
+Plan, ölçülü ön görünüş, mutfak 3B ve müşteri iç görünüşleri tezgâhın kollarını, cihazlarını ve modül tercihlerini birlikte kullanır. Buzdolabını ve tezgâhı duvarın iç yüzünden hizala. Bağlı buzdolabının yanında boşluk bırakma. Otomatik tefrişte buzdolabı enini açık uçta baştan ayır. Derinlik farkı odaya doğru kalır. Tezgâh altındaki bulaşık makinesi tezgâhı kesmez. Evye altını kapaklı tut. Ankastre fırın üstten görünmez.
+
+Serbest modül enini aynı bölümdeki komşusuyla dengele. Kapak, çekmece veya rafı aynı sıradaki uygun yerler arasında taşı. Evye ve cihaz bölümlerini koru. Boy dolabının kapladığı alanı tezgâh yüzeyinden bir kez düş. Birden fazla boy dolabında da herhangi birini örten yeni cihaz hareketini reddet. L ve U köşe mekanizmasını her gerçek köşeye yalnız bir kez koy. Pencereye taşan ocakta kesişimi göster. Davlumbazı veya aspiratörü açıklığın üstüne çizme. Ocak ve altındaki fırını ancak kullanıcı seçerse, aynı kol üzerinde, birlikte taşı.
+
+**Yerel örnek** Ev-74 zemin katta 60 × 60 cm bulaşık makinesi evye ile bağlı buzdolabı arasındadır. Evye eksenini pencere ortasında tut. Bu yerleşimi başka projelere zorunlu şablon olarak aktarma. Yeni menülerde eski test şeritlerini ve yinelenen cihaz komutlarını kullanma. Önceki proje bağlarını okurken koru.
 
 ## 391 · Mutfak dolapları ve bağlantılı görünüşler
 

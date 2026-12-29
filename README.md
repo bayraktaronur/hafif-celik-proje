@@ -1,10 +1,15 @@
-# Prefabrikten Plan Studio · 5.9.391
+# Prefabrikten Plan Studio · 5.9.392
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-391.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-391.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-392.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-392.md)
 
-**Mutfak dolapları** için planda tezgâhı seçin. Sağdaki Ön görünüş düğmesiyle bir dolaba tıklayın. Uygun modülde kapak, çekmece veya açık raf seçebilirsiniz. Dolaplar düğmesi renkleri, serbest modül en sınırını ve üst dolap ölçülerini açar. L ve U tezgâhlarda üstteki listeden kol seçin.
+**Mutfak dolaplarını düzenlemek için** planda tezgâhı seçin ve sağdan Ön görünüşü açın. L ve U tezgâhta önce kolu seçin.
 
-Planı değiştirince ön görünüş ve 3B birlikte yenilenir. Mutfak 3B görünüşünü sürükleyerek döndürün. Yapı genelinde 3D → Çatıyı gizle ile içeriyi inceleyin. Üst dolaplar pencereye, kapıya ve ocak üstüne gelmez. Plan üzerinde kesik çizgiler üst dolapları gösterir.
+- Uygun bir dolaba tıklayın. Eni sayı ile girin veya iki dolabın arasındaki tutamacı sürükleyin. Aynı sıradaki serbest dolapları birbirinin üzerine sürükleyerek yer değiştirebilirsiniz.
+- Tek veya çift kapak, açık raf veya alt sırada 1–5 çekmece seçin. Boş bir alt dolabı boy dolabına ya da yeni fırın kulesine dönüştürebilirsiniz. Kule ayrı bir fırın ekler. Ocak altındaki mevcut fırın yerinde kalır.
+- **Dolaplar** bölümünde serbest modüllerin otomatik en sınırını ve üst dolap ölçülerini ayarlayın. **Katalog** bölümünde kapak modelini, kulpu, alt ve üst dolap renklerini ve tezgâh yüzeyini seçin.
+- **Ocak ve köşe** bölümünde davlumbaz veya aspiratör seçin. Pencereye denk gelirse uygun durumda ocak ve altındaki fırını birlikte kaydırma düğmesi açılır. Sağ ve sol, odadan duvara bakışa göredir. L ve U tezgâhlarda kör köşe, döner raf veya çekilir sepet seçebilirsiniz.
+
+Planı değiştirince ön görünüş ve 3B birlikte yenilenir. Mutfak 3B görünüşünü sürükleyerek döndürün. Yapı genelinde 3D → Çatıyı gizle ile içeriyi inceleyin. Kesik çizgiler planda üst dolapların yerini gösterir.
 
 **Mutfak panelindeki İmalat düğmesi** şimdilik “Henüz aktif değil” bilgisini gösterir. Tekrar tıklayınca bilgi kapanır. Ana menüdeki İmalat bölümü çalışmaya devam eder.
 

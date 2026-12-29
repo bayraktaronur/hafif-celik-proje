@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.392 · Modül düzenleme ve cihaz yerleşimi
+
+DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-392.html) · [İnceleme](analizler/2026-12-29-plan-studio-392.md) · [Test](tests/plan-studio-392.cjs)
+
+**DEV-PLAN-392** Serbest dolapların eni, yer değiştirmesi, kapak ve çekmece seçenekleri, boy dolabı, fırın kulesi, kapak ve kulp kataloğu, ocak üstü ve L/U köşe seçenekleri ortak mutfak görünüşlerine bağlandı. İki kule çakışması, yinelenen köşe, dar ölçü ve geçersiz bırakma bildirimi düzeltildi. Otomatik tefriş buzdolabına açık uçta yer ayırır. Eski cihaz kısayolları ve ikinci tezgâh silme komutu kaldırıldı. 327 ve 387–392 kontrolleri geçti.
+
+**Yerel örnek** Ev-74 zemin kat, outputs/Mutfak-Taslak/Ev-74-Mutfak-392.html. Bulaşık makinesi 60 × 60 cm, evye ve buzdolabı arasında. Ocak ilk konumda pencere önüne 19,75 cm giriyor. Ocak ve köşe bölümünde davlumbaz veya aspiratör seçip birlikte kaydırma önerisini kullanıcı uygularsa çakışma kalkar. Evye ve tesisat yerinde kalır. Bu yerel dosya ve görseller ortak dağıtıma eklenmedi. Diğer bilgisayarda yerel proje doğrulanmadı.
+
+**MUTFAK-DOLAP-387** Mutfak imalatı, kesim listesi ve maliyet hesabı kullanıcı ayrıca isteyene kadar kapalı tutulacak. Mutfaktaki İmalat düğmesinde yalnız “Henüz aktif değil” yazacak. Yapının İmalat bölümü korunacak. Yerleşim değiştiğinde serbest modülleri kontrol edin. Önceki açık işler geçerli.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.391 · Mutfak dolapları, ön görünüş ve 3B
 
 DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-391.html) · [İnceleme](analizler/2026-12-29-plan-studio-391.md) · [Test](tests/plan-studio-391.cjs)

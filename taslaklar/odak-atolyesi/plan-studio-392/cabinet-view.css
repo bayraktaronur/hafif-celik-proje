@@ -1,0 +1,84 @@
+#cabinetView,#sbSelIc #kitchenPane .kcActions{font:13px/1.45 "Segoe UI",sans-serif;color:#18343f;box-sizing:border-box}
+#cabinetView{position:fixed;z-index:85;background:white;display:flex;flex-direction:column;overflow:auto;border:1px solid #cbd9de;border-radius:12px;box-shadow:0 5px 22px #0e2c3921;container-type:inline-size}
+#cabinetView [hidden],#cabinetView[hidden]{display:none!important}
+#cabinetView *,#sbSelIc #kitchenPane .kcActions *{box-sizing:border-box}
+#cabinetView button,#sbSelIc #kitchenPane .kcActions button{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;color:#254152!important;font:600 13px/1.3 "Segoe UI",sans-serif!important;background:white!important;border:1px solid #d4e0e5!important;min-width:0!important;width:auto!important;height:34px!important;border-radius:6px!important;padding:0 9px!important;margin:0!important;white-space:nowrap;cursor:pointer}
+#cabinetView button[hidden]{display:none!important}
+#cabinetView button:hover,#sbSelIc #kitchenPane .kcActions button:hover{background:#ecf6f4!important;color:#00634f!important}
+#cabinetView button[aria-pressed=true],#cabinetView button[aria-expanded=true]{background:#096a56!important;border-color:#096a56!important;color:white!important}
+#cabinetView button svg,#sbSelIc #kitchenPane .kcActions svg{width:17px!important;height:17px!important;flex:none;fill:none!important;stroke:currentColor!important}
+#sbSelIc #kitchenPane .kcActions{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 13px}
+#sbSelIc #kitchenPane .kcActions button{flex:auto;padding:0 5px!important;font-size:12px!important;color:#076452!important}
+#cabinetView :is(.kcHead,.kcTabs,.kcRow,#kcSelection,#kcFoot,.kcTools,.kcColors){display:flex;align-items:center;gap:6px;flex:none}
+#cabinetView :is(.kcHead,#kcSelection,#kcFoot){padding:10px 14px}
+#cabinetView .kcSpace{flex:1}
+#cabinetView .kcHead{border-bottom:1px solid #e5ecf0}
+#cabinetView .kcRow{padding:10px 16px 0;font-weight:600}
+#cabinetView :is(#kcUnit,#kcSummary){font-weight:400;color:#557080;font-size:12px}
+#cabinetView #kcRun{width:auto;max-width:65%;padding:4px;border:1px solid #cbdce0;background:white;border-radius:5px;font:600 13px "Segoe UI";color:inherit}
+#cabinetView #kcStage{position:relative;flex:1 0 196px}
+#cabinetView :is(#kcDrawing,#kcDrawing svg,#kcScene){position:absolute;inset:0;width:100%;height:100%;display:block}
+#cabinetView #kcScene{touch-action:none;cursor:grab}
+#cabinetView #kcScene:active{cursor:grabbing}
+#cabinetView .kcBay:is(:hover,:focus,[aria-pressed=true]) rect{fill:#009b7826;stroke:#007c65;stroke-width:2}
+#cabinetView #kcAlert{font-size:12px;color:#91541b;background:#fff7e8;padding:7px 14px}
+#cabinetView #kcSelection{min-height:49px;flex-wrap:wrap;color:#4b6672;background:#f4f8f9;font-size:12px}
+#cabinetView #kcSelection :is(strong,span){margin-right:auto}
+#cabinetView #kcSelection button{height:28px!important;font-size:12px!important}
+#cabinetView #kcForm{padding:0 15px 15px;flex:none}
+#cabinetView #kcForm label{color:#314e5b;display:flex;align-items:center;gap:6px;font:500 13px "Segoe UI",sans-serif}
+#cabinetView #kcForm input{margin:0;min-width:0;accent-color:#056854}
+#cabinetView :is(.kcTools,.kcColors){gap:18px;padding:5px 0}
+#cabinetView #kcForm input[type=color]{padding:1px;border:1px solid #c8dbda;border-radius:5px;width:32px;height:27px;background:#fff;cursor:pointer}
+#cabinetView #kcForm input[type=checkbox]{width:15px;height:15px}
+#cabinetView .kcMeasures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px 0}
+#cabinetView #kcForm .kcMeasures label{display:grid;gap:4px}
+#cabinetView #kcForm input[type=number]{width:100%;padding:6px;border:1px solid #c8dbda;border-radius:5px;background:#fff;color:#173044;font:14px "Segoe UI"}
+#cabinetView #kcForm input[type=number]:disabled{opacity:.5}
+#cabinetView #kcForm small{font-size:12px;color:#597280}
+@container (max-width:350px){#cabinetView .kcHead{padding-inline:5px}#cabinetView button{padding-inline:5px!important}#cabinetView .kcMeasures{grid-template-columns:1fr 1fr}#cabinetView #kcUnit{display:none}}
+
+#cabinetView:is(.kcShort) .kcRow{padding:5px 10px 0}
+#cabinetView.kcShort :is(.kcHead,#kcSelection,#kcFoot){padding:5px 10px;min-height:unset}
+#cabinetView.kcShort :is(.kcColors,.kcTools){display:inline-flex;gap:9px;margin-right:10px;padding:2px 0}
+#cabinetView.kcShort #kcStage{flex-basis:150px}
+#cabinetView.kcShort #kcForm{padding:0 10px 6px}
+#cabinetView.kcShort .kcMeasures{padding:4px 0}
+#cabinetView.kcShort #kcForm small{display:none}
+#cabinetView.kcShort #kcForm label{font-size:12px}
+#cabinetView.kcShort #kcAlert{padding:4px 10px}
+#cabinetView.kcShort #kcForm input[type=number]{padding:3px}
+
+#cabinetView #kcDrawing{touch-action:none;user-select:none}
+#cabinetView .kcBay{cursor:grab}
+#cabinetView .kcBay.kcSource rect{fill:#19534f55;stroke:#346862}
+#cabinetView .kcBay.kcTarget rect{fill:#00aa7240;stroke:#03865e;stroke-width:2}
+#cabinetView .kcSplit{cursor:ew-resize;opacity:.68}
+#cabinetView .kcSplit:is(:hover,:focus,[transform]){opacity:1;outline:none}
+#cabinetView .kcSplit:is(:hover,:focus,[transform]) rect:first-of-type{fill:#00806036}
+#cabinetView :is(.kcModule,.kcPicks){display:flex;flex-wrap:wrap;gap:8px;align-items:end;width:100%}
+#cabinetView :is(.kcModule,#kcForm .kcPicks) label{display:grid;gap:3px;min-width:60px;flex:1;align-self:end;font-size:12px;font-weight:500}
+#cabinetView :is(.kcModule,#kcForm .kcPicks) :is(select,input){font:13px 'Segoe UI',sans-serif!important;color:#163447;background:#fff;border:1px solid #bdd1d4;border-radius:5px;min-width:0;width:100%;margin:0;padding:3px 5px;height:31px}
+#cabinetView .kcModule #kcAuto{height:31px!important}
+#cabinetView #kcFoot{flex-wrap:wrap}
+#cabinetView .kcPicks{margin-bottom:8px}
+#cabinetView .kcPicks label{min-width:115px!important}
+#cabinetView .kcSwatches{display:flex;align-items:center;gap:6px;padding:4px 0}
+#cabinetView .kcSwatches strong{font-weight:600;font-size:12px;width:68px}
+#cabinetView .kcSwatches span{font-size:12px;color:#4d686d}
+#cabinetView #kcForm button.kcSwatch{display:block!important;position:relative;background:var(--swatch)!important;width:29px!important;height:29px!important;border:2px solid white!important;box-shadow:0 0 0 1px #d3e1e2}
+#cabinetView #kcForm button.kcSwatch:is(.oak,.walnut):after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(84deg,transparent 0 3px,#52341926 3px 4px)}
+#cabinetView #kcForm button.kcSwatch[aria-pressed=true]{box-shadow:0 0 0 2px #006553}
+#cabinetView #kcForm button.kcSwatch:hover{box-shadow:0 0 0 2px #599381}
+#cabinetView #kcSelection .kcModule label:last-of-type:has(#kcTall){flex:1.6}
+#cabinetView #kcSelection .kcModule:empty{display:none}
+#cabinetView #kcFoot button{padding-inline:7px!important;font-size:12px!important}
+@container(max-width:448px){
+ #cabinetView #kcFoot,#cabinetView #kcSelection{padding-inline:7px}
+ #cabinetView .kcSwatches{gap:4px}
+ #cabinetView .kcSwatches span,#cabinetView #kcSummary{display:none}
+ #cabinetView #kcForm .kcSwatches button.kcSwatch{width:25px!important;height:25px!important}
+ #cabinetView .kcModule{gap:4px}
+ #cabinetView #kcSelection strong{width:100%}
+ #cabinetView #kcFoot button{padding-inline:4px!important}
+}
