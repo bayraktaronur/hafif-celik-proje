@@ -1,8 +1,19 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.395** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-395.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-395.html)
+**30 Aralık 2026 · 5.9.396** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-396.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-396.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 396 · Su basmanı ölçüleri, çamaşır makinesi ve çapraz kanal
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-396.md)
+
+- Programın yerleşim araçlarında kullanıcıya X, Y, Z veya sayısal merkez koordinatı sorma. Ürün, duvar, beton kenarı, kot ve mesafe adlarını kullan. Ham konumlar iç hesap ve dosya alışverişi içindir. Sağ menüyle çizimdeki alan aynı ölçüden çalışır. Ölçü doğrudan plan üzerinde girilir. Enter uygular, Esc vazgeçer. Sürükleme adımı 1 cm. Mevcut küsuratları gereksiz yere yuvarlama.
+- Ürünü duvarın iç yüzünden ürün kenarına, gideri ürün kenarından merkezine, turuncu kanalı duvardan en yakın yüzüne ölç. Hangi duvar veya kenarın referans alındığını yaz. Ürün gövdesi taşındığında bağlı noktalar ve boşluk birlikte güncellenir. Önceki Konum gir adımı kaldırıldı.
+- Su basmanında ve çıktı paftasında son gider hizasında kanalın iki dış yüzünden gerçek beton sınırına net payları kırmızı göster. Üst veya alt çıkışta sol ve sağ, yan çıkışta üst ve alt pay alınır. Klozet giderinin merkezinden çıktığı beton kenarına dik mesafeyi ayrıca kırmızı göster. Ortak hat boyuyla karıştırma. Ara kolun iki yanındaki açıklıkları ve enini (361) ayrıca koru, aynı ölçüyü aynı yerde iki kez yazma. Ölçü, tarama ve detay gerçek kanal geometrisini izlemeli.
+- Köşeli bağlantıda yakın dönüşleri üst üste bindirip genişletme. Kısa kol ve gider ayarı sırasında dış ağzı koru. Mevcut düzende ortak bir duş ve bir lavabo için Köşeli veya Çapraz seçilebilir. Çaprazda giriş ağzı duş gideriyle aynı hizadadır. Girişten sonra tek birleşimle lavabo merkezine devam et. Ters çıkıntı, ikinci dirsek, iç çizgi veya boşluk bırakma. Kanal eni kendi eksenine dik ölçülür. Giriş ağzını ve komşu çıkış aralığını yeniden ölç. Köşeliye dönerken önceki ayarları geri yükle. Sığmayan geçişi kabul etme. Çaprazı klozetin ortak tek çıkışına veya ayrık mutfak çıkışına kendiliğinden uygulama.
+- Çamaşır makinesini Su tesisatı ekranında gövdeden sürükle, 90° döndür veya uygun en yakın duvara sırtını yasla. Bağlı temiz su ve gider birlikte döner, taşınır. Elle sabitlenen nokta kullanıcının seçimiyle yeniden bağlanır. Nokta kimliğini, hattını ve notunu koru. Makineye otomatik beton boşluğu açılmaz. Ürün kilidini, diğer ürünleri ve duvarları gözet. Bağlantı ve gider noktalarını döküm öncesi doğrula.
+- Yeniden açma, geri alma, baskı ve farklı katları denetle. Tarama taslaktır. Beton brüt miktarından otomatik düşüm veya saha onayı anlamına gelmez.
 
 ## 395 · Vitrifiye ve tesisat birlikte taşınır
 

@@ -1,3 +1,13 @@
+## 30 Aralık 2026 · Plan Studio 5.9.396 · Su basmanı ve giderler
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-396.html) · [İnceleme](analizler/2026-12-30-plan-studio-396.md) · [Test](tests/plan-studio-396.cjs)
+
+**DEV-PLAN-396** Plan üzerinde ölçü girişi, duvar ve kenar payları, çamaşır makinesini taşıma, çevirme, duvara yaslama ve sabit noktasını yeniden bağlama eklendi. Duş ile lavabo tek dönüşle çapraz bağlanabilir. Klozetin ve kanalın kırmızı payları ekranda ve paftada gösterilir.
+
+**Yerel deneme** outputs/Banyo/Ev-74-Banyo-396.html zemin kat su tesisatı ile açılır. 395 korundu. Örnek proje, ekranlar ve iki pafta yalnız yereldedir. Kontrol özeti work/ps396/yerel-kayit.txt içindedir.
+
+**Açık konular** Ürün çıkışlarını, sifonu, kanal derinliğini ve kotları yerinde doğrula. Çapraz seçiminde ağız duşu izler. Makinenin elle sabitlenen noktasını kendiliğinden taşımama kuralını koru. Mutfak imalatı kapalıdır.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.395 · Vitrifiye ve gider taşıma
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-395.html) · [İnceleme](analizler/2026-12-29-plan-studio-395.md) · [Test](tests/plan-studio-395.cjs)

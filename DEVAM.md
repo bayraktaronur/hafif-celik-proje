@@ -1,3 +1,13 @@
+## 30 Aralık 2026 · Plan Studio 5.9.396 · Su basmanı ve giderler
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-396.html) · [İnceleme](analizler/2026-12-30-plan-studio-396.md) · [Test](tests/plan-studio-396.cjs)
+
+**DEV-PLAN-396** Plan üzerinde ölçü girişi, duvar ve kenar payları, çamaşır makinesini taşıma, çevirme, duvara yaslama ve sabit noktasını yeniden bağlama eklendi. Duş ile lavabo tek dönüşle çapraz bağlanabilir. Klozetin ve kanalın kırmızı payları ekranda ve paftada gösterilir.
+
+**Yerel deneme** outputs/Banyo/Ev-74-Banyo-396.html zemin kat su tesisatı ile açılır. 395 korundu. Örnek proje, ekranlar ve iki pafta yalnız yereldedir. Kontrol özeti work/ps396/yerel-kayit.txt içindedir.
+
+**Açık konular** Ürün çıkışlarını, sifonu, kanal derinliğini ve kotları yerinde doğrula. Çapraz seçiminde ağız duşu izler. Makinenin elle sabitlenen noktasını kendiliğinden taşımama kuralını koru. Mutfak imalatı kapalıdır.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.395 · Vitrifiye ve gider taşıma
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-395.html) · [İnceleme](analizler/2026-12-29-plan-studio-395.md) · [Test](tests/plan-studio-395.cjs)
@@ -265,6 +275,7 @@ Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön 
 | DEV-CUMBA-CEPHE-383 | [Denetim](analizler/2026-12-29-plan-studio-383.md) | Kapandı. Çıkma dönüşü, üst kapama ve ortak kenar hesabı. |
 | CUMBA-DUVAR-DIBI-383 | [Net hatlar](analizler/2026-12-29-plan-studio-383.md) | Açık. Bitiş türü, sac varsa kesit ve bindirme, net kesim bilgisi. |
 | DEV-PLAN-387 | [Sonuç](analizler/2026-12-29-plan-studio-387.md) · [Test](tests/plan-studio-387.cjs) | Kapandı. Tezgâhtan taşma önlendi. L ve U için kalacak kol seçiliyor. |
+| DEV-PLAN-396 | [Su basmanı ve giderler](analizler/2026-12-30-plan-studio-396.md) · [Test](tests/plan-studio-396.cjs) | Plan ölçüleri, çamaşır makinesi ve çapraz bağlantı denetlendi. |
 | DEV-PLAN-395 | [Vitrifiye ve gider taşıma](analizler/2026-12-29-plan-studio-395.md) · [Test](tests/plan-studio-395.cjs) | Kapandı. Gövde, bağlantılar, canlı ölçüler ve 3B seçim denetlendi. |
 | DEV-PLAN-394 | [Banyo ve su tesisatı](analizler/2026-12-29-plan-studio-394.md) · [Test](tests/plan-studio-394.cjs) | Kapandı. Gerçek ürün aksı ve kasa payı yerel örnekte doğrulanacak. |
 | DEV-PLAN-393 | [Banyo ve vitrifiye](analizler/2026-12-29-plan-studio-393.md) · [Test](tests/plan-studio-393.cjs) | Kapandı. Kasa ve profil ölçüsü yerel örnekte ayrıca kontrol edilecek. |

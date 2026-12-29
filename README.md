@@ -1,8 +1,12 @@
-# Prefabrikten Plan Studio · 5.9.395
+# Prefabrikten Plan Studio · 5.9.396
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-395.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-395.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-396.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-30-plan-studio-396.md)
 
-**Vitrifiye ve gider taşımak için** Su basmanı → Su tesisatı ekranında ürünü gövdesinden sürükleyin. Gider ve otomatik boşluk birlikte güncellenir. Sarı noktadan gideri, turuncu hattan kanalı ayrı ayarlayabilirsiniz. Konum gir ile merkez ölçüsü verebilirsiniz. Çamaşır makinesinin su ve gider notları ayrıdır. Uygula ile planı güncelleyin.
+**Su basmanı → Su tesisatı** Ürünü gövdesinden tutun. Plandaki ölçüye santimetre yazıp Enter’a basın. Sarı nokta gideri, turuncu tarama kanalı ayarlar. Kırmızı ölçüler kanalın iki yanında kalan payı ve klozet giderinin beton kenarına mesafesini gösterir.
+
+**Çamaşır makinesi** Gövdeyi sürükleyin. Plan üzerindeki 90° düğmesiyle çevirin veya Duvara yasla ile uygun duvara dayayın. Sabit bir giderin yeniden birlikte hareket etmesi için Gideri makineye bağla düğmesine basın. Su girişi ayrı bağlanır. Uygula ile plana aktarın.
+
+**Duş ve lavabo** Mevcut düzeninde aynı çıkıştaki iki gider için Köşeli veya Çapraz seçin. Çaprazda çıkış duş merkeziyle hizalanır. Beton kenarındaki payları tekrar kontrol edin.
 
 **Gider ölçüsü ve ürün seçimi** Banyo ve vitrifiye → Plan bölümünde turuncu noktayı sürükleyin veya yön tuşlarını kullanın. Mutfakta evyeyi ya da bulaşık makinesini seçip Gideri düzenle düğmesini kullanın. 3B görünümde gerekirse çatıyı gizleyin ve vitrifiye üzerinde sağ tıklayın.
 
