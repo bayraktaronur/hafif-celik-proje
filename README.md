@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.382
+# Prefabrikten Plan Studio · 5.9.383
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-382.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-382.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-383.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-383.md)
+
+**Cumba çatısı** olan katlarda **İmalat** ve **Montaj** bölümlerinde “Cumba · duvar birleşimi” satırını arayın. İki uç konumu planda, eğimli toplam boy metrajda görünür. Bitiş detayı teyit beklediği için sevk adedi boştur.
 
 **Pencere lataları** için **Teknik özellikler → Tavan ve cephe → H kapak lata** bölümünde **Betopan · 6 × 2 cm** seçin. Parça sayılarını ve varsa dar yan pay uyarılarını okuyup **Uygula** düğmesine basın. 3D görünümde pencereyi kontrol edin. Montajda **Dış cephe · H kapak ve pencere lataları** grubunu açın.
 

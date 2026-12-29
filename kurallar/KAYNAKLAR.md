@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[383 · Otomatik cumba çatısı, köşeler ve duvar hattı](../analizler/2026-12-29-plan-studio-383.md) · [Geometri ve metraj testi](../tests/plan-studio-383.cjs)
+
 [382 · H kapak, pencere çevresi ve trapez rengi](../analizler/2026-12-29-plan-studio-382.md) · [Yerleşim ve ortak metraj testi](../tests/plan-studio-382.cjs)
 
 [381 · Proje başında teknik özellikler ve ortak veri](../analizler/2026-12-29-plan-studio-381.md) · [Seçim ve entegrasyon testi](../tests/plan-studio-381.cjs)

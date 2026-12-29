@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.382** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-382.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-382.html)
+**29 Aralık 2026 · 5.9.383** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-383.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-383.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 383 · Otomatik cumba çatısının cepheyle birleşimi
+
+29 Aralık 2026 · [P528 ve P724 kontrolü](../analizler/2026-12-29-plan-studio-383.md). Bu kayıt çizim ve sayım düzeltmesini tanımlar. Duvar dibi malzemesi ve kesiti teyit bekler.
+
+1. Otomatik cumbanın cepheye oturan arka kenarını kendi koordinatlarında tanı. İki eğim ve aradaki düz bölüm aynı duvar hattına aittir. Bu hat üzerinden açık kenar Alın V, aşık kapama U, yüksek kenar alnı veya dere üretme. Serbest ön ve yan saçakları, şingıl örtüyü ve elle tanımlanmış çatıları koru.
+2. Gerçek arka köşe gövdesini ve ana cephe kanadını kat boyunda tut. Çıkmaya dönen kanadı bağlandığı cumba duvarının bitiş kotunda sonlandır. Ön köşeler çıkma kotunu izler. Projedeki kotu kullan. 225 ve 250 cm bu denetimin örnek değerleridir.
+3. Üst kapama için ana cephe kalınlığı boyunca iki köşe direğinin gerçek kesitini düş. Döndürülmüş dikme kalınlığın yalnız bir bölümünü kaplıyorsa yalnız o derinlikte kırp. Bu geometriden atölye kesimi türetme.
+4. Duvara dayanan eğimli ve düz kenarların gerçek 3D boylarını her çıkma için ayrı topla. Montajda hattı iki uçla göster. Detay teyit edilene kadar net hattı raporla, sipariş adedi verme. Çıkma panosu ve ön köşelerin yerleşim yüksekliğini stok boyundan ayrı göster.
 
 ## 382 · Dış pencere ve H kapak latası
 

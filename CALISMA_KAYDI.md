@@ -1,3 +1,11 @@
+## 29 Aralık 2026 · Plan Studio 5.9.383 · Cumba ve ana cephe
+
+DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-383.html) · [İnceleme](analizler/2026-12-29-plan-studio-383.md) · [Test](tests/plan-studio-383.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
+
+Kullanıcı P528'de iki dik çıkıntıyı ve duvar boyunca kesilen çatı bitişlerini işaretledi. **DEV-CUMBA-CEPHE-383 kapandı.** Cumba tarafındaki köşe kanadı, döndürülmüş köşelerde üst kapama ve yanlış Alın V ile U sayımı düzeltildi. 10 yapı ve 14 katta dört etkin cumba denetlendi. Montaj haritası, sevk, 3D ve diğer katlar karşılaştırıldı.
+
+**Açık karar** CUMBA-DUVAR-DIBI-383 için duvar birleşiminin malzemesini ve kesitini kullanıcıyla netleştir. Ayrı sac varsayılmadı. CEPHE-DAR-PAY-382, DEV-CUMBA-MAKAS ve önceki SP251 kesim, stok ve kiriş konuları ayrı izlenir. Mevcut müşteri dosyaları değiştirilmedi. Örnekler bu makinede. İkinci makinedeki kurulum doğrulanmadı.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.382 · H kapak ve pencere lataları
 
 DESKTOP-C19QNV8 · [Program](taslaklar/odak-atolyesi/prefabrik-382.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Kanıt](analizler/2026-12-29-plan-studio-382.md) · [Test](tests/plan-studio-382.cjs)
