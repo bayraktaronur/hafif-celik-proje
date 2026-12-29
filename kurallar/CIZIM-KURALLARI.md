@@ -1,8 +1,18 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.390** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-390.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-390.html)
+**29 Aralık 2026 · 5.9.391** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-391.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-391.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 391 · Mutfak dolapları ve bağlantılı görünüşler
+
+29 Aralık 2026 · [Görünüş denetimi](../analizler/2026-12-29-plan-studio-391.md).
+
+Tezgâhın her kolunu odadan duvara bakarak göster. Alt ve üst dolaplar, ön görünüş, mutfak 3B, çatısı gizlenen yapı ve müşteri iç mekânı aynı plan ve dolap ayarlarını kullanır. Dolap tiplerini seçilen kola göre sakla. L ve U tezgâhta ortak köşeyi tek kez say. Düz tezgâha geçince korunan kolun dolap tipleri kalır.
+
+Pencere veya kapının üst dolapla kesişen açıklığını ve ocağın üzerini boş bırak. Fırın tezgâh altındayken planda ve DXF üst görünüşünde gizli kalır. Ankastre fırını ön görünüşte ve 3B’de ocağın altında göster. Evyenin altına çekmece verme. Ocak pencerenin önüne geliyorsa kesişen genişliği bildir. Mevcut yerleşimi kendiliğinden değiştirme.
+
+Tasarım başlangıç değerleri 86 cm tezgâh üst kotu, 140 cm üst dolap alt kotu, 72 cm yükseklik, 32 cm derinlik ve serbest modüller için 60 cm en sınırıdır. Bu değerler ve seçilen renkler tasarım içindir. Örnek 288,50 × 60 cm düz tezgâhta 1,731 m² alan, 120 cm pencere ve 60 cm ocak 19,75 cm ortak izdüşüm verir. İmalat, kesim ve maliyet ertelendi. Mutfak İmalat düğmesi yalnızca “Henüz aktif değil” bilgisini gösterir.
 
 ## 390 · Mutfak imalatı ertelendi
 

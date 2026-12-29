@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[391 · Mutfak dolapları, ön görünüş ve 3B](../analizler/2026-12-29-plan-studio-391.md) · [Denetim](../tests/plan-studio-391.cjs)
+
 [390 · Mutfak imalatı için bilgi düğmesi](../analizler/2026-12-29-plan-studio-390.md) · [Denetim](../tests/plan-studio-390.cjs)
 
 [389 · Tezgâh altı fırın](../analizler/2026-12-29-plan-studio-389.md) · [Tefriş listesi](../analizler/mutfak-tefrisleri-389.html) · [Denetim](../tests/plan-studio-389.cjs)

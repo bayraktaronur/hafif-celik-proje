@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.391 · Mutfak dolapları, ön görünüş ve 3B
+
+DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-391.html) · [İnceleme](analizler/2026-12-29-plan-studio-391.md) · [Test](tests/plan-studio-391.cjs)
+
+**DEV-PLAN-391** Ön görünüş ve 3B, planın tezgâhı ve cihazlarıyla aynı dolap yerleşimini kullanıyor. Kapak, çekmece, açık raf, renk ve ölçü tercihleri projede saklanıyor. Düz, iki yönlü L ve U örneklerinde köşe, dönüş, pencere, kesinti, kayıt ve ekran geçişleri kontrol edildi. 327 ve 387–391 testleri geçti.
+
+**Yerel örnek** Ev-74 zemin kat, outputs/Mutfak-Taslak/Ev-74-Mutfak-391.html. Ocak pencere izdüşümüne 19,75 cm giriyor. Uyarı var, mevcut cihazlar yerinde bırakıldı. Dosya ve müşteri bilgileri boş uygulama dağıtımına katılmadı. Diğer bilgisayarda bu yerel proje doğrulanmadı.
+
+**MUTFAK-DOLAP-387** Tasarım görünüşleri tamamlandı. Kullanıcı kararına göre mutfak imalatı, kesim ve maliyet bekliyor. Sıradaki adım tasarımın kullanıcıyla incelenmesi. Önceki açık işler geçerli.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.390 · Mutfak imalatı ertelendi
 
 DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-390.html) · [Denetim](analizler/2026-12-29-plan-studio-390.md) · [Test](tests/plan-studio-390.cjs)

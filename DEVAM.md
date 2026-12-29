@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.391 · Mutfak dolapları, ön görünüş ve 3B
+
+DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-391.html) · [İnceleme](analizler/2026-12-29-plan-studio-391.md) · [Test](tests/plan-studio-391.cjs)
+
+**DEV-PLAN-391** Ön görünüş ve 3B, planın tezgâhı ve cihazlarıyla aynı dolap yerleşimini kullanıyor. Kapak, çekmece, açık raf, renk ve ölçü tercihleri projede saklanıyor. Düz, iki yönlü L ve U örneklerinde köşe, dönüş, pencere, kesinti, kayıt ve ekran geçişleri kontrol edildi. 327 ve 387–391 testleri geçti.
+
+**Yerel örnek** Ev-74 zemin kat, outputs/Mutfak-Taslak/Ev-74-Mutfak-391.html. Ocak pencere izdüşümüne 19,75 cm giriyor. Uyarı var, mevcut cihazlar yerinde bırakıldı. Dosya ve müşteri bilgileri boş uygulama dağıtımına katılmadı. Diğer bilgisayarda bu yerel proje doğrulanmadı.
+
+**MUTFAK-DOLAP-387** Tasarım görünüşleri tamamlandı. Kullanıcı kararına göre mutfak imalatı, kesim ve maliyet bekliyor. Sıradaki adım tasarımın kullanıcıyla incelenmesi. Önceki açık işler geçerli.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.390 · Mutfak imalatı ertelendi
 
 DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-390.html) · [Denetim](analizler/2026-12-29-plan-studio-390.md) · [Test](tests/plan-studio-390.cjs)
@@ -215,10 +225,11 @@ Standart prefabrik çatılar menüsü. Veranda kotları döşemeden okunur. Ön 
 | DEV-CUMBA-CEPHE-383 | [Denetim](analizler/2026-12-29-plan-studio-383.md) | Kapandı. Çıkma dönüşü, üst kapama ve ortak kenar hesabı. |
 | CUMBA-DUVAR-DIBI-383 | [Net hatlar](analizler/2026-12-29-plan-studio-383.md) | Açık. Bitiş türü, sac varsa kesit ve bindirme, net kesim bilgisi. |
 | DEV-PLAN-387 | [Sonuç](analizler/2026-12-29-plan-studio-387.md) · [Test](tests/plan-studio-387.cjs) | Kapandı. Tezgâhtan taşma önlendi. L ve U için kalacak kol seçiliyor. |
+| DEV-PLAN-391 | [Dolaplar ve ön görünüş](analizler/2026-12-29-plan-studio-391.md) · [Test](tests/plan-studio-391.cjs) | Kapandı. Plan, ön görünüş ve 3B bağlandı. |
 | DEV-PLAN-390 | [Mutfak imalatı](analizler/2026-12-29-plan-studio-390.md) · [Test](tests/plan-studio-390.cjs) | Kapandı. Yalnız bilgi düğmesi eklendi. |
 | DEV-PLAN-389 | [Tefrişler ve fırın](analizler/2026-12-29-plan-studio-389.md) · [Test](tests/plan-studio-389.cjs) | Kapandı. Üstten görünüş, ocak altı eşleştirme, köşe ve menü denetlendi. |
 | DEV-PLAN-388 | [Sonuç](analizler/2026-12-29-plan-studio-388.md) · [Test](tests/plan-studio-388.cjs) | Kapandı. Sağ panel, buzdolabı ucu, sıra ve evye sabitleme kontrol edildi. |
-| MUTFAK-DOLAP-387 | [Önceki deneme](analizler/2026-12-29-plan-studio-387.md) · [388](analizler/2026-12-29-plan-studio-388.md) | Bağlı hareket ortak uygulamaya geçti. Mutfak imalatı kullanıcı kararıyla ertelendi. |
+| MUTFAK-DOLAP-387 | [Önceki deneme](analizler/2026-12-29-plan-studio-387.md) · [388](analizler/2026-12-29-plan-studio-388.md) | Bağlı hareket, dolaplar ve görünüşler [391](analizler/2026-12-29-plan-studio-391.md) ile etkin. Mutfak imalatı kullanıcı kararıyla ertelendi. |
 | CELIK-KAPI-386 | [Denetim](analizler/2026-12-29-plan-studio-386.md) · [Test](tests/plan-studio-386.cjs) | Kapandı. Çelik kapıyı seçip kaydetme ve yeniden açma doğrulandı. |
 | EV74-PLAN-386 | [Kroki ve alan](analizler/2026-12-29-plan-studio-386.md) | Ön proje tamamlandı. Düzenlenebilir HTML, JSON ve pafta yerel kaldı. |
 | EV74-URETIM-386 | [Açık konular](analizler/2026-12-29-plan-studio-386.md) | Üretime geçmeden malzeme, tesisat, kapı, pano, makas ve trapez ölçülerini doğrula. |

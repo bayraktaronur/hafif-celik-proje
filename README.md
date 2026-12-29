@@ -1,6 +1,10 @@
-# Prefabrikten Plan Studio · 5.9.390
+# Prefabrikten Plan Studio · 5.9.391
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-390.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-390.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-391.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-391.md)
+
+**Mutfak dolapları** için planda tezgâhı seçin. Sağdaki Ön görünüş düğmesiyle bir dolaba tıklayın. Uygun modülde kapak, çekmece veya açık raf seçebilirsiniz. Dolaplar düğmesi renkleri, serbest modül en sınırını ve üst dolap ölçülerini açar. L ve U tezgâhlarda üstteki listeden kol seçin.
+
+Planı değiştirince ön görünüş ve 3B birlikte yenilenir. Mutfak 3B görünüşünü sürükleyerek döndürün. Yapı genelinde 3D → Çatıyı gizle ile içeriyi inceleyin. Üst dolaplar pencereye, kapıya ve ocak üstüne gelmez. Plan üzerinde kesik çizgiler üst dolapları gösterir.
 
 **Mutfak panelindeki İmalat düğmesi** şimdilik “Henüz aktif değil” bilgisini gösterir. Tekrar tıklayınca bilgi kapanır. Ana menüdeki İmalat bölümü çalışmaya devam eder.
 
