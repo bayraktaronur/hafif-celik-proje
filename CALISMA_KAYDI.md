@@ -1,3 +1,13 @@
+## 29 Aralık 2026 · Plan Studio 5.9.388 · Mutfak yerleşimi ve buzdolabı yönü
+
+DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-388.html) · [İnceleme](analizler/2026-12-29-plan-studio-388.md) · [Test](tests/plan-studio-388.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)
+
+**DEV-PLAN-388** Mutfak kumandaları sağdaki Özellikler alanında birleşti. Düz tezgâhta buzdolabının ucunu ve ürünlerin sırasını değiştirin. Sıralamada evye varsayılan olarak sabittir. Bitişik buzdolabının bağlantısı, duvar boyunca hareketi ve genişliği artık ortak uygulamada. L ve U dönüşlerinde uç değiştirmek için önce Düz seçilir. Ev-74 zemin, sentetik zemin, 18 yön ve yüz, gerçek sürükleme, tezgâh alanı, geri alma, kaydetme ve yeniden açma kontrol edildi.
+
+**Yerel kopyalar** outputs/Mutfak-Taslak içinde Ev-74-Mutfak-388.html görseldeki üç ürünlü düzen, Ev-74-Mutfak-duz-388.html dört ürün ve Ev-74-Mutfak-L-388.html dönüşlü tezgâh içindir. 387 açık sekmesi ve kullanıcı dosyaları değişmedi. Denemeler kişisel proje içerdiği için ortak dağıtıma eklenmedi. Diğer bilgisayarda yerel dosyalar doğrulanmadı.
+
+**Açık işler** Dolap modüllerinin üretim detayları, evye taşınırsa gider teyidi ve EV74-URETIM-386 sürüyor. Önceki CATI-OMEGA-YON-384, CUMBA-DUVAR-DIBI-383, DEV-CUMBA-MAKAS ve SP251 yan lata kayıtları geçerlidir.
+
 ## 29 Aralık 2026 · Plan Studio 5.9.387 · Mutfakta tezgâh sınırı ve düz kola dönüş
 
 DESKTOP-C19QNV8 · [Uygulama](taslaklar/odak-atolyesi/prefabrik-387.html) · [İnceleme](analizler/2026-12-29-plan-studio-387.md) · [Test](tests/plan-studio-387.cjs) · [Kurallar](kurallar/CIZIM-KURALLARI.md)

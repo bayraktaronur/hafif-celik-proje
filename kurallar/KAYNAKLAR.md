@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[388 · Mutfak düzeni ve buzdolabı yönü](../analizler/2026-12-29-plan-studio-388.md) · [Denetim](../tests/plan-studio-388.cjs)
+
 [387 · Tezgâh sınırı ve kalacak kol](../analizler/2026-12-29-plan-studio-387.md) · [Denetim](../tests/plan-studio-387.cjs)
 
 [386 · Görsel katalogda çelik giriş kapısı](../analizler/2026-12-29-plan-studio-386.md) · [Denetim](../tests/plan-studio-386.cjs)

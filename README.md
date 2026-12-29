@@ -1,6 +1,8 @@
-# Prefabrikten Plan Studio · 5.9.387
+# Prefabrikten Plan Studio · 5.9.388
 
-[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-387.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-387.md)
+[Çevrimdışı uygulama](taslaklar/odak-atolyesi/prefabrik-388.html) · [Çizim kuralları](kurallar/CIZIM-KURALLARI.md) · [İnceleme dizini](kurallar/KAYNAKLAR.md) · [Denetim ve açık işler](analizler/2026-12-29-plan-studio-388.md)
+
+**Mutfak yerleşimini değiştirmek** için tezgâhı veya bitişik buzdolabını seçin. Sağda Yerleşim bölümünde düz tezgâhın üst veya alt ucunu seçin. Yatay tezgâhta sol ve sağ uçlar görünür. Ürünlerin sırasını oklarla değiştirin. Evyenin de yerini değiştirecekseniz sabitleme işaretini kaldırıp yeni gider konumunu kontrol edin.
 
 **L veya U tezgâhı düzleştirmek** için planda tezgâhı seçin. Özellikler bölümünde Biçim → Düz yolunu izleyin. Kalacak kolu yön ve uzunluğuna göre seçip Ölçüleri uygula düğmesine basın. Kaldırdığınız kolda ürün varsa önce onu taşıyın. Ocak ve evye sürüklenirken tezgâhın içinde kalır.
 

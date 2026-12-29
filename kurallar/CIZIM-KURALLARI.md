@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**29 Aralık 2026 · 5.9.387** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-387.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-387.html)
+**29 Aralık 2026 · 5.9.388** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-29-plan-studio-388.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-388.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 388 · Mutfak yerleşimi, buzdolabı ucu ve sağ panel
+
+29 Aralık 2026 · [Mutfak düzeni denetimi](../analizler/2026-12-29-plan-studio-388.md).
+
+1. Düz tezgâhın ucuna sırtı aynı hatta bitişmiş buzdolabı için plandaki yöne göre üst ve alt veya sol ve sağ uç seçimi sun. Uç değişiminde cihaz sırasını ters çevir, bağlı ürünün arkasını duvar iç yüzünde tut. Derinliği 70 cm olan buzdolabı 60 cm tezgâhtan 10 cm öne çıkabilir. Yalnızca temas eden buzdolabını tezgâhtan düşme.
+2. Sıralamada evyenin mevcut yerini başlangıçta koru. Kullanıcı sabitlemeyi kaldırıp konum değişimini onaylarsa gideri de gözden geçir. Fiziksel konum kilidini, ürün ölçüsünü ve tezgâh sınırını koru. Uymayan düzeni işlemden önce bildir.
+3. Tezgâha bağlı buzdolabı kaydırıldığında kolun boyu da değişir. Bağlantı kapalıyken aralık açılabilir. L veya U köşesini boş uç sayma. Kalacak kol seçilip düzleşirken cihaz bağlantısını yeni kola aktar. Örneğin 288,5 cm'lik bağlı dönüş kolu 270 cm'ye inerse dolap da 18,5 cm ilerler. Bu değerler örneğe aittir.
 
 ## 387 · Tezgâha oturan ürünler ve düz kola dönüş
 
