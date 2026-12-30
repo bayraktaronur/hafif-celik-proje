@@ -1,3 +1,15 @@
+## 30 Aralık 2026 · Plan Studio 5.9.403 · Vitrifiye ölçüleri
+
+[Program](taslaklar/odak-atolyesi/prefabrik-403.html) · [Denetim](analizler/2026-12-30-plan-studio-403.md) · [Test](tests/plan-studio-403.cjs)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| OLCU-403-01 | Tek katlı örnek, zemin kat | Tamamlandı. Plan → vitrifiye seç → Ölçü önizlemesi. Kenar, merkez, gider ve net aralık. Etiketten cm gir. Sabit ürün ölçüsü eskiyse yeniden ölç. |
+| OMEGA-402-02 | Dört ara profil ucu | Önceki 12 mm dudak birleşimi ve özel boy sevki teyit bekliyor. |
+| SU-EXCEL-02 | Ürün ve saha kontrolü | Önceki sevk farkı ve saha kontrolleri açık. |
+
+Kaynak ve boş uygulama ortak depoda. Deneme planı ve görsel yerel. Ölçü denemesi tek katlı ve sentetiktir.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.402 · 6 cm duvarlar
 
 [Program](taslaklar/odak-atolyesi/prefabrik-402.html) · [Denetim](analizler/2026-12-30-plan-studio-402.md) · [Test](tests/plan-studio-402.cjs)

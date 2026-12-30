@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.402** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-402.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-402.html)
+**30 Aralık 2026 · 5.9.403** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-403.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-403.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 403 · Vitrifiye yerleşimi ve ölçülendirme
+
+1. Plan üzerinde vitrifiye seçince ve taşırken ölçü önizlemesi varsayılan açık olsun. Kullanıcı bunu kapatabilsin. Ürün kenarı, merkez ve gider ayrı başlangıçlardır. Duvarın iç yüzünü, duvar kalınlığını, açıklığı, ürünün yönünü ve gerçek gider yerini hesaba kat. Aynı noktadaki merkez ile gider ayrı seçilebilsin.
+2. Duvar mesafesiyle komşu ürün aralığını ayır. Arada duş varsa duvardan klozete mesafeyi boş kalan aralık gibi sunma. Aynı duvar yüzü boyunca, karşılıklı yüzler arasında, duvardan ürüne ve iki ürün arasında ölçü alınabilsin.
+3. Ölçüye tıklayarak cm girilebilsin. Virgüllü değer ve 1 cm artırma veya azaltma desteklensin. Hesapta tam hassasiyet korunsun. Kilit, çakışma, sabit gider, iptal ve geri alma denetlensin. Ekipten koordinat isteme.
+4. Önizleme paftaya geçmez. Kalıcı ölçüyü kullanıcı yerleştirir. Referansını kaybeden ürün ölçüsüne planda yeniden ölçme uyarısı koy. Eski değeri müşteri planı, PDF veya DXF çıktısına geçirme. Bu kontrolü kayıt ve yeniden açmada da uygula.
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-403.md)
 
 ## 402 · 6 cm prefabrik duvarlarda merkez aksı
 
