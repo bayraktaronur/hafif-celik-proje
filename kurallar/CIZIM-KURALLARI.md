@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.408** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-408.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-408.html)
+**30 Aralık 2026 · 5.9.409** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-409.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-409.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 409 · Makas yönü, köşe direkleri ve karşılıklı H aksları
+
+1. Standart prefabrikte makas dizilimi, köşe direğinin yönünü ve hangi dış duvarın köşe aksına kadar devam edeceğini birlikte belirler. Yatay dizilimde yatay duvar devam eder, 10 cm örneğinde plan kesiti 5 × 10 cm olur. Dikey dizilimde dikey duvar devam eder ve kesit 10 × 5 cm olur. Tek köşeyi bağımsız döndürme. Gerçek veranda ve baş makas taşıyıcılarını koru.
+2. Her yön seçiminde aynı gövdenin karşılıklı pano sıralarını, 125,50 ve 62,75 cm akslarını, H eklerini ve makas uçlarını birlikte çöz. Geri dönüşte ilk pano başlangıcını, köşe payını ve ilk makas başını geri getir. Eski projeyi açarken kaymış H noktalarını kullanıcı kararı olmadan taşıma. Uygun durumda **Köşe ve panoları hizala** komutuyla aynı yönde ve mevcut dış ölçüde düzelt.
+3. Önce mevcut bina akslarıyla dene. Güvenle yeniden boyutlandırılabilen tek gövdede, pano sayısı korunarak uygun yerleşim elde ediliyorsa eski ve yeni dış ölçüyü, en ve derinlik farklarını ve yeni açıklığı göster. Dış ölçü değişikliği için onay iste. Standart dışı pano oluşuyorsa duvarı, pano sırasını ve yerleşim enini tek tek gösterip kabulünü sor. İptalde projeyi ve geri alma sırasını koru. Uygunsuz H, açıklığa taşma, 125,50 cm sınırını aşan yeni pano ve elle kilitlenmiş makas engelini onayla geçme.
+4. Bir tam panoyu iki yarım panoya ayırmak pano ve H sayısını artırır. Makas ucunda uygun boş pano varsa çizimde açık bir işlemle öner ve onay iste. Duvar bulunmayan uç için H üretme. Geometrik hizayı, atölye kesimini ve gerçek mesnet teyidini ayrı tut. Önceki iç bölme, tek parça 115,50 cm WC/duş ve özel kademeli birleşim kuralları geçerlidir.
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-409.md)
 
 ## 408 · Ana çatı sınırı, yön, köşe ve pano yerleşimi
 

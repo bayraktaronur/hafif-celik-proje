@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.409
+
+MAKAS-409-01. Köşe direklerinin yönü, iki cephedeki pano sıraları, H aksları ve makas yönü ortak hesapta bağlandı. Dış ölçü farkı ile özel panolar onaya bağlandı. [Kontrol kaydı](analizler/2026-12-30-plan-studio-409.md)
+
 ## 30 Aralık 2026 · 5.9.408
 
 CATI-408-01. Ana çatının mesnet alanı çakışmaya karşı korundu. Çatı planında elle sınır ve köşe/pano yerleşimi öne alındı. L dönüşü, karma duvar kalınlıkları ve ayrı gövdeler denetlendi. [Kontrol kaydı](analizler/2026-12-30-plan-studio-408.md)

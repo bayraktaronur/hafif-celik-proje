@@ -1,3 +1,15 @@
+## 30 Aralık 2026 · Plan Studio 5.9.409 · Makas ve köşe dönüşü
+
+[Program](taslaklar/odak-atolyesi/prefabrik-409.html) · [Denetim](analizler/2026-12-30-plan-studio-409.md) · [Test](tests/plan-studio-409.cjs)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| MAKAS-409-01 | Zemin kat yön değişimi | Eski L örneğinde 18 H sapması ve iki pano eni düzeldi. Karşılıklı sıralar, ters dönüş, dış ölçü farkı, özel pano onayı, kayıt ve geri alma denetlendi. |
+| MAKAS-407-02 | Taşıyıcılar | Dikey L örneğinde 8 makasın 4'ü için mesnet açık. Yatay örnekte M1 hizası ek H ile sağlanabiliyor. Statik ve bağlantı detayları teyit bekliyor. |
+| GIDER-405-02 | Ayaklı klozet | Gerçek ürünün çıkış ölçüsü teyit bekliyor. |
+| OMEGA-402-02 | Dört ara profil ucu | 12 mm dudak birleşimi ve özel boy sevki açık. |
+| SU-EXCEL-02 | Sevk | Önceki ürün farkları ve saha kontrolü açık. |
+
 ## 30 Aralık 2026 · Plan Studio 5.9.408 · Ana çatı, köşe ve pano
 
 [Program](taslaklar/odak-atolyesi/prefabrik-408.html) · [Denetim](analizler/2026-12-30-plan-studio-408.md) · [Test](tests/plan-studio-408.cjs)
