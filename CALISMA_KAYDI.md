@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · Tuna 74 veranda mesnetleri · Windows
+
+[T74-417-05 ölçülü inceleme](analizler/2026-12-30-tuna74-veranda-mesnet.md) kaydedildi. 419 ile AutoCAD makas ve montaj planlarında iki ön direk ve özel başın yan kirişe denk geldiği doğrulandı. Ön kiriş aksı 3815, yüz arası 3715, CAD etiketi 3710 mm. Bağlantı ve kesim kararları açık. Önce M07 sol kiriş oturumunu teyit et. Proje, üretim kuralları ve 419 uygulaması korunuyor. Çizimler yerelde kaldı.
+
 ## 30 Aralık 2026 · 5.9.419 · Windows
 
 Tuna 74’te işaretlenen kısa omega aşıklarını özel başa kadar uzattık. [419 ölçü denetimi](analizler/2026-12-30-plan-studio-419.md) ASIK-419-01 ve ASIK-419-02 sonuçlarını içerir. Beş hat 270’er mm uzadı. Gerçek ön uç ve sekiz makas aynı kaldı. Ortak saçakta bölüm sırası etkisi giderildi. Altı yapı ve yedi kat, 19 montaj sayfası ve 36 kontrol grubu denetlendi. Uygulama dağıtımı ile müşteri dosyaları ayrı tutuldu. Sıradaki iş T74-417-05. T74-417-06 ve 07 ile önceki örneklerin açıkları DEVAM kaydında.
