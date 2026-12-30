@@ -1,3 +1,14 @@
+## 30 Aralık 2026 · Prefabrikten Karkas 0.6.2 · Üst dar bant
+
+[Sürüm notu](sketchup-plugin/RELEASE-0.6.2.md) · [Araştırma eki](analizler/2026-12-30-karkas-capraz-yerlesimi.md) · [Test](sketchup-plugin/house-qa.rb)
+
+Çapraz, üst kayda yakın levha eki kaydını geçip üst kayda ulaşıyor; kayıt yalnız orada kesiliyor. `karkas-0.6.0` dalında; ana dala alınmadı.
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| KARKAS-062-01 | Üst dar bant | Tamamlandı. Testler ve model kopyasında canlı deneme geçti. |
+| KARKAS-062-02 | Kesilen kaydın çapraza bağlantısı | Açık. Vida/klips detayı mühendis onayı ister. |
+
 ## 30 Aralık 2026 · Prefabrikten Karkas 0.6.1 · Çapraz yerleşimi
 
 [Sürüm notu](sketchup-plugin/RELEASE-0.6.1.md) · [Çapraz araştırması](analizler/2026-12-30-karkas-capraz-yerlesimi.md) · [Test](sketchup-plugin/house-qa.rb)
@@ -7,7 +18,7 @@
 | Kimlik | İş | Durum |
 |---|---|---|
 | KARKAS-061-01 | Çapraz göz kuralı | Tamamlandı. Testler ve model kopyasında canlı deneme geçti. |
-| KARKAS-061-02 | Üstteki dar bant | Açık. 2500 mm kaydın hemen üstünde kalan banda çapraz sığmıyor, uyarı veriliyor. |
+| KARKAS-061-02 | Üstteki dar bant | 0.6.2 ile tamamlandı. |
 | KARKAS-061-03 | Çapraz adedi ve türü | Açık. K, şerit veya levha perde kararı statik proje ister. |
 
 ## 30 Aralık 2026 · Prefabrikten Karkas 0.6.0 (SketchUp)

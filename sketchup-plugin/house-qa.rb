@@ -42,9 +42,20 @@ def braces(d,label)
     ok(studs.none? { |x,*| x>a+1 && x<b-1 },"#{label}: çapraz gözünün içinde dikme var")
     ok(d[:openings].none? { |o| a<o[:x]+o[:width]-1 && b>o[:x]+1 },"#{label}: çapraz açıklık hizasında")
     [a,b].each { |c| s=studs.find { |x,*| (x-c).abs<0.2 }; ok(s && s[1]<46 && s[2]>K::WallCore.height_at(d[:top_profile_mm],c)-60,"#{label}: çapraz yanındaki dikme boydan boya değil") }
-    group.sort_by { |c| c[0][1] }.each_cons(2) { |p,q| ok((p[1][0]-q[0][0]).abs<0.2 && q[0][1]-p[1][1]<60,"#{label}: çapraz zikzağı kopuk") if d[:warnings].none? { |w| w.include?('dar banda') } }
+    group.sort_by { |c| c[0][1] }.each_cons(2) { |p,q| ok((p[1][0]-q[0][0]).abs<0.2 && q[0][1]-p[1][1]<60,"#{label}: çapraz zikzağı kopuk") }
+    high=group.flatten(1).max_by(&:last)
+    ok(group.map { |c| c[0][1] }.min<60 && K::WallCore.height_at(d[:top_profile_mm],high[0])-high[1]<60,"#{label}: çapraz alt kayıttan üst kayda ulaşmıyor")
   end
-  ok(d[:bracing]=='none' || list.any? || d[:warnings].any? { |w| w.start_with?('Çapraz konmadı') || w.include?('dar banda') },"#{label}: çapraz yok ama uyarı da yok")
+  # Çapraz gövdesi ile ara kayıt iç içe geçmez (düğümdeki uçlar dışında).
+  d[:parts].select { |p| p[:role]=='ara_kayit' }.each do |p|
+    z=p[:centreline_mm][0][1];lo,hi=p[:centreline_mm].map(&:first).minmax
+    list.each do |(x0,z0),(x1,z1)|
+      next unless z>z0+25 && z<z1-25
+      x=x0+(x1-x0)*(z-z0)/(z1-z0);w=22.4*Math.hypot(x1-x0,z1-z0)/(z1-z0)
+      ok(hi<=x-w || lo>=x+w,"#{label}: ara kayıt çaprazın içinden geçiyor z=#{z}")
+    end
+  end
+  ok(d[:bracing]=='none' || list.any? || d[:warnings].any? { |w| w.start_with?('Çapraz konmadı') },"#{label}: çapraz yok ama uyarı da yok")
 end
 def box(x0,y0,x1,y1,z0,z1)
   p=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]]
@@ -114,6 +125,13 @@ ok(overlap(footprint(two[0]),footprint(two[1])).abs<=0.01,'ayrı duvarlar dayanm
   d=K::FrameCore.layout(3600,2500,600,90,1.2,RULES,{junctions:[180,3420],bracing:brace});audit(d,"dar uç #{brace}")
   ok(d[:stud_centres_mm].include?(180.0) && d[:stud_centres_mm].include?(3420.0),'birleşim dikmeleri')
   ok(d[:brace_bays_mm].first[0]>=179 && d[:brace_bays_mm].last[1]<=3421 && d[:brace_bays_mm].length==(brace=='left' ? 1 : d[:brace_bays_mm].length),"dar uçta çapraz #{d[:brace_bays_mm]}")
+end
+# 2500 mm kaydın hemen üstünde dar bant: çapraz kaydı geçip üst kayda ulaşır, kayıt yalnız o gözde kesilir.
+%w[continuous segmented].each do |mode|
+  a,b=[2570,3600].map { |w| K::FrameCore.layout(w,2660,600,90,1.2,RULES,{bracing:'edges',blocking_mode:mode}) }
+  [a,b].each { |x| audit(x,"dar bant #{mode}");ok(x[:parts].count { |p| p[:role]=='capraz' }==4 && x[:warnings].any? { |w| w.include?('kesildi') },'dar bant çaprazı') }
+  row=b[:parts].select { |p| p[:role]=='ara_kayit' && p[:centreline_mm][0][1]==2500 }.map { |p| p[:centreline_mm].map(&:first).minmax }
+  ok([900,1500,2100,2700].all? { |x| row.any? { |u,v| x>u && x<v } },"orta gözlerde levha eki desteği kayboldu #{row}")
 end
 d=K::FrameCore.layout(250,2500,600,90,1.2,RULES,{bracing:'edges'})
 ok(d[:parts].none? { |p| p[:role]=='capraz' } && d[:warnings].any? { |w| w.start_with?('Çapraz konmadı') },'dar duvar uyarısı')

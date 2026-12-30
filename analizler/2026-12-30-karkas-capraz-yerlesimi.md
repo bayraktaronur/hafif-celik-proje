@@ -38,3 +38,12 @@ K çapraz için standartta yazılı açı aralığı veya en dar göz bulunamad�
 4. Çapraz aynı gözde zikzak sürer.
 
 Adet, profil, vida, ankraj ve K yerine şerit veya levha perde seçimi statik projeye bağlıdır.
+
+## 0.6.2 eki: üst kayda yakın ara kayıt
+
+- FRAMECAD ara kaydı alt ve üst kayıt arasına eşit dağıtır; 2798 mm'ye kadar bir sıra koyar. Üstte dar bant bu yüzden oluşmaz. [Structure kılavuzu](https://knowledgehub.framecad.com/hubfs/Knowledge%20Base%20Assets/Manuals/FRAMECAD%20Structure%20Reference%20Guide.pdf)
+- SCI P402 (şekil 2.1) ve FRAMECAD FC-W9/W11 çizimlerinde çapraz alt ve üst kayda ulaşır. [SCI P402](https://www.steelconstruction.info/images/2/23/SCI_P402.pdf)
+- AGACAD'de çaprazın ara kaydı kesme türü ayrı bir ayardır; hangi parçanın kesildiği sayfada açık değil. [Ayar](https://docs.besmart.software/3d-modeling-and-design/metal-framing/common/wood-metal-framing/framing-configuration/brace)
+- Düğüm olmayan ara kaydın çaprazla kesişmesi ve kaydın üst kayda en az uzaklığı için yazılı kural bulunamadı.
+
+Karar: bizde 2500 mm kaydı levha ekini taşıdığı için kaldırılmadı ve kaydırılmadı. Çapraz üst kayda uzatıldı, kayıt çaprazın geçtiği yerde kesildi. Bağlantı detayı mühendis onayı ister.

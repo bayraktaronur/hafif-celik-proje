@@ -1,3 +1,9 @@
+## 30 Aralık 2026 · Prefabrikten Karkas 0.6.2 (SketchUp)
+
+[Sürüm notu](sketchup-plugin/RELEASE-0.6.2.md)
+
+KARKAS-062-01. Kullanıcı üst dar bandın çözülmesini, başka kurala dokunulmamasını istedi. Çapraz üst kayda uzatıldı, 2500 mm kaydı çaprazın geçtiği yerde kesildi. Dar bandı olmayan 1992 rastgele duvar 0.6.1 ile aynı kaldı. Testler ve canlı deneme geçti, 0.6.2 kuruldu.
+
 ## 30 Aralık 2026 · Prefabrikten Karkas 0.6.1 (SketchUp)
 
 [Sürüm notu](sketchup-plugin/RELEASE-0.6.1.md) · [Çapraz araştırması](analizler/2026-12-30-karkas-capraz-yerlesimi.md)

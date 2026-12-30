@@ -253,15 +253,19 @@ module Prefabrikten
           when 'edges' then [bays.first,bays.last]
           else bays
         end.compact.uniq
-        brace_angles=[];brace_gaps=0
+        brace_angles=[];brace_gaps=0;cut_rows=[];rows_cut=false
         chosen.each_with_index do |(a,b),i|
           l=a+f/4;r=b-f/4
           right_end=brace=='edges' && i==1
-          levels=[f/2]+rows.select { |z| z>f && top_min.call(a,b)-f*tilt.call(a)>=z+f/2-0.01 }.sort+[nil]
+          # Yataya yakın çapraz iş görmez. Altında/üstünde dar bant bırakan kayıt
+          # düğüm sayılmaz: çapraz onu geçip üst kayda ulaşır, kayıt orada kesilir.
+          least=[3*f,0.4*(b-a)].max
+          crossing=rows.select { |z| z>f && top_min.call(a,b)-f*tilt.call(a)>=z+f/2-0.01 }.sort
+          nodes=crossing.each_with_object([]) { |z,out| out << z if z-(out.last || f/2)>=least && [rail.call(l),rail.call(r)].min-z>=least }
+          levels=[f/2]+nodes+[nil]
           levels.each_cons(2).with_index do |(lo,hi),j|
             left_top=hi || rail.call(l);right_top=hi || rail.call(r)
-            # Yataya yakın çapraz iş görmez; dar banda konmaz.
-            if [left_top,right_top].min-lo<[3*f,0.4*(b-a)].max
+            if [left_top,right_top].min-lo<least
               brace_gaps+=1
               next
             end
@@ -271,6 +275,28 @@ module Prefabrikten
             a1,b1=rising ? [[l,low],[r,right_top-f/4]] : [[l,left_top-f/4],[r,low]]
             brace_angles << Math.atan2((b1[1]-a1[1]).abs,r-l)*180/Math::PI
             add.call('capraz',a1,b1)
+            (crossing-nodes).each do |z|
+              next unless z>lo && (hi.nil? || z<hi)
+              cut_rows << [z,a,b,a1,b1]
+            end
+          end
+        end
+        cut_rows.each do |z,a,b,p,q|
+          len=Math.hypot(q[0]-p[0],q[1]-p[1]);x=p[0]+(q[0]-p[0])*(z-p[1])/(q[1]-p[1])
+          half=f/2*(len+(q[0]-p[0]).abs)/(q[1]-p[1]).abs
+          # Dikmeyle çapraz arasında bağlanamayacak kadar kısa parça bırakılmaz.
+          from=x-half-(a+f/2)<2*f ? a-f/2 : x-half
+          to=(b-f/2)-x-half<2*f ? b+f/2 : x+half
+          parts.select { |r| r[:role]=='ara_kayit' && (r[:centreline_mm][0][1]-z).abs<0.01 }.each do |r|
+            lo,hi=r[:centreline_mm].map(&:first).minmax
+            next if hi<=from+0.01 || lo>=to-0.01
+            parts.delete_if { |v| v.equal?(r) }
+            rows_cut=true
+            subtract(lo,hi,[[from,to]]).each do |u,v|
+              add.call('ara_kayit',[v,z],[u,z])
+              parts.last[:cut_at_brace]=true if (v-from).abs<0.01 || (u-to).abs<0.01
+              parts.last[:pass_through_studs_mm]=r[:pass_through_studs_mm].select { |s| s>u+0.01 && s<v-0.01 } if r[:pass_through_studs_mm]
+            end
           end
         end
         raise ArgumentError,'En fazla2000parça oluşturulabilir.' if parts.length>2000
@@ -287,11 +313,12 @@ module Prefabrikten
           next unless %w[ara_kayit capraz baslik_caprazi baslik_ust_kusak].include?(p[:role])
           p[:centreline_mm].each_with_index do |point,which|
             supported=parts.each_with_index.any? do |q,j|
-              next false if i==j || %w[capraz baslik_caprazi].include?(q[:role])
+              at_brace=p[:cut_at_brace] && q[:role]=='capraz'
+              next false if i==j || (%w[capraz baslik_caprazi].include?(q[:role]) && !at_brace)
               a,b=q[:centreline_mm];dx=b[0]-a[0];dz=b[1]-a[1];len=q[:length_mm]
               along=((point[0]-a[0])*dx+(point[1]-a[1])*dz)/len
               across=((point[0]-a[0])*dz-(point[1]-a[1])*dx).abs/len
-              along>=-0.01 && along<=len+0.01 && across<=f/2+0.01
+              along>=-0.01 && along<=len+0.01 && across<=(at_brace ? f : f/2)+0.01
             end
             endpoints << {part_index:i,endpoint:which,point_mm:point} unless supported
           end
@@ -307,7 +334,8 @@ module Prefabrikten
         warnings << "Desteksiz levha hatları: #{missing_x.map { |v| v.round(1) }.join(', ')} mm" unless missing_x.empty?
         warnings << "Çapraz konmadı: boydan boya iki dikme arasında en az #{[BRACE_BAY_FLOOR,brace_min].min.round} mm açıklıksız göz yok. Rijitlik için şerit çapraz veya perde levha mühendisçe çözülmeli." if brace!='none' && chosen.empty?
         warnings << "#{brace_min.round} mm göz bulunmadı; çapraz #{chosen.map { |a,b| b-a }.min.round} mm gözde ve dik (#{brace_angles.max.round}°), etkisi azdır. Mühendis kontrolü gerekli." if narrow && !brace_angles.empty?
-        warnings << 'Çapraz, üstteki dar banda konmadı; bu bant ayrıca çözülmeli.' if brace_gaps>0
+        warnings << 'Çapraz, yüksekliği yetmeyen banda konmadı; bu bant ayrıca çözülmeli.' if brace_gaps>0
+        warnings << 'Üst kayda yakın ara kayıt çaprazın geçtiği yerde kesildi; kaydın çapraza bağlantısı detaylandırılmalı.' if rows_cut
         warnings << 'Yakın dikmelerde çakışma var.' if centres.each_cons(2).any? { |a,b| b-a<f-0.001 }
         data.merge(schema:4,height_mm:height,top_profile_mm:profile,junctions_mm:options.fetch(:junctions,[]),kind:kind,cladding:options.fetch(:cladding,'gypsum'),parts:parts,openings:openings,
           stud_centres_mm:centres,blocking_rows_mm:rows,bracing:brace,brace_min_bay_mm:brace_min,brace_bays_mm:chosen,brace_angles_deg:brace_angles.map { |v| v.round(1) },warnings:warnings,

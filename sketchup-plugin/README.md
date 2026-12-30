@@ -1,6 +1,6 @@
-# Güncel sürüm: 0.6.1
+# Güncel sürüm: 0.6.2
 
-Dört duvarlı oda grupları, eğimli duvarlar, duvar içine yerleşim ve kesim listesi için [0.6.0](RELEASE-0.6.0.md), çapraz kuralı için [0.6.1 sürüm notunu](RELEASE-0.6.1.md) okuyun. Aşağısı eski sürümlerin kaydıdır.
+Dört duvarlı oda grupları, eğimli duvarlar, duvar içine yerleşim ve kesim listesi için [0.6.0](RELEASE-0.6.0.md), çapraz kuralı için [0.6.1](RELEASE-0.6.1.md) ve [0.6.2 sürüm notunu](RELEASE-0.6.2.md) okuyun. Aşağısı eski sürümlerin kaydıdır.
 
 # SketchUp özel karkas eklentisi — başlangıç kuralları
 
