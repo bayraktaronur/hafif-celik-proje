@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[404 · Vitrifiyeyi izleyen kalıcı ölçüler](../analizler/2026-12-30-plan-studio-404.md) · [Denetim](../tests/plan-studio-404.cjs)
+
 [403 · Vitrifiye yerleşimi ve ölçülendirme](../analizler/2026-12-30-plan-studio-403.md) · [Denetim](../tests/plan-studio-403.cjs)
 
 [402 · 6 cm duvar, merkez aksı ve omega](../analizler/2026-12-30-plan-studio-402.md) · [Denetim](../tests/plan-studio-402.cjs)

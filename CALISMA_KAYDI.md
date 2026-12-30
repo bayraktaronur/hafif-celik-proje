@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.404
+
+OLCU-404-01 tamamlandı. Taşınan vitrifiye ölçüsü canlı ve kayıtlı planda güncelleniyor. 403’ten aktarım, yüz sırası, gider, müşteri planı ve DXF doğrulandı. [Kontrol kaydı](analizler/2026-12-30-plan-studio-404.md)
+
 ## 30 Aralık 2026 · 5.9.403
 
 OLCU-403-01 tamamlandı. Vitrifiye ölçü önizlemesi, santimetre ile taşıma, net aralık ve kalıcı ölçü yerleşimi. Ürünle ilişkili eski ölçüler çıktıdan ayrıldı. Zemin katta üç bağımsız inceleme ve yeniden kontrol yapıldı. [Ayrıntılar](analizler/2026-12-30-plan-studio-403.md)

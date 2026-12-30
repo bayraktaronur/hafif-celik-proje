@@ -1,3 +1,15 @@
+## 30 Aralık 2026 · Plan Studio 5.9.404 · Ürüne bağlı ölçüler
+
+[Program](taslaklar/odak-atolyesi/prefabrik-404.html) · [Denetim](analizler/2026-12-30-plan-studio-404.md) · [Test](tests/plan-studio-404.cjs)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| OLCU-404-01 | Zemin kat örneği, ürüne bağlı ölçü | Tamamlandı. Ürün taşınırken ve bırakılınca ölçü değişir. 403’ün taşıma sonrası yeniden ölçme adımını kullanma. |
+| OMEGA-402-02 | Dört ara profil ucu | 12 mm dudak birleşimi ve özel boy sevki açık. |
+| SU-EXCEL-02 | Ürün ve saha kontrolü | Önceki sevk farkı ve saha kontrolleri açık. |
+
+Örnek tek katlı, sentetik ve yerel. Uygulama dağıtımı boş. 403 dosyasında kayıtlı ürün referansı varsa yeni sürümde hareketi izler.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.403 · Vitrifiye ölçüleri
 
 [Program](taslaklar/odak-atolyesi/prefabrik-403.html) · [Denetim](analizler/2026-12-30-plan-studio-403.md) · [Test](tests/plan-studio-403.cjs)

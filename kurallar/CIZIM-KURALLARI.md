@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.403** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-403.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-403.html)
+**30 Aralık 2026 · 5.9.404** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-404.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-404.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 404 · Vitrifiyeyi izleyen kalıcı ölçüler
+
+1. Kullanıcı aynı ölçüyü ikinci kez vermesin. 403’ün 4. maddesindeki eski konum uyarısı, ürün hareketi için geçersizdir. Net ölçü ve Ölçülendir ile seçilen ürün kenarı, köşe, merkez veya gider, aynı ürünün kimliğine bağlı kalır. Taşıma sırasında çizgi ve sayı canlı değişir. Bırakınca kayıt ve çıktılar da güncellenir. Ölçünün seçilen tarafı ve çizgi aralığı korunur.
+2. İki ürünün net mesafesi, ürünlerin sırası değişirse yeni karşılıklı yüzler arasında hesaplanır. Duvar ve ürün arasında ölçü verirken başlangıç ve bitiş sırası sonucu değiştirmez. Sabitlenmiş gider yerinde kalır. Gider konumu düzenlenirse ilgili ölçü yeni noktayı izler.
+3. 403’ten gelen ürün bağlantılı ölçülerde kayıtlı eski gövde konumundan bağlantıyı kur. Kimliği olmayan serbest noktayı yakındaki ürüne tahminen bağlama. Ürün silinir veya dayanak kaybolursa “Bağlantı yok” göster ve eski değeri çıktıya alma. Geri alma, yineleme, kayıt açma ve müşteri çıktısı aynı ölçüyü kullanır.
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-404.md)
 
 ## 403 · Vitrifiye yerleşimi ve ölçülendirme
 
