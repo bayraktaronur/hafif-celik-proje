@@ -37,4 +37,9 @@ ok(d[:grid][:pitch]==625 && d[:blocking_rows_mm]==[1250,2500] && d[:cladding_thi
 ok([625,1250,1875,2500,3125].all? { |x| d[:stud_centres_mm].include?(x) },'625 kirişleri')
 ok(d[:warnings].any? { |v| v.include?('220 kg/m²') },'betopan yük uyarısı')
 ok(P.grid(3800,2950,500,{kind:'floor',cladding:'betopan16',orientation:'horizontal'}).then { |g| g[:pitch]==500 && g[:row_pitch]==1250 && g[:notes].none? { |v| v.include?('314') } },'dik serilen levhada 500')
+# Varsayılan döşeme aksı: 1250 mm levhanın üçte biri, kayıt 1250; üretici yük uyarısı çıkmaz.
+d=F.layout(3800,2950,420,150,1.2,R,{kind:'floor',cladding:'betopan16',bracing:'none',blocking_mode:'segmented'})
+ok((d[:grid][:pitch]-1250/3.0).abs<0.01 && d[:blocking_rows_mm]==[1250,2500],"417 döşeme #{d[:grid]} #{d[:blocking_rows_mm]}")
+ok([1250,2500].all? { |x| d[:stud_centres_mm].any? { |s| (s-x).abs<0.01 } },'levha ekleri kirişte')
+ok(d[:warnings].none? { |v| v.include?('314') },'417 aksta gereksiz uyarı')
 puts "PASS: #{n} zikzak başlık, #{flat} dar üst bant; 16 mm betopan döşeme düzeni."

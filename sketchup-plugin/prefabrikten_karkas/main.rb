@@ -4,7 +4,7 @@ require_relative 'panel'
 require_relative 'conversion'
 module Prefabrikten
   module Karkas
-    VERSION = '0.7.1' unless const_defined?(:VERSION)
+    VERSION = '0.7.2' unless const_defined?(:VERSION)
     RULES = JSON.parse(File.read(File.join(__dir__, 'profile-rules.json'))) unless const_defined?(:RULES)
     def self.number(value)
       n = Float(value.to_s.strip.tr(',', '.'), exception: false)

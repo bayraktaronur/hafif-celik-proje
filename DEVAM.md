@@ -1,3 +1,14 @@
+## 30 Aralık 2026 · Prefabrikten Karkas 0.7.2 · Döşeme aksı 41,7 cm
+
+[Sürüm notu](sketchup-plugin/RELEASE-0.7.2.md) · [Test](sketchup-plugin/settings-qa.rb)
+
+`karkas-0.6.0` dalında; ana dala alınmadı.
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| KARKAS-072-01 | KARKAS-071-03 kararı: kiriş 41,7, kayıt 125 cm | Tamamlandı. Testler ve model kopyasında canlı deneme geçti. |
+| KARKAS-072-02 | Döşemenin statikçi onayı | Açık. Mesnet yerleri, kaplama yükü, profil kalınlığı sorulacak. |
+
 ## 30 Aralık 2026 · Prefabrikten Karkas 0.7.1 · Zikzak başlık, 16 mm betopan döşeme
 
 [Sürüm notu](sketchup-plugin/RELEASE-0.7.1.md) · [Araştırma](analizler/2026-12-30-karkas-baslik-dosema.md) · [Test](sketchup-plugin/opening-truss-qa.rb)

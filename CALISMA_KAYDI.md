@@ -1,3 +1,9 @@
+## 30 Aralık 2026 · Prefabrikten Karkas 0.7.2 (SketchUp)
+
+[Sürüm notu](sketchup-plugin/RELEASE-0.7.2.md)
+
+KARKAS-072-01. Kullanıcı 16 mm betopan için döşeme kirişlerini 41,7 cm'ye aldırdı. Eski kayıtlı döşeme sıklığı yeni varsayılanı ezmiyor. Testler ve canlı deneme geçti, 0.7.2 kuruldu.
+
 ## 30 Aralık 2026 · Prefabrikten Karkas 0.7.1 (SketchUp)
 
 [Sürüm notu](sketchup-plugin/RELEASE-0.7.1.md) · [Araştırma](analizler/2026-12-30-karkas-baslik-dosema.md)

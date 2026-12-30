@@ -14,7 +14,7 @@ module Prefabrikten
     # Levha içindeki göz sayısını belirleyen üst sınır (mm); sonuç aks levha eninden çıkar.
     DENSITY={'seyrek'=>625.0,'sik'=>420.0,'cok_sik'=>315.0} unless const_defined?(:DENSITY)
     KIND_DEFAULTS={'wall'=>{},'roof'=>{'blocking'=>'segmented','outer'=>'osb','inner'=>'none'},
-      'floor'=>{'blocking'=>'segmented','bracing'=>'none','outer'=>'betopan16','inner'=>'none'}} unless const_defined?(:KIND_DEFAULTS)
+      'floor'=>{'blocking'=>'segmented','bracing'=>'none','outer'=>'betopan16','inner'=>'none','density'=>'sik'}} unless const_defined?(:KIND_DEFAULTS)
     DOOR_NAMES=/doğrama|dograma|kapı|kapi\b|pencere|door|window/i unless const_defined?(:DOOR_NAMES)
 
     def self.settings_for(kind)
@@ -22,14 +22,18 @@ module Prefabrikten
       raw=Sketchup.read_default(DICT,"ayar_#{kind}")
       return base unless raw
       saved=JSON.parse(Base64.strict_decode64(raw).force_encoding('UTF-8'))
-      # 0.7.0 ve öncesinde kaydedilen başlık ve döşeme levhası yeni kuralı ezmesin.
-      %w[header].concat(kind=='floor' ? %w[outer density] : []).each { |k| saved.delete(k) } unless saved['surum']==2
+      # Eski sürümde kaydedilen başlık, döşeme levhası ve döşeme aksı yeni kuralı ezmesin.
+      old=saved['surum'].to_i
+      drop=old<2 ? %w[header] : []
+      drop+=%w[outer] if kind=='floor' && old<2
+      drop+=%w[density] if kind=='floor' && old<3
+      drop.each { |k| saved.delete(k) }
       base.merge(saved.slice(*base.keys))
     rescue StandardError
       base
     end
     def self.save_settings(kind,settings)
-      Sketchup.write_default(DICT,"ayar_#{kind}",Base64.strict_encode64(JSON.generate(settings.slice(*DEFAULTS.keys).merge('surum'=>2))))
+      Sketchup.write_default(DICT,"ayar_#{kind}",Base64.strict_encode64(JSON.generate(settings.slice(*DEFAULTS.keys).merge('surum'=>3))))
     end
 
     def self.frame?(e)

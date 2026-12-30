@@ -1,6 +1,6 @@
-# Güncel sürüm: 0.7.1
+# Güncel sürüm: 0.7.2
 
-Zikzak kapı/pencere başlığı ve betopan döşeme için [0.7.1](RELEASE-0.7.1.md), kaplamaya göre aks ve çelik kilosu için [0.7.0 sürüm notunu](RELEASE-0.7.0.md) okuyun. Dört duvarlı oda grupları, eğimli duvarlar, duvar içine yerleşim ve kesim listesi için [0.6.0](RELEASE-0.6.0.md), çapraz kuralı için [0.6.1](RELEASE-0.6.1.md) ve [0.6.2 sürüm notunu](RELEASE-0.6.2.md) okuyun. Aşağısı eski sürümlerin kaydıdır.
+Döşeme aksı için [0.7.2](RELEASE-0.7.2.md), zikzak kapı/pencere başlığı için [0.7.1](RELEASE-0.7.1.md), kaplamaya göre aks ve çelik kilosu için [0.7.0 sürüm notunu](RELEASE-0.7.0.md) okuyun. Dört duvarlı oda grupları, eğimli duvarlar, duvar içine yerleşim ve kesim listesi için [0.6.0](RELEASE-0.6.0.md), çapraz kuralı için [0.6.1](RELEASE-0.6.1.md) ve [0.6.2 sürüm notunu](RELEASE-0.6.2.md) okuyun. Aşağısı eski sürümlerin kaydıdır.
 
 # SketchUp özel karkas eklentisi — başlangıç kuralları
 
