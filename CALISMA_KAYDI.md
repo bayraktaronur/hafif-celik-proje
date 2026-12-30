@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.410
+
+SUNUM-410-01. Müşteri sunumuna isteğe bağlı TL fiyatı eklendi. Kullanıcı KDV dahil veya hariç seçer. Oran girilirse tutarlar ortak hesapla ayrıştırılır. [Kontrol kaydı](analizler/2026-12-30-plan-studio-410.md)
+
 ## 30 Aralık 2026 · 5.9.409
 
 MAKAS-409-01. Köşe direklerinin yönü, iki cephedeki pano sıraları, H aksları ve makas yönü ortak hesapta bağlandı. Dış ölçü farkı ile özel panolar onaya bağlandı. [Kontrol kaydı](analizler/2026-12-30-plan-studio-409.md)

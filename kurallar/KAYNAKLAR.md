@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[410 · Sunumda elle fiyat ve KDV](../analizler/2026-12-30-plan-studio-410.md) · [Denetim](../tests/plan-studio-410.cjs)
+
 [409 · Köşe yönü, pano ve H aksları](../analizler/2026-12-30-plan-studio-409.md) · [Denetim](../tests/plan-studio-409.cjs)
 
 [408 · Ana çatı, yön ve pano kontrolü](../analizler/2026-12-30-plan-studio-408.md) · [Denetim](../tests/plan-studio-408.cjs)

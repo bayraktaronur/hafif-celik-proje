@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.409** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-409.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-409.html)
+**30 Aralık 2026 · 5.9.410** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-410.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-410.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 410 · Müşteri sunumunda fiyat ve KDV
+
+1. Sunum → Sunum / PDF ekranında Fiyat ekle başlangıçta kapalıdır. Açıldığında kullanıcı tek proje fiyatını TL olarak elle girer. Girilen tutar için KDV dahil veya KDV hariç seçer. İlk seçim KDV dahil olur. Fiyat kat sayısıyla çarpılmaz. Maliyet ve metrajdan tutar çekilmez.
+2. KDV oranı isteğe bağlıdır. Oran boşsa sadece tutarı ve seçilen KDV bilgisini yaz. Oran girilirse KDV hariç bedeli, oranı, KDV tutarını ve dahil toplamı göster. Girilen fiyatı koru. Kuruşu tam sayı tut ve bir kez yuvarla. Açıkça girilen %0 ile boş oranı ayır.
+3. A3, HTML ve 9:16 sunumda fiyatı Genel görünüş sayfasına bir kez yerleştir. Bu sayfa kapalıysa ilk seçili sayfayı kullan. Fiyat ekle kapatıldığında müşteri çıktısına tutar koyma ve uygulandığında proje sunumundan fiyatı kaldır. Uygula veya başarıyla oluşturulan sunum proje ayarını günceller. Vazgeç, Durdur ve reddedilen önizleme eski fiyatı korur. Proje dosyası normal kayıt işlemiyle güncellenir.
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-410.md)
 
 ## 409 · Makas yönü, köşe direkleri ve karşılıklı H aksları
 
