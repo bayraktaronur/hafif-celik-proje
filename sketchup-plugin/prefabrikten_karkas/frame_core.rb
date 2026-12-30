@@ -3,13 +3,25 @@ module Prefabrikten
   module Karkas
     module FrameCore
       def self.numeric(value, label, zero=false)
-        v=Float(value.to_s.tr(',', '.'))
-        raise ArgumentError, "#{label}: geçersiz ölçü." unless v.finite? && (zero ? v>=0 : v>0)
+        v=Float(value.to_s.tr(',', '.'), exception: false)
+        raise ArgumentError, "#{label}: geçersiz ölçü." unless v && v.finite? && (zero ? v>=0 : v>0)
         v
       end
       def self.subtract(a,b,cuts)
         cuts.sort_by(&:first).reduce([[a,b]]) do |ranges,(lo,hi)|
           ranges.flat_map { |x,y| hi<=x || lo>=y ? [[x,y]] : [[x,[lo,y].min],[[hi,x].max,y]].select { |u,v| v-u>0.01 } }
+        end
+      end
+      # Birbirine giren dikmeleri ayırır; kenar dikmesi korunur, levha derzi flanşta kalır.
+      def self.spread(centres,width,f,fixed)
+        edges=[f/2,width-f/2]
+        centres.sort.uniq.each_with_object([]) do |x,out|
+          near=(edges+fixed).find { |e| (e-x).abs>0.001 && (e-x).abs<f-0.001 }
+          if near && !edges.include?(x) && !fixed.include?(x)
+            next if (near-x).abs<=f/2+0.001
+            x=x<near ? near-f : near+f
+          end
+          out << x if out.empty? || out.none? { |o| (o-x).abs<f-0.001 }
         end
       end
       def self.layout(width,height,spacing,web,thickness,rules,options={})
@@ -28,6 +40,16 @@ module Prefabrikten
         end
         raise ArgumentError,'Çatı/döşeme açıklıkları ayrı mühendislik detayı gerektiriyor.' if kind!='wall' && !openings.empty?
         f=rules['section']['flange'].to_f
+        # Üst çizgi: [[x,z],...]. Verilmezse düz panel.
+        profile=(options[:top_profile] || [[0.0,height],[width,height]]).map { |x,z| [x.to_f,z.to_f] }
+        raise ArgumentError,'Üst çizgi panel boyunca soldan sağa verilmeli.' unless profile.length>=2 && profile.first[0].abs<0.01 && (profile.last[0]-width).abs<0.01 && profile.each_cons(2).all? { |a,b| b[0]-a[0]>0.01 } && profile.all? { |_,z| z.finite? && z>2*f }
+        height=profile.map(&:last).max
+        sloped=profile.any? { |_,z| (z-height).abs>0.01 }
+        segment=lambda { |x| profile.each_cons(2).find { |_,b| x<=b[0]+0.001 } || profile.last(2) }
+        top_at=lambda { |x| a,b=segment.call(x); a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]) }
+        # Eğimli üst kaydın düşey kalınlık çarpanı (1/cos).
+        tilt=lambda { |x| a,b=segment.call(x); Math.hypot(b[0]-a[0],b[1]-a[1])/(b[0]-a[0]) }
+        top_min=lambda { |a,b| a=[a,0].max;b=[b,width].min; ([a,b]+profile.map(&:first).select { |x| x>a && x<b }).map(&top_at).min }
         blocking=options.fetch(:blocking_mode,kind=='wall' ? 'continuous' : 'segmented')
         header=options.fetch(:header_type,'single')
         raise ArgumentError,'Kayıt düzeni geçersiz.' unless %w[continuous segmented].include?(blocking)
@@ -37,10 +59,36 @@ module Prefabrikten
         raise ArgumentError,'Kafes başlık yüksekliği en az4kanat olmalı.' if header=='lattice' && depth<4*f
         raise ArgumentError,'Başlık göz aralığı en az3kanat olmalı.' if pitch && pitch<3*f
         openings.each do |o|
-          raise ArgumentError,'Açıklık çevresinde dikme/başlık için yeterli alan yok.' unless o[:x]>=2*f && o[:x]+o[:width]<=width-2*f && o[:z]+o[:height]<=height-2*f
-          raise ArgumentError,'Kafes başlık duvar üst sınırını aşıyor; yüksekliği azaltın.' if header=='lattice' && o[:z]+o[:height]+depth>height+0.001
+          if o[:z]>0.01 && o[:z]<f
+            o[:height]+=o[:z];o[:z]=0.0
+          end
+          side=[o[:x],width-o[:x]-o[:width]].min
+          raise ArgumentError,"Açıklık duvar ucuna #{side.round} mm; yan dikme için en az #{f.round} mm gerekir." if side<f-0.001
+          head=top_min.call(o[:x]-2*f,o[:x]+o[:width]+2*f)-o[:z]-o[:height]
+          raise ArgumentError,"Açıklık üstünde #{head.round} mm var; en az #{(f*1.05).ceil} mm gerekir." if head<f*1.02
+          # Üstte ayrı başlığa yer yoksa duvarın üst kaydı başlık görevi görür.
+          o[:rail_header]=header=='single' && head<2*f
+          raise ArgumentError,'Kafes başlık duvar üst sınırını aşıyor; yüksekliği azaltın.' if header=='lattice' && depth>head+0.001
+        end
+        # Her yanda tam boy (king) dikmeye yer varsa eklenir; yoksa kenar dikmesi tam boy olur.
+        openings.each do |o|
+          l,r=o[:x],o[:x]+o[:width]
+          others=openings.reject { |q| q.equal?(o) }
+          left=[l,*others.filter_map { |q| d=l-q[:x]-q[:width]; d if d>=2*f-0.001 }.map { |d| d>=4*f-0.001 ? d : (d>=3*f-0.001 ? [:mid,d] : 0) }]
+          right=[width-r,*others.filter_map { |q| d=q[:x]-r; d if d>=2*f-0.001 }.map { |d| d>=4*f-0.001 ? d : (d>=3*f-0.001 ? [:mid,d] : 0) }]
+          pick=lambda do |gaps,jamb,sign|
+            next nil if gaps.any? { |g| g==0 }
+            mid=gaps.find { |g| g.is_a?(Array) }
+            next jamb+sign*mid[1]/2.0 if mid
+            next nil if gaps[0]<2*f-0.001
+            # Uca yakın açıklıkta tam boy dikme panel ucuna oturur; başlık ona uzatılır.
+            gaps[0]<3*f ? jamb+sign*(gaps[0]-f/2) : jamb+sign*1.5*f
+          end
+          o[:king_l]=pick.call(left,l,-1);o[:king_r]=pick.call(right,r,1)
         end
         openings.combination(2).each do |a,b|
+          gap=[b[:x]-a[:x]-a[:width],a[:x]-b[:x]-b[:width]].max
+          raise ArgumentError,"İki açıklık arasında #{gap.round} mm var; iki dikme için en az #{(2*f).round} mm gerekir." if gap>=0 && gap<2*f-0.001
           if a[:x]<b[:x]+b[:width]+2*f && a[:x]+a[:width]+2*f>b[:x] && a[:z]<b[:z]+b[:height]+2*f && a[:z]+a[:height]+2*f>b[:z]
             raise ArgumentError,'Yakın/çakışan açıklıklar birleşik detay gerektiriyor.'
           end
@@ -51,10 +99,23 @@ module Prefabrikten
         engine=options.dup
         data=PanelCore.layout(width,height,spacing,web,thickness,rules,engine.merge(bracing:'none'))
         centres=data[:stud_centres_mm]
-        jambs=openings.flat_map { |o| [o[:x]-1.5*f,o[:x]-f/2,o[:x]+o[:width]+f/2,o[:x]+o[:width]+1.5*f] }.uniq
+        jambs=openings.flat_map { |o| [o[:king_l],o[:x]-f/2,o[:x]+o[:width]+f/2,o[:king_r]].compact }.uniq
+        # Dik duvarın bağlandığı yerler ve üst çizgi kırıkları dikme ister.
+        wanted=(options.fetch(:junctions,[])+profile[1...-1].map(&:first)).map(&:to_f)
+        wanted.each do |x|
+          x=[[x,f/2].max,width-f/2].min
+          near=(jambs+centres).min_by { |c| (c-x).abs }
+          if jambs.any? { |j| (j-x).abs<f-0.001 } || openings.any? { |o| x>o[:x]-f/2 && x<o[:x]+o[:width]+f/2 }
+            next
+          elsif near && (near-x).abs<f-0.001
+            next if (near-x).abs<=f/2 || near<=f/2+0.001 || near>=width-f/2-0.001
+            x=near+(x>=near ? f : -f)
+          end
+          centres << x
+        end
         # Existing support lines can move only if their whole target remains on a flange.
         centres=centres.reject { |x| jambs.any? { |j| (x-j).abs<f-0.001 } }+jambs
-        centres=centres.sort.uniq
+        centres=spread(centres,width,f,jambs)
         extra=[]
         centres.each_cons(2) do |a,b|
           count=((b-a)/spacing).ceil
@@ -78,21 +139,27 @@ module Prefabrikten
         end
         doors=openings.select { |o| o[:z]<0.01 }.map { |o| [o[:x],o[:x]+o[:width]] }
         subtract(0,width,doors).each { |a,b| add.call('alt_kayit',[b,f/2],[a,f/2]) }
-        add.call('ust_kayit',[0,height-f/2],[width,height-f/2])
+        profile.each_cons(2) do |p,q|
+          len=Math.hypot(q[0]-p[0],q[1]-p[1]);c=(q[0]-p[0])/len;s=(q[1]-p[1])/len
+          # Düz kesilmiş uçlar panel dışına taşmasın diye eğim payı kısaltılır.
+          cut=s.abs*f/c;a0=s<0 ? cut : 0;b0=len-(s>0 ? cut : 0)
+          add.call('ust_kayit',[p[0]+c*a0+s*f/2,p[1]+s*a0-c*f/2],[p[0]+c*b0+s*f/2,p[1]+s*b0-c*f/2])
+        end
         centres.each do |x|
-          cuts=openings.select { |o| x+f/2>o[:x]+0.001 && x-f/2<o[:x]+o[:width]-0.001 }.map { |o| [[o[:z]-f,0].max,o[:z]+o[:height]+depth] }
+          cuts=openings.select { |o| x+f/2>o[:x]+0.001 && x-f/2<o[:x]+o[:width]-0.001 }.map { |o| [[o[:z]-f,0].max,o[:rail_header] ? height : o[:z]+o[:height]+depth] }
           # Jack studs stop beneath the header. King studs continue to the top rail.
-          jack=openings.find { |o| (x-(o[:x]-f/2)).abs<0.01 || (x-(o[:x]+o[:width]+f/2)).abs<0.01 }
-          finish=jack ? jack[:z]+jack[:height] : height-thickness
+          jack=openings.find { |o| !o[:rail_header] && ((o[:king_l] && (x-(o[:x]-f/2)).abs<0.01) || (o[:king_r] && (x-(o[:x]+o[:width]+f/2)).abs<0.01)) }
+          finish=jack ? jack[:z]+jack[:height] : top_min.call(x-f/2,x+f/2)-thickness*tilt.call(x)
           subtract(thickness,finish,cuts).each { |lo,hi| add.call(jack ? 'yardimci_dikme' : 'dikme',[x,lo],[x,hi]) }
         end
         openings.each do |o|
-          add.call('aciklik_basligi',[o[:x]+o[:width]+f,o[:z]+o[:height]+f/2],[o[:x]-f,o[:z]+o[:height]+f/2])
+          hl=o[:king_l] ? o[:king_l]+f/2 : o[:x];hr=o[:king_r] ? o[:king_r]-f/2 : o[:x]+o[:width]
+          add.call('aciklik_basligi',[hr,o[:z]+o[:height]+f/2],[hl,o[:z]+o[:height]+f/2]) unless o[:rail_header]
           add.call('denizlik',[o[:x]+o[:width],o[:z]-f/2],[o[:x],o[:z]-f/2]) if o[:z]>f
           if header=='lattice'
             low=o[:z]+o[:height]+f/2;high=o[:z]+o[:height]+depth-f/2
             # Reuse the top rail when it already serves as the upper chord.
-            add.call('baslik_ust_kusak',[o[:x]+o[:width]+f,high],[o[:x]-f,high]) if high<height-f/2-0.001
+            add.call('baslik_ust_kusak',[hr,high],[hl,high]) if high<top_min.call(hl,hr)-f/2-0.001
             count=((o[:width]+f)/pitch).ceil
             raise ArgumentError,'Başlık en fazla100göz içerebilir.' if count>100
             (0...count).each do |j|
@@ -106,6 +173,7 @@ module Prefabrikten
         end
         # A jack supports a board edge only below its header. Restore only the
         # uncovered solid-wall intervals, not a redundant full-height stud.
+        unfit=[]
         data[:required_x_mm].each do |target|
           x=[[target,f/2].max,width-f/2].min
           covered=parts.filter_map do |p|
@@ -117,9 +185,17 @@ module Prefabrikten
             end
           end
           voids=openings.select { |o| target>o[:x]+0.001 && target<o[:x]+o[:width]-0.001 }.map { |o| [o[:z],o[:z]+o[:height]] }
-          subtract(thickness,height-thickness,covered+voids).each do |lo,hi|
-            next if hi-lo<0.05
-            add.call('dikme',[x,lo],[x,hi])
+          subtract(thickness,top_min.call(x-f/2,x+f/2)-thickness*tilt.call(x),covered+voids).each do |lo,hi|
+            next if hi-lo<(sloped ? f : 0.05)
+            # Komşu dikmeye girmeden, derz flanş üzerinde kalacak en yakın konum.
+            beside=parts.select { |p| a,b=p[:centreline_mm]; (a[0]-b[0]).abs<0.01 && [a[1],b[1]].min<hi-0.01 && [a[1],b[1]].max>lo+0.01 }.map { |p| p[:centreline_mm][0][0] }
+            place=[x,*beside.flat_map { |c| [c-f,c+f] }].select { |c| c>=f/2-0.001 && c<=width-f/2+0.001 && (c-target).abs<=f/2+0.001 && beside.none? { |b| (b-c).abs<f-0.001 } }.min_by { |c| (c-x).abs }
+            unless place
+              unfit << target
+              next
+            end
+            hi=[hi,top_min.call(place-f/2,place+f/2)-thickness*tilt.call(place)].min
+            add.call('dikme',[place,lo],[place,hi])
             parts.last[:placement_reason]='cladding_support_uncovered_interval_at_opening'
           end
         end
@@ -130,7 +206,18 @@ module Prefabrikten
         rows.each do |z|
           active=active_centres.call(z-f/2,z+f/2)
           cuts=openings.select { |o| z+f/2>o[:z] && z-f/2<o[:z]+o[:height] }.map { |o| [o[:x],o[:x]+o[:width]] }
-          ranges=blocking=='continuous' ? [[f,width-f]] : active.each_cons(2).filter_map { |a,b| [a+f/2,b-f/2] if b-a>f }
+          # Başlık/denizlik ile aynı kotta ikinci bir yatay oluşturma.
+          openings.each do |o|
+            hl=o[:king_l] ? o[:king_l]+f/2 : o[:x];hr=o[:king_r] ? o[:king_r]-f/2 : o[:x]+o[:width]
+            cuts << [hl,hr] if !o[:rail_header] && (z-o[:z]-o[:height]-f/2).abs<f-0.01
+            cuts << [o[:x],o[:x]+o[:width]] if o[:z]>f && (z-o[:z]+f/2).abs<f-0.01
+          end
+          bays=active.each_cons(2).select { |a,b| top_min.call(a,b)-f*tilt.call(a)>=z+f/2-0.01 }
+          ranges=if blocking=='continuous'
+            bays.chunk_while { |p,q| p[1]==q[0] }.map { |g| [g.first[0]+f/2,g.last[1]-f/2] }.select { |a,b| b-a>0.01 }
+          else
+            bays.filter_map { |a,b| [a+f/2,b-f/2] if b-a>f }
+          end
           ranges.each do |a,b|
             subtract(a,b,cuts).each do |lo,hi|
               add.call('ara_kayit',[hi,z],[lo,z])
@@ -144,14 +231,17 @@ module Prefabrikten
         raise ArgumentError,'Çapraz düzeni geçersiz.' unless %w[none left edges all].include?(brace)
         levels=([f/2]+rows+[height-f/2]).sort.uniq
         levels.each_cons(2).with_index do |(lo,hi),j|
-          band_centres=active_centres.call(lo+f/2,hi-f/2)
+          rail=lambda { |x| [hi,top_at.call(x)-f/2*tilt.call(x)].min }
+          band_centres=verticals.select { |p| a,b=p[:centreline_mm]; a[1]<=lo+f/2+0.01 && b[1]>=rail.call(a[0])-f/2-(sloped ? 10 : 0.01) }.map { |p| p[:centreline_mm][0][0] }.sort.uniq
           band_centres.each_cons(2).with_index do |(a,b),i|
             next if brace=='none' || (brace=='left' && i!=0) || (brace=='edges' && i!=0 && i!=band_centres.length-2) || b-a<3*f
-            next if hi-lo<3*f
+            left_top=rail.call(a+f/4);right_top=rail.call(b-f/4)
+            # Yataya yakın çapraz iş görmez; dar banda konmaz.
+            next if [left_top,right_top].min-lo<[3*f,0.4*(b-a)].max
             next if openings.any? { |o| a<b && a<o[:x]+o[:width]+f && b>o[:x]-f && lo<o[:z]+o[:height]+depth && hi>o[:z]-f }
             # Small overlap with real stud/rail envelopes; end tooling is separate.
-            l=a+f/4;r=b-f/4;low=lo+f/4;high=hi-f/4
-            a1,b1=(i+j).even? ? [[l,low],[r,high]] : [[l,high],[r,low]]
+            l=a+f/4;r=b-f/4;low=lo+f/4
+            a1,b1=(i+j).even? ? [[l,low],[r,right_top-f/4]] : [[l,left_top-f/4],[r,low]]
             add.call('capraz',a1,b1)
           end
         end
@@ -162,7 +252,8 @@ module Prefabrikten
           p[:placement_reason] ||= {'dikme'=>'stud_or_cladding_support','yardimci_dikme'=>'header_bearing_jack_not_structurally_sized','alt_kayit'=>'panel_boundary_excluding_door','ust_kayit'=>'panel_boundary','aciklik_basligi'=>'opening_header_not_structurally_sized','baslik_ust_kusak'=>'opening_header_upper_chord_not_structurally_sized','denizlik'=>'window_sill'}.fetch(p[:role],'explicit_layout')
           Array(p[:pass_through_studs_mm]).each { |x| p[:operations] << {type:'stud_pass_through',position_mm:p[:centreline_mm][0][0]-x,status:'notch_geometry_not_applied'} }
         end
-        missing_x=data[:required_x_mm].reject { |x| centres.any? { |c| (c-x).abs<=f/2+0.001 } }
+        standing=parts.select { |p| %w[dikme yardimci_dikme].include?(p[:role]) }.map { |p| p[:centreline_mm][0][0] }
+        missing_x=(unfit+data[:required_x_mm].reject { |x| standing.any? { |c| (c-x).abs<=f/2+0.001 } || openings.any? { |o| x>o[:x]-0.001 && x<o[:x]+o[:width]+0.001 } }).uniq.sort
         endpoints=[]
         parts.each_with_index do |p,i|
           next unless %w[ara_kayit capraz baslik_caprazi baslik_ust_kusak].include?(p[:role])
@@ -184,9 +275,10 @@ module Prefabrikten
         warnings << "Açıklık başlığı #{header=='lattice' ? 'kafes' : 'tek C'} taslağıdır; mühendislik boyutlandırması gerekli." unless openings.empty?
         warnings << 'Sürekli kayıt dikmelerden geçer; geçiş kesimleri modellenmedi, kesişen katılar olabilir.' if blocking=='continuous'
         warnings << 'Çatı/döşeme: panel düzleminde kiriş ızgarası; otomatik makas çözümü değildir.' if kind!='wall'
-        warnings << "Desteksiz levha hatları: #{missing_x.join(', ')} mm" unless missing_x.empty?
+        warnings << 'Üstünde yer olmayan açıklıkta duvarın üst kaydı başlık olarak kullanıldı; mühendislik kontrolü gerekli.' if openings.any? { |o| o[:rail_header] }
+        warnings << "Desteksiz levha hatları: #{missing_x.map { |v| v.round(1) }.join(', ')} mm" unless missing_x.empty?
         warnings << 'Yakın dikmelerde çakışma var.' if centres.each_cons(2).any? { |a,b| b-a<f-0.001 }
-        data.merge(schema:3,kind:kind,cladding:options.fetch(:cladding,'gypsum'),parts:parts,openings:openings,
+        data.merge(schema:4,height_mm:height,top_profile_mm:profile,junctions_mm:options.fetch(:junctions,[]),kind:kind,cladding:options.fetch(:cladding,'gypsum'),parts:parts,openings:openings,
           stud_centres_mm:centres,blocking_rows_mm:rows,bracing:brace,warnings:warnings,
           actual_centre_spacing_mm:centres.each_cons(2).map { |a,b| b-a }.max,
           structural:{status:limit ? 'input_limit_applied_not_calculated' : 'not_calculated',max_spacing_mm:limit,reference:options[:structural_reference]},

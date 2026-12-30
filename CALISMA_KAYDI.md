@@ -1,3 +1,9 @@
+## 30 Aralık 2026 · Prefabrikten Karkas 0.6.0 (SketchUp)
+
+[Sürüm notu](sketchup-plugin/RELEASE-0.6.0.md) · [Test](sketchup-plugin/house-qa.rb)
+
+KARKAS-060-01. 0.5.0 model kopyasında 12 duvardan yalnız birini dönüştürdü. Duvar ayırma motoru, eğimli üst, köşe birleşimi, duvar içi yerleşim, yeni pencere ve kesim listesi eklendi. Eski testler ve yeni bağımsız denetim geçti, canlı SketchUp denemesi yapıldı. Kurulu 0.5.0 yedeklendi, 0.6.0 kuruldu. Müşteri modeli depoya eklenmedi.
+
 ## 30 Aralık 2026 · 5.9.414 · Windows
 
 EGIM-414-01. Yeni prefabrik çatılarda düzenlenebilir %28,82 başlangıcı onaylandı. Ondalık adım hatası giderildi. Plandan ana çatı, elle sınır, proje ayarı, seçili çatı, beşik veranda, sundurma ve karga burnu sınandı. Üç bağımsız inceleme tamamlandı. Altı projenin yedi kayıtlı katında 413 ile fark bulunmadı. [Karar ve kaynaklar](analizler/2026-12-30-plan-studio-414.md) · [Kontroller](analizler/2026-12-30-plan-studio-414-test.json)

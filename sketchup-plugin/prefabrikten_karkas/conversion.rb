@@ -1,5 +1,7 @@
+# encoding: UTF-8
 require_relative 'frame_core'
 require_relative 'opening_core'
+require_relative 'workflow'
 require 'digest'
 require 'cgi'
 module Prefabrikten
@@ -60,37 +62,13 @@ module Prefabrikten
       end
       {width:hi[0]-lo[0],height:hi[1]-lo[1],origin:origin,x:x,y:y,z:z,openings:openings,source_pid:source.persistent_id}
     end
-    def self.frame_input(width=1500,height=2500,kind='wall',openings=[])
-      s=RULES['section']
-      labels=['En (mm)','Yükseklik / panel boyu (mm)','Azami dikme/kiriş aksı (mm)','C gövde (mm)','Sac (mm)','Kaplama','Levha yönü','Çapraz düzeni','Özel levha eni (mm)','Özel levha boyu (mm)','Üst ilave kayıt: tepeden orta kot (mm), 0=yok','Statik projedeki azami aks (boş=bilinmiyor)','Statik proje/hesap referansı','Açıklıklar: x/kot/en/boy; ... (mm)','Yerleştirme: panel düzleminden mesafe (mm)','Parça etiketleri','Yatay kayıt düzeni','Açıklık başlığı','Kafes başlık yüksekliği (mm)','Başlık göz aralığı (mm)']
-      defaults=[width.round(3).to_s,height.round(3).to_s,'600','90','1.2','Alçıpan','Dikey','Kenar gözleri','','','0','','',openings.map { |o| o.values_at(:x,:z,:width,:height).map { |v| v.round(3) }.join('/') }.join(';'),'200','Hayır',kind=='wall' ? 'Sürekli' : 'Gözlerde bölünmüş','Tek C','500','600']
-      lists=['','','',s['webWidths'].join('|'),s['thicknessOptions'].join('|'),'Alçıpan|OSB|BoardeX|Betopan|Özel','Dikey|Yatay','Yok|Sol göz|Kenar gözleri|Tüm gözler','','','','','','','','Evet|Hayır','Sürekli|Gözlerde bölünmüş','Tek C|Kafes (taslak)','','']
-      a=UI.inputbox(labels,defaults,lists,"#{kind=='wall' ? 'Duvar' : kind=='roof' ? 'Çatı' : 'Döşeme'} karkası — statik çözüm yapılmaz")
-      return unless a
-      coating={'Alçıpan'=>'gypsum','OSB'=>'osb','BoardeX'=>'boardex','Betopan'=>'betopan','Özel'=>'custom'}.fetch(a[5])
-      os=a[13].to_s.strip.empty? ? [] : a[13].split(';').map do |line|
-        vs=line.strip.split('/')
-        raise 'Açıklık biçimi x/kot/en/boy olmalı.' unless vs.length==4
-        [:x,:z,:width,:height].zip(vs.map.with_index { |v,i| FrameCore.numeric(v,'Açıklık',i<2) }).to_h
-      end
-      opts={kind:kind,cladding:coating,orientation:a[6]=='Dikey' ? 'vertical' : 'horizontal',
-        bracing:{'Yok'=>'none','Sol göz'=>'left','Kenar gözleri'=>'edges','Tüm gözler'=>'all'}.fetch(a[7]),
-        top_record_offset:FrameCore.numeric(a[10],'Üst kayıt',true),structural_reference:a[12].to_s,openings:os,labels:a[15]=='Evet',blocking_mode:a[16]=='Sürekli' ? 'continuous' : 'segmented',header_type:a[17]=='Tek C' ? 'single' : 'lattice'}
-      if opts[:header_type]=='lattice'
-        opts[:header_depth]=number(a[18]);opts[:header_web_spacing]=number(a[19])
-      end
-      if coating=='custom'
-        opts[:board_width]=number(a[8]);opts[:board_length]=number(a[9])
-      end
-      opts[:structural_max_spacing]=number(a[11]) unless a[11].to_s.strip.empty?
-      {dimensions:a.first(5).map { |v| number(v) },options:opts,offset:FrameCore.numeric(a[14],'Yerleştirme mesafesi',true)}
-    end
     def self.build_frame(data,transform,name)
       model=Sketchup.active_model
       panel=model.entities.add_group
       panel.name=name
-      id="P#{panel.persistent_id}"
+      id=data[:label] || "P#{panel.persistent_id}"
       panel.set_attribute('PrefabriktenKarkas','panel_schema',1)
+      panel.set_attribute('PrefabriktenKarkas','label',id)
       data[:panel_id]=id
       data[:parts].each_with_index do |p,i|
         p[:id]=format('%s-%04d',id,i+1)
@@ -159,7 +137,8 @@ module Prefabrikten
           svg << %(<line x1="#{a[0]}" y1="#{h-a[1]}" x2="#{b[0]}" y2="#{h-b[1]}" stroke="#{color}" stroke-width="#{p['section']['flange_mm']}"/> )
           svg << %(<text x="#{(a[0]+b[0])/2}" y="#{h-(a[1]+b[1])/2}" font-size="#{font}" fill="black">#{CGI.escapeHTML(p['id'])}</text>)
         end
-        svg << %(<rect x="0" y="0" width="#{w}" height="#{h}" fill="none" stroke="black" stroke-width="2"/>)
+        line=(d['top_profile_mm'] || [[0,h],[w,h]]).map { |x,z| [x,h-z] }
+        svg << %(<polygon points="#{[[0,h],*line,[w,h]].map { |x,y| "#{x},#{y}" }.join(' ')}" fill="none" stroke="black" stroke-width="2"/>)
         svg << %(<text x="0" y="#{-font}" font-size="#{font}">#{CGI.escapeHTML(root.name)} — #{w.round(2)} × #{h.round(2)} mm</text>)
         svg << %(<text x="0" y="#{h+font*2}" font-size="#{font}">TASLAK — STATİK / İMALAT DOĞRULANMADI — #{parts.length} parça / #{(parts.sum { |p| p['length_mm'] }/1000.0).round(2)} m / #{parts.length*2} uç yüzü (makine kesim adedi değil)</text></svg>)
         File.write(path,svg.join("\n"))
@@ -170,65 +149,12 @@ module Prefabrikten
     rescue StandardError=>e
       UI.messagebox("Dışa aktarılamadı: #{e.message}")
     end
-    def self.convert_selection(kind='wall')
-      model=Sketchup.active_model
-      raise 'Grup düzenlemesinden çıkıp kök seviyede panel gruplarını seçin.' if model.active_path
-      sources=model.selection.to_a
-      raise 'En az bir duvar/çatı/döşeme grubu seçin.' if sources.empty? || sources.any? { |e| !e.is_a?(Sketchup::Group) && !e.is_a?(Sketchup::ComponentInstance) }
-      raise 'Bir işlemde en fazla20panel.' if sources.length>20
-      descriptors=sources.map { |s| source_panel(s,kind) }
-      first=descriptors.first
-      if kind=='wall'
-        summary=descriptors.each_with_index.map do |d,i|
-          lines=d[:openings].map { |o| "#{o[:z]<0.05 ? 'Kapı' : 'Pencere'}: x=#{o[:x].round(1)}, kot=#{o[:z].round(1)}, #{o[:width].round(1)} × #{o[:height].round(1)} mm" }
-          "Duvar #{i+1}: #{lines.empty? ? 'açıklık yok' : lines.join('; ')}"
-        end
-        UI.messagebox("Geometriden algılanan açıklıklar:\n"+summary.join("\n")+"\nİlk duvarın ölçülerini sonraki pencerede düzenleyebilirsiniz.")
-      end
-      input=frame_input(first[:width],first[:height],kind,first[:openings]);return unless input
-      raise 'Dönüşümde kaynak ölçülerini değiştirmeyin; yeni panel komutunu kullanın.' unless (input[:dimensions][0]-first[:width]).abs<0.01 && (input[:dimensions][1]-first[:height]).abs<0.01
-      plans=descriptors.map.with_index do |d,i|
-        opts=input[:options].merge(openings:i==0 ? input[:options][:openings] : d[:openings])
-        data=FrameCore.layout(d[:width],d[:height],*input[:dimensions][2..],RULES,opts)
-        data[:source_pid]=d[:source_pid];data[:labels]=opts[:labels]
-        origin=d[:origin].offset(d[:y],input[:offset].mm)
-        [data,Geom::Transformation.axes(origin,d[:x],d[:y],d[:z])]
-      end
-      model.start_operation('Seçili panelleri çeliğe dönüştür',true)
-      begin
-        plans.each { |data,t| build_frame(data,t,"#{kind.upcase} — ÇELİK KARKAS TASLAĞI") }
-        model.commit_operation
-      rescue StandardError
-        model.abort_operation;raise
-      end
-      UI.messagebox("#{plans.length} karkas oluşturuldu. Orijinaller korundu.\n"+plans.flat_map { |p| p[0][:warnings] }.uniq.join("\n"))
-    rescue StandardError => e
-      UI.messagebox("Dönüşüm yapılamadı: #{e.message}")
-    end
-    def self.create_frame
-      model=Sketchup.active_model
-      raise 'Grup düzenlemesinden çıkın.' if model.active_path
-      input=frame_input;return unless input
-      data=FrameCore.layout(*input[:dimensions],RULES,input[:options]);data[:labels]=input[:options][:labels]
-      model.start_operation('Yeni çelik panel',true)
-      begin
-        build_frame(data,Geom::Transformation.new,"DUVAR — ÇELİK KARKAS TASLAĞI")
-        model.commit_operation
-      rescue StandardError
-        model.abort_operation;raise
-      end
-      UI.messagebox("#{data[:parts].length} parça / #{data[:fabrication_summary][:total_length_m].round(2)} m profil.\n"+data[:warnings].join("\n"))
-    rescue StandardError=>e
-      UI.messagebox("Panel oluşturulamadı: #{e.message}")
-    end
     def self.inspect_frames
-      roots=Sketchup.active_model.entities.grep(Sketchup::Group).select { |g| g.get_attribute('PrefabriktenKarkas','panel_schema')==1 }
+      roots=frames
       raise 'Oluşturulmuş karkas bulunamadı.' if roots.empty?
-      lines=roots.map do |root|
-        d=JSON.parse(root.get_attribute('PrefabriktenKarkas','layout_json'))
-        "#{root.name}:\n"+Array(d['warnings']).join("\n")
-      end
-      UI.messagebox(lines.join("\n\n"))
+      by=Hash.new { |h,k| h[k]=[] }
+      roots.each { |r| Array(JSON.parse(r.get_attribute('PrefabriktenKarkas','layout_json'))['warnings']).each { |w| by[w] << (r.get_attribute('PrefabriktenKarkas','label') || r.name) } }
+      UI.messagebox(by.map { |w,names| "#{names.length==roots.length ? 'Tümü' : names.uniq.join(', ')}: #{w}" }.join("\n\n"),MB_MULTILINE)
     rescue StandardError=>e
       UI.messagebox(e.message)
     end

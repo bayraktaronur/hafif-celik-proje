@@ -1,11 +1,14 @@
+# encoding: UTF-8
 require 'json'
 require_relative 'panel'
 require_relative 'conversion'
 module Prefabrikten
   module Karkas
+    VERSION = '0.6.0' unless const_defined?(:VERSION)
     RULES = JSON.parse(File.read(File.join(__dir__, 'profile-rules.json'))) unless const_defined?(:RULES)
     def self.number(value)
-      n = Float(value.to_s.strip.tr(',', '.'))
+      n = Float(value.to_s.strip.tr(',', '.'), exception: false)
+      raise ArgumentError, "“#{value}” geçerli bir ölçü değil; mm olarak sayı girin." unless n
       raise ArgumentError, 'Pozitif sonlu bir ölçü girin.' unless n.finite? && n > 0
       n
     end
@@ -78,16 +81,21 @@ module Prefabrikten
       UI.messagebox("Rapor oluşturulamadı: #{e.message}")
     end
     unless file_loaded?(__FILE__)
-      menu = UI.menu('Extensions').add_submenu('Prefabrikten Karkas 0.5.0')
+      menu = UI.menu('Extensions').add_submenu("Prefabrikten Karkas #{VERSION}")
       menu.add_item('Seçili duvarları çeliğe dönüştür') { convert_selection('wall') }
-      menu.add_item('Seçili çatı panellerini çeliğe dönüştür') { convert_selection('roof') }
-      menu.add_item('Seçili döşeme panellerini çeliğe dönüştür') { convert_selection('floor') }
-      menu.add_item('Yeni duvar paneli / açıklıklar') { create_frame }
+      menu.add_item('Seçili çatıyı çeliğe dönüştür') { convert_selection('roof') }
+      menu.add_item('Seçili döşemeyi çeliğe dönüştür') { convert_selection('floor') }
+      menu.add_item('Yeni duvar paneli…') { create_frame }
+      menu.add_separator
+      menu.add_item('Kaynak duvarları göster / gizle') { toggle_sources }
       menu.add_item('Karkas uyarılarını göster') { inspect_frames }
-      menu.add_item('Seçili karkas paftası / metraj (SVG/JSON/CSV)') { export_frame_sheet }
-      menu.add_item('Panel taslak listesini kaydet (JSON/CSV)') { export_panel }
-      menu.add_item('Boş modelde C profil denemesi') { create_profile }
-      menu.add_item('Model inceleme raporu (salt okunur)') { inspect_model }
+      menu.add_separator
+      menu.add_item('Kesim listesi (Excel/CSV)…') { export_cut_list }
+      menu.add_item('Seçili panelin paftası (SVG/JSON/CSV)…') { export_frame_sheet }
+      extra = menu.add_submenu('Gelişmiş')
+      extra.add_item('Parça parça taslak liste (JSON/CSV)') { export_panel }
+      extra.add_item('Boş modelde C profil denemesi') { create_profile }
+      extra.add_item('Model inceleme raporu (salt okunur)') { inspect_model }
       file_loaded(__FILE__)
     end
   end

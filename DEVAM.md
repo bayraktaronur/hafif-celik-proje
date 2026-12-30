@@ -1,3 +1,15 @@
+## 30 Aralık 2026 · Prefabrikten Karkas 0.6.0 (SketchUp)
+
+[Sürüm notu](sketchup-plugin/RELEASE-0.6.0.md) · [Test](sketchup-plugin/house-qa.rb)
+
+Seçilen oda grubundaki bütün duvarlar eğimli üst, kapı/pencere ve köşeleriyle karkasa dönüşüyor. `karkas-0.6.0` dalında; ana dala alınmadı.
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| KARKAS-060-01 | Oda kutusu ve eğimli duvar | Tamamlandı. SketchUp 2026'da model kopyasında 12 duvar, 3 döşeme, 3 çatı denendi. |
+| KARKAS-060-02 | Uç kesme/ezme ve kayıt geçişi | Açık. Ezme derinliği, boyu ve dudak kesimi numuneyle kesinleşmeli. |
+| KARKAS-060-03 | Gerçek çatı makası | Açık. Çatı şu an panel ızgarası. |
+
 ## 30 Aralık 2026 · Plan Studio 5.9.414 · Yeni prefabrik çatıda eğim
 
 [Program](taslaklar/odak-atolyesi/prefabrik-414.html) · [Karar ve inceleme](analizler/2026-12-30-plan-studio-414.md) · [Kayıt karşılaştırması](analizler/2026-12-30-plan-studio-414-ornekler.json)
