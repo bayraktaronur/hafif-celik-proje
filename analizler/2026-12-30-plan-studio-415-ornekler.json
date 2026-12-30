@@ -1,0 +1,93 @@
+{
+  "before": "87712f4ef156c091100eae6c86cf5d7ac4f4eb1fc3e43c177b69c313822b0720",
+  "after": "94694fde619d7409eef299a7967727f330dc7cc252c70f914a4e19dd9b2da6c4",
+  "cases": [
+    {
+      "case": "T40",
+      "level": 0,
+      "panels": 29,
+      "openings": 8,
+      "trusses": 7,
+      "loadingRows": 46,
+      "changed": [
+        "shipment",
+        "cost"
+      ],
+      "referenceMatch": 29,
+      "reload": true,
+      "transitions": 2
+    },
+    {
+      "case": "T74",
+      "level": 0,
+      "panels": 42,
+      "openings": 11,
+      "trusses": 9,
+      "loadingRows": 71,
+      "changed": [],
+      "referenceMatch": 42,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "Z54",
+      "level": 0,
+      "panels": 41,
+      "openings": 9,
+      "trusses": 8,
+      "loadingRows": 57,
+      "changed": [],
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "L74",
+      "level": 0,
+      "panels": 39,
+      "openings": 9,
+      "trusses": 19,
+      "loadingRows": 76,
+      "changed": [],
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "P718",
+      "level": 0,
+      "panels": 36,
+      "openings": 10,
+      "trusses": 3,
+      "loadingRows": 68,
+      "changed": [],
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "P718",
+      "level": 1,
+      "panels": 43,
+      "openings": 12,
+      "trusses": 10,
+      "loadingRows": 76,
+      "changed": [],
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "R470",
+      "level": 0,
+      "panels": 221,
+      "openings": 60,
+      "trusses": 27,
+      "loadingRows": 59,
+      "changed": [],
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    }
+  ]
+}

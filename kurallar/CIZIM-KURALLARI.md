@@ -1,8 +1,14 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.414** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-414.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-414.html)
+**30 Aralık 2026 · 5.9.415** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-415.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-415.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 415 · Dolu panoyu tam gönderme ve montajda kesme
+
+1. Kullanıcı, 105’lik dolu panoları 125 cm tam stok gönderdiğini ve montajcının yerinde kestiğini doğruladı. Tuna 40 ön cephede 105,25 cm yerleşime karşılık 1050 mm yazısı var. 105,00 veya 105,25 cm dolu duvar panosunun her biri için aynı kalınlık, kat yüksekliği ve ürün grubunda bir 1250 mm stok ayır. Plandaki payı, H ve köşe akslarını değiştirme. Sevk enini net kesime yazma, kalan parçayı başka işe sayma.
+2. Yarım panolar da tam stoktan montajda kesilir. 62,75 cm yerleşimin katalog karşılığı 625 mm. Mevcut stok hesabı aynı gruptaki iki yarımı tek 1250 mm stokta toplar. Bu işte her yarıma ayrı stok gönderildiğine dair bir teyit yok. Testere payı tanımsız. İki yarımın sevk adedi için açık teyidi koru.
+3. Açıklıklı, açıklık kontrolü bekleyen, balkon ve özel cumba panolarını yeni tam sevk kuralına dahil etme. Diğer katalog dışı ölçüleri genelleme. Özellikle 115,50 cm WC/duş tek panosunu ve mevcut net kesim kontrolünü koru. 120/100 doğrama ölçüleri pencere alt ve üst parçalarının kesim reçetesini belirlemez. Aynı imalatı hem açıklıklı pano hem dolu stok olarak sayma.
 
 ## 414 · Yeni prefabrik çatının başlangıç eğimi
 

@@ -1,3 +1,14 @@
+## 30 Aralık 2026 · Plan Studio 5.9.415 · Tam sevk ve yerinde kesim
+
+[Program](taslaklar/odak-atolyesi/prefabrik-415.html) · [Tuna 40 pano incelemesi](analizler/2026-12-30-plan-studio-415.md) · [Test](tests/plan-studio-415.cjs) · [Yedi kat](analizler/2026-12-30-plan-studio-415-ornekler.json)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| PANO-415-01 | 105’lik dolu pano ve yarımlar | 1250 mm tam sevk ve sahada kesim bilgisi yüklendi. Tuna 40’a ait 29 pano yerinde. İki özel tam stoka dahil. Şimdiki hesap 15 konuma 14 stok veriyor. |
+| PANO-415-02 | Tuna 40 · Açık teyitler | Excel’de 16 dolu pano. İki yarım için bir mi iki mi tam stok gittiğini ve 120/100’ün alt ve üst parçalarının nasıl karşılandığını doğrula. 160/100 alt kotu imalat paftasında 80 cm, kayıtlı modelde 110 cm. Kaynağı değiştirme. 3 mesnet, aşık ve sandviç kontrollerini açık tut. |
+
+Yeni özellik çalışması bekliyor. Tuna 40 kontrollerinden sonra Tuna 74, Zey, Limit, P718 ve Rize sırasını izle. 414 ve önceki açık kayıtlar aşağıda korunuyor. Önceki saha dosyaları ve yerel görseller dağıtıma eklenmedi.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.414 · Yeni prefabrik çatıda eğim
 
 [Program](taslaklar/odak-atolyesi/prefabrik-414.html) · [Karar ve inceleme](analizler/2026-12-30-plan-studio-414.md) · [Kayıt karşılaştırması](analizler/2026-12-30-plan-studio-414-ornekler.json)

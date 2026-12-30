@@ -1,3 +1,9 @@
+## 30 Aralık 2026 · 5.9.415 · Windows
+
+PANO-415-01 ve PANO-415-02. Tuna 40 ön cephede 105,25 ve 62,75 cm yerleşimler CAD aktarımından ölçüldü. 105’likler için tam sevk ve sahada kesim, yarımlar için montajda kesim notu uygulandı. Yalıtım, maliyet, sevk, montaj ve kayıtlar karşılaştırıldı. Mimar, mühendis ve bağımsız yapı incelemesinden sonra birimler ve montaj etiketleri tekrar kontrol edildi. [Karar ve açık teyitler](analizler/2026-12-30-plan-studio-415.md) · [Kontroller](analizler/2026-12-30-plan-studio-415-test.json)
+
+Tuna 40’ın 16 dolu pano dağılımı ve 160/100 pencerenin alt kotu teyit bekliyor. Sırada bu açıklar ve Tuna 74 var. Müşteri dosyaları değişmedi ve yalnız yerelde kaldı.
+
 ## 30 Aralık 2026 · 5.9.414 · Windows
 
 EGIM-414-01. Yeni prefabrik çatılarda düzenlenebilir %28,82 başlangıcı onaylandı. Ondalık adım hatası giderildi. Plandan ana çatı, elle sınır, proje ayarı, seçili çatı, beşik veranda, sundurma ve karga burnu sınandı. Üç bağımsız inceleme tamamlandı. Altı projenin yedi kayıtlı katında 413 ile fark bulunmadı. [Karar ve kaynaklar](analizler/2026-12-30-plan-studio-414.md) · [Kontroller](analizler/2026-12-30-plan-studio-414-test.json)
