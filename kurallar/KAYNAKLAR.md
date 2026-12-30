@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[VER-424 · Veranda kiriş sevki, omega başlangıcı ve sağ saçak](../analizler/2026-12-31-plan-studio-424.md) · [Test](../tests/plan-studio-424.cjs) · [Örnek katlar](../analizler/2026-12-31-plan-studio-424-ornekler.json) · [Kontroller](../analizler/2026-12-31-plan-studio-424-test.json)
+
 [PEN-423 · Alt pano, kasa, üst pano ve PVC](../analizler/2026-12-31-plan-studio-423.md) · [Test](../tests/plan-studio-423.cjs) · [Örnek katlar](../analizler/2026-12-31-plan-studio-423-ornekler.json) · [Kontroller](../analizler/2026-12-31-plan-studio-423-test.json)
 
 [OMEGA-422 · Pano boyu ve direk yüzünde biten omega](../analizler/2026-12-31-plan-studio-422.md) · [Test](../tests/plan-studio-422.cjs) · [Örnek katlar](../analizler/2026-12-31-plan-studio-422-ornekler.json) · [Kontroller](../analizler/2026-12-31-plan-studio-422-test.json)
