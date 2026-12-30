@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.399** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-399.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-399.html)
+**30 Aralık 2026 · 5.9.400** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-400.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-400.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 400 · Temiz su uçlarında gereksiz kesişmeleri önle
+
+- Otomatik planda lavabo, duş ve evyenin son dirseklerini geliş yönüne göre karşılaştır. İki kol da o üründe bitiyorsa ve yeni bir kesişme veya örtüşme yaratmadan mevcut kesişme azalacaksa uygun sırayı kullan. Ürün merkezi, uç aralığı, bağlı su türü ve yükseklikler korunur.
+- Ev-74 zemin katında sol duvardaki E7 ile sağdaki lavaboya yukarıdan gelen mavi kol önce döner. Kırmızı kol planda 15 cm daha ilerleyip alttan döner. Bu bir plan yönüdür. Gerçek batarya bağlantı yönünü ürünle doğrula.
+- Sonraki ürünü besleyen T, sabit tesisat noktası veya elle düzenlenmiş güzergâhı otomatik kısaltma. Seçilen sırayı açma, kapatma, kayıt, metraj, CSV ve paftada koru. Kesişmeyi T veya otomatik atlama sayma.
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-400.md)
 
 ## 399 · Isıtıcı ve bağımsız su bağlantıları
 

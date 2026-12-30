@@ -1,3 +1,14 @@
+## 30 Aralık 2026 · Plan Studio 5.9.400 · Lavabo hatları
+
+[Program](taslaklar/odak-atolyesi/prefabrik-400.html) · [Denetim](analizler/2026-12-30-plan-studio-400.md) · [Test](tests/plan-studio-400.cjs)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| SU-400-01 | Ev-74 zemin kat, sıcak ve soğuk su son dirsekleri | Tamamlandı. Yerel deneme outputs/Banyo/Ev-74-Su-400.html, pafta, lavabo görüntüsü ve CSV outputs/Plan-Studio-400 içinde. |
+| SU-EXCEL-02 | Ürün ve saha kontrolü | Açık. Batarya yönü, gerçek kotlar, H geçişi, elektrik ve cihaz uygunluğu, boru serisi ve tapa tipi doğrulanmalı. Önceki sevk farkı korundu. |
+
+Sırada kullanıcı denemesi var. Isıtıcı sağda lavabonun altında olursa devam eden T bağlantıları saha kontrolü gerektirir. Kişisel çizimler yerel tutuldu, diğer bilgisayardaki proje kopyası doğrulanmadı.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.399 · Isıtıcı ve ürün bağlantıları
 
 [Boş program](taslaklar/odak-atolyesi/prefabrik-399.html) · [Kayıt ve denetim](analizler/2026-12-30-plan-studio-399.md) · [Test](tests/plan-studio-399.cjs)

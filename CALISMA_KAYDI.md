@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.400
+
+SU-400-01 Ev-74 zemin katta tamamlandı. Lavabonun son dirsekleri otomatik planda kesişmeden dönüyor. Üç inceleme, açma, kapatma, sürükleme, geri alma, kayıt, PDF, CSV ve 327, 397, 400 denetimleri tamamlandı. Devam eden kolların geçişi ve SU-EXCEL-02 saha teyidine açık. Sırada kullanıcının kendi yerleşiminde denemesi var. Yerel çıktılar ve boş dağıtım [denetim kaydında](analizler/2026-12-30-plan-studio-400.md) ayrıldı.
+
 ## 30 Aralık 2026 · 5.9.399
 
 SU-399-01 tamamlandı. Ev-74 zemin katta Flow E7 veya E9, duvarda sürükleme, üç giriş düzeni ve bağımsız uçlarla sıcak ve soğuk su çizimi denendi. Seçimler, ürünler ve giderler yeniden açmada denetlendi. Geçişler ve cihazın saha uygunluğu SU-EXCEL-02 kapsamında açık. Sırada kullanıcı testi var. Yerel örnek dosyalar ve aktarılacak genel uygulama [denetim kaydında](analizler/2026-12-30-plan-studio-399.md) ayrıldı.
