@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[399 · Isıtıcı, ayrı mutfak girişi ve ürün bağlantıları](../analizler/2026-12-30-plan-studio-399.md) · [Denetim](../tests/plan-studio-399.cjs)
+
 [398 · Sıcak ve soğuk su çizimi, elle düzenleme ve sevk karşılaştırması](../analizler/2026-12-30-plan-studio-398.md) · [Denetim](../tests/plan-studio-398.cjs)
 
 [Temiz su · Excel marka kayıtları ve örnek sevkiyat miktarları](../analizler/2026-12-30-temiz-su-excel.md)

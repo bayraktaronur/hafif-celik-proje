@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.398** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-398.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-398.html)
+**30 Aralık 2026 · 5.9.399** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-399.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-399.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 399 · Isıtıcı ve bağımsız su bağlantıları
+
+- Temiz su → Bağlantılar bölümünden dışarıda hazırlanmış sıcak su veya duvardaki elektrikli ısıtıcı seçilebilir. Cihaza soğuk su ver. Aynı şebekenin sıcak hattını cihazdan başlat ve eski sıcak girişini kaldır. Isıtıcının soğuk beslemesi koparsa sıcak şebekeyi bağlı kabul etme. Duş, lavabo ve evye için sıcak ve soğuk uçlar ayrı açılıp kapanır. Kapalı dalı yeniden üretme, metraja veya eksik uçlara katma. Giderleri değiştirme.
+- Ev-74 düzeninde üst cephe, evye yanındaki sol cephe ve mutfağın bağımsız sol girişi seçilebilir. Ayrı mutfakta banyodaki cihaz mutfağı beslemez. Aynı su türünde bağımsız girişleri birleştirme. Kaynak veya yol yeniden çizilecekse elle çizilmiş planı değiştirmeden önce onay iste.
+- Cihazı duvardan tutup taşı, isterse kullanıcı planda iç yüzü seçsin. Açıklık, H profili, köşe veya ürünle çakışan konumu engelle. Model, bağlantı yüksekliği ve seçili dallar kayıtta korunur. Isıtıcı ve iki düşey bağlantı ön hesaba girer. Ev-74 zemin denemesindeki E7, sol duvar, 120 cm uç yüksekliği ve örnek sevk yalnız deneme kabulüdür. Elektrik, montaj, ıslak hacim, basınç, kapasite ve gerçek bağlantı ölçüleri ayrıca doğrulanmalıdır.
+
+30 Aralık 2026 · [Kaynak, test ve ön hesap](../analizler/2026-12-30-plan-studio-399.md)
 
 ## 398 · Temiz su çizimi ve paket karşılaştırması
 

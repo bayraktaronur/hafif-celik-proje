@@ -1,3 +1,14 @@
+## 30 Aralık 2026 · Plan Studio 5.9.399 · Isıtıcı ve ürün bağlantıları
+
+[Boş program](taslaklar/odak-atolyesi/prefabrik-399.html) · [Kayıt ve denetim](analizler/2026-12-30-plan-studio-399.md) · [Test](tests/plan-studio-399.cjs)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| SU-399-01 | Ev-74 zemin kat, sıcak su kaynağı, sol giriş, bağımsız uçlar | Tamamlandı. Yerel deneme outputs/Banyo/Ev-74-Su-399.html, pafta ve CSV outputs/Plan-Studio-399 içinde. Başlangıçta E7 sol duvarda. |
+| SU-EXCEL-02 | Ürün ve uygulama doğrulaması | Açık. H geçişi, boru serisi, tapa tipi, gerçek kotlar, cihaz kapasitesi, elektrik uygunluğu ve montaj yeri doğrulanmalı. Örnek sevke göre normal dirsek farkı −4. |
+
+Sonraki adım Ev-74 üzerinde kullanıcı denemesi. Kişisel planlar ve sevk örnekleri yerel tutuldu. Başka bilgisayardaki proje dosyası doğrulanmadı.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.398 · Temiz su
 
 [Program](taslaklar/odak-atolyesi/prefabrik-398.html) · [Kontroller ve yerel teslim yolları](analizler/2026-12-30-plan-studio-398.md) · [Test](tests/plan-studio-398.cjs)

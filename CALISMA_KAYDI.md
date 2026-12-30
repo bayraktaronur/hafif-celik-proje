@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.399
+
+SU-399-01 tamamlandı. Ev-74 zemin katta Flow E7 veya E9, duvarda sürükleme, üç giriş düzeni ve bağımsız uçlarla sıcak ve soğuk su çizimi denendi. Seçimler, ürünler ve giderler yeniden açmada denetlendi. Geçişler ve cihazın saha uygunluğu SU-EXCEL-02 kapsamında açık. Sırada kullanıcı testi var. Yerel örnek dosyalar ve aktarılacak genel uygulama [denetim kaydında](analizler/2026-12-30-plan-studio-399.md) ayrıldı.
+
 ## 30 Aralık 2026 · 5.9.398
 
 SU-ELLE-01 Ev-74 zemin katında tamamlandı. Sıcak ve soğuk ayrı çizilir. Dal, ölçü, taşıma, malzeme, PDF ve CSV denetlendi. İki örnek sevkiyatla karşılaştırma yerel Excel çıktısındadır. Üç bağımsız incelemedeki bulgular düzeltildi ve yeniden denetlendi. 327, 397 ve 398 denetimleri geçti. SU-EXCEL-02 ve saha geçişleri açık. [Hesap, test ve sürüm kaydı](analizler/2026-12-30-plan-studio-398.md)
