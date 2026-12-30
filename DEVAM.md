@@ -1,3 +1,13 @@
+## 30 Aralık 2026 · Plan Studio 5.9.421 · Açıklık direği
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-421.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-30-plan-studio-421.md) · [Tekrar testi](tests/plan-studio-421.cjs) · [Kontroller](analizler/2026-12-30-plan-studio-421-test.json) · [Altı yapı, yedi kat](analizler/2026-12-30-plan-studio-421-ornekler.json)
+
+**ACIKLIK-421 kararı** tüm projelerde geçerli. 60 × 60 veya 100 × 100 mm açıklık direğini yalnız kullanıcı elle ekler. Uçtaki çektirme U’yu montajcı direğe vidalar ve pano ucuna geçirir. U’yu duvar hesabında bir kez tut. Boş konumda yalnız kutu profil say. Veranda kirişinin geçme U kuralını ayrı tut. Kesit ve yükseklik uyuşmuyorsa montajı teyide bırak.
+
+**Tuna 74** mutfak bölmesindeki n11 bağlantısı açıklandı. DXF yüzünden 30 mm ötede bir 60 × 60 × 2500 mm kutu profil ve mevcut 3 + 1 çektirme U doğrulandı. Yeniden sorma. K01-01 bulunan yerel test kopyası outputs/Plan-Studio-421/Tuna74-421.html. Müşteri aslı ve dağıtım ayrı tutuldu. Diğer bilgisayardaki müşteri dosyalarının eşitliği doğrulanmadı.
+
+**Sıradaki kontrol** sevkiyatın 25. satırındaki iki adet 100 × 2440 mm çektirme U. Bunu 60 mm uçla ilişkilendirme. T74-417-05’in kiriş kesimleri, T74-417-06–07, ASIK-419-02 ve önceki Tuna 40 maddeleri açık. Sonra Zey, Limit, P718, Rize sırasıyla devam et. Taşıyıcılık, vida ve üst/alt bağlantılar için proje teyidi gerekli.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.420 · Veranda bağlantıları
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-420.html) · [Kural defteri](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-30-plan-studio-420.md) · [Tekrar testi](tests/plan-studio-420.cjs) · [Kontroller](analizler/2026-12-30-plan-studio-420-test.json) · [Altı yapı, yedi kat](analizler/2026-12-30-plan-studio-420-ornekler.json)

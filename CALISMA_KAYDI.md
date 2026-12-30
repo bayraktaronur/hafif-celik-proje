@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · Plan Studio 5.9.421 · Windows
+
+[ACIKLIK-421](analizler/2026-12-30-plan-studio-421.md) ile açıklık direği elle ekleniyor. Kullanıcının anlattığı vidalı çektirme U bağlantısı duvar ucundaki mevcut parçayı kullanıyor. Tuna 74 örneği ve altı yapının yedi katında kayıt, malzeme ve görünüm denetlendi. 60 mm kutu profil konusu kapandı. Sırada iki 100 mm çektirme U var.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.420 · Windows
 
 [VER-U-420](analizler/2026-12-30-plan-studio-420.md) kullanıcının onayıyla standart veranda birleşimlerine genellendi. İki ön direk ve dört U Tuna 74’te doğrulandı. Eski stok ayarları, flanş maliyeti, kesirli ölçüler, montaj ve yedi kat tekrar denetlendi. İç bölme ucundaki tek tarafı U, veranda bağlantısından ayrı inceleniyor. Projeler ve referans görseller yerelde kaldı.

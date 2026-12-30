@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.420** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-420.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-420.html)
+**30 Aralık 2026 · 5.9.421** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-421.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-421.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 421 · Açıklık direği ve duvar ucundaki çektirme U
+
+**ACIKLIK-421 · Genel firma kuralı · 30 Aralık 2026.** Kullanıcı, bazı projelerde açıklıkta taşıyıcı görev görmesi için ayrıca kutu profil yerleştirildiğini belirtti. Her boş duvar ucuna veya açıklığa otomatik direk koyma. Projede istendiğinde **Direk ve balkon → Açıklık direği** ile elle 60 × 60 veya 100 × 100 mm kesit seçilir. Direğin merkezi ve üst kotu cm cinsinden düzenlenir. Standart köşeleri, veranda direklerini, kiriş bağlantı U’larını ve pano dizisini koru.
+
+- Çektirme U olan serbest pano ucunda montajcı U’yu direğe vidalar, sonra pano ucuna geçirir. U duvar hesabında bir kez kalır. İlave malzeme bir adet kutu profildir. Bu direğe otomatik flanş, veranda kulağı, kaynak ya da vida adedi ekleme. Boş konuma yerleştirilen profilde U varsayma.
+- Pano ucunu profilin temas yüzü olarak al. Eksen üzerinde dışarı doğru yarım kesit kadar ilerleyerek merkezi bul. Kesit değiştiğinde temas yüzünü sabit tut. Duvar ve profil ölçüleri uyuşmazsa montaj talimatı yerine teyit uyarısı göster. Taşıma yeterliliğini, et kalınlığını ve bağlantı detayını proje bazında doğrula.
+- **Tuna 74 zemin örneği.** 6 cm mutfak bölmesinin hol tarafı X 3815, Y 5050 mm. Merkez X 3815, Y 5020 mm. Bir adet 60 × 60 × 2500 mm tek tarafı U kutu profil, mevcut üç 60 × 2440 mm çektirme U ve bir yedek. Pano 1170 mm, sevk bir tam 1250 mm. Bu konum ve boy örneğe aittir. 100 × 2440 mm iki U ayrı incelenecek.
 
 ## 420 · Standart veranda direği ve kiriş bağlantısı
 
