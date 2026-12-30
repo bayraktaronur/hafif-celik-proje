@@ -1,3 +1,17 @@
+## 30 Aralık 2026 · Plan Studio 5.9.407 · Makas yerleşimi
+
+[Program](taslaklar/odak-atolyesi/prefabrik-407.html) · [3B deneme](taslaklar/odak-atolyesi/makas-demo-407.html) · [Denetim](analizler/2026-12-30-plan-studio-407.md) · [Test](tests/plan-studio-407.cjs)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| MAKAS-407-01 | Tek kat, zemin, prefabrik beşik çatı | Kısa açıklık, kare tercihi, veranda kararı, pano ve köşe doğrulandı. 3B deneme bağımsız açılır. |
+| MAKAS-407-02 | Projeye özgü taşıyıcılar | Veranda kiriş ve makas oturumları ile kapı ve pencere üzerindeki mesnetler teyit gerektirir. Demodaki inişler şematiktir. |
+| GIDER-405-02 | Ayaklı klozet | Ürün modelinin teknik çizimiyle gerçek çıkış ölçüsünün teyidi bekleniyor. |
+| OMEGA-402-02 | Dört ara profil ucu | 12 mm dudak birleşimi ve özel boy sevki açık. |
+| SU-EXCEL-02 | Ürün ve saha kontrolü | Önceki sevk farkı ve saha kontrolleri açık. |
+
+Çatı planı → Kenarlar → Makas yerleşimi. Verandayı ana veya ayrı olarak işaretle. Ayrı tek eğim gerekiyorsa ana çatıyı oluşturduktan sonra Kirişli tek eğim ekle komutunu kullan. Eski kaydı açmak makas yönünü değiştirmez. Denemeler sentetik, dağıtım boştur.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.406 · Tek çıkışta düz kanal
 
 [Program](taslaklar/odak-atolyesi/prefabrik-406.html) · [Denetim](analizler/2026-12-30-plan-studio-406.md) · [Test](tests/plan-studio-406.cjs)

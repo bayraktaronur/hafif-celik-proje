@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[407 · Makas dizilimi, veranda ve köşe](../analizler/2026-12-30-plan-studio-407.md) · [3B deneme](../taslaklar/odak-atolyesi/makas-demo-407.html) · [Denetim](../tests/plan-studio-407.cjs)
+
 [406 · Tek çıkışta düz beton kanalı](../analizler/2026-12-30-plan-studio-406.md) · [Denetim](../tests/plan-studio-406.cjs)
 
 [405 · Yakın banyo giderleri ve ayaklı klozet çıkışı](../analizler/2026-12-30-plan-studio-405.md) · [Denetim](../tests/plan-studio-405.cjs)

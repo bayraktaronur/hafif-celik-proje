@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Makas yerleşimi · Plan Studio 407</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#182f42;font:14px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;--g:#006959;--edge:#d6e2e7}
+button,input,select{font:inherit;color:inherit;accent-color:var(--g)}
+button,select{background:white;border:1px solid #cddde2;border-radius:7px;cursor:pointer;padding:8px 11px;font-weight:600}
+button:hover,select:hover{border-color:#478478;background:#f2faf8}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #37a6ee;outline-offset:1px}
+button[aria-pressed=true]{color:white;background:var(--g);border-color:var(--g)}
+header,nav,.line,.legend,.view,.measure,.steps,.end,.layer{display:flex;align-items:center;gap:10px}
+header{height:65px;background:white;border-bottom:1px solid var(--edge);padding:0 24px;gap:14px}header b{font-size:16px;letter-spacing:-.65px}header i{font:900 23px Arial;display:grid;place-items:center;background:var(--g);color:white;width:34px;height:34px;border-radius:9px}header i:after{content:'';background:white;width:5px;height:5px;position:absolute;transform:translate(8px,8px)}
+h1{font-size:17px;font-weight:600;padding-left:18px;border-left:1px solid var(--edge);letter-spacing:-.25px}
+header span{margin-left:auto;color:#486374}main{display:grid;grid-template-columns:1fr 340px;height:calc(100dvh - 65px)}
+#scene{min-width:0;display:flex;flex-direction:column;position:relative;background:radial-gradient(ellipse at 50% 40%,#fcfdfd,#eaf1f3)}
+nav{justify-content:space-between;padding:16px 20px 0;flex-wrap:wrap}
+.view{padding:4px;background:white;box-shadow:0 2px 6px #18364a0d;border:1px solid var(--edge);border-radius:10px;gap:2px}
+.view button{font-size:13px;border-color:transparent;padding:7px 13px}
+#home{font-size:13px}#wrap{position:relative;flex:1;min-height:320px;overflow:hidden}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#tag{position:absolute;top:10px;left:23px;color:#3a5969;font-size:13px;pointer-events:none}
+#tag strong{font-size:22px;display:block;font-weight:650;color:#142f40;letter-spacing:-.6px}
+#zoom{position:absolute;bottom:10px;right:22px;display:grid;box-shadow:0 3px 8px #1937420f}#zoom button{font-size:19px;line-height:19px;padding:9px 12px;border-radius:7px 7px 0 0}#zoom button+button{border-radius:0 0 7px 7px;margin-top:-1px}
+#hint{position:absolute;bottom:14px;left:22px;color:#45616e;font-size:12px;pointer-events:none}
+.legend{justify-content:center;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:#325262;padding:5px 10px 16px}.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.layer{background:#fff;border-top:1px solid var(--edge);padding:15px 22px;gap:12px 20px;flex-wrap:wrap;font-size:13px}
+.layer label,.line label{display:flex;gap:6px;align-items:center;cursor:pointer}
+input[type=checkbox]{width:16px;height:16px;margin:0}.layer input[type=range]{width:clamp(70px,9vw,150px)}.layer label:last-child{margin-left:auto}
+aside{background:white;border-left:1px solid var(--edge);overflow:auto;scrollbar-width:thin;padding:0 20px 16px}
+section{padding:17px 0;border-bottom:1px solid var(--edge)}h2{font-size:15px;margin:0 0 10px;font-weight:650;display:flex;align-items:center;justify-content:space-between}small,.sub{font-size:12px;color:#536f80;font-weight:400}select{width:100%;padding:9px 8px}
+.line{margin-top:9px;justify-content:space-between}.line span{font-size:13px}.line select{width:auto;font-size:13px;padding:6px 10px}
+.steps{gap:3px}.steps button{font-size:17px;line-height:1.1;width:30px;padding:5px 0}.steps output{min-width:80px;text-align:center;font-weight:600}
+.end{gap:5px}.end button{flex:1;font-size:13px;padding:8px 3px}
+#options{display:grid;gap:6px}#options button{display:flex;align-items:center;gap:9px;text-align:left;padding:8px 10px}
+#options small{display:block;font-size:12px}#options [aria-pressed=true] small{color:#e3faf5}
+#options .dirIcon{font-size:17px;width:32px;height:30px;display:grid;align-items:end;justify-content:center;line-height:14px;font-weight:600;border-top:2px solid currentColor;background:repeating-linear-gradient(90deg,currentColor 0px,currentColor 2px,transparent 2px,transparent 10px) 0 0 /100% 14px no-repeat}#options .other{transform:rotate(90deg)}#options em{margin-left:auto;font-style:normal;font-weight:500;font-size:12px}
+.note{padding:9px 10px;background:#eef7f4;border-radius:6px;font-size:13px;line-height:1.44;color:#125346;margin-top:9px}.warn{background:#fff3db;color:#85440e}
+#short{font-size:12px;padding:4px 8px;line-height:1.3;color:var(--g)}
+.measure{align-items:start;justify-content:space-between;gap:3px;font-size:13px;padding:3px 0}
+.measure strong{text-align:right;font-weight:600}.measure span{color:#496274}
+p{margin:7px 0 0}#detail{color:#314f5d;font-size:13px}#detail strong{color:#006959}
+#detailButton{border:0;padding:0;color:#006959;font-size:13px}#fine{font-size:12px;color:#56707c;padding-top:6px}
+@media(max-height:800px){section{padding:11px 0}h2{margin-bottom:6px}.line{margin-top:6px}.layer{padding:10px 16px}.legend{padding-bottom:9px}nav{padding-top:10px}#options button{padding:6px 10px}}
+@media(max-width:1020px){main{grid-template-columns:1fr 305px}aside{padding:0 13px 14px}.layer label:last-child{margin-left:0}.layer{gap:10px}#hint{max-width:72%}}
+@media(max-width:760px){header{height:49px;padding:0 12px;gap:8px}header b,header span{display:none}header i{width:30px;height:30px}h1{border:none;padding:0;font-size:15px}header button{margin-left:auto;font-size:12px;padding:6px}
+main{display:block;height:auto}#scene{height:65svh;min-height:480px}aside{border-left:0;overflow:visible}nav{padding:6px;gap:2px}.view button{padding:6px 7px;font-size:12px}#home{padding:6px;font-size:12px}#tag{left:12px;top:3px;font-size:11px}#tag strong{font-size:17px}#hint{bottom:4px;left:10px;font-size:11px}.layer{font-size:12px;padding:8px 11px}.legend{font-size:11px;gap:4px 10px}#zoom{bottom:6px;right:9px}#zoom button{padding:6px 9px}#options{grid-template-columns:1fr 1fr}#options em{display:none}}
+</style></head>
+<body>
+<header><i>P</i><b>PLAN STUDIO</b><h1>Makas yerleşimi</h1><span>Prefabrik · Tek kat · 407</span><button id="reset">Başa dön</button></header>
+<main><div id="scene">
+<nav><div class="view" id="views"><button data-v="iso">3B model</button><button data-v="plan">Üstten</button><button data-v="panels">Panolar</button><button data-v="corner">Köşe</button></div>
+<button id="home">⤢ &nbsp; Sığdır</button></nav>
+<div id="wrap"><canvas id="cv" tabindex="0" aria-label="Etkileşimli yapı modeli. Sürükleyerek veya ok tuşlarıyla döndürün. Artı ve eksiyle yakınlaşın."></canvas>
+<div id="tag"></div><div id="zoom"><button aria-label="Yaklaş" id="plus">+</button><button aria-label="Uzaklaş" id="minus">−</button></div>
+<div id="hint"></div></div>
+<div class="legend"><span><i style="--c:#18445d"></i>Baş makas</span><span><i style="--c:#138576"></i>Orta makas</span><span><i style="--c:#e8892d"></i>Köşe direği</span><span><i style="--c:#597180"></i>H birleşimi</span><span><i style="--c:#148fd0"></i>Dere ve iniş</span><span id="childKey"><i style="--c:#82609f"></i>Yavru çatı</span></div>
+<div class="layer"><label><input id="pan" type="checkbox" checked>Panolar</label><label><input id="water" type="checkbox" checked>Dereler</label><label><input id="skin" type="checkbox">Kaplama</label><label><input id="dims" type="checkbox" checked>Ölçüler</label><label>Çatıyı kaldır<input id="lift" type="range" min="0" max="200" value="0" step="5"></label></div>
+</div>
+<aside>
+<section><h2>Deneme planı <small>Aks ölçüleri · cm</small></h2>
+<select id="preset" aria-label="Örnek plan"><option value="wide">32 m² · Geniş cephe</option><option value="tall">32 m² · Döndürülmüş</option><option value="square">Kare · Dere yönünü seç</option><option value="both">Verandayla kare</option><option value="flip">Verandayla yön değişimi</option><option value="custom" disabled>Özel ölçüler</option></select>
+<div class="line"><span>Ön cephe</span><div class="steps"><button data-step="w,-1" aria-label="Cepheyi daralt">−</button><output id="w"></output><button data-step="w,1" aria-label="Cepheyi genişlet">+</button></div></div>
+<div class="line"><span>Derinlik</span><div class="steps"><button data-step="d,-1" aria-label="Derinliği azalt">−</button><output id="d"></output><button data-step="d,1" aria-label="Derinliği artır">+</button></div></div>
+<div class="line"><label for="k">Dış duvar</label><select id="k"><option value="6">6 cm</option><option value="10">10 cm</option></select></div>
+<div class="line"><label for="ver">Ön veranda</label><select id="ver"><option value="none">Yok</option><option value="main">Ana çatıyla birlikte</option><option value="child">Ayrı yavru çatı</option></select></div>
+<div class="line" id="vRow"><span>Veranda derinliği</span><div class="steps"><button data-step="v,-1" aria-label="Verandayı kısalt">−</button><output id="v"></output><button data-step="v,1" aria-label="Verandayı uzat">+</button></div></div>
+</section>
+<section><h2>Makas dizilimi <button id="short">Otomatik seç</button></h2>
+<div id="options"><button data-dir="yatay"><b aria-hidden="true" class="dirIcon">→</b><span>Yatay<small>Ön ve arka dere</small></span><em id="hspan"></em></button><button data-dir="dikey"><b aria-hidden="true" class="dirIcon other">→</b><span>Dikey<small>Sol ve sağ dere</small></span><em id="vspan"></em></button></div>
+<div id="note" class="note" role="status"></div>
+<div class="line"><label for="down">Ana çatı inişleri</label><select id="down"><option value="start"></option><option value="end"></option><option value="both">İki uçta</option></select></div></section>
+<section><h2>Yerleşim kontrolü <button id="detailButton">Köşeyi incele ↗</button></h2>
+<div id="numbers"></div><div id="detail"></div></section>
+<p id="fine">Şematik model · Ön cephe planda altta. Adım 62,75 cm. Ölçüler pano yerleşimini gösterir. Net kesim, mesnet ve taşıma hesabı ayrıca doğrulanır.</p>
+</aside></main>
+<script>
+/* Plan Studio • length units are cm. Yön describes the row of trusses, never their span. */
+const TrussDirection = (() => {
+  const cm=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2});
+  function bounds(points){
+    const xs=points.map(p=>p.x),ys=points.map(p=>p.y);
+    const x=Math.min(...xs),y=Math.min(...ys);
+    return {x,y,w:Math.max(...xs)-x,d:Math.max(...ys)-y};
+  }
+  function decide(w,d,preference='auto'){
+    if(!(Number.isFinite(w)&&Number.isFinite(d)&&w>0&&d>0))throw Error('İki açıklık da sıfırdan büyük olmalı.');
+    const best=Math.abs(w-d)<.005?null:w>d?'yatay':'dikey';
+    const dir=['yatay','dikey'].includes(preference)?preference:best;
+    const row=dir==='yatay';
+    return {w,d,best,dir,square:!best,long:!!best&&dir!==best,
+      span:!dir?null:row?d:w,length:!dir?null:row?w:d,
+      gutters:!dir?'Seçim gerekli':row?'Ön ve arka':'Sol ve sağ',
+      sequence:!dir?'Seçim gerekli':row?'Yatay →':'Dikey ↓',
+      crossing:!dir?'Seçim gerekli':row?'Ön ↔ arka':'Sol ↔ sağ'};
+  }
+  function assess(body,porches=[],preference='auto'){
+    const parts=porches.filter(p=>p.main);
+    const main=bounds(body.concat(...parts.map(p=>p.points)));
+    const children=porches.filter(p=>!p.main).map(p=>{
+      const {w,d}=bounds(p.points);
+      return {id:p.id,...decide(w,d,p.preference)};
+    });
+    return {...main,...decide(main.w,main.d,preference),children,ids:parts.map(p=>p.id)};
+  }
+  // Simple uninterrupted modular facades for the training model only.
+  function stations(length){
+    const marks=[0];
+    for(let t=125.5;t<length-.005;t+=125.5)marks.push(t);
+    marks.push(length);
+    return marks;
+  }
+  function panels(length,k,parallel){
+    const a=stations(length),end=parallel?0:k/2;
+    a[0]+=end;a[a.length-1]-=end;
+    return a.slice(1).map((b,i)=>({a:a[i],b,w:b-a[i]}));
+  }
+  function corner(x,y,k,row,sx,sy){
+    return row?{x:x-(sx>0?k/2:0),y:y-k/2,w:k/2,h:k}:
+               {x:x-k/2,y:y-(sy>0?k/2:0),w:k,h:k/2};
+  }
+  return Object.freeze({decide,assess,bounds,stations,panels,corner,cm});
+})();
+window.TrussDirection=TrussDirection;
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id),T=TrussDirection,cm=T.cm,cv=$('cv'),ctx=cv.getContext('2d');
+const presets={wide:[13,6,'none'],tall:[6,13,'none'],square:[8,8,'none'],both:[12,8,'main'],flip:[10,8,'main']};
+let data={},m,view='iso',yaw=.56,tilt=.53,zoom=1,drag=null,raf=0;
+const rect=(w,d,y=0)=>[{x:0,y},{x:w,y},{x:w,y:y+d},{x:0,y:y+d}];
+const pressed=(b,value)=>b.setAttribute('aria-pressed',String(value));
+const rows=a=>a.map(([k,v])=>'<div class="measure"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
+function update(){
+ const W=data.w*62.75,D=data.d*62.75,V=data.v*62.75,K=+$('k').value,ver=$('ver').value;
+ const porches=ver==='none'?[]:[{id:'ön',main:ver==='main',points:rect(W,V,D)}];
+ const q=T.assess(rect(W,D),porches,data.pref),pending=!q.dir;
+ const r=pending?T.assess(rect(W,D),porches,'yatay'):q;
+ const row=r.dir==='yatay',A=T.panels(W,K,row),B=T.panels(D,K,!row),marks=T.stations(r.length);
+ m={...r,W,D,K,V,ver,row,A,B,marks,pending,total:D+(ver==='none'?0:V)};
+ for(const a of ['w','d','v'])$(a).textContent=cm(data[a]*62.75);
+ $('vRow').style.display=ver==='none'?'none':'flex';$('childKey').hidden=ver!=='child';
+ $('hspan').textContent=cm(q.d)+' cm';$('vspan').textContent=cm(q.w)+' cm';
+ document.querySelectorAll('[data-dir]').forEach(b=>pressed(b,b.dataset.dir===q.dir));
+ $('short').textContent=q.square?'Seçimi sıfırla':'Kısa açıklığı seç';
+ $('down').disabled=pending;$('down').options[0].text=row?'Solda':'Arkada';$('down').options[1].text=row?'Sağda':'Önde';
+ $('note').classList.toggle('warn',pending||q.long);
+ const base='Ana çatı aksları '+cm(q.w)+' × '+cm(q.d)+' cm. ';
+ $('note').textContent=base+(pending?'İki açıklık eşit. Müşteri isteğine veya inişlerin yerine göre yön seçin.':
+  (q.long?'Uzun yön seçildi. Fark '+cm(Math.abs(q.w-q.d))+' cm. ':q.square?'Kare planda seçiminiz geçerli. ':'Kısa açıklık seçildi. ')+
+  (row?'Makaslar önden arkaya uzanır.':'Makaslar soldan sağa uzanır.'));
+ const metrics=[['Gövde dıştan dışa',cm(W+K)+' × '+cm(D+K)+' cm']];
+ if(!pending)metrics.push(['Ana makaslar',marks.length+' adet · 2 baş + '+(marks.length-2)+' orta'],['Baş makaslar',row?'Sol ve sağ':'Ön ve arka'],['Dış pano / H',2*(A.length+B.length)+' / '+2*(A.length+B.length-2)+' adet'],['Gövde köşe direği','4 adet']);
+ if(ver!=='none')metrics.push(['Veranda','2 direk · 3 kiriş']);
+ if(ver==='child')metrics.push(['Yavru çatı',cm(W)+' × '+cm(V)+' cm']);
+ $('numbers').innerHTML=rows(metrics);
+ $('detail').innerHTML=(pending?'': '<p><strong>Ön sol köşe</strong> · Ön pano '+cm(A[0].w)+' cm, sol pano '+cm(B.at(-1).w)+' cm. '+(row?'Ön':'Sol')+' pano akstan başlar. '+(row?'Sol':'Ön')+' pano '+cm(K/2)+' cm içeriden başlar.</p>')+
+ (ver==='child'?'<p>Ayrı çatı ön kirişe doğru tek eğimli gösterilir. Ana açıklığa eklenmez.</p>':ver==='main'?'<p>Ön kiriş ve veranda direkleri ana çatının altında. Mesnetler ayrıca kontrol edilir.</p>':'');
+ $('tag').innerHTML=pending?'<strong>Kare plan</strong>Önizleme için dizilim seçin':view==='panels'?'<strong>Dış pano yerleşimi</strong>'+2*(A.length+B.length)+' pano · '+2*(A.length+B.length-2)+' H · 4 köşe':view==='corner'?'<strong>Ön sol köşe</strong>Üstten kesit · '+K+' cm duvar':'<strong>'+cm(q.span)+' cm açıklık</strong>'+q.sequence+' &nbsp; · &nbsp; '+q.gutters+' dere';
+ $('hint').textContent=view==='panels'?'Aks ve pano boyları cm · Ön cephe altta':view==='corner'?'Turuncu alan köşe direğinin plandaki payıdır.':view==='plan'?'Ön cephe altta · Tekerlekle yakınlaşın':'Sürükleyerek döndürün · Tekerlekle yakınlaşın';
+ document.querySelectorAll('[data-v]').forEach(b=>pressed(b,b.dataset.v===view));
+ document.querySelectorAll('.layer input').forEach(el=>el.disabled=view==='corner'||view==='panels'||pending);
+ $('zoom').hidden=$('home').hidden=['corner','panels'].includes(view);$('detailButton').textContent=view==='corner'?'3B modele dön ↗':'Köşeyi incele ↗';
+ document.querySelectorAll('[data-step]').forEach(b=>{const [key,sign]=b.dataset.step.split(',');b.disabled=data[key]===(+sign>0?(key==='v'?6:20):(key==='v'?1:4));});
+ schedule();
+}
+function setView(v){view=v;yaw=.56;tilt=.53;zoom=1;update();}
+function sample(id){
+ const [w,d,ver]=presets[id];data={w,d,v:4,pref:'auto'};
+ $('ver').value=ver;$('preset').value=id;setView('iso');
+}
+$('preset').onchange=e=>sample(e.target.value);
+$('reset').onclick=()=>{$('k').value='6';$('down').value='start';$('pan').checked=$('water').checked=$('dims').checked=true;$('skin').checked=false;$('lift').value=0;sample('wide')};
+$('ver').onchange=()=>{data.pref='auto';$('preset').value='custom';zoom=1;update()};
+$('k').onchange=$('down').onchange=update;
+$('short').onclick=()=>{data.pref='auto';update()};
+$('detailButton').onclick=()=>setView(view==='corner'?'iso':'corner');
+$('home').onclick=()=>setView(view);
+for(const b of document.querySelectorAll('[data-dir]'))b.onclick=()=>{data.pref=b.dataset.dir;update()};
+for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>setView(b.dataset.v);
+for(const b of document.querySelectorAll('[data-step]'))b.onclick=()=>{
+ const [key,sign]=b.dataset.step.split(',');data[key]+=+sign;data.pref='auto';$('preset').value='custom';zoom=1;update();
+};
+document.querySelectorAll('.layer input').forEach(el=>el.oninput=update);
+function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint()})}
+function scale(s){zoom=Math.max(.5,Math.min(3,zoom*s));schedule()}
+$('plus').onclick=()=>scale(1.18);$('minus').onclick=()=>scale(.85);
+cv.onwheel=e=>{if(!['corner','panels'].includes(view)){e.preventDefault();scale(e.deltaY<0?1.1:1/1.1)}};
+cv.onpointerdown=e=>{if(view==='iso'){drag=[e.clientX,e.clientY,yaw,tilt];cv.setPointerCapture(e.pointerId)}};
+cv.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.009;tilt=Math.max(.05,Math.min(1.52,drag[3]-(e.clientY-drag[1])*.008));schedule()}};
+cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=()=>{drag=null;schedule()};
+cv.onkeydown=e=>{
+ if(e.key==='+'||e.key==='=')scale(1.1);if(e.key==='-')scale(.9);
+ if(view==='iso'&&e.key.startsWith('Arrow')){e.preventDefault();yaw+=(e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0);tilt=Math.max(.05,Math.min(1.52,tilt+(e.key==='ArrowUp'?.1:e.key==='ArrowDown'?-.1:0)));schedule()}
+};
+new ResizeObserver(schedule).observe($('wrap'));
+
+// World coordinates in cm, with height positive upwards. Project each face
+// orthographically and depth-test its triangles, including the open trusses.
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,k)=>a.map(x=>x*k);
+const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a],dot=(a,b)=>a.reduce((t,x,i)=>t+x*b[i],0),unit=a=>mul(a,1/Math.hypot(...a));
+let boxes,project;
+function beam(a,b,w,h,color){
+ const u=unit(sub(b,a)),v=unit(cross(u,Math.abs(u[2])>.999?[0,1,0]:[0,0,1])),n=cross(u,v);
+ const p=mul(v,w/2),q=mul(n,h/2);
+ const vs=[a,b].flatMap(c=>[add(add(c,p),q),add(sub(c,p),q),sub(sub(c,p),q),sub(add(c,p),q)]);
+ boxes.push({vs,normals:[mul(u,-1),u,n,mul(n,-1),v,mul(v,-1)],color:parseInt(color,16)});
+}
+function block(x,y,z,w,d,h,c){beam([x,y+d/2,z+h/2],[x+w,y+d/2,z+h/2],d,h,c)}
+const colors={corner:'f08b2a',panel:'faf6e9',end:'204662',truss:'118475',joint:'557587',gutter:'0499db',child:'8864aa'};
+function model(){
+ boxes=[];
+ const {W,D,V,K,row,A,B,marks,total,span,length,pending,ver}=m,C=colors,ht=250,z=ht+(+$('lift').value),p=.32;
+ block(-10,-10,-10,W+20,total+20,9,'bacbd0');
+ block(-K/2,-K/2,-1,W+K,D+K,1,'e7e7e0');
+ if(ver!=='none')block(-5,D+K/2,-1,W+10,V-K/2+5,1,'dec9a8');
+ for(const y of [0,D])for(const x of [0,W]){
+   if(pending)continue;
+   const c=T.corner(x,y,K,row,x? -1:1,y?-1:1);
+   block(c.x,c.y,0,c.w,c.h,ht,C.corner);
+ }
+ for(const along of [true,false]){
+   const panels=along?A:B;
+   for(const side of [0,along?D:W]){
+     function part(a,b,t,bottom,h,col){
+       if(along)block(a,side-t/2,bottom,b-a,t,h,col);else block(side-t/2,a,bottom,t,b-a,h,col);
+     }
+     if(pending){part(0,along?W:D,K,0,ht,C.panel);continue;}
+     panels.forEach(({a,b},i)=>{
+       if($('pan').checked)part(a,b,K,0,ht,i%2?'f5f3ea':C.panel);
+       if(i)part(a-1.8,a+1.8,K+.7,0,ht+.15,C.joint);
+     });
+     const a=panels[0].a,b=panels.at(-1).b;
+     part(a,b,K+.3,0,4,'84989e');part(a,b,K+.3,ht-4,4,'6a8794');
+   }
+ }
+ if(ver!=='none'){
+   const vh=ver==='main'?ht:ht-8-(V-K/2)*.05-3;
+   for(const x of [0,W]){
+     block(x-5,total-5,0,10,10,vh,'426778');
+     block(x-5,D+K/2,vh-10,10,V-K/2-5,10,'405f70');
+   }
+   block(5,total-5,vh-10,W-10,10,10,'405f70');
+   if(ver==='child'&&!pending){
+     const d=z-8;
+     for(const x of T.stations(W))beam([x,D+K/2,d],[x,total+12,z-8-(V+12-K/2)*.05],5,6,C.child);
+     if($('skin').checked)beam([W/2,D+K/2,d+5],[W/2,total+12,z-3-(V+12-K/2)*.05],W+12,3,'b1a1c2');
+     if($('water').checked){
+       block(-6,total+12,z-13-(V+12-K/2)*.05,W+12,7,7,C.gutter);
+       block(W-8,total+12,0,5,6,z-12-(V+12-K/2)*.05,C.gutter);
+     }
+   }
+ }
+ if(pending)return;
+ const at=(a,b,h)=>row?[a,b,h]:[b,a,h];
+ const rise=p*span/2,heel=12;
+ for(const t of marks){
+   const head=t===0||t===length,c=head?C.end:C.truss;
+   const frame=(s,h,b,r,size=5)=>beam(at(t,s,z+h),at(t,b,z+r),size,size,c);
+   frame(0,3,span,3,6);
+   frame(-20,heel-20*p,span/2,rise+heel,6);
+   frame(span/2,rise+heel,span+20,heel-20*p,6);
+   const n=span>600?8:4;
+   for(let i=0;i<=n;i++){
+     const s=i*span/n,h=heel+Math.min(s,span-s)*p;
+     if(i%2===0)frame(s,3,s,h,4);
+     if(i<n)frame(s,i%2?h:3,s+span/n,i%2?3:heel+Math.min(s+span/n,span-s-span/n)*p,4);
+   }
+ }
+ // Purlins run continuously along the ridge direction.
+ for(const side of [0,1]){
+   const b=side?span+20:-20;
+   const count=Math.max(2,Math.ceil(span/180));
+   for(let i=0;i<count;i++){
+     const s=b+(span/2-b)*i/count,h=z+heel+Math.min(s,span-s)*p+6;
+     beam(at(-12,s,h),at(length+12,s,h),5,4,'829ca6');
+   }
+   if($('skin').checked){
+     beam(at(length/2,b,z+heel+4),at(length/2,span/2,z+heel+rise+10.4),length+24,3,'aec6ce');
+     for(let t=-10;t<length+12;t+=32)beam(at(t,b,z+heel+6),at(t,span/2,z+heel+rise+12.4),1.6,1.5,'869fac');
+   }
+   if($('water').checked){
+     const u=side?span+24:-24;
+     beam(at(-12,u,z+6),at(length+12,u,z+6),9,9,C.gutter);
+     const sel=$('down').value;
+     for(const a of (sel==='both'?[0,length]:[sel==='start'?0:length])){
+       beam(at(a,u,z+5),at(a,u,z-14),6,6,C.gutter);
+       const face=side?span+10:-10;
+       beam(at(a,u,z-14),at(a,face,z-28),6,6,C.gutter);
+       beam(at(a,face,z-28),at(a,face,5),6,6,C.gutter);
+     }
+   }
+ }
+ beam(at(-12,span/2,z+rise+heel+6),at(length+12,span/2,z+rise+heel+6),7,5,'324e5d');
+}
+const faceIndices=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,3,7,4],[1,2,6,5]];
+let depth,pixels,sw,sh;
+function triangle([ax,ay,az],[bx,by,bz],[cx,cy,cz],color){
+ const dx=bx-ax,dy=by-ay,ex=cx-ax,ey=cy-ay,den=dx*ey-dy*ex;
+ if(Math.abs(den)<1e-5)return;
+ const l=Math.max(0,Math.floor(Math.min(ax,bx,cx))),r=Math.min(sw-1,Math.ceil(Math.max(ax,bx,cx)));
+ const low=Math.max(0,Math.floor(Math.min(ay,by,cy))),high=Math.min(sh-1,Math.ceil(Math.max(ay,by,cy)));
+ const du=ey/den,dv=-dy/den,db=bz-az,dc=cz-az;
+ for(let y=low;y<=high;y++){
+   let u=((l-ax)*ey-(y-ay)*ex)/den,v=((y-ay)*dx-(l-ax)*dy)/den,ptr=y*sw+l;
+   for(let x=l;x<=r;x++,ptr++,u+=du,v+=dv){
+     if(u<-.00001||v<-.00001||u+v>1.00001)continue;
+     const z=az+db*u+dc*v;
+     if(z>depth[ptr]){depth[ptr]=z;pixels[ptr]=color}
+   }
+ }
+}
+function raster(cam){
+ const buffer=ctx.getImageData(0,0,sw,sh);
+ pixels=new Uint32Array(buffer.data.buffer);
+ if(!depth||depth.length!==pixels.length)depth=new Float32Array(pixels.length);
+ depth.fill(-Infinity);
+ for(const {vs,normals,color} of boxes){
+   const points=vs.map(project);
+   normals.forEach((n,i)=>{
+     if(dot(n,cam)<1e-6)return;
+     const light=.75+.26*Math.max(0,dot(n,[-.68,.29,.66]))+.11*n[2];
+     const r=Math.min(255,(color>>16)*light),g=Math.min(255,((color>>8)&255)*light),b=Math.min(255,(color&255)*light);
+     const ink=0xff000000|b<<16|g<<8|r|0;
+     const [a1,a2,a3,a4]=faceIndices[i].map(j=>points[j]);
+     triangle(a1,a2,a3,ink);triangle(a3,a4,a1,ink);
+   });
+ }
+ ctx.putImageData(buffer,0,0);
+}
+let ratio=1;
+function stroke(a,b,color,w=1){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineWidth=w*ratio;ctx.strokeStyle=color;ctx.stroke()}
+function label(x,y,text,color='#1d4354',size=13){
+ ctx.font='600 '+size*ratio+'px "Segoe UI", Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+ const w=ctx.measureText(text).width+16*ratio,h=(size+11)*ratio;
+ ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,5*ratio);ctx.fill();
+ ctx.fillStyle=color;ctx.fillText(text,x,y);
+}
+function dimension(a,b,text,color='#205163'){
+ const [x,y]=a,[u,v]=b,theta=Math.atan2(v-y,u-x);
+ stroke(a,b,color,1.1);
+ const p=Math.cos(theta+.85)*6*ratio,q=Math.sin(theta+.85)*6*ratio;
+ for(const [s,t] of [a,b])stroke([s-p,t-q],[s+p,t+q],color,1.5);
+ ctx.save();ctx.translate((x+u)/2,(y+v)/2);ctx.rotate(theta+(Math.cos(theta)<-.001?Math.PI:0));label(0,0,text,color,sw/ratio<580?11:13);ctx.restore();
+}
+function paint(){
+ if(!m)return;
+ const w=cv.clientWidth,h=cv.clientHeight;
+ if(!w||!h)return;
+ ratio=drag?1:Math.min(2.5,Math.max(1.6,devicePixelRatio),Math.sqrt(4450000/(w*h)));
+ sw=cv.width=Math.round(w*ratio);sh=cv.height=Math.round(h*ratio);
+ if(view==='panels'){panelMap(w,h);return}
+ if(view==='corner'){cornerView(w,h);return}
+ model();
+ const {W,D,total,pending,span,marks,row,ver}=m;
+ const a=view==='plan'?0:yaw,b=view==='plan'?Math.PI/2:tilt;
+ const right=[Math.cos(a),Math.sin(a),0],down=[-Math.sin(a)*Math.sin(b),Math.cos(a)*Math.sin(b),-Math.cos(b)],cam=cross(right,down);
+ const all=boxes.flatMap(box=>box.vs),range=n=>{
+   const vals=all.map(v=>dot(n,v));return [Math.min(...vals),Math.max(...vals)];
+ };
+ const [x0,x1]=range(right),[y0,y1]=range(down);
+ const narrow=w<560,head=narrow?50:65,tail=narrow?39:58;
+ const k=zoom*ratio*Math.min((w-(narrow?74:145))/(x1-x0),(h-head-tail-25)/(y1-y0));
+ project=v=>[sw/2+k*(dot(right,v)-(x0+x1)/2),(sh+(head-tail-16)*ratio)/2+k*(dot(down,v)-(y0+y1)/2),dot(cam,v)];
+ for(let i=-15;i<25;i++){
+   const t=i*62.75;
+   stroke(project([t,-1000,-11]),project([t,1800,-11]),'#a3bec62b',.7);
+   stroke(project([-1000,t,-11]),project([1800,t,-11]),'#a3bec62b',.7);
+ }
+ ctx.save();ctx.shadowColor='#1f394542';ctx.shadowBlur=21*ratio;ctx.shadowOffsetY=9*ratio;
+ ctx.beginPath();rect(W,total).map(v=>project([v.x,v.y,-10])).forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.fillStyle='#acbcc4';ctx.fill();ctx.restore();
+ raster(cam);
+ if($('dims').checked){
+   const pad=(narrow?21:32)*ratio/k+15;
+   const front=Math.cos(a)>=0?total+pad:-pad,left=Math.sin(a)>=0?-pad:W+pad;
+   dimension(project([0,front,-10]),project([W,front,-10]),cm(W)+' cm',!pending&&!row?'#007665':'#264c60');
+   const d=ver==='main'?total:D;
+   dimension(project([left,0,-10]),project([left,d,-10]),cm(d)+' cm',!pending&&row?'#007665':'#264c60');
+   if(ver==='child')dimension(project([left,D,-10]),project([left,total,-10]),cm(total-D)+' cm','#71458b');
+ }
+}
+
+function panelMap(w,h){
+ if(m.pending){label(sw/2,sh/2,'Önce dizilim yönünü seçin.');return}
+ const {W,D,A,B,row,K}=m,small=w<590;
+ const margin=small?40:66;
+ const k=Math.min((w-2*margin)/W,(h-102-margin)/D)*ratio;
+ const x=(sw-W*k)/2,y=(sh-D*k)/2+13*ratio;
+ const t=Math.max(K*k,small?6*ratio:9*ratio),gap=t/2;
+ const pt=(a,b)=>[x+a*k,y+b*k];
+ ctx.fillStyle='#f9fbfc';ctx.fillRect(x,y,W*k,D*k);
+ for(const vertical of [false,true]){
+   const panels=vertical?B:A,parallel=vertical?!row:row;
+   for(const first of [true,false]){
+     ctx.save();
+     ctx.translate(...(vertical?pt(first?0:W,0):pt(0,first?0:D)));
+     if(vertical){ctx.rotate(Math.PI/2);ctx.scale(1,-1)}
+     const dir=-1;
+     for(const [i,p] of panels.entries()){
+       const a=i?p.a*k:parallel?0:gap,b=i<panels.length-1?p.b*k:(vertical?D:W)*k-(parallel?0:gap);
+       ctx.fillStyle=parallel?'#97cfc5':'#d5e0e6';ctx.fillRect(a,-gap,b-a,t);
+       ctx.strokeStyle=parallel?'#127765':'#4d6e7e';ctx.lineWidth=.8*ratio;ctx.strokeRect(a,-gap,b-a,t);
+       if(i){
+         ctx.fillStyle='#244a60';ctx.fillRect(a-1.5*ratio,-gap-2*ratio,3*ratio,t+4*ratio);
+         for(const j of [-1,1])ctx.fillRect(a-4*ratio,j*(gap+ratio)-ratio,8*ratio,2*ratio);
+       }
+       const short=b-a<ratio*(small?30:36);
+       if(first){
+         ctx.save();ctx.translate((a+b)/2,dir*(gap+11*ratio+((short&&(i%2===1||p.w<80&&i===panels.length-1&&panels[i-1]?.w*k>=ratio*(small?30:36)))?12*ratio:0)));
+         if(vertical)ctx.scale(-1,1);
+         ctx.font='600 '+(small?10:12)*ratio+'px Segoe UI,Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#193f52';
+         ctx.fillText(cm(p.w),0,0,Math.max(24*ratio,b-a-2*ratio));ctx.restore();
+       }
+     }
+     ctx.restore();
+   }
+ }
+ for(const a of [0,W])for(const b of [0,D]){
+   const [u,v]=pt(a,b);ctx.fillStyle='#ed8620';ctx.strokeStyle='#aa530d';ctx.lineWidth=ratio;
+   const c=T.corner(u,v,t,row,a?-1:1,b?-1:1);
+   ctx.fillRect(c.x,c.y,c.w,c.h);ctx.strokeRect(c.x,c.y,c.w,c.h);
+ }
+ const mid=pt(W/2,D/2);
+ if(W*k>200*ratio&&D*k>96*ratio){
+   label(mid[0],mid[1]-13*ratio,row?'Ön ve arka · akstan':'Sol ve sağ · akstan','#006654',small?11:14);
+   label(mid[0],mid[1]+13*ratio,(row?'Sol ve sağ':'Ön ve arka')+' · '+cm(K/2)+' cm pay','#4b6473',small?11:14);
+ }
+ const off=(small?23:32)*ratio;
+ dimension([x,y+D*k+off],[x+W*k,y+D*k+off],cm(W)+' cm');
+ dimension([x+W*k+off,y],[x+W*k+off,y+D*k],cm(D)+' cm');
+}
+function cornerView(w,h){
+ const {W,D,row,A,B,K,pending}=m;
+ if(pending){label(sw/2,sh/2,'Önce dizilim yönünü seçin.');return}
+ const a=A[0],b=B.at(-1);
+ const size=Math.min(w-105,h-144),k=Math.max(.7,size/151)*ratio;
+ const x=sw/2-size*ratio/2+ratio*8,y=sh/2+size*ratio/2+ratio*3;
+ const pt=(u,v)=>[x+u*k,y+v*k];
+ const box=(u,v,l,t,c,s='#456574')=>{
+   ctx.fillStyle=c;ctx.fillRect(...pt(u,v),l*k,t*k);ctx.strokeStyle=s;ctx.lineWidth=ratio;ctx.strokeRect(...pt(u,v),l*k,t*k);
+ };
+ const col='#e2ebe8',active='#b9ded3';
+ box(a.a,-K/2,a.w,K,row?active:col);box(-K/2,b.a-D,K,b.w,row?col:active);
+ box(a.b,-K/2,150-a.b,K,col);box(-K/2,-150,K,150+b.a-D,col);
+ for(const v of [a.b,b.a-D]){
+   ctx.save();ctx.translate(x,y);if(v<0)ctx.rotate(-Math.PI/2);
+   const u=Math.abs(v)*k;
+   stroke([u,-K*k/2],[u,K*k/2],'#214459',2);
+   for(const s of [-1,1])stroke([u-2*k,s*K*k/2],[u+2*k,s*K*k/2],'#214459',2);
+   ctx.restore();
+ }
+ const c=T.corner(0,0,K,row,1,-1);box(c.x,c.y,c.w,c.h,'#f49230','#b8590a');
+ ctx.setLineDash([6*ratio,4*ratio]);stroke(pt(-10,0),pt(157,0),'#427b80');stroke(pt(0,9),pt(0,-155),'#427b80');ctx.setLineDash([]);
+ const off=Math.max(14,19*ratio/k);
+ dimension(pt(a.a,off),pt(a.b,off),'Ön · '+cm(a.w)+' cm');
+ dimension(pt(-off,b.a-D),pt(-off,b.b-D),'Sol · '+cm(b.w)+' cm');
+ stroke(pt(c.x+c.w/2,c.y+c.h/2),pt(34,-36),'#bc651c',1.5);
+ const text=(u,v,t,color,fs=13)=>label(...pt(u,v),t,color,w<500?11:fs);
+ text(66,-36,'Köşe payı '+cm(K/2)+' cm','#995015');
+ text(76,-112,(row?'Ön':'Sol')+' pano akstan başlar','#006654');
+ text(76,-94,(row?'Sol':'Ön')+' pano iç yüzden başlar','#3f596b');
+ text(a.b,-15,'H','#18445d');text(15,b.a-D,'H','#18445d');
+}
+sample('wide');
+</script></body></html>

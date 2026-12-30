@@ -1,8 +1,18 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.406** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-406.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-406.html)
+**30 Aralık 2026 · 5.9.407** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-407.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-407.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 407 · Prefabrik beşik çatıda kısa açıklık ve makas dizilimi
+
+1. Önce aynı ana çatı altında kalan gövdenin iki mesnet aksı açıklığını karşılaştır. Makas mümkün olduğunca kısa açıklığı geçer. Ana çatıyla devam eden verandanın dış kiriş aksını bu ölçüye kat. Yavru çatının açıklığını ve bağlantısını kendi sınırlarıyla değerlendir. Ana çatı boyuna ekleme. Bağımsız gövdelerin arasındaki boşluğu tek açıklık kabul etme.
+2. Aksları eşit kare planda müşterinin tercihi veya istenen dere ve yağmur inişi cepheleri yönü belirler. Bu karar verilene kadar yönü kesinleştirme. Çatı planındaki ok makasların sıralanma yönünü gösterir. Ön cephe planda alttadır. Yatay dizilimde makaslar önden arkaya uzanır, başlar sol ve sağ, dereler ön ve arkadadır. Dikey dizilimde makaslar soldan sağa uzanır, başlar ön ve arka, dereler sol ve sağdadır.
+3. Yönle birlikte köşe direği ve ilk pano yüzü döner. Düz dikdörtgende dizilime paralel dış pano köşe aksından başlar. Dik dış pano birleştiği duvarın iç yüzünden başlar. Karşılıklı 125,50 ve 62,75 cm akslarını, H yerlerini ve açıklık mesnetlerini tekrar denetle. İç duvar ve kısa WC bölmeleri için 2. bölümdeki yüz payı kurallarını koru. Pano yerleşim ölçüsünü net kesime dönüştürme.
+4. 815,75 × 376,50 cm akslı 6 cm duvarlı örnekte yatay dizilim, 376,50 cm açıklık, 2 baş + 6 orta, 20 dış pano, 16 H ve 4 köşe vardır. Dik cephe 122,50 + 125,50 + 122,50 cm yerleşir. Bu örnekte dıştan dışa 821,75 × 382,50 cm kalır. Yön yardımcısında aksları değiştirme. Eski düzeni açılışta kendiliğinden döndürme. Uzun yöne bilinçli seçim yapılabilir. Uç panel sınırını aşan veya korunan makasa çarpan yön değişimini geri al.
+5. Seçimden önce yön bekleyen imalat satırlarına uyarı ekle. Seçim sonrası veranda kirişleri, baş makas ve boşluk üstü mesnetleri ayrıca denetlensin. 6 cm duvarda yan kirişin duvar ucunda 3 cm, 10 cm direkte 5 cm yüz payı düşülür. 251 cm aks örneğinde net 243 cm olur. Tek eğimli ayrı sundurmadaki şematik çatı elemanlarını ana beşik makası sayma.
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-407.md)
 
 ## 406 · Tek çıkışta düz beton kanalı
 

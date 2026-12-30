@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.407
+
+MAKAS-407-01. Dikdörtgen ana çatıda kısa açıklık ve karede açık seçim. Ortak veya ayrı veranda, köşe direği, pano aksları ve döndürülebilen 3B deneme eklendi. [Kontrol kaydı](analizler/2026-12-30-plan-studio-407.md)
+
 ## 30 Aralık 2026 · 5.9.406
 
 GIDER-406-01. Yakın giderler tek ağızda baştan sona aynı genişlikte hizalanır. Kullanıcı duvar payını ve kanal enini ayrı yönetebilir. [Kontrol kaydı](analizler/2026-12-30-plan-studio-406.md)
