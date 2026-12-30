@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.398
+
+SU-ELLE-01 Ev-74 zemin katında tamamlandı. Sıcak ve soğuk ayrı çizilir. Dal, ölçü, taşıma, malzeme, PDF ve CSV denetlendi. İki örnek sevkiyatla karşılaştırma yerel Excel çıktısındadır. Üç bağımsız incelemedeki bulgular düzeltildi ve yeniden denetlendi. 327, 397 ve 398 denetimleri geçti. SU-EXCEL-02 ve saha geçişleri açık. [Hesap, test ve sürüm kaydı](analizler/2026-12-30-plan-studio-398.md)
+
 ## 30 Aralık 2026 · Temiz su malzemelerinin Excel denetimi
 
 [İnceleme ve dosya özetleri](analizler/2026-12-30-temiz-su-excel.md) · SU-EXCEL-01 tamamlandı. Maliyet, teklif, paket ve sevkiyat tabloları karşılaştırıldı. Boru markasını ve tüm hatların çapını sabitleyecek ortak ürün kodu bulunamadı. İki sevkin adetleri birbiriyle uyumlu. Ev-74 zemin taslağının T dağıtım testi tekrar geçti. Bağımsız yapı kontrolünde sevk paketi ile çizim metrajının ayrılması doğrulandı.

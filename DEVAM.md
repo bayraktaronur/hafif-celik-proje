@@ -1,3 +1,14 @@
+## 30 Aralık 2026 · Plan Studio 5.9.398 · Temiz su
+
+[Program](taslaklar/odak-atolyesi/prefabrik-398.html) · [Kontroller ve yerel teslim yolları](analizler/2026-12-30-plan-studio-398.md) · [Test](tests/plan-studio-398.cjs)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| SU-ELLE-01 | İki giriş, otomatik T dağıtımı, elle düzenleme ve sevk farkı | 398'de Ev-74 zemin için tamamlandı. Yerel test outputs/Banyo/Ev-74-Su-398.html, karşılaştırma ve pafta outputs/Plan-Studio-398/ içinde. |
+| SU-EXCEL-02 | Ürün ve uygulama doğrulaması | Açık. Tapa tipi, boru serisi, gerçek çıkış kotları, H profili ve ana giriş geçişleri doğrulanmalı. |
+
+Sıradaki kontrol kullanıcı denemesi, daha sonra farklı ıslak hacim yerleşimleri ve gerçek ürün ölçüleri. Boş dağıtımda müşteri veya örnek sevk verisi yok.
+
 ## 30 Aralık 2026 · Temiz su malzeme kayıtları
 
 [Kaynaklar, sevk örneği ve çizim önerisi](analizler/2026-12-30-temiz-su-excel.md) · [T dağıtımı](analizler/2026-12-30-temiz-su-dallanma.md)

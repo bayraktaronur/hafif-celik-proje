@@ -1,0 +1,292 @@
+// Orthogonal supply networks. Plan distances and risers in cm. No changes to the drain schema.
+(function(root){
+'use strict';
+const round=n=>+n.toFixed(4),pt=(x,y)=>({x:round(x),y:round(y)}),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const axis=(a,b)=>a.x===b.x?'y':a.y===b.y?'x':null,across=k=>k==='x'?'y':'x';
+const close=(a,b)=>dist(a,b)<.001,within=(n,a,b)=>n>=Math.min(a,b)-.001&&n<=Math.max(a,b)+.001;
+const edge=(g,e)=>[g.p[e.a],g.p[e.b]],length=(g,e)=>dist(...edge(g,e));
+const adj=(g,i)=>g.e.filter(e=>e.a==i||e.b==i),other=(e,i)=>e.a==i?e.b:e.a;
+const fail=t=>{throw Error(t)};
+function add(g,p,info={}){
+ const found=Object.keys(g.p).find(i=>close(g.p[i],p));
+ if(found){
+  if(info.tag&&g.p[found].tag&&g.p[found].tag!==info.tag)fail('İki uç aynı yerde. Bağlantı yerini değiştirin.');
+  Object.assign(g.p[found],info);return found
+ }
+ const id='n'+(++g.seq);g.p[id]={...pt(p.x,p.y),...info};return id
+}
+function join(g,a,b){
+ if(a===b)return;
+ if(!axis(g.p[a],g.p[b]))fail('Dönüş için bir köşe ekleyin.');
+ if(!adj(g,a).some(e=>other(e,a)===b))g.e.push({id:'s'+(++g.seq),a,b});
+}
+function split(g,p){
+ for(const e of [...g.e]){
+  const [a,b]=edge(g,e);
+  if(!close(a,p)&&!close(b,p)&&within(p.x,a.x,b.x)&&within(p.y,a.y,b.y)){
+   const i=add(g,p);g.e.splice(g.e.indexOf(e),1);join(g,e.a,i);join(g,i,e.b);
+   if(e.bridge)g.e.at(dist(a,p)>=dist(p,b)?-2:-1).bridge=true;
+  }
+ }
+ return add(g,p)
+}
+function simplify(g){
+ for(const i of Object.keys(g.p)){
+  const a=g.p[i],es=adj(g,i);if(a.tag)continue;
+  if(!es.length){delete g.p[i];continue}
+  if(es.length===2){
+   const [l,r]=es.map(e=>other(e,i));
+   if(!es.every(e=>e.bridge)&&axis(g.p[l],g.p[r])&&within(a.x,g.p[l].x,g.p[r].x)&&within(a.y,g.p[l].y,g.p[r].y)){
+    g.e=g.e.filter(e=>!es.includes(e));delete g.p[i];join(g,l,r);if(es.some(e=>e.bridge))g.e.at(-1).bridge=true
+   }
+  }
+ }
+ return g
+}
+function validate(g){
+ for(const e of g.e){
+  const [a,b]=edge(g,e);if(!axis(a,b)||dist(a,b)<.01)fail('Köşeler üst üste geldi. Boruya biraz daha yer bırakın.');
+ }
+ for(const [i,p] of Object.entries(g.p)){
+  const es=adj(g,i);
+  if(es.length>3)fail('Dört yönlü birleşim için iki ayrı T kullanın.');
+  if(p.tag&&es.length>1)fail('Ürün ucundan devam etmeyin. Borunun üzerinden bir T alın.');
+  for(const e of g.e)if(e.a!==i&&e.b!==i){
+   const [a,b]=edge(g,e);
+   if(within(p.x,a.x,b.x)&&within(p.y,a.y,b.y))fail('Aynı boruyla çakışıyor. Başlangıç veya bitişi hatta bağlayın.');
+  }
+ }
+ return g
+}
+function manual(g,path){
+ const out=structuredClone(g);let prev;
+ for(const p of path){const id=split(out,p);if(prev)join(out,prev,id);prev=id}
+ return validate(simplify(out))
+}
+function remove(g,eid){
+ const out=structuredClone(g);out.e=out.e.filter(e=>e.id!==eid);return simplify(out)
+}
+// A straight run can include several tees. Preserve all branches and anchored terminals.
+function move(g,eid,value,corner=false){
+ const out=structuredClone(g),e=out.e.find(e=>e.id===eid);
+ if(!e)return out;
+ const k=axis(...edge(out,e)),q=across(k);
+ const ids=new Set([e.a,e.b]);
+ for(const i of ids)for(const t of adj(out,i))if(axis(...edge(out,t))===k)ids.add(other(t,i));
+ const v=round(value);if(Math.abs(out.p[e.a][q]-v)<.001)return out;
+ for(const i of ids){
+  const p=out.p[i];if(p.tag){
+   const end={...p};for(const prop of Object.keys(p))if(!['x','y'].includes(prop))delete p[prop];
+   p[q]=v;join(out,i,add(out,end,end))
+  }else p[q]=v;
+ }
+ return corner?out:validate(out)
+}
+function moveCorner(g,id,p){
+ let out=g;
+ for(const e of adj(g,id)){
+  const q=across(axis(...edge(g,e)));out=move(out,e.id,p[q],true)
+ }
+ return validate(out)
+}
+const kinds={wc:'wc',wallwc:'wc',prefWallWC:'wc',squat:'wc',prefPedestal:'basin',basin:'basin',vanity:'basin',bathDouble:'basin',shower:'shower',bath:'shower',bathtub:'shower',tub:'shower',washer:'washer',dishwasher:'dish',sink:'sink',sinkDouble:'sink',urinal:'urinal'};
+const names={wc:'Rezervuar',spray:'Taharet',basin:'Lavabo',shower:'Duş',washer:'Çamaşır mak.',sink:'Evye',dish:'Bulaşık mak.',urinal:'Pisuar'};
+const defaults={wc:30,spray:40,basin:55,shower:110,washer:65,sink:55,dish:55,urinal:90};
+const empty=()=>({seq:0,p:{},e:[]});
+function wallNear(p,walls,dir){
+ let best;
+ for(const w of walls){
+  const k=axis(w.a,w.b);if(!k||w.ver)continue;
+  const q=across(k);if(dir&&q!==(dir==='left'||dir==='right'?'x':'y'))continue;
+  if(!within(p[k],w.a[k],w.b[k]))continue;
+  const v=w.a[q]+(p[q]<w.a[q]?-1:1)*w.k/2,d=Math.abs(v-p[q]);
+  if(!best||d<best.d)best={d,q,v,w};
+ }
+ return best
+}
+function ports(input,cfg){
+ const list=[];
+ for(const f of input.fixtures){
+  const kind=kinds[f.kind];if(!kind)continue;
+  const left=Math.round(Math.sin((f.angle||0)*Math.PI/180)),back=-Math.round(Math.cos((f.angle||0)*Math.PI/180));
+  let base=pt(f.x+left*f.d/2,f.y+back*f.d/2),side=left?'left':'top';
+  if(f.feed){base=pt(f.feed.x,f.feed.y);side=f.kind==='shower'?f.bathPort?.side||'top':side}
+  const wall=wallNear(base,input.walls,side);
+  if(wall&&wall.d<12&&!f.fixed)base[wall.q]=wall.v;
+  const vertical=side==='left'||side==='right',tangent=vertical?'y':'x';
+  function put(type,net,off){
+   const pos={...base};pos[tangent]=round(pos[tangent]+off);
+   const tag=net+'|'+f.id+'|'+type;
+   list.push({...pos,tag,net,type,name:names[type],unit:f.id,vertical,
+    height:cfg.heights?.[tag]??defaults[type],fixed:!!f.fixed,loose:!wall||wall.d>12})
+  }
+  if(['shower','basin','sink'].includes(kind)){
+   const dir=kind==='shower'?(side==='left'?-1:side==='right'?1:side==='bottom'?-1:1):(vertical?left:-back);
+   put(kind,'c',dir*7.5);put(kind,'h',-dir*7.5)
+  }else if(kind==='wc'){
+   put(kind,'c',-11);if(cfg.spray!==false)put('spray','c',11)
+  }else put(kind,'c',0)
+ }
+ return list
+}
+function bounds(pts){return {l:Math.min(...pts.map(p=>p.x)),r:Math.max(...pts.map(p=>p.x)),t:Math.min(...pts.map(p=>p.y)),b:Math.max(...pts.map(p=>p.y))}}
+function layout(input,cfg={}){
+ const list=ports(input,cfg);if(!list.length)fail('Önce banyo veya mutfak ürünü yerleştirin.');
+ const bath=input.fixtures.find(f=>kinds[f.kind]==='shower')||input.fixtures.find(f=>kinds[f.kind]==='basin')||input.fixtures[0];
+ const room=input.rooms.find(r=>r.poly&&inside(bath,r.poly));
+ const box=bounds(room?.poly||input.outline),out=bounds(input.outline);
+ const mx=(box.l+box.r)/2,top=box.t;
+ const mid=cfg.entry??Math.min(out.r-32,box.r-44);
+ const s={version:1,cfg:{...cfg,entry:mid},c:empty(),h:empty()};
+ for(const net of ['c','h']){
+  const g=s[net],cold=net==='c',gap=cold?16:29;
+  const src=pt(mid+(cold?10:-10),out.t-40),rail=top+gap;
+  const ps=list.filter(p=>p.net===net);if(!ps.length)continue;
+  const taps=[{...src,tag:'in'+net,name:cold?'Soğuk giriş':'Sıcak giriş',type:'in',height:0},...ps.filter(p=>!p.vertical&&p.x>=box.l&&p.x<=box.r&&p.y<rail)];
+  const rest=ps.filter(p=>!taps.includes(p));
+  const spine=[];
+  for(const p of taps){
+   const id=add(g,p,p),a=add(g,pt(p.x,rail));join(g,id,a);spine.push(a)
+  }
+  for(const sign of [-1,1]){
+   const group=rest.filter(p=>(p.x<mx?-1:1)===sign);if(!group.length)continue;
+   const x=(sign<0?box.l:box.r)-sign*gap;
+   const start=add(g,pt(x,rail));spine.push(start);
+   const down=[start];
+   const kitchen=group.filter(p=>['sink','dish'].includes(p.type)&&(p.x<box.l||p.x>box.r)&&p.y>box.b);
+   for(const p of group.filter(p=>!kitchen.includes(p))){
+    const a=add(g,pt(x,p.y)),id=add(g,p,p);join(g,a,id);down.push(a)
+   }
+   if(kitchen.length){
+    const y0=Math.min(...kitchen.map(p=>p.y)),endwall=kitchen[0].x;
+    const w=input.walls.filter(w=>!w.ver&&axis(w.a,w.b)==='x'&&w.a.y<y0-gap&&w.a.y>=box.b-1&&within(endwall,w.a.x,w.b.x)).sort((a,b)=>b.a.y-a.a.y)[0];
+    const y=(w?.a.y??box.b)+gap,xx=endwall-sign*(gap-5);
+    const a=add(g,pt(x,y)),b=add(g,pt(xx,y));down.push(a);join(g,a,b);
+    const sub=[b];
+    for(const p of kitchen){const v=add(g,pt(xx,p.y));join(g,v,add(g,p,p));sub.push(v)}
+    chain(g,sub,'y')
+   }
+   chain(g,down,'y')
+  }
+  chain(g,spine,'x');validate(simplify(g))
+ }
+ return s
+}
+function inside(p,poly){
+ let on=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+  const a=poly[i],b=poly[j];if((a.y>p.y)!=(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)on=!on
+ }return on
+}
+function chain(g,ids,k){
+ const arr=[...new Set(ids)].sort((a,b)=>g.p[a][k]-g.p[b][k]);
+ for(let j=1;j<arr.length;j++)join(g,arr[j-1],arr[j])
+}
+
+function sync(s,input){
+ const cfg=s.cfg||{},expected=ports(input,cfg);
+ if(!s.manual){
+  try{return layout(input,cfg)}catch{return s}
+ }
+ const o=structuredClone(s);
+ for(const net of ['c','h']){
+  const g=o[net];
+  for(const [i,p] of Object.entries(g.p)){
+   if(!p.unit)continue;
+   const next=expected.find(a=>a.tag===p.tag);
+   if(!next){
+    let id=i;
+    while(id&&adj(g,id).length<2&&!g.p[id].type?.startsWith('in')){
+     const e=adj(g,id)[0];delete g.p[id];if(!e)break;
+     g.e.splice(g.e.indexOf(e),1);id=other(e,id);
+    }
+    simplify(g);continue
+   }
+   if(!close(p,next)){
+    const e=adj(g,i)[0];
+    if(e){
+     const j=other(e,i),a=g.p[j],k=axis(p,a);
+     const q=across(k);
+     if(!a.tag&&adj(g,j).every(t=>t===e||axis(...edge(g,t))===q)){
+      const trial=structuredClone(g);trial.p[j][q]=next[q];Object.assign(trial.p[i],next);
+      try{validate(trial);a[q]=next[q]}catch{}
+     }
+     if(k&&!axis(next,a)){
+      const v=add(g,{...a,[across(k)]:next[across(k)]});
+      if(e.a===i)e.b=v;else e.a=v;join(g,v,j)
+     }
+    }
+   }
+   Object.assign(p,next)
+  }
+  try{validate(simplify(g))}catch{return s}
+ }
+ return o
+}
+function overlap(s){
+ for(const u of s.c.e)for(const v of s.h.e){
+  const [a,b]=edge(s.c,u),[c,d]=edge(s.h,v),k=axis(a,b),q=across(k);
+  if(k!==axis(c,d)||Math.abs(a[q]-c[q])>.001)continue;
+  const n=Math.min(Math.max(a[k],b[k]),Math.max(c[k],d[k]))-Math.max(Math.min(a[k],b[k]),Math.min(c[k],d[k]));
+  if(n>.001)return 'Sıcak ve soğuk borular üst üste geliyor. Hatları ayırın.'
+ }
+ for(const a of Object.values(s.c.p))for(const b of Object.values(s.h.p))
+  if(a.tag&&b.tag&&close(a,b))return 'Sıcak ve soğuk su uçlarını ayırın.';
+ return ''
+}
+function bom(s,input){
+ const rows=[],warnings=[],cuts=[],expected=ports(input,s.cfg);
+ let elbow=0,wall=0,tee=0,thread=0,bridge=0,caps=0,sleeve=0;
+ const totals={};const issue=overlap(s);if(issue)warnings.push(issue);
+ for(const net of ['c','h']){
+  const g=s[net],name=net==='c'?'Soğuk':'Sıcak';
+  const source=Object.keys(g.p).find(i=>g.p[i].type==='in');
+  const seen=new Set(source?[source]:[]);
+  for(const i of seen)for(const e of adj(g,i))seen.add(other(e,i));
+  if(source&&inside(g.p[source],input.outline))warnings.push(name+' girişini betonun dışına alın.');
+  if(g.e.some(e=>!seen.has(e.a)))warnings.push(name+' hatta girişten kopuk boru var.');
+  const missing=expected.filter(p=>p.net===net&&!Array.from(seen).some(i=>p.tag===g.p[i].tag&&close(p,g.p[i])));
+  if(missing.length)warnings.push(name+' su bağlantısını kontrol edin · '+missing.map(p=>p.name).join(', '));
+  let flat=0,rise=0,ends=0;
+  for(const e of g.e){
+   const l=length(g,e);flat+=l;cuts.push(l);
+   if(e.bridge)bridge++;
+  }
+  for(const [i,p] of Object.entries(g.p)){
+   const es=adj(g,i);
+   if(p.type==='in')continue;
+   if(p.unit){
+    if(!expected.some(a=>a.tag===p.tag))warnings.push(p.name+' için eski bağlantı kaldı.');
+    if(p.loose)warnings.push(p.name+' duvar bağlantısını kontrol edin.');
+    if(es.length){
+     ends++;rise+=p.height;
+     if(p.height>0){cuts.push(p.height);elbow++}
+     wall++;
+    }
+   }else if(es.length===3){if(p.thread)thread++;else tee++}
+   else if(es.length===2&&axis(...edge(g,es[0]))!==axis(...edge(g,es[1])))elbow++;
+   else if(es.length===1){if(p.cap)caps++;else warnings.push(name+' hatta açık uç var. Hattı bağlayın veya tapayı seçin.')}
+  }
+  totals[net]={flat:round(flat),rise:round(rise),sum:round(flat+rise),ends}
+ }
+ // First-fit decreasing. Splice only continuous runs longer than one stock length.
+ const bins=[],parts=[];
+ for(let n of cuts){
+  while(n>400.0001){parts.push(400);n-=400;sleeve++}
+  if(n>.0001)parts.push(n)
+ }
+ for(const n of parts.sort((a,b)=>b-a)){
+  const i=bins.findIndex(b=>b+n<=400.0001);if(i<0)bins.push(n);else bins[i]+=n
+ }
+ const total=round(totals.c.sum+totals.h.sum);
+ const ref=s.cfg.pack;
+ function row(id,label,q,u='adet'){const ship=ref?.[id]??null;
+  rows.push({id,label,q,u,ship,diff:id!=='caps'&&q!=null&&ship!=null?round(ship-q):null})}
+ row('metres','Boru · m',round(total/100),'m');row('stock','4 m boy',bins.length,'boy');
+ row('elbow','Normal dirsek',elbow);row('wall','Kulaklı dirsek',wall);
+ row('tee','Düz T',tee);row('thread','İç dişli T',thread);row('bridge','Atlama',bridge);row('sleeve','Manşon',sleeve);
+ row('caps','Kör tapa',caps||null);row('hose','Spiral hortum',null);row('tape','Teflon bant',null);
+ return {rows,totals,total,bins:bins.map(round),warnings:[...new Set(warnings)]}
+}
+const api={ports,layout,move,moveCorner,manual,remove,adj,axis,across,edge,dist,length,bounds,wallNear,bom,sync,empty,validate,pt,inside,overlap};
+if(typeof module==='object'&&module.exports)module.exports=api;else root.SupplyPlan=api
+})(globalThis);

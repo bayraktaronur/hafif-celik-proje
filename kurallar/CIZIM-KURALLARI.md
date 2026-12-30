@@ -1,8 +1,14 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.397** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-397.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-397.html)
+**30 Aralık 2026 · 5.9.398** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-398.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-398.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 398 · Temiz su çizimi ve paket karşılaştırması
+
+- Su basmanı → Su tesisatı → Temiz su ekranında kullanıcının komutuyla ayrı sıcak ve soğuk şebekeleri çiz. Kolektör kullanma. Duş, lavabo ve evye iki hattan, rezervuar ve tek su girişli makineler soğuk hattan beslenir. Ayrı taharet musluğu seçilebilir. Ev-74 denemesinde sıcak su bina dışında hazırlanır. Duşun seçili batarya yüzünü ve sabit bağlantıları dikkate al. Gider merkezini temiz su çıkışı sayma.
+- Boru ve köşe 1 cm adımlarla sürüklenir. Ürün uçları bağlı kalır. Boru merkezinin duvar iç yüzüne mesafesi plan üstünde değişir. Aynı su türünden dal al. Kesişimi T veya otomatik atlama sayma. Sıcak ve soğuk aynı doğru üzerinde üst üste gelmesin. Açık veya kopuk uçları bildir. Elle düzenlemeleri yeniden çizim onayı olmadan silme. Kontrol, kaydetme, geri alma, çıktı ve liste aynı hesabı kullanmalı.
+- Metrajda her ortak bölümü bir kere say. Yatay ve ürün düşeylerini göster. 20 mm ve 4 m stok, yükseklikler ve çıkış parçaları taslak kabulüdür. Basınç, debi, ürün tipi, H geçişi, kot, yalıtım ve sıcaklık uygunluğu ayrıca doğrulanır. Ev-74 örnek sevkiyatını genel projelere kendiliğinden uygulama. Fark = örnek sevk − plan. Belirsiz kör tapa türü ve ölçülemeyen sarf için eksik veya fazla miktar verme.
 
 ## 30 Aralık 2026 · Temiz su dağıtım kararı
 
