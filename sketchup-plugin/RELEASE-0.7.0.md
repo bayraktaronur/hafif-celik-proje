@@ -15,7 +15,7 @@ Amaç müşteri sunumu, kaplamaya uygun karkas düzeni ve yaklaşık çelik ağ�
 
 ## Kontroller
 
-- Yeni `cladding-grid-qa.rb`: elle yazılmış 19 aks değeri ve 1500 rastgele kaplama yerleşimi. Her levha ekinin dikmeye geldiği bağımsız ölçülür.
+- Yeni `cladding-grid-qa.rb`: elle yazılmış 20 aks değeri ve 1500 rastgele kaplama yerleşimi. Her levha ekinin dikmeye geldiği bağımsız ölçülür.
 - Diğer Ruby testleri, `house-qa.rb` (3000 rastgele duvar) ve `verify.cjs` geçti.
 - SketchUp 2026, model kopyası, kurulu 0.7.0: 12 duvar 728 kg, 3 çatı 254 kg, 3 döşeme 227 kg, toplam net 1209 kg. Katıların hacminden ölçülen ağırlık 728,0 / 254,4 / 226,5 kg. Taşma 0,0 mm.
 
