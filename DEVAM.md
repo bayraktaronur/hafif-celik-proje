@@ -1,3 +1,16 @@
+## 30 Aralık 2026 · Plan Studio 5.9.406 · Tek çıkışta düz kanal
+
+[Program](taslaklar/odak-atolyesi/prefabrik-406.html) · [Denetim](analizler/2026-12-30-plan-studio-406.md) · [Test](tests/plan-studio-406.cjs)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| GIDER-406-01 | Zemin kat, aynı hizada banyo giderleri | Tamamlandı. Düz ana kanal, hareketli dış ağız, 0 cm duvar payı, ölçü girişi, seçimle genişletme ve önceki kaydın dönüşümü denetlendi. |
+| GIDER-405-02 | Ayaklı klozet | Ürün modelinin teknik çizimiyle gerçek çıkış ölçüsünün teyidi bekleniyor. |
+| OMEGA-402-02 | Dört ara profil ucu | 12 mm dudak birleşimi ve özel boy sevki açık. |
+| SU-EXCEL-02 | Ürün ve saha kontrolü | Önceki sevk farkı ve saha kontrolleri açık. |
+
+Deneme planı yerel, tek katlı ve sentetik. Proje içeriği boş dağıtıma alınmadı. Müşteri çizimi değiştirilmedi. Giderlerin ortak beton ağzı, atık su borulama detayı veya montaj onayı sağlamaz.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.405 · Banyo giderleri
 
 [Program](taslaklar/odak-atolyesi/prefabrik-405.html) · [Denetim](analizler/2026-12-30-plan-studio-405.md) · [Test](tests/plan-studio-405.cjs)

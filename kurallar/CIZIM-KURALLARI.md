@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.405** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-405.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-405.html)
+**30 Aralık 2026 · 5.9.406** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-406.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-406.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 406 · Tek çıkışta düz beton kanalı
+
+1. Aynı banyoda alttan çıkışlı klozet, duş ve lavabo gibi yakın giderler aynı kanal enine sığıyorsa beton dış kenarından son gidere kadar iki kenar da kesintisiz gider. Ortak kanalın eni, dış ağız enidir. 405'teki dar devam kolu ve sabit ağız kuralı bu düzende uygulanmaz. Gerçek gider merkezlerini, iç duvar yüzünü, beton sınırını, diğer boşlukları ve direkleri denetle.
+2. Tek çıkışta bu hattı taşırken dış ağız da aynı hizada taşınır. Duvara yasla, kanalın duvar tarafındaki kenarını baştan sona sıfır paya getirir. Giderlere hizala, sarı noktaları veya ürünleri kaydırmadan hepsinin sığacağı bir düz kanal arar. Eski el ayarını dosyayı açınca bozma. Eski tek çıkışa yeni hizayı kullanıcı komut verdiğinde uygula.
+3. Seçilen pay ile mevcut ene sığmayan gideri kaybetme. Gerekirse kısa yan kol göster. Uygun daha geniş bir düz kanal için duvar payını koruyarak gereken tam santimetreyi yukarı yuvarla. Kullanıcı seçmeden genişletme. Örnekte 22,23 cm için 23 cm yalnızca bu yerleşimin geometrik önerisidir. Boru çapı, işletme payı ve montaj detayını belirtmez.
+4. Plan, önizleme, beton paftası ve kayıt aynı kenarlara dayanır. Ayrı çıkış, bağımsız dönüşler, arkadan çıkışlı klozet ve sabit bağlantıların kurallarını koru. Gider merkezi, ana ağız ve son gider hizasındaki net mesafelerin farklı anlamlarını karıştırma.
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-406.md)
 
 ## 405 · Yakın banyo giderleri ve ayaklı klozet çıkışı
 

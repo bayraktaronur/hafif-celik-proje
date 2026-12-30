@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.406
+
+GIDER-406-01. Yakın giderler tek ağızda baştan sona aynı genişlikte hizalanır. Kullanıcı duvar payını ve kanal enini ayrı yönetebilir. [Kontrol kaydı](analizler/2026-12-30-plan-studio-406.md)
+
 ## 30 Aralık 2026 · 5.9.405
 
 GIDER-405-01 ve GIDER-405-02. Kesişen banyo çıkışları düzenlenebiliyor. Ayaklı klozette alttan ve arkadan çıkışın ölçü referansları ayrıldı. Ürün modeli ve saha ölçüsü teyit bekliyor. [Kontrol kaydı](analizler/2026-12-30-plan-studio-405.md)
