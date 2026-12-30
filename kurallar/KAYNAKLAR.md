@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[405 · Yakın banyo giderleri ve ayaklı klozet çıkışı](../analizler/2026-12-30-plan-studio-405.md) · [Denetim](../tests/plan-studio-405.cjs)
+
 [404 · Vitrifiyeyi izleyen kalıcı ölçüler](../analizler/2026-12-30-plan-studio-404.md) · [Denetim](../tests/plan-studio-404.cjs)
 
 [403 · Vitrifiye yerleşimi ve ölçülendirme](../analizler/2026-12-30-plan-studio-403.md) · [Denetim](../tests/plan-studio-403.cjs)

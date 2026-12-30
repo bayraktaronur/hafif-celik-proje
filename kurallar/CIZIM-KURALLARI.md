@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.404** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-404.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-404.html)
+**30 Aralık 2026 · 5.9.405** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-405.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-405.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 405 · Yakın banyo giderleri ve ayaklı klozet çıkışı
+
+1. Ayaklı klozette gider merkezini gövde ortasından kesin ölçü olarak çıkarma. Alttan çıkışta zemindeki gider merkezinin arka duvar yüzüne uzaklığını cm ile göster. Klozet arkası ile duvar arasındaki boşluğu hesaba kat. Duvar tespit edilemiyorsa ölçüyü açıkça ürünün arka kenarından ver. Sürükleme, cm girişi, döndürme, aynalama ve pafta aynı noktayı kullanır.
+2. Arkadan çıkışta mor noktayı klozetin arkasında göster. Gider merkezinin bitmiş zeminden yüksekliği ile yatay yerini ayrı tut. Beton üst kotunu bitmiş zeminle eşitleme. Bu seçimde klozet için otomatik beton kanalı açma. Eski alttan çıkış ayarı korunsun. Sabit tesisat noktasını değiştirme. Alttan 21 cm ve arkadan 18 cm Roca Dama-N çiziminden seçime bağlı örneklerdir. Model ve bağlantı çizimi teyit edilmeden bu değerleri kesinleştirme.
+3. Klozet, duş ve lavabonun birbirine yakın olduğu banyoda Tek çıkış seçimi yalnız o odadaki uygun zemin giderlerine ortak beton ağzı verir. Gider merkezlerini taşıma. Yakın giderleri aynı geniş boşlukta üst üste çizme. Klozete kadar ağız enini, devamında kol enini ve kısa dönüşleri kullan. Mutfak ve sabit noktalar ayrı kalır. Bu bir beton boşluğu hesabıdır. Atık su borularının bağlantı projesi ayrıca yapılır.
+4. Geçerli ağız sabit kalır. Aynı odadaki ayrı klozet ve duş-lavabo ağızları aynı beton kenarında zaten çakışıyorsa kullanıcı işlem yapmadan değiştirme. Bu durumda ortak kanalı taşıma veya duvara yaslama sırasında onun ağzını da uygun yere al. Sarı noktayı sürüklerken ortak kol için duvar tarafını dene. Engel, kesişim ve ürün sınırı kontrollerini koru. Sonraki işlemlerde yeni ağız referanstır. Kanalı sıfırlamak ile geri almayı ayır.
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-405.md)
 
 ## 404 · Vitrifiyeyi izleyen kalıcı ölçüler
 

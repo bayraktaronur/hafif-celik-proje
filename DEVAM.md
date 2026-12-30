@@ -1,3 +1,16 @@
+## 30 Aralık 2026 · Plan Studio 5.9.405 · Banyo giderleri
+
+[Program](taslaklar/odak-atolyesi/prefabrik-405.html) · [Denetim](analizler/2026-12-30-plan-studio-405.md) · [Test](tests/plan-studio-405.cjs)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| GIDER-405-01 | Zemin kat, yakın klozet, duş ve lavabo | Tamamlandı. Çakışan ayrı çıkışları taşıma ve tek beton ağzı seçimi denetlendi. |
+| GIDER-405-02 | Ayaklı klozet | İki tip hazır. Alttan arka duvar mesafesi ve arkadan bitmiş zemin yüksekliği ayrıldı. Sırada seçilen ürünün teknik çizimiyle proje ölçülerinin teyidi var. |
+| OMEGA-402-02 | Dört ara profil ucu | 12 mm dudak birleşimi ve özel boy sevki açık. |
+| SU-EXCEL-02 | Ürün ve saha kontrolü | Önceki sevk farkı ve saha kontrolleri açık. |
+
+Deneme planı yerel, tek katlı ve sentetik. Proje içeriği boş dağıtıma alınmadı. Müşteri çizimi değiştirilmedi. Giderlerin ortak beton ağzı, atık su borulama detayı veya montaj onayı sağlamaz.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.404 · Ürüne bağlı ölçüler
 
 [Program](taslaklar/odak-atolyesi/prefabrik-404.html) · [Denetim](analizler/2026-12-30-plan-studio-404.md) · [Test](tests/plan-studio-404.cjs)

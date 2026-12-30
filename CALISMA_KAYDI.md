@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.405
+
+GIDER-405-01 ve GIDER-405-02. Kesişen banyo çıkışları düzenlenebiliyor. Ayaklı klozette alttan ve arkadan çıkışın ölçü referansları ayrıldı. Ürün modeli ve saha ölçüsü teyit bekliyor. [Kontrol kaydı](analizler/2026-12-30-plan-studio-405.md)
+
 ## 30 Aralık 2026 · 5.9.404
 
 OLCU-404-01 tamamlandı. Taşınan vitrifiye ölçüsü canlı ve kayıtlı planda güncelleniyor. 403’ten aktarım, yüz sırası, gider, müşteri planı ve DXF doğrulandı. [Kontrol kaydı](analizler/2026-12-30-plan-studio-404.md)
