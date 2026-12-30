@@ -1,0 +1,276 @@
+{
+  "version": "5.9.422",
+  "sha256": "2430968478d20017bce487bdade78212a3de30d3736b4f8a6820108372e0545a",
+  "baseline": "5.9.421",
+  "buildings": 6,
+  "floorCount": 7,
+  "additionalPostCases": 1,
+  "floors": [
+    {
+      "sample": "T40",
+      "level": "Zemin",
+      "panels": 29,
+      "openings": 8,
+      "purlinLines": 12,
+      "omegaSpans": 8,
+      "changedSpanCount": 0,
+      "changedGroups": [
+        "rows"
+      ],
+      "wallOmega": [
+        [
+          "60 × 3680 mm",
+          3,
+          3
+        ],
+        [
+          "60 × 2500 mm",
+          8,
+          8
+        ]
+      ],
+      "reopened": true
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin",
+      "panels": 42,
+      "openings": 11,
+      "purlinLines": 26,
+      "omegaSpans": 13,
+      "changedSpanCount": 0,
+      "changedGroups": [
+        "rows"
+      ],
+      "wallOmega": [
+        [
+          "60 × 3680 mm",
+          8,
+          null
+        ],
+        [
+          "100 × 2500 mm",
+          2,
+          2
+        ],
+        [
+          "60 × 2500 mm",
+          12,
+          null
+        ]
+      ],
+      "reopened": true
+    },
+    {
+      "sample": "Z54",
+      "level": "Zemin",
+      "panels": 41,
+      "openings": 9,
+      "purlinLines": 34,
+      "omegaSpans": 24,
+      "changedSpanCount": 0,
+      "changedGroups": [],
+      "wallOmega": [
+        [
+          "60 × 3040 mm",
+          6,
+          6
+        ],
+        [
+          "60 × 3660 mm",
+          8,
+          8
+        ],
+        [
+          "60 × 6180 mm",
+          7,
+          7
+        ],
+        [
+          "100 × 2500 mm",
+          5,
+          5
+        ],
+        [
+          "60 × 2500 mm",
+          1,
+          1
+        ]
+      ],
+      "reopened": true
+    },
+    {
+      "sample": "L74",
+      "level": "Zemin",
+      "panels": 39,
+      "openings": 9,
+      "purlinLines": 0,
+      "omegaSpans": 11,
+      "changedSpanCount": 0,
+      "changedGroups": [],
+      "wallOmega": [
+        [
+          "60 × 3060 mm",
+          4,
+          4
+        ],
+        [
+          "60 × 3660 mm",
+          1,
+          1
+        ],
+        [
+          "60 × 6180 mm",
+          2,
+          2
+        ],
+        [
+          "100 × 2500 mm",
+          5,
+          5
+        ],
+        [
+          "60 × 2500 mm",
+          9,
+          null
+        ]
+      ],
+      "reopened": true
+    },
+    {
+      "sample": "P718",
+      "level": "Zemin kat",
+      "panels": 36,
+      "openings": 10,
+      "purlinLines": 0,
+      "omegaSpans": 9,
+      "changedSpanCount": 0,
+      "changedGroups": [],
+      "wallOmega": [
+        [
+          "60 × 3710 mm",
+          2,
+          null
+        ],
+        [
+          "60 × 6180 mm",
+          1,
+          null
+        ],
+        [
+          "100 × 2500 mm",
+          4,
+          4
+        ],
+        [
+          "60 × 2500 mm",
+          12,
+          null
+        ]
+      ],
+      "reopened": true
+    },
+    {
+      "sample": "P718",
+      "level": "1. kat",
+      "panels": 43,
+      "openings": 12,
+      "purlinLines": 22,
+      "omegaSpans": 9,
+      "changedSpanCount": 0,
+      "changedGroups": [],
+      "wallOmega": [
+        [
+          "60 × 3730 mm",
+          5,
+          5
+        ],
+        [
+          "100 × 2500 mm",
+          2,
+          2
+        ],
+        [
+          "60 × 2500 mm",
+          10,
+          10
+        ]
+      ],
+      "reopened": true
+    },
+    {
+      "sample": "R470",
+      "level": "Zemin",
+      "panels": 221,
+      "openings": 60,
+      "purlinLines": 24,
+      "omegaSpans": 77,
+      "changedSpanCount": 0,
+      "changedGroups": [],
+      "wallOmega": [
+        [
+          "60 × 3090 mm",
+          1,
+          1
+        ],
+        [
+          "60 × 3660 mm",
+          56,
+          56
+        ],
+        [
+          "60 × 3760 mm",
+          7,
+          7
+        ],
+        [
+          "60 × 6180 mm",
+          4,
+          null
+        ],
+        [
+          "100 × 2500 mm",
+          72,
+          72
+        ],
+        [
+          "60 × 2500 mm",
+          5,
+          5
+        ]
+      ],
+      "reopened": true
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin · açıklık direkli kontrol",
+      "panels": 42,
+      "openings": 11,
+      "purlinLines": 26,
+      "omegaSpans": 13,
+      "changedSpanCount": 1,
+      "changedGroups": [
+        "omegas",
+        "rows"
+      ],
+      "wallOmega": [
+        [
+          "60 × 3680 mm",
+          7,
+          null
+        ],
+        [
+          "100 × 2500 mm",
+          2,
+          2
+        ],
+        [
+          "60 × 2500 mm",
+          13,
+          null
+        ]
+      ],
+      "reopened": true
+    }
+  ]
+}

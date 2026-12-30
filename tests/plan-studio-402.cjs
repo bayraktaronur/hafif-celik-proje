@@ -86,7 +86,14 @@ const metal=await f.evaluate(()=>{
     l.find(x=>x.name===name&&x.size==='60 × 2500 mm')?.qty]),
    [st.standard.length,st.sharedCount,st.wallCount]];
 });
-assert.deepEqual(metal,[true,true,[7,7],[4,4],[2,2],[1,1,0]]);
+// Since 422 the 251 cm partition uses its 125.5 + 122.5 cm of panels.
+// Both the quantity takeoff and shipment must cross the 250 cm threshold together.
+const panelRule=await f.evaluate(()=>Number(document.documentElement.dataset.release)>=422);
+if(panelRule){
+ const wall=await f.evaluate(()=>omegaProfilesForPlan(pfAnaliz().runs).filter(t=>t.name==='Duvar omegası').map(t=>[t.axisLengthCm,t.lengthCm]));
+ assert.deepEqual(wall,[[251,248]]);
+}
+assert.deepEqual(metal,[true,true,[7,7],[4,4],panelRule?[1,1]:[2,2],[1,1,0]]);
 // Reproduce an archived centre-locked conversion and fix it via the visible dialog.
 await f.evaluate(frame,{thickness:10});
 await bulk();await f.selectOption('#topluK','6');await f.uncheck('#bulkFitFaces');await f.click('#mbgK .mbtns .mok');

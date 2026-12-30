@@ -1,3 +1,7 @@
+## 31 Aralık 2026 · Plan Studio 5.9.422 · Windows
+
+[OMEGA-422](analizler/2026-12-31-plan-studio-422.md) ile 60 mm iç duvar ve verandaya bakan 100 mm duvar üstünde pano boyu esas alındı. Açıklık direğinin gerçek yüzündeki 2450 mm hat düzeltildi. Limit zemininde 3B’deki kısmi alın profili ile duvar üstü profilinin karışması giderildi. Altı yapıda yedi kat ve bir direkli seçenek yeniden açıldı. Müşteri örnekleri yerelde tutuldu. Teyit bekleyen yerler [devir kaydında](DEVAM.md).
+
 ## 30 Aralık 2026 · Plan Studio 5.9.421 · Windows
 
 [ACIKLIK-421](analizler/2026-12-30-plan-studio-421.md) ile açıklık direği elle ekleniyor. Kullanıcının anlattığı vidalı çektirme U bağlantısı duvar ucundaki mevcut parçayı kullanıyor. Tuna 74 örneği ve altı yapının yedi katında kayıt, malzeme ve görünüm denetlendi. 60 mm kutu profil konusu kapandı. Sırada iki 100 mm çektirme U var.

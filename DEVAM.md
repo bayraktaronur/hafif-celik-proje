@@ -1,3 +1,13 @@
+## 31 Aralık 2026 · Plan Studio 5.9.422 · Omega metrajı
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-422.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-31-plan-studio-422.md) · [Tekrar testi](tests/plan-studio-422.cjs) · [Kontroller](analizler/2026-12-31-plan-studio-422-test.json) · [Altı yapı, yedi kat](analizler/2026-12-31-plan-studio-422-ornekler.json)
+
+**OMEGA-422 kararı** kalıcı. 60 ve 100 mm iç duvarlar ile verandaya bakan 100 mm duvarda kapı ve pencere üstleri dahil, pano yerleşiminin kapladığı boyu kullan. Kiriş, saçak ve baş makas ayrı. Açıklık direğinin gerçek yüzünde biten ara omega için kesim ve oturum teyidi sürer. Limit O12 için 3B, montaj ve stok aynı 371,5 cm hattı kullanıyor.
+
+**Tuna 74.** Yerel deneme outputs/Plan-Studio-422/Tuna74-422.html içinde elle eklenen K01-01 var. DXF 39DBFC 2450 mm. 60 × 2500, 60 × 3680 ve 100 × 2500 sırasıyla 13, 7 ve 2. Sıra 25 iki 100 × 2440 mm U yalnız bu sevkiyatta muhtemel yedek. Bu iki U’yu yeniden sorma. Örnek ve müşteri verileri ortak dağıtıma konmadı.
+
+**Sıradaki adım** T74-417-07 pencere kotlarını kaynak detaylarıyla karşılaştırmak. Tuna 40’ın kotunu otomatik taşıma. T74-417-06’da duvar omegası adetleri açıklandı. İki veranda ve bir salon aks farkı, sağ kirişin çatı kenarı, Z sacı, özel mahya, örtü ve ASIK-419-02 kısa aşık stok dağılımı açık. T74-417-05 kiriş kesimleri ile Tuna 40’ın kalan maddeleri korunuyor. Sonra Zey, Limit, P718 ve Rize. Ayrıntılar denetim kaydında. Mühendislik, üretim veya montaj onayı verilmedi.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.421 · Açıklık direği
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-421.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-30-plan-studio-421.md) · [Tekrar testi](tests/plan-studio-421.cjs) · [Kontroller](analizler/2026-12-30-plan-studio-421-test.json) · [Altı yapı, yedi kat](analizler/2026-12-30-plan-studio-421-ornekler.json)

@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.421** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-421.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-421.html)
+**31 Aralık 2026 · 5.9.422** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-31-plan-studio-422.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-422.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 422 · Duvar üstü omega ve açıklık direği
+
+**OMEGA-422 · 31 Aralık 2026 · Genel firma kararı.** Kullanıcı, 60 mm iç duvar ile verandaya bakan 100 mm duvarın üst omegasında da yerleşen pano boyunun kullanılmasını onayladı. [100 mm iç duvar kararı](../analizler/2026-12-20-omega-267.md) sürüyor. Üç grubu tekrar sorma.
+
+- Duvar üstünde kapı ve pencere panolarını da kapsa. Pano birden çok duvar parçasına yayılıyorsa her parçaya yalnız kendi sınırları içindeki kısmını yaz. Aynı aralığı iki kez sayma. Gerçek boşluğu, birleşim payını veya doğramanın atölye kesim ölçüsünü pano boyuna ekleme. Pano verisi eksikse otomatik sevki beklet.
+- Her ürün ve kalınlığı ayrı topla, 2500 mm stoka göre yukarı yuvarla. 60 mm’de mevcut tavanla ortak kesim yordamını koru. Aynı stoktan karşılanan hattı ikinci kez yazma. Alt çerçeve, açık veranda kirişi, saçak, baş makas ve aşık hesabı ayrı kalır. Alın, panolu duvarın yalnız bir kısmını kaplıyorsa 3B montajda tek duvar omegasını tam pano aralığında göster.
+- Serbest bölme ucunda elle tanımlı, tam yükseklikte, duvar kesitine ve U yüzüne oturan bir açıklık direği varsa aynı doğrultudaki ara tavan omegasını direğin açık taraftaki yüzünde bitir. Boşta, kısa veya uyumsuz profili mesnet kabul etme. Direk ekleme, aksları kaydırma ve oturumu kendiliğinden onaylama.
+- **Yalnız Tuna 74.** Açıklık direkli örnekte 60 × 2500 mm için 1727 cm duvar üstü 7 boy, kısa tavan parçaları 6 boy, toplam 13. 60 × 3680 mm 7 boy. Verandaya bakan 100 × 2500 mm için 497 cm, 2 boy. 60 mm kalemlerinde uygulama teyidi sürer. Sevkiyat sıra 25’teki iki 100 × 2440 mm çektirme U, kullanıcının açıklamasıyla bu işte muhtemel yedek olarak kapatıldı. Genel yedek hesabını değiştirme.
 
 ## 421 · Açıklık direği ve duvar ucundaki çektirme U
 
@@ -10,7 +19,7 @@ Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesin
 
 - Çektirme U olan serbest pano ucunda montajcı U’yu direğe vidalar, sonra pano ucuna geçirir. U duvar hesabında bir kez kalır. İlave malzeme bir adet kutu profildir. Bu direğe otomatik flanş, veranda kulağı, kaynak ya da vida adedi ekleme. Boş konuma yerleştirilen profilde U varsayma.
 - Pano ucunu profilin temas yüzü olarak al. Eksen üzerinde dışarı doğru yarım kesit kadar ilerleyerek merkezi bul. Kesit değiştiğinde temas yüzünü sabit tut. Duvar ve profil ölçüleri uyuşmazsa montaj talimatı yerine teyit uyarısı göster. Taşıma yeterliliğini, et kalınlığını ve bağlantı detayını proje bazında doğrula.
-- **Tuna 74 zemin örneği.** 6 cm mutfak bölmesinin hol tarafı X 3815, Y 5050 mm. Merkez X 3815, Y 5020 mm. Bir adet 60 × 60 × 2500 mm tek tarafı U kutu profil, mevcut üç 60 × 2440 mm çektirme U ve bir yedek. Pano 1170 mm, sevk bir tam 1250 mm. Bu konum ve boy örneğe aittir. 100 × 2440 mm iki U ayrı incelenecek.
+- **Tuna 74 zemin örneği.** 6 cm mutfak bölmesinin hol tarafı X 3815, Y 5050 mm. Merkez X 3815, Y 5020 mm. Bir adet 60 × 60 × 2500 mm tek tarafı U kutu profil, mevcut üç 60 × 2440 mm çektirme U ve bir yedek. Pano 1170 mm, sevk bir tam 1250 mm. Bu konum ve boy örneğe aittir. Bu işteki iki 100 × 2440 mm U 422’de muhtemel yedek olarak kapatıldı.
 
 ## 420 · Standart veranda direği ve kiriş bağlantısı
 

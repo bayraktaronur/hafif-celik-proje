@@ -1,4 +1,4 @@
-// node tests/plan-studio-kontrol.cjs --version 421 [--only 327,401,412,413,414,415,416,417,418,419,420,421] [--json result.json]
+// node tests/plan-studio-kontrol.cjs --version 422 [--only 327,401,412,413,414,415,416,417,418,419,420,421,422] [--json result.json]
 // Each original regression runs in its own process. No customer data or temp test copies.
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
@@ -28,7 +28,8 @@ const tests={
  418:'Tek özel başın içindeki cumba eğimi ve öndeki ayrı baş makas',
  419:'Cumba aşıklarının özel baş aksına kadar kesintisiz uzaması',
  420:'Veranda direğinde yandan geçme U, ortak üst kot ve tekil malzeme',
- 421:'Elle açıklık direği, duvar yüzü, çektirme U, montaj ve kayıt'
+ 421:'Elle açıklık direği, duvar yüzü, çektirme U, montaj ve kayıt',
+ 422:'Açıklık direğinde ara omega, 60 ve 100 mm pano boyu, veranda ve stok'
 };
 function verify(version){
  const base=path.join(dir,'plan-studio-'+version),file=path.join(dir,'prefabrik-'+version+'.html');
