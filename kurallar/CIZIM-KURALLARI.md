@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.401** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-401.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-401.html)
+**30 Aralık 2026 · 5.9.402** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-402.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-402.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 402 · 6 cm prefabrik duvarlarda merkez aksı
+
+1. Kullanıcının AutoCAD sağlaması esas alınır. Standart 6 cm çevrede duvar merkezleri 125,50 ve 62,75 cm pano akslarındadır. 6,5 × 3 modülde akslar 815,75 × 376,50 cm, dış 821,75 × 382,50 cm, net iç 809,75 × 370,50 cm olur. Tam cm göstergesi 822 × 383 ve 810 × 371 olur. Hesapta yuvarlama yapma.
+2. 10 cm'den 6 cm'ye geçişte sabit aksta her dış yüz 2 cm içeri gelir. Eski kısa cephede pano başlangıcı 5 cm içerideyse, iki karşılıklı duvarın merkezini de bu pano referanslarına al. Yatay makas yerleşiminde üst ve alt duvarlar, yön değişince sol ve sağ duvarlar hareket eder. Aynı konumdaki H eklerini koru. Yeni 6 cm çizimde köşe payını aks boyuna ekleme. 3 cm oturumu uç pano yerleşiminden bir kez düş. Bu örnekte yan dizi 122,50 + 125,50 + 122,50 cm. İlk H'den karşı duvara iç kol 251 cm aks ve 125,50 + 122,50 cm yerleşimdir. Çektirme U 6 cm. Yerleşim ve kesim boyunu ayrı tut.
+3. 328’deki sabit aks kuralına bu kapsamda seçim eklendi. Uygun dikdörtgen çerçevede toplu veya dış kalınlık değişiminde hizalama varsayılan açık. Dış ölçü değişikliğini gösterip onay al. Önceki dosyayı açmak tek başına duvarları taşımamalı. Eski 6 cm çizimde doğrulanmış iki karşılıklı pano sırası varsa Dış duvarları aksa oturt kullanılabilir. Sabit aks seçimi, kilitli veya özel geometri, veranda, kapı ve pencere sınırları korunur. Geniş pano uyarısını hatayı gizlemek için kaldırma.
+4. 6 cm duvarda omega profil eni 60 mm. Standart ara omega adımı 125,50 cm. Kullanıcının özel ilk aks ve ters tavan seçimlerini koru. Karşılıklı H eklerini tavan, model ve metrajla karşılaştır. Dik 6 cm serbest bölmede bölünen ara profilleri iki gövde yüzünde bitir. Modeldeki 12 mm dudak birleşimini ve özel boyları kesimden önce doğrula. Tavan ile ortak kesilen duvar stoğunu tekrar sayma.
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-402.md)
 
 ## 401 · Sabit su uçlarında kısa dönüşleri önle
 

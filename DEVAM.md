@@ -1,3 +1,15 @@
+## 30 Aralık 2026 · Plan Studio 5.9.402 · 6 cm duvarlar
+
+[Program](taslaklar/odak-atolyesi/prefabrik-402.html) · [Denetim](analizler/2026-12-30-plan-studio-402.md) · [Test](tests/plan-studio-402.cjs)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| DUVAR-402-01 | 6 cm prefabrik zemin kat ve iki makas yönü | Tamamlandı. AutoCAD referansı 6,5 × 3 modül, dış 821,75 × 382,50 cm. Plan → Yapı → Duvar → Toplu düzenle. Denemeler yerel outputs/Plan-Studio-402 altında. |
+| OMEGA-402-02 | Serbest bölmenin dört ara profil ucu | Gövde yüzleri düzeltildi. Tavan planı 12 mm dudak birleşimi için uyarır. Gerçek birleşim ve özel boy sevki açık. |
+| SU-EXCEL-02 | Ürün ve saha kontrolü | Önceki sevk farkı ve saha kontrolleri açık. |
+
+Kullanıcının verdiği son AutoCAD görüntüsü merkez aksı doğruladı. Ara denemedeki 388,50 cm dış ölçüyü kullanma. Eski proje verisini değiştirmeden aç. Örneği veya müşteri dosyalarını boş dağıtıma katma.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.401 · Evye bağlantısı
 
 [Program](taslaklar/odak-atolyesi/prefabrik-401.html) · [Denetim](analizler/2026-12-30-plan-studio-401.md) · [Test](tests/plan-studio-401.cjs)

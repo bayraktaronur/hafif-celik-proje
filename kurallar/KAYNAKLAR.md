@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[402 · 6 cm duvar, merkez aksı ve omega](../analizler/2026-12-30-plan-studio-402.md) · [Denetim](../tests/plan-studio-402.cjs)
+
 [401 · Sabit su uçları ve evye bağlantısı](../analizler/2026-12-30-plan-studio-401.md) · [Denetim](../tests/plan-studio-401.cjs)
 
 [400 · Temiz su son dirsekleri ve kesişme kontrolü](../analizler/2026-12-30-plan-studio-400.md) · [Denetim](../tests/plan-studio-400.cjs)
