@@ -7,7 +7,7 @@
 | T74-417-01 | Salon Ö2 ve Ö3 | Tamamlandı. Kullanıcı iki 400 mm için tek tam 1250 sevk ve montajda kesim dedi. Dış dolu stok 18/18. |
 | T74-417-02 | İç dönüş Ö9 | Tamamlandı. 117,5 cm yerleşim, 1170 mm net, tek tam 1250 sevk ve yerinde kesim. İç dolu stok 11/11. |
 | T74-417-03 | Pano ve H dizisi | Tamamlandı. Otomatik 38/42 → 42/42. Kayıtlı dizi 42/42. Dış ölçü değişmedi. |
-| T74-417-04 | Ortak baş makas | Sırada. Y 753 cm’de ilk 381,5 cm üst üste. Çizim ve Excel 8, model 9. Özel başın bu akstaki görevini ölçüyle gösterip sor. |
+| T74-417-04 | Ortak baş makas | [Plan ve imalat detayı](analizler/2026-12-30-tuna74-ortak-makas.md) incelendi. Y 753 cm’de Ç01/M07 ve Ç02/M01 aynı aksı ve üst U yüzlerini tekrarlıyor. 39B8E1 özel baş, 39C178 ayrı ön baş eşlemesi kullanıcı teyidini bekliyor. |
 | T74-417-05 | Bağlantılar | Açık. Tek tarafı U direk, 100’lük U ve kiriş sipariş boyları. |
 | T74-417-06 | Çatı | Açık. Omega, Z, aşık, örtü ve özel mahya ayrımı. |
 | T74-417-07 | Açıklıklar | Açık. Yüksek pencereler ve 120/100 alt kotları, kapı yönleri, PVC seçimi. |

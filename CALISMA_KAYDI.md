@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · Windows · Tuna 74 çatı karşılaştırması
+
+[T74-417-04](analizler/2026-12-30-tuna74-ortak-makas.md) için AutoCAD aksları, iki farklı cumba baş detayı, Excel ve 417 modelinin yüzleri incelendi. Aynı sıranın iki kez yerleştiği görüldü. Özel baş eşlemesi teyit bekliyor. Program 5.9.417, çizim ve sevk hesabı değişmedi. Önceki açık kayıtlar sürüyor.
+
 ## 30 Aralık 2026 · 5.9.417 · Windows
 
 Tuna 74 zemin katında kullanıcı A ve B için bir tam pano, iç dönüş için ayrı tam pano sevkini ve montajda kesimi doğruladı. T74-417-01, 02 ve 03 tamamlandı. Kayıtlı ve otomatik 42/42. Dış 18, iç 11 tam stok. İlk denemenin Zey ve P718 üst katına etkisi kaldırıldı. 34 test grubu ve yedi kat karşılaştırması geçti. Mimar, mühendis ve yapı kontrolü son dağıtımı tekrar inceledi. [Ölçü ve doğrulama kaydı](analizler/2026-12-30-plan-studio-417.md) yerel örneklerin konumlarını da içeriyor. Örnekler ve özel dosyalar ortak dağıtım dışında. Sırada T74-417-04 ortak baş makası var. Bağlantılar, çatı kalemleri ile açıklıklar T74-417-05–07 olarak açık.
