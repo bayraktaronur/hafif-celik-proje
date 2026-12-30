@@ -2,6 +2,10 @@ require_relative 'panel_core'
 module Prefabrikten
   module Karkas
     module FrameCore
+      # Yerleşim kabulü, taşıma hesabı değildir. K çapraz gözü en az 400 mm aks
+      # (Vertex BD varsayılanı); duvarda hiç yoksa 300 mm'ye kadar uyarıyla inilir.
+      BRACE_BAY=400.0 unless const_defined?(:BRACE_BAY)
+      BRACE_BAY_FLOOR=300.0 unless const_defined?(:BRACE_BAY_FLOOR)
       def self.numeric(value, label, zero=false)
         v=Float(value.to_s.tr(',', '.'), exception: false)
         raise ArgumentError, "#{label}: geçersiz ölçü." unless v && v.finite? && (zero ? v>=0 : v>0)
@@ -229,19 +233,43 @@ module Prefabrikten
         end
         brace=options.fetch(:bracing,'edges')
         raise ArgumentError,'Çapraz düzeni geçersiz.' unless %w[none left edges all].include?(brace)
-        levels=([f/2]+rows+[height-f/2]).sort.uniq
-        levels.each_cons(2).with_index do |(lo,hi),j|
-          rail=lambda { |x| [hi,top_at.call(x)-f/2*tilt.call(x)].min }
-          band_centres=verticals.select { |p| a,b=p[:centreline_mm]; a[1]<=lo+f/2+0.01 && b[1]>=rail.call(a[0])-f/2-(sloped ? 10 : 0.01) }.map { |p| p[:centreline_mm][0][0] }.sort.uniq
-          band_centres.each_cons(2).with_index do |(a,b),i|
-            next if brace=='none' || (brace=='left' && i!=0) || (brace=='edges' && i!=0 && i!=band_centres.length-2) || b-a<3*f
-            left_top=rail.call(a+f/4);right_top=rail.call(b-f/4)
+        # K çapraz (FRAMECAD FC-W11): tek bir normal dikme gözünde, alt kayıttan
+        # üst kayda kesintisiz zikzak. Kapı/pencere yan dikmesi, köşe ve birleşim
+        # dikmesi araları dar olduğundan göz sayılmaz; içeriye doğru ilk uygun göz seçilir.
+        rail=lambda { |x| top_at.call(x)-f/2*tilt.call(x) }
+        full=verticals.select { |p| u,v=p[:centreline_mm]; u[1]<=f+0.01 && v[1]>=rail.call(u[0])-f/2-(sloped ? 10 : 0.01) }.map { |p| p[:centreline_mm][0][0] }.sort.uniq
+        brace_min=numeric(options.fetch(:brace_min_bay,BRACE_BAY),'En dar çapraz gözü')
+        raise ArgumentError,"En dar çapraz gözü #{(4*f).round} mm'den küçük olamaz." if brace_min<4*f
+        clear=full.each_cons(2).select do |a,b|
+          verticals.none? { |p| x=p[:centreline_mm][0][0]; x>a+0.01 && x<b-0.01 } &&
+            openings.none? { |o| a<o[:x]+o[:width] && b>o[:x] }
+        end
+        bays=clear.select { |a,b| b-a>=brace_min-0.01 }
+        narrow=bays.empty? && brace!='none'
+        bays=clear.select { |a,b| b-a>=[BRACE_BAY_FLOOR,brace_min].min-0.01 } if narrow
+        chosen=case brace
+          when 'none' then []
+          when 'left' then [bays.first]
+          when 'edges' then [bays.first,bays.last]
+          else bays
+        end.compact.uniq
+        brace_angles=[];brace_gaps=0
+        chosen.each_with_index do |(a,b),i|
+          l=a+f/4;r=b-f/4
+          right_end=brace=='edges' && i==1
+          levels=[f/2]+rows.select { |z| z>f && top_min.call(a,b)-f*tilt.call(a)>=z+f/2-0.01 }.sort+[nil]
+          levels.each_cons(2).with_index do |(lo,hi),j|
+            left_top=hi || rail.call(l);right_top=hi || rail.call(r)
             # Yataya yakın çapraz iş görmez; dar banda konmaz.
-            next if [left_top,right_top].min-lo<[3*f,0.4*(b-a)].max
-            next if openings.any? { |o| a<b && a<o[:x]+o[:width]+f && b>o[:x]-f && lo<o[:z]+o[:height]+depth && hi>o[:z]-f }
+            if [left_top,right_top].min-lo<[3*f,0.4*(b-a)].max
+              brace_gaps+=1
+              next
+            end
             # Small overlap with real stud/rail envelopes; end tooling is separate.
-            l=a+f/4;r=b-f/4;low=lo+f/4
-            a1,b1=(i+j).even? ? [[l,low],[r,right_top-f/4]] : [[l,left_top-f/4],[r,low]]
+            low=lo+f/4
+            rising=right_end ? j.odd? : (brace=='all' ? i+j : j).even?
+            a1,b1=rising ? [[l,low],[r,right_top-f/4]] : [[l,left_top-f/4],[r,low]]
+            brace_angles << Math.atan2((b1[1]-a1[1]).abs,r-l)*180/Math::PI
             add.call('capraz',a1,b1)
           end
         end
@@ -277,9 +305,12 @@ module Prefabrikten
         warnings << 'Çatı/döşeme: panel düzleminde kiriş ızgarası; otomatik makas çözümü değildir.' if kind!='wall'
         warnings << 'Üstünde yer olmayan açıklıkta duvarın üst kaydı başlık olarak kullanıldı; mühendislik kontrolü gerekli.' if openings.any? { |o| o[:rail_header] }
         warnings << "Desteksiz levha hatları: #{missing_x.map { |v| v.round(1) }.join(', ')} mm" unless missing_x.empty?
+        warnings << "Çapraz konmadı: boydan boya iki dikme arasında en az #{[BRACE_BAY_FLOOR,brace_min].min.round} mm açıklıksız göz yok. Rijitlik için şerit çapraz veya perde levha mühendisçe çözülmeli." if brace!='none' && chosen.empty?
+        warnings << "#{brace_min.round} mm göz bulunmadı; çapraz #{chosen.map { |a,b| b-a }.min.round} mm gözde ve dik (#{brace_angles.max.round}°), etkisi azdır. Mühendis kontrolü gerekli." if narrow && !brace_angles.empty?
+        warnings << 'Çapraz, üstteki dar banda konmadı; bu bant ayrıca çözülmeli.' if brace_gaps>0
         warnings << 'Yakın dikmelerde çakışma var.' if centres.each_cons(2).any? { |a,b| b-a<f-0.001 }
         data.merge(schema:4,height_mm:height,top_profile_mm:profile,junctions_mm:options.fetch(:junctions,[]),kind:kind,cladding:options.fetch(:cladding,'gypsum'),parts:parts,openings:openings,
-          stud_centres_mm:centres,blocking_rows_mm:rows,bracing:brace,warnings:warnings,
+          stud_centres_mm:centres,blocking_rows_mm:rows,bracing:brace,brace_min_bay_mm:brace_min,brace_bays_mm:chosen,brace_angles_deg:brace_angles.map { |v| v.round(1) },warnings:warnings,
           actual_centre_spacing_mm:centres.each_cons(2).map { |a,b| b-a }.max,
           structural:{status:limit ? 'input_limit_applied_not_calculated' : 'not_calculated',max_spacing_mm:limit,reference:options[:structural_reference]},
           support_audit:{missing_x_mm:missing_x,unsupported_endpoints:endpoints,endpoint_check:'2d_member_envelope_contact_not_fastener_design'},top_record_offset_mm:top,

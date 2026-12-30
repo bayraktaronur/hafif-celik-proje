@@ -1,3 +1,15 @@
+## 30 Aralık 2026 · Prefabrikten Karkas 0.6.1 · Çapraz yerleşimi
+
+[Sürüm notu](sketchup-plugin/RELEASE-0.6.1.md) · [Çapraz araştırması](analizler/2026-12-30-karkas-capraz-yerlesimi.md) · [Test](sketchup-plugin/house-qa.rb)
+
+Çapraz artık en az 400 mm'lik gerçek dikme gözüne konuyor; dar uçta içerideki göze geçiyor. `karkas-0.6.0` dalında; ana dala alınmadı.
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| KARKAS-061-01 | Çapraz göz kuralı | Tamamlandı. Testler ve model kopyasında canlı deneme geçti. |
+| KARKAS-061-02 | Üstteki dar bant | Açık. 2500 mm kaydın hemen üstünde kalan banda çapraz sığmıyor, uyarı veriliyor. |
+| KARKAS-061-03 | Çapraz adedi ve türü | Açık. K, şerit veya levha perde kararı statik proje ister. |
+
 ## 30 Aralık 2026 · Prefabrikten Karkas 0.6.0 (SketchUp)
 
 [Sürüm notu](sketchup-plugin/RELEASE-0.6.0.md) · [Test](sketchup-plugin/house-qa.rb)

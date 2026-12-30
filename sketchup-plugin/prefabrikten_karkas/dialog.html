@@ -50,7 +50,7 @@ button:disabled{opacity:.5;cursor:default}
 <label class="f"><span>C gövde (mm)</span><select id="web"></select></label>
 <label class="f"><span>Sac kalınlığı (mm)</span><select id="thickness"></select></label>
 <label class="f"><span id="spacingLabel">En büyük dikme aralığı (mm)</span><input type="text" id="spacing"></label>
-<label class="f"><span>Çapraz</span><select id="bracing"><option value="none">Yok</option><option value="left">Sol göz</option><option value="edges">Kenar gözleri</option><option value="all">Tüm gözler</option></select></label>
+<label class="f"><span>Çapraz</span><select id="bracing"><option value="none">Yok</option><option value="left">Sol uçta</option><option value="edges">İki uçta</option><option value="all">Uygun her gözde</option></select></label>
 </div></section>
 <section><h2>Kaplama</h2><div class="grid">
 <label class="f"><span>Levha</span><select id="cladding"><option value="gypsum">Alçıpan 1200×2500</option><option value="osb">OSB 1220×2440</option><option value="boardex">BoardeX 1200×2400</option><option value="betopan">Betopan 1250×2500</option><option value="custom">Özel ölçü</option></select></label>
@@ -63,6 +63,7 @@ button:disabled{opacity:.5;cursor:default}
 <label class="f wall"><span>Kapı/pencere başlığı</span><select id="header"><option value="single">Tek C</option><option value="lattice">Kafes (taslak)</option></select></label>
 <label class="f lattice"><span>Kafes yüksekliği (mm)</span><input type="text" id="header_depth"></label>
 <label class="f lattice"><span>Kafes göz aralığı (mm)</span><input type="text" id="header_spacing"></label>
+<label class="f"><span>Çapraz için en dar göz (mm)</span><input type="text" id="brace_bay"></label>
 <label class="f"><span>Üstten ilave kayıt (mm, 0 = yok)</span><input type="text" id="top_record"></label>
 <label class="f"><span>Statik projedeki en büyük aks (mm)</span><input type="text" id="limit" placeholder="varsa"></label>
 <label class="f wide"><span>Statik proje referansı</span><input type="text" id="reference" placeholder="aks girildiyse zorunlu"></label>
@@ -77,7 +78,7 @@ button:disabled{opacity:.5;cursor:default}
 <footer><div id="status" role="status"></div><div class="row"><button id="close">Kapat</button><button class="p" id="go" disabled>Karkası oluştur</button></div></footer>
 <script>
 var S=null,$=function(i){return document.getElementById(i)};
-var FIELDS=['web','thickness','spacing','bracing','cladding','orientation','board_width','board_length','blocking','header','header_depth','header_spacing','top_record','limit','reference'];
+var FIELDS=['web','thickness','spacing','bracing','brace_bay','cladding','orientation','board_width','board_length','blocking','header','header_depth','header_spacing','top_record','limit','reference'];
 var CHECKS=['flip','hide','replace','labels'];
 function show(sel,on){document.querySelectorAll(sel).forEach(function(e){e.hidden=!on})}
 function el(tag,text,cls){var e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}

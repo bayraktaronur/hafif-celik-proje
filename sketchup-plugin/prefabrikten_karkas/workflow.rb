@@ -9,7 +9,7 @@ module Prefabrikten
     DICT='PrefabriktenKarkas' unless const_defined?(:DICT)
     KINDS={'wall'=>['Duvar','D'],'roof'=>['Çatı','C'],'floor'=>['Döşeme','F']} unless const_defined?(:KINDS)
     DEFAULTS={'web'=>90,'thickness'=>1.2,'spacing'=>600,'cladding'=>'gypsum','orientation'=>'vertical','board_width'=>1200,'board_length'=>2500,
-      'bracing'=>'edges','blocking'=>'continuous','header'=>'single','header_depth'=>250,'header_spacing'=>400,'top_record'=>0,
+      'bracing'=>'edges','brace_bay'=>400,'blocking'=>'continuous','header'=>'single','header_depth'=>250,'header_spacing'=>400,'top_record'=>0,
       'limit'=>'','reference'=>'','flip'=>false,'hide'=>true,'replace'=>true,'labels'=>false} unless const_defined?(:DEFAULTS)
     DOOR_NAMES=/doğrama|dograma|kapı|kapi\b|pencere|door|window/i unless const_defined?(:DOOR_NAMES)
 
@@ -62,7 +62,7 @@ module Prefabrikten
     end
 
     def self.layout_options(kind,s,item)
-      o={kind:kind,cladding:s['cladding'],orientation:s['orientation'],bracing:s['bracing'],blocking_mode:s['blocking'],header_type:s['header'],
+      o={kind:kind,cladding:s['cladding'],orientation:s['orientation'],bracing:s['bracing'],brace_min_bay:number(s['brace_bay'].to_s.strip.empty? ? FrameCore::BRACE_BAY : s['brace_bay']),blocking_mode:s['blocking'],header_type:s['header'],
         top_record_offset:FrameCore.numeric(s['top_record'].to_s.empty? ? 0 : s['top_record'],'Üst ilave kayıt',true),
         structural_reference:s['reference'].to_s,openings:item[:openings],top_profile:item[:profile],junctions:item[:junctions]}
       o.merge!(header_depth:number(s['header_depth']),header_web_spacing:number(s['header_spacing'])) if s['header']=='lattice'

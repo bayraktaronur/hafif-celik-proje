@@ -30,6 +30,21 @@ def audit(d,label)
   rails=d[:parts].select { |p| %w[ara_kayit aciklik_basligi denizlik alt_kayit].include?(p[:role]) }.map { |p| [p[:centreline_mm][0][1],*p[:centreline_mm].map(&:first).minmax,p[:role]] }
   rails.combination(2) { |a,b| ok(!((a[0]-b[0]).abs<44.9 && [a[1],b[1]].max<[a[2],b[2]].min-0.05 && d[:top_record_offset_mm]==0 && (d[:blocking_rows_mm] & [a[0],b[0]]).length<2),"#{label}: yataylar iç içe #{a} #{b}") }
   ok(d[:actual_centre_spacing_mm]<=d[:requested_max_spacing_mm]+0.01,"#{label}: aks")
+  braces(d,label)
+end
+# Çapraz yalnız gerçek dikme gözünde olur: iki yanında boydan boya dikme, arada dikme/açıklık yok, dar göz yok.
+def braces(d,label)
+  list=d[:parts].select { |p| p[:role]=='capraz' }.map { |p| p[:centreline_mm].sort_by(&:last) }
+  studs=d[:parts].select { |p| p[:role]=='dikme' }.map { |p| [p[:centreline_mm][0][0],*p[:centreline_mm].map(&:last).minmax] }
+  list.group_by { |c| c.map(&:first).minmax.map { |v| v.round(1) } }.each do |(l,r),group|
+    a,b=l-11.25,r+11.25
+    ok(b-a>=(d[:warnings].any? { |w| w.include?('göz bulunmadı') } ? 299.8 : 399.8),"#{label}: çapraz #{(b-a).round} mm dar gözde")
+    ok(studs.none? { |x,*| x>a+1 && x<b-1 },"#{label}: çapraz gözünün içinde dikme var")
+    ok(d[:openings].none? { |o| a<o[:x]+o[:width]-1 && b>o[:x]+1 },"#{label}: çapraz açıklık hizasında")
+    [a,b].each { |c| s=studs.find { |x,*| (x-c).abs<0.2 }; ok(s && s[1]<46 && s[2]>K::WallCore.height_at(d[:top_profile_mm],c)-60,"#{label}: çapraz yanındaki dikme boydan boya değil") }
+    group.sort_by { |c| c[0][1] }.each_cons(2) { |p,q| ok((p[1][0]-q[0][0]).abs<0.2 && q[0][1]-p[1][1]<60,"#{label}: çapraz zikzağı kopuk") if d[:warnings].none? { |w| w.include?('dar banda') } }
+  end
+  ok(d[:bracing]=='none' || list.any? || d[:warnings].any? { |w| w.start_with?('Çapraz konmadı') || w.include?('dar banda') },"#{label}: çapraz yok ama uyarı da yok")
 end
 def box(x0,y0,x1,y1,z0,z1)
   p=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]]
@@ -94,6 +109,14 @@ end
 two=K::WallCore.extract([box(0.0,0.0,3000.0,140.0,0.0,2500.0),box(2860.0,140.0,3000.0,2500.0,0.0,2500.0)],90)
 ok(two.length==2 && two.map { |w| w[:ends] }.flatten.sort==%w[köşe-dayanır köşe-geçer serbest serbest],"ayrı duvar köşesi #{two.map { |w| w[:ends] }}")
 ok(overlap(footprint(two[0]),footprint(two[1])).abs<=0.01,'ayrı duvarlar dayanmıyor')
+# Uçta 15-20 cm'lik birleşim/yan dikme arası çapraz almaz; içerideki ilk normal göze geçer.
+%w[left edges all].each do |brace|
+  d=K::FrameCore.layout(3600,2500,600,90,1.2,RULES,{junctions:[180,3420],bracing:brace});audit(d,"dar uç #{brace}")
+  ok(d[:stud_centres_mm].include?(180.0) && d[:stud_centres_mm].include?(3420.0),'birleşim dikmeleri')
+  ok(d[:brace_bays_mm].first[0]>=179 && d[:brace_bays_mm].last[1]<=3421 && d[:brace_bays_mm].length==(brace=='left' ? 1 : d[:brace_bays_mm].length),"dar uçta çapraz #{d[:brace_bays_mm]}")
+end
+d=K::FrameCore.layout(250,2500,600,90,1.2,RULES,{bracing:'edges'})
+ok(d[:parts].none? { |p| p[:role]=='capraz' } && d[:warnings].any? { |w| w.start_with?('Çapraz konmadı') },'dar duvar uyarısı')
 # Beşik: üst çizgide tepe.
 d=K::FrameCore.layout(4000,3300,600,90,1.2,RULES,{top_profile:[[0,2500],[2000,3300],[4000,2500]]})
 audit(d,'beşik');ok(d[:parts].count { |p| p[:role]=='ust_kayit' }==2,'iki eğimli üst kayıt')

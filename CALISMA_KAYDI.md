@@ -1,3 +1,9 @@
+## 30 Aralık 2026 · Prefabrikten Karkas 0.6.1 (SketchUp)
+
+[Sürüm notu](sketchup-plugin/RELEASE-0.6.1.md) · [Çapraz araştırması](analizler/2026-12-30-karkas-capraz-yerlesimi.md)
+
+KARKAS-061-01. Kullanıcı 15–20 cm'lik gözlere atılan çaprazları bildirdi. Eski ölçüt yalnız 135 mm genişlikti, üretici kuralına dayanmıyordu. Vertex BD ve FRAMECAD belgeleri incelendi, en az 400 mm göz kuralı ve ayarı eklendi. Testler ve canlı SketchUp denemesi geçti, 0.6.1 kuruldu.
+
 ## 30 Aralık 2026 · Prefabrikten Karkas 0.6.0 (SketchUp)
 
 [Sürüm notu](sketchup-plugin/RELEASE-0.6.0.md) · [Test](sketchup-plugin/house-qa.rb)
