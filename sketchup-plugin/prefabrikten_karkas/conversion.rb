@@ -100,6 +100,20 @@ module Prefabrikten
       faces=group.entities.grep(Sketchup::Face).map { |f| [f.area.round(8),f.loops.length] }.sort
       Digest::SHA256.hexdigest(JSON.generate([vertices,faces,group.transformation.to_a.map { |v| v.round(8) }]))
     end
+    # Parça, kayıtlı ölçüsünde ve yerinde mi? İmza dosya kaydedilip açılınca son basamakta oynadığı için asıl karşılaştırma 0,02 mm payla yapılır.
+    def self.part_intact?(group)
+      return true if group.get_attribute('PrefabriktenKarkas','geometry_signature')==frame_signature(group)
+      p=JSON.parse(group.get_attribute('PrefabriktenKarkas','part_json').to_s)
+      sec,o,axes,len=p.values_at('section','origin_mm','axes','length_mm')
+      want=outline(sec['web_mm'],sec['thickness_mm']).flat_map { |x,y| [0.0,len].map { |z| (0..2).map { |i| o[i]+axes[0][i]*x+axes[1][i]*y+axes[2][i]*z } } }
+      edges=group.entities.grep(Sketchup::Edge);n=want.length/2
+      return false unless edges.length==3*n && group.entities.grep(Sketchup::Face).length==n+2
+      have=edges.flat_map(&:vertices).uniq.map { |v| v.position.transform(group.transformation).to_a.map(&:to_mm) }
+      near=lambda { |a,b| (0..2).all? { |i| (a[i]-b[i]).abs<0.02 } }
+      have.length==want.length && want.all? { |a| have.any? { |b| near.call(a,b) } }
+    rescue JSON::ParserError,NoMethodError,TypeError
+      false
+    end
     def self.export_frame_sheet
       model=Sketchup.active_model
       raise 'Grup düzenlemesinden çıkın.' if model.active_path
@@ -111,7 +125,7 @@ module Prefabrikten
       parts=root.entities.grep(Sketchup::Group).filter_map do |g|
         raw=g.get_attribute('PrefabriktenKarkas','part_json');next unless raw
         sig=g.get_attribute('PrefabriktenKarkas','geometry_signature')
-        raise 'Karkas elle değiştirilmiş veya eski sürümden; pafta için yeniden oluşturun.' unless sig && sig==frame_signature(g)
+        raise 'Karkas elle değiştirilmiş veya eski sürümden; pafta için yeniden oluşturun.' unless sig && part_intact?(g)
         JSON.parse(raw)
       end
       raise 'Parça sayısı değişmiş; pafta için yeniden oluşturun.' unless parts.length==root.get_attribute('PrefabriktenKarkas','expected_part_count') && parts.map { |p| p['id'] }.uniq.length==parts.length

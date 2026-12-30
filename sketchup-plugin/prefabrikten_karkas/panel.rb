@@ -19,7 +19,7 @@ module Prefabrikten
           next unless raw
           part = JSON.parse(raw)
           sig=group.get_attribute('PrefabriktenKarkas','geometry_signature')
-          raise 'Karkas elle değiştirilmiş; eski ölçüler dışa aktarılmadı.' if sig && sig!=frame_signature(group)
+          raise 'Karkas elle değiştirilmiş; eski ölçüler dışa aktarılmadı.' if sig && !part_intact?(group)
           part['export_notice']='Kayıtlı taslak ölçüler; elle yapılan geometri değişiklikleri ölçülmedi.'
           part
         end

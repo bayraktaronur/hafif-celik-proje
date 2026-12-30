@@ -92,7 +92,7 @@ module Prefabrikten
   module Karkas
     RULES=JSON.parse(File.read(File.join(__dir__,'profile-rules.json')))
     def self.number(v) n=Float(v.to_s.tr(',','.'),exception:false);raise ArgumentError,"ölçü #{v}" unless n && n>0;n end
-    def self.frame_signature(g) g.get_attribute(0,'now','ok') end
+    def self.part_intact?(g) g.get_attribute(0,'now','ok')==g.get_attribute(0,'geometry_signature') end
     def self.build_frame(data,t,name)
       p=Sketchup.active_model.entities.add_group;p.name=name;p.transformation=t
       p.set_attribute(0,'panel_schema',1);p.set_attribute(0,'label',data[:label])

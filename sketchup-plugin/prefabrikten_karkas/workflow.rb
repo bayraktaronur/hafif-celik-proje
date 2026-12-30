@@ -172,7 +172,7 @@ module Prefabrikten
     end
     def self.edited?(frame)
       parts=frame.entities.grep(Sketchup::Group).select { |g| g.get_attribute(DICT,'part_json') }
-      parts.length!=frame.get_attribute(DICT,'expected_part_count') || parts.any? { |g| g.get_attribute(DICT,'geometry_signature')!=frame_signature(g) }
+      parts.length!=frame.get_attribute(DICT,'expected_part_count') || !parts.all? { |g| part_intact?(g) }
     end
     def self.next_number(prefix)
       frames.filter_map { |g| g.get_attribute(DICT,'label').to_s[/\A#{prefix}(\d+)\z/,1]&.to_i }.max.to_i+1
