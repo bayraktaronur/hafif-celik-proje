@@ -1,3 +1,16 @@
+## 30 Aralık 2026 · Plan Studio 5.9.416 · Dolu pano ve pencere kotları
+
+[Program](taslaklar/odak-atolyesi/prefabrik-416.html) · [Karar ve kapsam](analizler/2026-12-30-plan-studio-416.md) · [Test](tests/plan-studio-416.cjs) · [33 kontrol](analizler/2026-12-30-plan-studio-416-test.json) · [Yedi kat](analizler/2026-12-30-plan-studio-416-ornekler.json)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| PANO-416-01 | 1050 ve 625 mm net | Tamamlandı. PANO-415-02’deki yarım stok sorusu kapandı. İki yarım bir tam sevk, her 105’lik bir tam sevk. Montajda kesim. |
+| PEN-416-01 | Projede ortak kot ve müşteri istisnası | Tamamlandı. Tüm katlar, özel pencere, geri dönüş, kayıt ve taşma sınandı. Mevcut kayıtlar değişmez. |
+| PEN-416-02 | Tuna 40 zemin | Ayrı kopyada dört pencere 800 + 1005 + 695 mm. Karkaslı 160/100 doğrulandı. Üç 120/100 için aynı toplam payla 1205 × 1005 mm öneri. İmalat tipi ile 1195/1205 en ayrımını siparişten önce netleştir. |
+| PANO-415-02 | Kalan fark | Dış dolu sevki 14 hesap ve 16 arşiv. Kalan iki adet için belgesiz yedek veya pencere parçası ekleme. 3 mesnet, aşık ve sandviç teyitleri açık. Arşivde Europen, 3B örnek Fıratpen. |
+
+Tuna 40 denemesi yalnız çalışılan bilgisayarda outputs/Plan-Studio-416/Tuna40-416.json ve Tuna40-416.html dosyalarında. Eski müşteri projeleri değişmedi. Genel özellik geliştirmesine ara sürüyor. Sıradaki ayrıntılı denetim Tuna 74, ardından Zey, Limit, P718 ve Rize. Önceki açık işler aşağıda korunuyor.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.415 · Tam sevk ve yerinde kesim
 
 [Program](taslaklar/odak-atolyesi/prefabrik-415.html) · [Tuna 40 pano incelemesi](analizler/2026-12-30-plan-studio-415.md) · [Test](tests/plan-studio-415.cjs) · [Yedi kat](analizler/2026-12-30-plan-studio-415-ornekler.json)

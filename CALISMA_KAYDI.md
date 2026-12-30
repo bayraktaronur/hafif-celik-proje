@@ -1,3 +1,11 @@
+## 30 Aralık 2026 · 5.9.416 · Windows
+
+PANO-416-01, PEN-416-01 ve PEN-416-02. Dolu panoda 1050 ve 625 mm netler ile iki yarım için tek tam sevk doğrulandı. Pencere kotu projeden ve özel pencereden yönetiliyor. Üretim boşluğu, ürün ve model ayrı kontrol edildi. Mimar, mühendis ve yapı kontrolü incelemelerinde çıkan eski fiyat eşleştirmesi düzeltildi. Yerel örnekte arşiv ve model markaları ayrıldı. 33 kontrol grubu, altı yapı ve yedi katın eski sonuçları, ayrıca Tuna 40 kopyasının 29 pano yerleşimi doğrulandı.
+
+[Ölçü kaydı ve açıklar](analizler/2026-12-30-plan-studio-416.md) · [Test](analizler/2026-12-30-plan-studio-416-test.json) · [Katlar](analizler/2026-12-30-plan-studio-416-ornekler.json)
+
+Tuna 40’ta iki fazla arşiv stoğu, dar pencerelerde imalat türü ve kesim eni teyidi açık. Sırada Tuna 74 var. Deneme projesi yalnız yerelde tutuldu.
+
 ## 30 Aralık 2026 · 5.9.415 · Windows
 
 PANO-415-01 ve PANO-415-02. Tuna 40 ön cephede 105,25 ve 62,75 cm yerleşimler CAD aktarımından ölçüldü. 105’likler için tam sevk ve sahada kesim, yarımlar için montajda kesim notu uygulandı. Yalıtım, maliyet, sevk, montaj ve kayıtlar karşılaştırıldı. Mimar, mühendis ve bağımsız yapı incelemesinden sonra birimler ve montaj etiketleri tekrar kontrol edildi. [Karar ve açık teyitler](analizler/2026-12-30-plan-studio-415.md) · [Kontroller](analizler/2026-12-30-plan-studio-415-test.json)

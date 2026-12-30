@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[416 · Dolu pano neti ve ortak pencere alt kotu](../analizler/2026-12-30-plan-studio-416.md) · [Deneme](../tests/plan-studio-416.cjs) · [Sürüm kontrolleri](../analizler/2026-12-30-plan-studio-416-test.json) · [Altı örnek](../analizler/2026-12-30-plan-studio-416-ornekler.json)
+
 [415 · Dolu panoların tam sevki ve yerinde kesim](../analizler/2026-12-30-plan-studio-415.md) · [Deneme](../tests/plan-studio-415.cjs) · [Sürüm kontrolleri](../analizler/2026-12-30-plan-studio-415-test.json) · [Altı örnek](../analizler/2026-12-30-plan-studio-415-ornekler.json)
 
 [414 · Prefabrik çatıda başlangıç eğimi](../analizler/2026-12-30-plan-studio-414.md) · [Eğim denetimi](../tests/plan-studio-414.cjs) · [Kontrol kaydı](../analizler/2026-12-30-plan-studio-414-test.json)

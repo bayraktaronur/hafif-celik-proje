@@ -1,8 +1,15 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.415** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-415.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-415.html)
+**30 Aralık 2026 · 5.9.416** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-416.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-416.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 416 · Dolu pano neti ve pencere alt kotu
+
+1. **PANO-416-01.** Kullanıcı 105,25 cm yerleşimli 105’lik doluda 1050 mm, 62,75 cm yarımda 625 mm net ölçüyü doğruladı. 415’teki tam stok ayrımı sürüyor. Bir 105’lik için bir 1250 mm, aynı gruptaki iki yarım için **bir** 1250 mm sevk edilir. Kesim montajda yapılır. Bu karar 415’teki iki yarımın stok adedi sorusunu kapatır. Testere kalınlığı için ek değer verilmedi. Panonun yerleşimini ve H aksını net ölçüye çekme. Diğer özel enlere aynı düşümü uygulama.
+2. **PEN-416-01.** Normal pencerelerin ortak alt kotu projeye aittir. Tüm katlarda bitmiş zeminden pano boşluğunun altına kadar ölçülür. Müşteri isterse özel pencere kotu önceliklidir. Özel değer silinince ortak kota dönülür. Kayıtlı tekil kotları koru. Ortak değer verilmemiş eski çizimlerde varsayılan üst kot 2100 mm ile mevcut hesap devam eder. Vasistas, servis boşluğu ve kapı ortak ayarın dışındadır. Her katın duvar yüksekliği ve gerçek boşluk boyu ile taşmayı kontrol et. Bir kat sığmazsa hiçbir kata uygulama.
+3. **PEN-416-02.** Tuna 40 zemin katındaki dört normal pencerenin ortak altı 800 mm. 2500 mm panoda 1005 mm boşlukla üst 695 mm. 160/100 özel karkaslı, 1660 mm panoda kasa 1585 × 985 mm, boşluk 1605 × 1005 mm. Üç 120/100 doğrama 1185 × 985 mm. Kullanıcının 160/120 örneğiyle aynı pay talimatına göre en ve boy ayrı ayrı toplam 20 mm artar. Öneri 1205 × 1005 mm. Bu üç açıklığın kesim eni ve pano imalat türü siparişte ayrıca teyit edilir. SP271’deki 1195 mm dar detay farklı bir örnektir. 800 mm veya 20 mm değerini her işe otomatik atama.
+4. Pencere adı, gerçek ürün, pano boşluğu ve pano eni ayrı ölçülerdir. Girilmiş ürün ölçüsünden yeniden pay düşme. Üst parça duvar yüksekliğinden alt ve gerçek boşluk düşülerek hesaplanır. Üst parça bilgisini fiyat ve sevk eşleştirmesini değiştirmeden kesim açıklamasına yaz. 3B modelde doğrulanmış kasa pano boşluğunda ortalı gösterilir. Bu görsel kabul montaj payı onayı sağlamaz.
 
 ## 415 · Dolu panoyu tam gönderme ve montajda kesme
 
