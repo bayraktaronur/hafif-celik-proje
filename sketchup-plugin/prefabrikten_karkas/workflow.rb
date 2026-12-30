@@ -39,11 +39,27 @@ module Prefabrikten
     def self.frame?(e)
       e.is_a?(Sketchup::Group) && e.get_attribute(DICT,'panel_schema')==1
     end
+    # [karkas, model konumu] listesi; grup içine alınmış karkaslar da sayılır, kopyalanan grup her kopyada sayılır.
+    def self.placed_frames
+      empty={}
+      walk=lambda do |entities,t,depth|
+        entities.each_with_object([]) do |e,out|
+          next unless e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)
+          next out << [e,t*e.transformation] if frame?(e)
+          d=e.definition
+          next if depth>8 || empty[d]
+          found=walk.call(d.entities,t*e.transformation,depth+1)
+          found.empty? ? empty[d]=true : out.concat(found)
+        end
+      end
+      walk.call(Sketchup.active_model.entities,Geom::Transformation.new,0)
+    end
     def self.frames
-      Sketchup.active_model.entities.grep(Sketchup::Group).select { |g| frame?(g) }
+      placed_frames.map(&:first)
     end
     # Her alt grup ayrı katıdır; iç içe kapı/pencere bileşenleri duvar sayılmaz.
-    def self.solids_of(source)
+    # skipped: atlanan kapı/pencerelerin model orta noktaları (mm).
+    def self.solids_of(source,skipped=[])
       solids=[];count=0
       walk=lambda do |entities,t,depth|
         raise 'Grup çok derin iç içe; duvar gruplarını tek tek seçin.' if depth>8
@@ -56,7 +72,10 @@ module Prefabrikten
             faces << [e.outer_loop,*e.loops.reject(&:outer?)].map { |l| l.vertices.map { |v| v.position.transform(t).to_a.map { |c| c.to_f*25.4 } } }
           elsif e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)
             d=e.definition
-            next if e.is_a?(Sketchup::ComponentInstance) && (d.behavior.cuts_opening? || d.name=~DOOR_NAMES)
+            if e.is_a?(Sketchup::ComponentInstance) ? d.behavior.cuts_opening? || d.name=~DOOR_NAMES : e.name=~DOOR_NAMES && e.name !~ /duvar|wall/i
+              skipped << e.bounds.center.transform(t).to_a.map { |c| c.to_f*25.4 }
+              next
+            end
             walk.call(d.entities,t*e.transformation,depth+1)
           end
         end
@@ -67,16 +86,28 @@ module Prefabrikten
     end
 
     def self.scan(sources,kind,web,flip=false)
-      owner=[];solids=[]
-      sources.each_with_index { |s,i| solids_of(s).each { |faces| solids << faces;owner << i } }
+      owner=[];solids=[];skipped=[]
+      sources.each_with_index { |s,i| solids_of(s,skipped).each { |faces| solids << faces;owner << i } }
       found=kind=='wall' ? WallCore.extract(solids,web) : SlabCore.extract(solids,web,kind,flip)
+      found.each { |d| blind_openings(d,skipped,web) } if kind=='wall'
       found.map { |d| d.merge(source:owner[d[:solid]]) }
+    end
+
+    # SketchUp'ta kendiliğinden delik açan bileşen duvar yüzünde gerçek boşluk bırakmaz; dikme oradan geçer.
+    def self.blind_openings(d,centres,web)
+      return if d[:error]
+      n=centres.count do |c|
+        v=(0..2).map { |k| c[k]-d[:origin][k] };x,y,z=[:x,:y,:z].map { |a| v.zip(d[a]).sum { |p,q| p*q } }
+        (y-web/2.0).abs<=d[:thickness]/2.0+30 && x.between?(0,d[:width]) && z.between?(0,d[:profile].map(&:last).max) &&
+          d[:openings].none? { |o| x.between?(o[:x]-1,o[:x]+o[:width]+1) && z.between?(o[:z]-1,o[:z]+o[:height]+1) }
+      end
+      d[:warnings] << "#{n} kapı/pencere duvarda delik açmamış; dikmeler oradan geçer. Yerini duvardan kesip yeniden dönüştürün." if n>0
     end
 
     def self.layout_options(kind,s,item)
       o={kind:kind,cladding:s['outer'],inner_cladding:s['inner'],govern:s['govern'],spacing_slack:s['density']=='elle' ? 0 : [625.0-spacing_cap(s),RULES['section']['flange']/2.0].min,orientation:s['orientation'],bracing:s['bracing'],brace_min_bay:number(s['brace_bay'].to_s.strip.empty? ? FrameCore::BRACE_BAY : s['brace_bay']),blocking_mode:s['blocking'],header_type:s['header'],
         top_record_offset:FrameCore.numeric(s['top_record'].to_s.empty? ? 0 : s['top_record'],'Üst ilave kayıt',true),
-        structural_reference:s['reference'].to_s,openings:item[:openings],top_profile:item[:profile],junctions:item[:junctions]}
+        structural_reference:s['reference'].to_s,openings:item[:openings],top_profile:item[:profile],junctions:item[:junctions],backing:s['inner']=='none' ? [] : item[:backing].to_a}
       o.merge!(header_depth:number(s['header_depth']),header_web_spacing:number(s['header_spacing'])) if s['header']=='lattice'
       o.merge!(board_width:number(s['board_width']),board_length:number(s['board_length'])) if [s['outer'],s['inner']].include?('custom')
       o[:structural_max_spacing]=number(s['limit']) unless s['limit'].to_s.strip.empty?
@@ -103,12 +134,41 @@ module Prefabrikten
       Geom::Transformation.axes(Geom::Point3d.new(item[:origin].map(&:mm)),*[item[:x],item[:y],item[:z]].map { |v| Geom::Vector3d.new(v) })
     end
 
+    def self.layout_of(frame)
+      JSON.parse(frame.get_attribute(DICT,'layout_json') || '{}')
+    end
     def self.previous_frames(sources,kind)
       pids=sources.map(&:persistent_id)
-      frames.select do |g|
-        d=JSON.parse(g.get_attribute(DICT,'layout_json') || '{}')
-        d['kind']==kind && pids.include?(d['source_pid'])
+      placed_frames.select { |g,_| d=layout_of(g);d['kind']==kind && pids.include?(d['source_pid']) }
+    end
+    # İki panel aynı düzlemdeyse küçüğün ne kadarı örtüşüyor (0..1).
+    def self.overlap(a,b)
+      dot=lambda { |u,v| u.zip(v).sum { |p,q| p*q } }
+      return 0.0 if dot.call(a[:y],b[:y]).abs<0.999
+      mid=lambda { |i| (0..2).map { |k| i[:origin][k]+i[:y][k]*i[:web]/2.0 } }
+      from=mid.call(a);v=(0..2).map { |k| mid.call(b)[k]-from[k] }
+      return 0.0 if dot.call(v,a[:y]).abs>60
+      sides=[:x,:z].map do |axis|
+        at=[0,1].product([0,1]).map { |i,j| dot.call((0..2).map { |k| v[k]+b[:x][k]*b[:width]*i+b[:z][k]*b[:height]*j },a[axis]) }.minmax
+        [[at[1],axis==:x ? a[:width] : a[:height]].min-[at[0],0].max,0].max
       end
+      sides.reduce(:*)/[a[:width]*a[:height],b[:width]*b[:height]].min
+    end
+    # Yalnız yeniden çizilen parçaların eski karkasını ayırır; işaretsiz veya yapılamayanlarınki kalır.
+    def self.replacements(sources,kind,items,chosen,web)
+      old=previous_frames(sources,kind)
+      counts=old.each_with_object(Hash.new(0)) { |(g,_),h| h[g]+=1 }
+      shared,old=old.partition { |g,_| counts[g]>1 }
+      pairs=old.map do |g,t|
+        d=layout_of(g)
+        at={origin:t.origin.to_a.map { |v| v.to_f*25.4 },x:t.xaxis.to_a,y:t.yaxis.to_a,z:t.zaxis.to_a,width:d['width_mm'].to_f,height:d['height_mm'].to_f,web:d['web_mm'].to_f}
+        best=items.each_index.select { |i| items[i][:profile] && items[i][:origin] }.map { |i| [overlap(items[i].merge(web:web,height:items[i][:profile].map(&:last).max),at),i] }.max
+        [g,best && best[0]>0.5 ? best[1] : nil]
+      end
+      everything=chosen.length==items.length
+      doomed=pairs.select { |_,i| everything || chosen.include?(i) }
+      {doomed:doomed.map(&:first),labels:doomed.each_with_object({}) { |(g,i),h| h[i]||=g.get_attribute(DICT,'label') if i },
+        lost:everything ? [] : pairs.select { |_,i| i.nil? }.map(&:first),shared:shared.map(&:first).uniq}
     end
     def self.edited?(frame)
       parts=frame.entities.grep(Sketchup::Group).select { |g| g.get_attribute(DICT,'part_json') }
@@ -118,7 +178,7 @@ module Prefabrikten
       frames.filter_map { |g| g.get_attribute(DICT,'label').to_s[/\A#{prefix}(\d+)\z/,1]&.to_i }.max.to_i+1
     end
 
-    # Pencereden bağımsız dönüşüm; tek "Geri Al" adımıdır.
+    # Pencereden bağımsız dönüşüm; tek "Geri Al" adımıdır. Blok verilirse elle değiştirilmiş eski karkaslar için onay sorar.
     def self.convert(sources,kind,settings,skip=[])
       s=DEFAULTS.merge(settings)
       title,prefix=KINDS.fetch(kind)
@@ -136,15 +196,22 @@ module Prefabrikten
       end
       return {created:[],failed:failed,warnings:[],parts:0,metres:0.0,kg:0.0} if plans.empty?
       model=Sketchup.active_model
-      created=[]
+      created=[];notes=[]
+      old=s['replace'] ? replacements(sources,kind,items,plans.map(&:first),number(s['web'])) : {doomed:[],labels:{},lost:[],shared:[]}
+      edited=old[:doomed].select { |g| edited?(g) }
+      raise 'İptal edildi; mevcut karkaslara dokunulmadı.' if edited.any? && block_given? && !yield(edited)
+      names=lambda { |list| list.map { |g| g.get_attribute(DICT,'label') || g.name }.join(', ') }
+      notes << "#{names.call(old[:lost])}: hangi parçaya ait olduğu anlaşılamadı, silinmedi. Eskiyse elle silin." if old[:lost].any?
+      notes << "#{names.call(old[:shared])}: kopyalanmış grubun içinde olduğu için silinmedi." if old[:shared].any?
       model.start_operation("#{title} karkası",true)
       begin
-        model.entities.erase_entities(previous_frames(sources,kind)) if s['replace']
+        old[:doomed].each(&:erase!)
         tag=model.layers.add("Karkas - #{title}")
-        no=next_number(prefix)
+        no=[next_number(prefix),*old[:labels].values.map { |l| l.to_s[/\d+\z/].to_i+1 }].max
         plans.each do |i,item,data|
           source=sources[item[:source]]
-          data[:source_pid]=source.persistent_id;data[:labels]=s['labels'];data[:label]=format('%s%02d',prefix,no);no+=1
+          data[:source_pid]=source.persistent_id;data[:labels]=s['labels'];data[:label]=old[:labels][i]
+          (data[:label]=format('%s%02d',prefix,no);no+=1) unless data[:label]
           data[:warnings]=item[:warnings]+data[:warnings]
           frame=build_frame(data,placement(item),"#{data[:label]} — #{title} #{item[:width].round}×#{data[:height_mm].round}")
           frame.layer=tag
@@ -159,20 +226,29 @@ module Prefabrikten
         raise
       end
       parts=plans.flat_map { |p| p[2][:parts] }
-      {created:created,failed:failed,warnings:plans.flat_map { |p| p[2][:warnings] }.uniq,parts:parts.length,
+      {created:created,failed:failed,warnings:notes+plans.flat_map { |p| p[2][:warnings] }.uniq,parts:parts.length,
         metres:parts.sum { |p| p[:length_mm] }/1000.0,kg:parts.sum { |p| weight(p[:section],p[:length_mm]) }}
     end
     # Modeldeki bütün karkasların net çelik ağırlığı.
     def self.steel_summary(allowance=0)
+      all=frames
       rows=KINDS.map do |kind,(title,_)|
-        list=frames.map { |g| [g,JSON.parse(g.get_attribute(DICT,'layout_json') || '{}')] }.select { |_,d| (d['kind'] || 'wall')==kind }
+        list=all.map { |g| [g,JSON.parse(g.get_attribute(DICT,'layout_json') || '{}')] }.select { |_,d| (d['kind'] || 'wall')==kind }
         next if list.empty?
-        kg=panel_parts(list.map(&:first)).sum { |p| weight(p['section'],p['length_mm']) }
+        kg=list.sum { |g,_| recorded_parts(g).sum { |p| weight(p['section'],p['length_mm']) } }
         area=list.sum { |_,d| d['width_mm'].to_f*(d['top_profile_mm'] ? d['top_profile_mm'].each_cons(2).sum { |a,b| (b[0]-a[0])*(a[1]+b[1])/2.0 }/d['width_mm'].to_f : d['height_mm'].to_f)/1e6 }
         {kind:kind,title:title,count:list.length,kg:kg,m2:area}
       end.compact
       net=rows.sum { |r| r[:kg] };floor=rows.find { |r| r[:kind]=='floor' }
-      {rows:rows,net:net,allowance:allowance,total:net*(1+allowance/100.0),floor_kg_m2:floor && floor[:m2]>0 ? net/floor[:m2] : nil}
+      {rows:rows,net:net,allowance:allowance,total:net*(1+allowance/100.0),floor_kg_m2:floor && floor[:m2]>0 ? net/floor[:m2] : nil,
+        edited:all.uniq.select { |g| edited?(g) }.map { |g| g.get_attribute(DICT,'label') || g.name }}
+    end
+    # Kilo özeti için parçaların kayıtlı boyları; elle değiştirilen karkas özeti durdurmaz, ayrıca bildirilir.
+    def self.recorded_parts(frame)
+      frame.entities.grep(Sketchup::Group).filter_map { |g| raw=g.get_attribute(DICT,'part_json');raw && JSON.parse(raw) }
+    end
+    def self.allowance_of(s)
+      s['allowance'].to_s.strip.empty? ? 0.0 : FrameCore.numeric(s['allowance'],'Fire ve bağlantı payı',true)
     end
     def self.summary_text(sum)
       n=lambda { |v,d=0| format("%.#{d}f",v).tr('.',',') }
@@ -180,11 +256,12 @@ module Prefabrikten
       lines << "Net çelik: #{n.call(sum[:net])} kg"
       lines << "%#{n.call(sum[:allowance],sum[:allowance]%1==0 ? 0 : 1)} fire ve bağlantı payıyla yaklaşık #{n.call(sum[:total])} kg" if sum[:allowance]>0
       lines << "Döşeme alanına göre #{n.call(sum[:floor_kg_m2],1)} kg/m²" if sum[:floor_kg_m2]
+      lines << "Elle değiştirilmiş: #{sum[:edited].join(', ')}. Kilosu ilk çizildiği boylarla hesaplandı." if sum[:edited].to_a.any?
       lines
     end
     def self.show_steel_summary
       raise 'Modelde karkas yok. Önce duvar, çatı veya döşemeyi dönüştürün.' if frames.empty?
-      UI.messagebox("Modeldeki çelik (yaklaşık)\n\n"+summary_text(steel_summary(FrameCore.numeric(settings_for('wall')['allowance'],'Pay',true))).join("\n"))
+      UI.messagebox("Modeldeki çelik (yaklaşık)\n\n"+summary_text(steel_summary(allowance_of(settings_for('wall')))).join("\n"))
     rescue StandardError=>e
       UI.messagebox(e.message)
     end
@@ -253,17 +330,21 @@ module Prefabrikten
       d.add_action_callback('build') do |_,json|
         guard.call do
           input=JSON.parse(json);s=input['settings']
+          pay=allowance_of(s)
           save_settings(kind,s)
           if mode=='new'
             result=build_new(s)
           else
-            edited=s['replace'] ? previous_frames(sources,kind).select { |g| edited?(g) } : []
-            if edited.any? && UI.messagebox("#{edited.map(&:name).join("\n")}\n\nBu karkaslar elle değiştirilmiş. Silinip yeniden oluşturulsun mu?",MB_YESNO)!=IDYES
-              next send.call('failed','İptal edildi; mevcut karkaslara dokunulmadı.')
+            result=convert(sources,kind,s,input['skip']) do |edited|
+              UI.messagebox("#{edited.map(&:name).join("\n")}\n\nBu karkaslar elle değiştirilmiş. Silinip yeniden oluşturulsun mu?",MB_YESNO)==IDYES
             end
-            result=convert(sources,kind,s,input['skip'])
           end
-          result[:summary]=summary_text(steel_summary(FrameCore.numeric(s['allowance'],'Fire ve bağlantı payı',true)))
+          # Karkas çizildikten sonra özet çıkmasa da sonuç bildirilir.
+          result[:summary]=begin
+            summary_text(steel_summary(pay))
+          rescue StandardError=>e
+            ["Toplam hesaplanamadı: #{e.message}"]
+          end
           send.call('done',result)
         end
       end

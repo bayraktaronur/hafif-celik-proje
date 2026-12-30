@@ -112,7 +112,7 @@ count=0
     walls.combination(2) { |a,b| ok(overlap(footprint(a),footprint(b))<=0.01,'köşede karkaslar iç içe') }
     walls.each do |w|
       [90,60].product(%w[continuous segmented],%w[edges all none],%w[gypsum osb betopan]).each do |web,mode,brace,board|
-        d=K::FrameCore.layout(w[:width],w[:profile].map(&:last).max,600,web,1.2,RULES,{openings:w[:openings],top_profile:w[:profile],junctions:w[:junctions],blocking_mode:mode,bracing:brace,cladding:board})
+        d=K::FrameCore.layout(w[:width],w[:profile].map(&:last).max,600,web,1.2,RULES,{openings:w[:openings],top_profile:w[:profile],junctions:w[:junctions],backing:w[:backing],blocking_mode:mode,bracing:brace,cladding:board})
         audit(d,"oda #{turn}° #{mode}/#{brace}/#{board}");count+=1
       end
     end
@@ -151,7 +151,7 @@ rng=Random.new(20261230);made=0;refused=Hash.new(0);missing=0
     ops << {x:x,z:z,width:ow,height:door ? 2000.0 : rng.rand(400.0..1100.0)} if x+ow<w-20
     x+=ow+rng.rand(60.0..1200.0)
   end
-  opt={openings:ops,top_profile:[[0,a],[w,b]],junctions:rng.rand<0.4 ? [rng.rand(0..w)] : [],blocking_mode:%w[continuous segmented].sample(random:rng),bracing:%w[none left edges all].sample(random:rng),cladding:%w[gypsum osb boardex betopan].sample(random:rng),orientation:%w[vertical horizontal].sample(random:rng),header_type:rng.rand<0.2 ? 'lattice' : (i.even? ? 'truss' : 'single'),header_depth:200,header_web_spacing:400}
+  opt={openings:ops,top_profile:[[0,a],[w,b]],junctions:rng.rand<0.4 ? [rng.rand(0..w)] : [],backing:rng.rand<0.6 ? [[95.0,1],[w-95,-1],[t=rng.rand(0..w),-1],[t+115,1]].map { |v,q| {x:v,side:q} } : [],blocking_mode:%w[continuous segmented].sample(random:rng),bracing:%w[none left edges all].sample(random:rng),cladding:%w[gypsum osb boardex betopan].sample(random:rng),orientation:%w[vertical horizontal].sample(random:rng),header_type:rng.rand<0.2 ? 'lattice' : (i.even? ? 'truss' : 'single'),header_depth:200,header_web_spacing:400}
   begin
     d=K::FrameCore.layout(w,[a,b].max,[400,600].sample(random:rng),90,1.2,RULES,opt)
   rescue ArgumentError=>e

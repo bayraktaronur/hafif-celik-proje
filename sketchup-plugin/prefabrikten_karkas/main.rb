@@ -4,7 +4,7 @@ require_relative 'panel'
 require_relative 'conversion'
 module Prefabrikten
   module Karkas
-    VERSION = '0.7.2' unless const_defined?(:VERSION)
+    VERSION = '0.7.3' unless const_defined?(:VERSION)
     RULES = JSON.parse(File.read(File.join(__dir__, 'profile-rules.json'))) unless const_defined?(:RULES)
     def self.number(value)
       n = Float(value.to_s.strip.tr(',', '.'), exception: false)
@@ -88,12 +88,12 @@ module Prefabrikten
       menu.add_item('Yeni duvar paneli…') { create_frame }
       menu.add_separator
       menu.add_item('Kaynak duvarları göster / gizle') { toggle_sources }
-      menu.add_item('Karkas uyarılarını göster') { inspect_frames }
-      menu.add_separator
       menu.add_item('Çelik kilosu (model toplamı)') { show_steel_summary }
       menu.add_item('Kesim listesi (Excel/CSV)…') { export_cut_list }
-      menu.add_item('Seçili panelin paftası (SVG/JSON/CSV)…') { export_frame_sheet }
-      extra = menu.add_submenu('Gelişmiş')
+      menu.add_separator
+      extra = menu.add_submenu('Az kullanılanlar')
+      extra.add_item('Karkas uyarılarını göster') { inspect_frames }
+      extra.add_item('Seçili panelin paftası (SVG/JSON/CSV)…') { export_frame_sheet }
       extra.add_item('Parça parça taslak liste (JSON/CSV)') { export_panel }
       extra.add_item('Boş modelde C profil denemesi') { create_profile }
       extra.add_item('Model inceleme raporu (salt okunur)') { inspect_model }

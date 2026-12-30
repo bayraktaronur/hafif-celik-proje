@@ -88,7 +88,7 @@ module Prefabrikten
           end
           tops=tops.reject { |p| p[:thickness].nil? } if tops.any? { |p| p[:thickness] }
           tops.flat_map do |p|
-            z=frame_axes(p,kind);z=unit(cross(p[:n],z)) if flip
+            z=frame_axes(p,kind);pitched=kind=='roof' && Math.hypot(p[:n][0],p[:n][1])>0.01
             y=p[:n].map(&:-@);x=cross(y,z)
             begin
               rects=rectangles(p[:faces].map { |ls| ls.map { |l| l.map { |v| [dot(v,x),dot(v,z)] } } })
@@ -108,9 +108,17 @@ module Prefabrikten
             notes << 'Sınır birden çok dikdörtgen panele ayrıldı.' if rects.length>1
             notes << "C gövde (#{web.round} mm) panel kalınlığından (#{p[:thickness].round} mm) büyük." if p[:thickness] && web>p[:thickness]+0.5
             rects.map do |a,b,c,d|
-              origin=(0..2).map { |i| x[i]*a+z[i]*b+p[:n][i]*(p[:k]-depth) }
-              {solid:index,width:c-a,height:d-b,thickness:p[:thickness],profile:[[0.0,d-b],[c-a,d-b]],
-                openings:[],junctions:[],origin:origin,x:x,y:y,z:z,warnings:notes.dup,error:nil}
+              # Düz döşemede her parçanın kirişi kendi kısa yönüne gider; eğimli çatıda mertek eğim yönündedir.
+              turn=(!pitched && c-a<d-b-1)^flip
+              back=x.map { |v| v.round(6) }.find { |v| v!=0 }.to_f<0
+              px,pz,w,h,at=if turn
+                back ? [z,x.map(&:-@),d-b,c-a,[c,b]] : [z.map(&:-@),x,d-b,c-a,[a,d]]
+              else
+                [x,z,c-a,d-b,[a,b]]
+              end
+              origin=(0..2).map { |i| x[i]*at[0]+z[i]*at[1]+p[:n][i]*(p[:k]-depth) }
+              {solid:index,width:w,height:h,thickness:p[:thickness],profile:[[0.0,h],[w,h]],
+                openings:[],junctions:[],backing:[],origin:origin,x:px,y:y,z:pz,warnings:notes.dup,error:nil}
             end
           end
         end

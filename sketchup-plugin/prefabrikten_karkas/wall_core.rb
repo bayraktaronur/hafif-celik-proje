@@ -9,6 +9,7 @@ module Prefabrikten
       MIN_LENGTH=300.0
       MIN_HEIGHT=600.0
       STEP=30.0
+      BOARD=12.5
       class Unsupported < StandardError; end
 
       def self.newell(loop)
@@ -254,7 +255,7 @@ module Prefabrikten
 
       # Uçları karkas eksenlerine göre bitirir: köşede uzun duvar geçer, kısa duvar ona dayanır.
       def self.join(walls,web)
-        walls.each { |w| w[:junctions]=[] }
+        walls.each { |w| w[:junctions]=[];w[:backing]=[] }
         ends=walls.each_with_index.map do |w,i|
           [[w[:a],-1],[w[:b],1]].map do |e,sign|
             hit=walls.each_with_index.filter_map { |o,j| i==j ? nil : meeting(w,e,o)&.merge(index:j) }.min_by { |h| (h[:at]-e).abs }
@@ -264,7 +265,13 @@ module Prefabrikten
             end
             o=hit[:wall]
             through=hit[:corner] && ([w[:b]-w[:a],-i] <=> [o[:b]-o[:a],-hit[:index]])>0
-            o[:junctions] << hit[:other_at] unless hit[:corner]
+            # İç levha dik duvarın yüzünde (ya da onun levhasında) başlar; kenarın arkasında dikme ister.
+            edge=lambda { |q| [q[:thickness]/2.0,web/2.0+BOARD].max }
+            w[:backing] << {x:hit[:at]-sign*edge.call(o),side:-sign}
+            unless hit[:corner]
+              o[:junctions] << hit[:other_at]
+              [-1,1].each { |side| o[:backing] << {x:hit[:other_at]+side*edge.call(w),side:side} }
+            end
             [hit[:at]+sign*(through ? 1 : -1)*web/2.0,hit[:corner] ? (through ? 'köşe-geçer' : 'köşe-dayanır') : 'T-dayanır']
           end
         end
@@ -286,6 +293,7 @@ module Prefabrikten
             profile:xs.map { |v| [v-s,height_at(w[:profile],v)-w[:base]] },
             openings:w[:openings].map { |o| {x:o[:a]-s,z:o[:lo]-w[:base],width:o[:b]-o[:a],height:o[:hi]-o[:lo]} }.sort_by { |o| [o[:x],o[:z]] },
             junctions:w[:junctions].map { |v| v-s }.sort,
+            backing:w[:backing].map { |b| {x:b[:x]-s,side:b[:side]} }.sort_by { |b| [b[:x],b[:side]] },
             origin:[x,y,w[:base]],x:[w[:u][0],w[:u][1],0.0],y:[w[:n][0],w[:n][1],0.0],z:[0.0,0.0,1.0],
             warnings:w[:warnings],error:w[:error]}
         end

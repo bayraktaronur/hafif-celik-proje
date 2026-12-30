@@ -31,6 +31,25 @@ module Prefabrikten
           out << x if out.empty? || out.none? { |o| (o-x).abs<f-0.001 }
         end
       end
+      # İç köşe ve T birleşiminde levha kenarının arkasına gelecek dikmeler.
+      # Kenar [x, side yönü]; dikme flanşı levhaya en az 10 mm basmalı ve kenardan en çok 15 mm uzak başlamalı.
+      def self.back_edges(edges,studs,width,f,openings)
+        added=[];missing=[]
+        edges.each do |e|
+          x,side=e.values_at(:x,:side)
+          next if x<f/2 || x>width-f/2 || openings.any? { |o| x>o[:x]-0.001 && x<o[:x]+o[:width]+0.001 }
+          holds=lambda { |c| ((c-x)*side).between?(10-f/2-0.001,f/2+15.001) }
+          all=studs+added
+          next if all.any?(&holds)
+          want=x+side*(17.5-f/2)
+          place=[want,*all.flat_map { |c| [c-f,c+f] }].select do |c|
+            c>=f/2-0.001 && c<=width-f/2+0.001 && holds.call(c) && all.none? { |s| (s-c).abs<f-0.001 } &&
+              openings.none? { |o| c+f/2>o[:x]+0.001 && c-f/2<o[:x]+o[:width]-0.001 }
+          end.min_by { |c| (c-want).abs }
+          place ? added << place : missing << x
+        end
+        [added,missing]
+      end
       def self.layout(width,height,spacing,web,thickness,rules,options={})
         kind=options.fetch(:kind,'wall')
         raise ArgumentError,'Panel türü geçersiz.' unless %w[wall roof floor].include?(kind)
@@ -120,7 +139,12 @@ module Prefabrikten
         jambs=openings.flat_map { |o| [o[:king_l],o[:x]-f/2,o[:x]+o[:width]+f/2,o[:king_r]].compact }.uniq
         # Dik duvarın bağlandığı yerler ve üst çizgi kırıkları dikme ister.
         wanted=(options.fetch(:junctions,[])+profile[1...-1].map(&:first)).map(&:to_f)
+        backing,unbacked=back_edges(options.fetch(:backing,[]),spread(centres.reject { |x| jambs.any? { |j| (x-j).abs<f-0.001 } }+jambs,width,f,jambs),width,f,openings)
+        centres+=backing
         wanted.each do |x|
+          # Dik duvarın ucu iki yandaki kenar dikmelerine bağlanıyorsa ortaya üçüncü dikme gerekmez.
+          reach=(web+f)/2.0-10
+          next if backing.any? && (centres+jambs).any? { |c| c<x && x-c<=reach } && (centres+jambs).any? { |c| c>x && c-x<=reach }
           x=[[x,f/2].max,width-f/2].min
           near=(jambs+centres).min_by { |c| (c-x).abs }
           if jambs.any? { |j| (j-x).abs<f-0.001 } || openings.any? { |o| x>o[:x]-f/2 && x<o[:x]+o[:width]+f/2 }
@@ -133,7 +157,7 @@ module Prefabrikten
         end
         # Existing support lines can move only if their whole target remains on a flange.
         centres=centres.reject { |x| jambs.any? { |j| (x-j).abs<f-0.001 } }+jambs
-        centres=spread(centres,width,f,jambs)
+        centres=spread(centres,width,f,jambs+backing)
         # Levha eki dikme flanşında kaldıkça küçük kayma için araya fazladan dikme konmaz.
         slack=limit ? 0.0 : numeric(options.fetch(:spacing_slack,0),'Aks payı',true)
         extra=[]
@@ -213,6 +237,8 @@ module Prefabrikten
         data[:required_x_mm].each do |target|
           x=[[target,f/2].max,width-f/2].min
           covered=parts.filter_map do |p|
+            # Dikme alt/üst rayın içine oturur; ray desteği dikmeyi kısaltmaz.
+            next if %w[alt_kayit ust_kayit].include?(p[:role])
             a,b=p[:centreline_mm]
             if (a[0]-b[0]).abs<0.01 && (a[0]-target).abs<=f/2+0.001
               [a[1],b[1]].minmax
@@ -366,6 +392,7 @@ module Prefabrikten
         warnings << 'Çatı/döşeme: panel düzleminde kiriş ızgarası; otomatik makas çözümü değildir.' if kind!='wall'
         warnings << 'Üstünde yer olmayan açıklıkta duvarın üst kaydı başlık olarak kullanıldı; mühendislik kontrolü gerekli.' if openings.any? { |o| o[:rail_header] }
         warnings << "Desteksiz levha hatları: #{missing_x.map { |v| v.round(1) }.join(', ')} mm" unless missing_x.empty?
+        warnings << "Köşe/birleşimde levha kenarının arkasına dikme sığmadı: #{unbacked.map { |v| v.round }.join(', ')} mm" unless unbacked.empty?
         warnings << "Çapraz konmadı: boydan boya iki dikme arasında en az #{[BRACE_BAY_FLOOR,brace_min].min.round} mm açıklıksız göz yok. Rijitlik için şerit çapraz veya perde levha mühendisçe çözülmeli." if brace!='none' && chosen.empty?
         warnings << "#{brace_min.round} mm göz bulunmadı; çapraz #{chosen.map { |a,b| b-a }.min.round} mm gözde ve dik (#{brace_angles.max.round}°), etkisi azdır. Mühendis kontrolü gerekli." if narrow && !brace_angles.empty?
         warnings << 'Çapraz, yüksekliği yetmeyen banda konmadı; bu bant ayrıca çözülmeli.' if brace_gaps>0
@@ -375,7 +402,7 @@ module Prefabrikten
           stud_centres_mm:centres,blocking_rows_mm:rows,bracing:brace,brace_min_bay_mm:brace_min,brace_bays_mm:chosen,brace_angles_deg:brace_angles.map { |v| v.round(1) },warnings:warnings,
           actual_centre_spacing_mm:centres.each_cons(2).map { |a,b| b-a }.max,
           structural:{status:limit ? 'input_limit_applied_not_calculated' : 'not_calculated',max_spacing_mm:limit,reference:options[:structural_reference]},
-          support_audit:{missing_x_mm:missing_x,unsupported_endpoints:endpoints,endpoint_check:'2d_member_envelope_contact_not_fastener_design'},top_record_offset_mm:top,
+          backing_mm:options.fetch(:backing,[]),support_audit:{missing_x_mm:missing_x,unbacked_edges_mm:unbacked,unsupported_endpoints:endpoints,endpoint_check:'2d_member_envelope_contact_not_fastener_design'},top_record_offset_mm:top,
           quantity_audit:{roles:parts.group_by { |p| p[:role] }.transform_values(&:length),bracing_selection:brace,structural_minimum:'not_calculated'},
           blocking_mode:blocking,header_type:header,header_depth_mm:depth,header_web_spacing_mm:pitch,
           fabrication_summary:{piece_count:parts.length,total_length_m:parts.sum { |p| p[:length_mm] }/1000.0,nominal_end_faces:2*parts.length,stud_pass_locations:parts.sum { |p| Array(p[:pass_through_studs_mm]).length },machine_cut_count:'not_calculated'},
