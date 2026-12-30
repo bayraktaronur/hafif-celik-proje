@@ -8,13 +8,17 @@ module Prefabrikten
   module Karkas
     DICT='PrefabriktenKarkas' unless const_defined?(:DICT)
     KINDS={'wall'=>['Duvar','D'],'roof'=>['Çatı','C'],'floor'=>['Döşeme','F']} unless const_defined?(:KINDS)
-    DEFAULTS={'web'=>90,'thickness'=>1.2,'spacing'=>600,'cladding'=>'gypsum','orientation'=>'vertical','board_width'=>1200,'board_length'=>2500,
+    DEFAULTS={'web'=>90,'thickness'=>1.2,'outer'=>'boardex','inner'=>'gypsum','govern'=>'auto','density'=>'seyrek','spacing'=>600,'allowance'=>5,'orientation'=>'vertical','board_width'=>1200,'board_length'=>2500,
       'bracing'=>'edges','brace_bay'=>400,'blocking'=>'continuous','header'=>'single','header_depth'=>250,'header_spacing'=>400,'top_record'=>0,
       'limit'=>'','reference'=>'','flip'=>false,'hide'=>true,'replace'=>true,'labels'=>false} unless const_defined?(:DEFAULTS)
+    # Levha içindeki göz sayısını belirleyen üst sınır (mm); sonuç aks levha eninden çıkar.
+    DENSITY={'seyrek'=>625.0,'sik'=>420.0,'cok_sik'=>315.0} unless const_defined?(:DENSITY)
+    KIND_DEFAULTS={'wall'=>{},'roof'=>{'blocking'=>'segmented','outer'=>'osb','inner'=>'none'},
+      'floor'=>{'blocking'=>'segmented','bracing'=>'none','outer'=>'betopan','inner'=>'none','density'=>'sik'}} unless const_defined?(:KIND_DEFAULTS)
     DOOR_NAMES=/doğrama|dograma|kapı|kapi\b|pencere|door|window/i unless const_defined?(:DOOR_NAMES)
 
     def self.settings_for(kind)
-      base=DEFAULTS.merge(kind=='wall' ? {} : {'blocking'=>'segmented','bracing'=>kind=='floor' ? 'none' : 'edges'})
+      base=DEFAULTS.merge(KIND_DEFAULTS.fetch(kind))
       raw=Sketchup.read_default(DICT,"ayar_#{kind}")
       raw ? base.merge(JSON.parse(Base64.strict_decode64(raw).force_encoding('UTF-8')).slice(*base.keys)) : base
     rescue StandardError
@@ -62,16 +66,30 @@ module Prefabrikten
     end
 
     def self.layout_options(kind,s,item)
-      o={kind:kind,cladding:s['cladding'],orientation:s['orientation'],bracing:s['bracing'],brace_min_bay:number(s['brace_bay'].to_s.strip.empty? ? FrameCore::BRACE_BAY : s['brace_bay']),blocking_mode:s['blocking'],header_type:s['header'],
+      o={kind:kind,cladding:s['outer'],inner_cladding:s['inner'],govern:s['govern'],spacing_slack:s['density']=='elle' ? 0 : [625.0-spacing_cap(s),RULES['section']['flange']/2.0].min,orientation:s['orientation'],bracing:s['bracing'],brace_min_bay:number(s['brace_bay'].to_s.strip.empty? ? FrameCore::BRACE_BAY : s['brace_bay']),blocking_mode:s['blocking'],header_type:s['header'],
         top_record_offset:FrameCore.numeric(s['top_record'].to_s.empty? ? 0 : s['top_record'],'Üst ilave kayıt',true),
         structural_reference:s['reference'].to_s,openings:item[:openings],top_profile:item[:profile],junctions:item[:junctions]}
       o.merge!(header_depth:number(s['header_depth']),header_web_spacing:number(s['header_spacing'])) if s['header']=='lattice'
-      o.merge!(board_width:number(s['board_width']),board_length:number(s['board_length'])) if s['cladding']=='custom'
+      o.merge!(board_width:number(s['board_width']),board_length:number(s['board_length'])) if [s['outer'],s['inner']].include?('custom')
       o[:structural_max_spacing]=number(s['limit']) unless s['limit'].to_s.strip.empty?
       o
     end
+    def self.spacing_cap(s)
+      s['density']=='elle' ? number(s['spacing']) : DENSITY.fetch(s['density']) { raise ArgumentError,'Dikme sıklığı geçersiz.' }
+    end
+    # Pencerede gösterilen aks sonucu; yerleşimle aynı hesaptan gelir.
+    def self.grid_text(kind,s)
+      cap=spacing_cap(s);cap=[cap,number(s['limit'])].min unless s['limit'].to_s.strip.empty?
+      o={kind:kind,cladding:s['outer'],inner_cladding:s['inner'],govern:s['govern'],orientation:s['orientation']}
+      o.merge!(board_width:number(s['board_width']),board_length:number(s['board_length'])) if [s['outer'],s['inner']].include?('custom')
+      g=PanelCore.grid(100000.0,2500.0,cap,o)
+      cm=lambda { |v| (v/10.0).round(1).to_s.sub(/\.0\z/,'').tr('.',',') }
+      head="#{kind=='wall' ? 'Dikme' : 'Kiriş'} aksı #{cm.call(g[:pitch])} cm"
+      head+=" (#{cm.call(g[:x])} cm levhada #{(g[:x]/g[:pitch]).round} göz)" if g[:x]
+      {head:head,notes:g[:notes]}
+    end
     def self.plan(kind,s,item)
-      FrameCore.layout(item[:width],item[:profile].map(&:last).max,number(s['spacing']),number(s['web']),number(s['thickness']),RULES,layout_options(kind,s,item))
+      FrameCore.layout(item[:width],item[:profile].map(&:last).max,spacing_cap(s),number(s['web']),number(s['thickness']),RULES,layout_options(kind,s,item))
     end
     def self.placement(item)
       Geom::Transformation.axes(Geom::Point3d.new(item[:origin].map(&:mm)),*[item[:x],item[:y],item[:z]].map { |v| Geom::Vector3d.new(v) })
@@ -136,6 +154,32 @@ module Prefabrikten
       {created:created,failed:failed,warnings:plans.flat_map { |p| p[2][:warnings] }.uniq,parts:parts.length,
         metres:parts.sum { |p| p[:length_mm] }/1000.0,kg:parts.sum { |p| weight(p[:section],p[:length_mm]) }}
     end
+    # Modeldeki bütün karkasların net çelik ağırlığı.
+    def self.steel_summary(allowance=0)
+      rows=KINDS.map do |kind,(title,_)|
+        list=frames.map { |g| [g,JSON.parse(g.get_attribute(DICT,'layout_json') || '{}')] }.select { |_,d| (d['kind'] || 'wall')==kind }
+        next if list.empty?
+        kg=panel_parts(list.map(&:first)).sum { |p| weight(p['section'],p['length_mm']) }
+        area=list.sum { |_,d| d['width_mm'].to_f*(d['top_profile_mm'] ? d['top_profile_mm'].each_cons(2).sum { |a,b| (b[0]-a[0])*(a[1]+b[1])/2.0 }/d['width_mm'].to_f : d['height_mm'].to_f)/1e6 }
+        {kind:kind,title:title,count:list.length,kg:kg,m2:area}
+      end.compact
+      net=rows.sum { |r| r[:kg] };floor=rows.find { |r| r[:kind]=='floor' }
+      {rows:rows,net:net,allowance:allowance,total:net*(1+allowance/100.0),floor_kg_m2:floor && floor[:m2]>0 ? net/floor[:m2] : nil}
+    end
+    def self.summary_text(sum)
+      n=lambda { |v,d=0| format("%.#{d}f",v).tr('.',',') }
+      lines=sum[:rows].map { |r| "#{r[:title]}: #{n.call(r[:kg])} kg (#{r[:count]} karkas, #{n.call(r[:m2],1)} m², #{n.call(r[:kg]/r[:m2],1)} kg/m²)" }
+      lines << "Net çelik: #{n.call(sum[:net])} kg"
+      lines << "%#{n.call(sum[:allowance],sum[:allowance]%1==0 ? 0 : 1)} fire ve bağlantı payıyla yaklaşık #{n.call(sum[:total])} kg" if sum[:allowance]>0
+      lines << "Döşeme alanına göre #{n.call(sum[:floor_kg_m2],1)} kg/m²" if sum[:floor_kg_m2]
+      lines
+    end
+    def self.show_steel_summary
+      raise 'Modelde karkas yok. Önce duvar, çatı veya döşemeyi dönüştürün.' if frames.empty?
+      UI.messagebox("Modeldeki çelik (yaklaşık)\n\n"+summary_text(steel_summary(FrameCore.numeric(settings_for('wall')['allowance'],'Pay',true))).join("\n"))
+    rescue StandardError=>e
+      UI.messagebox(e.message)
+    end
     def self.weight(section,length)
       w,f,l,t=%w[web_mm flange_mm lip_mm thickness_mm].map { |k| (section[k] || section[k.to_sym]).to_f }
       t*(w+2*f+2*l-4*t)*length*7.85e-6
@@ -194,7 +238,7 @@ module Prefabrikten
       d.add_action_callback('ready') do |_|
         guard.call do
           s=settings_for(kind)
-          send.call('init',{mode:mode,kind:kind,title:KINDS[kind][0],settings:s,webs:RULES['section']['webWidths'],sheets:RULES['section']['thicknessOptions'],
+          send.call('init',{mode:mode,kind:kind,title:KINDS[kind][0],settings:s,boards:PanelCore::CLADDING['boards'].map { |k,b| [k,b['name']] },webs:RULES['section']['webWidths'],sheets:RULES['section']['thicknessOptions'],
             items:mode=='new' ? [] : describe(scan(sources,kind,number(s['web']),s['flip']),sources)})
         end
       end
@@ -211,7 +255,15 @@ module Prefabrikten
             end
             result=convert(sources,kind,s,input['skip'])
           end
+          result[:summary]=summary_text(steel_summary(FrameCore.numeric(s['allowance'],'Fire ve bağlantı payı',true)))
           send.call('done',result)
+        end
+      end
+      d.add_action_callback('grid') do |_,json|
+        begin
+          send.call('gridInfo',grid_text(kind,JSON.parse(json)))
+        rescue StandardError=>e
+          send.call('gridInfo',{head:e.message,notes:[],bad:true})
         end
       end
       d.add_action_callback('close') { |_| d.close }
@@ -274,7 +326,7 @@ module Prefabrikten
         out << ['Tür','Profil','Sac (mm)','Boy (mm)','Adet','Toplam (m)','Ağırlık (kg)']
         rows.each { |r| out << r.map(&num) }
         out << ['TOPLAM','','','',rows.sum { |r| r[4] },num.call(rows.sum { |r| r[5] }.round(2)),num.call(rows.sum { |r| r[6] }.round(1))]
-        out << ['TASLAK: statik hesap, uç kesme/ezme ve makine toleransı içermez.']
+        out << ['Yaklaşık metraj: vida, ankraj, bağlantı sacı ve fire dahil değildir. Statik hesap yapılmadı.']
       end
       File.write(path,"\uFEFF"+csv,mode:'w:UTF-8')
       UI.messagebox("#{picked.empty? ? 'Modeldeki bütün' : 'Seçili'} karkasların kesim listesi kaydedildi: #{parts.length} parça.")

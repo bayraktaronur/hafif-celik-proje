@@ -1,3 +1,9 @@
+## 30 Aralık 2026 · Prefabrikten Karkas 0.7.0 (SketchUp)
+
+[Sürüm notu](sketchup-plugin/RELEASE-0.7.0.md) · [Araştırma](analizler/2026-12-30-karkas-kaplama-aks.md)
+
+KARKAS-070-01, 02. Aks levha eninden hesaplanıyor, dış ve iç levha ayrı seçiliyor. OSB ve betopanda fazladan dikme hatası giderildi. Duvar, çatı ve döşeme kilosu eklendi. Testler ve canlı deneme geçti, 0.7.0 kuruldu.
+
 ## 30 Aralık 2026 · Prefabrikten Karkas 0.6.2 (SketchUp)
 
 [Sürüm notu](sketchup-plugin/RELEASE-0.6.2.md)

@@ -1,20 +1,20 @@
 {
   "units": "mm",
-  "status": "prototype_support_layout_integrated",
+  "status": "layout_grid_from_board_module",
   "boards": {
-    "osb": {"width": 1220, "length": 2440},
-    "gypsum": {"width": 1200, "length": 2500},
-    "boardex": {"width": 1200, "length": 2400},
-    "betopan": {"width": 1250, "length": 2500, "thickness": 10}
+    "boardex": {"name": "BoardeX 1200×2400", "width": 1200, "length": 2400, "maxSpacing": 600},
+    "osb": {"name": "OSB 1220×2440", "width": 1220, "length": 2440, "maxSpacing": 625},
+    "osb1250": {"name": "OSB 1250×2500", "width": 1250, "length": 2500, "maxSpacing": 625},
+    "betopan": {"name": "Betopan 1250×2500", "width": 1250, "length": 2500, "maxSpacing": 625, "thickness": 10},
+    "betopan2800": {"name": "Betopan 1250×2800", "width": 1250, "length": 2800, "maxSpacing": 625, "thickness": 10},
+    "betopan3000": {"name": "Betopan 1250×3000", "width": 1250, "length": 3000, "maxSpacing": 625, "thickness": 10},
+    "gypsum": {"name": "Alçıpan 1200×2500", "width": 1200, "length": 2500, "maxSpacing": 600},
+    "gypsum2800": {"name": "Alçıpan 1200×2800", "width": 1200, "length": 2800, "maxSpacing": 600},
+    "gypsum3000": {"name": "Alçıpan 1200×3000", "width": 1200, "length": 3000, "maxSpacing": 600}
   },
-  "orientationOptions": ["vertical", "horizontal"],
-  "orientationDefault": null,
-  "supportRequirement": "board_edges_and_middle_screw_lines",
-  "placementRule": "align_studs_and_horizontal_blocking_to_board_support_lines",
-  "equalRedistributionAllowed": false,
-  "customBoardDimensionsAllowed": true,
-  "screwPitch": null,
-  "edgeScrewOffset": null,
-  "jointGap": null,
-  "staggering": null
+  "customMaxSpacing": 625,
+  "maxRowSpacing": 1350,
+  "sources": "analizler/2026-12-30-karkas-kaplama-aks.md",
+  "placementRule": "every_board_edge_on_a_stud_and_equal_bays_inside_the_board",
+  "twoFaces": "narrower_board_sets_the_grid_wider_board_is_cut"
 }

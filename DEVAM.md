@@ -1,3 +1,16 @@
+## 30 Aralık 2026 · Prefabrikten Karkas 0.7.0 · Kaplamaya göre aks ve kilo
+
+[Sürüm notu](sketchup-plugin/RELEASE-0.7.0.md) · [Araştırma](analizler/2026-12-30-karkas-kaplama-aks.md) · [Test](sketchup-plugin/cladding-grid-qa.rb)
+
+Kullanıcı amacı: müşteriye sunum çizimi, kaplamaya uygun düzen, yaklaşık çelik kilosu. Ezme, dudak ve imalat detayı istenmiyor. `karkas-0.6.0` dalında; ana dala alınmadı.
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| KARKAS-070-01 | Aksın levhadan hesabı, iki yüz | Tamamlandı. Testler ve model kopyasında canlı deneme geçti. |
+| KARKAS-070-02 | Çelik kilosu özeti | Tamamlandı. Katı hacmiyle karşılaştırıldı. |
+| KARKAS-070-03 | Levhaların modele çizilmesi | Açık. Kullanıcıya önerildi. |
+| KARKAS-070-04 | Yönetmeliğin 20.12.2026 eki | Açık. Yeni ek okunamadı, 625 mm sınırı onunla karşılaştırılmalı. |
+
 ## 30 Aralık 2026 · Prefabrikten Karkas 0.6.2 · Üst dar bant
 
 [Sürüm notu](sketchup-plugin/RELEASE-0.6.2.md) · [Araştırma eki](analizler/2026-12-30-karkas-capraz-yerlesimi.md) · [Test](sketchup-plugin/house-qa.rb)
@@ -7,7 +20,7 @@
 | Kimlik | İş | Durum |
 |---|---|---|
 | KARKAS-062-01 | Üst dar bant | Tamamlandı. Testler ve model kopyasında canlı deneme geçti. |
-| KARKAS-062-02 | Kesilen kaydın çapraza bağlantısı | Açık. Vida/klips detayı mühendis onayı ister. |
+| KARKAS-062-02 | Kesilen kaydın çapraza bağlantısı | Kapsam dışı; imalat detayı. |
 
 ## 30 Aralık 2026 · Prefabrikten Karkas 0.6.1 · Çapraz yerleşimi
 
@@ -30,7 +43,7 @@ Seçilen oda grubundaki bütün duvarlar eğimli üst, kapı/pencere ve köşele
 | Kimlik | İş | Durum |
 |---|---|---|
 | KARKAS-060-01 | Oda kutusu ve eğimli duvar | Tamamlandı. SketchUp 2026'da model kopyasında 12 duvar, 3 döşeme, 3 çatı denendi. |
-| KARKAS-060-02 | Uç kesme/ezme ve kayıt geçişi | Açık. Ezme derinliği, boyu ve dudak kesimi numuneyle kesinleşmeli. |
+| KARKAS-060-02 | Uç kesme/ezme ve kayıt geçişi | Kullanıcı kararıyla kapsam dışı. |
 | KARKAS-060-03 | Gerçek çatı makası | Açık. Çatı şu an panel ızgarası. |
 
 ## 30 Aralık 2026 · Plan Studio 5.9.414 · Yeni prefabrik çatıda eğim

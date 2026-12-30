@@ -120,9 +120,11 @@ module Prefabrikten
         # Existing support lines can move only if their whole target remains on a flange.
         centres=centres.reject { |x| jambs.any? { |j| (x-j).abs<f-0.001 } }+jambs
         centres=spread(centres,width,f,jambs)
+        # Levha eki dikme flanşında kaldıkça küçük kayma için araya fazladan dikme konmaz.
+        slack=limit ? 0.0 : numeric(options.fetch(:spacing_slack,0),'Aks payı',true)
         extra=[]
         centres.each_cons(2) do |a,b|
-          count=((b-a)/spacing).ceil
+          count=((b-a-0.005)/(spacing+slack)).ceil
           (1...count).each { |i| extra << a+(b-a)*i/count }
         end
         centres=(centres+extra).sort.uniq
@@ -326,9 +328,8 @@ module Prefabrikten
           p[:placement_reason]="selected_#{brace}_bracing_between_present_members" if p[:role]=='capraz'
         end
         raise ArgumentError,"Bağlantısız kayıt/çapraz ucu: #{endpoints.length}" unless endpoints.empty?
-        warnings=['Statik çözüm yapılmadı; profil ve taşıyıcı yeterlilik doğrulanmadı.','Kesme/ezme ertelendi. Boylar yerleşim taslağıdır.','Derz/vida aralıkları ürün belgesinden ayrıca doğrulanmalı.']
+        warnings=data[:grid][:notes]+['Sunum ve yaklaşık metraj içindir; statik hesap ve imalat çizimi değildir.']
         warnings << "Açıklık başlığı #{header=='lattice' ? 'kafes' : 'tek C'} taslağıdır; mühendislik boyutlandırması gerekli." unless openings.empty?
-        warnings << 'Sürekli kayıt dikmelerden geçer; geçiş kesimleri modellenmedi, kesişen katılar olabilir.' if blocking=='continuous'
         warnings << 'Çatı/döşeme: panel düzleminde kiriş ızgarası; otomatik makas çözümü değildir.' if kind!='wall'
         warnings << 'Üstünde yer olmayan açıklıkta duvarın üst kaydı başlık olarak kullanıldı; mühendislik kontrolü gerekli.' if openings.any? { |o| o[:rail_header] }
         warnings << "Desteksiz levha hatları: #{missing_x.map { |v| v.round(1) }.join(', ')} mm" unless missing_x.empty?
@@ -337,7 +338,7 @@ module Prefabrikten
         warnings << 'Çapraz, yüksekliği yetmeyen banda konmadı; bu bant ayrıca çözülmeli.' if brace_gaps>0
         warnings << 'Üst kayda yakın ara kayıt çaprazın geçtiği yerde kesildi; kaydın çapraza bağlantısı detaylandırılmalı.' if rows_cut
         warnings << 'Yakın dikmelerde çakışma var.' if centres.each_cons(2).any? { |a,b| b-a<f-0.001 }
-        data.merge(schema:4,height_mm:height,top_profile_mm:profile,junctions_mm:options.fetch(:junctions,[]),kind:kind,cladding:options.fetch(:cladding,'gypsum'),parts:parts,openings:openings,
+        data.merge(schema:4,height_mm:height,top_profile_mm:profile,junctions_mm:options.fetch(:junctions,[]),kind:kind,requested_max_spacing_mm:spacing+slack,cladding:options.fetch(:cladding,'gypsum'),parts:parts,openings:openings,
           stud_centres_mm:centres,blocking_rows_mm:rows,bracing:brace,brace_min_bay_mm:brace_min,brace_bays_mm:chosen,brace_angles_deg:brace_angles.map { |v| v.round(1) },warnings:warnings,
           actual_centre_spacing_mm:centres.each_cons(2).map { |a,b| b-a }.max,
           structural:{status:limit ? 'input_limit_applied_not_calculated' : 'not_calculated',max_spacing_mm:limit,reference:options[:structural_reference]},

@@ -29,12 +29,14 @@ summary{cursor:pointer;font-weight:600}
 details .grid{margin-top:10px}
 .wide{grid-column:1/-1}
 footer{background:#fff;border-top:1px solid var(--line);padding:10px 18px}
-#status{min-height:20px;max-height:150px;overflow:auto;margin-bottom:8px}
+#status{min-height:20px;max-height:210px;overflow:auto;margin-bottom:8px}
 #status ul{margin:4px 0 0;padding-left:18px;color:var(--soft)}
 .row{display:flex;gap:8px;justify-content:flex-end}
 button{height:32px;padding:0 16px;border-radius:4px;border:1px solid #b6bfc8;background:#fff;font:inherit;cursor:pointer}
 button.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
 button:disabled{opacity:.5;cursor:default}
+#gridInfo{margin-top:10px;padding:8px 12px;background:#fff;border:1px solid var(--line)}
+#gridInfo div{color:var(--soft)}
 [hidden]{display:none!important}
 </style></head><body>
 <header><h1 id="title">Karkas</h1><p id="sub"></p></header>
@@ -46,24 +48,28 @@ button:disabled{opacity:.5;cursor:default}
 <label class="f"><span>Sağ yükseklik — eğimli duvar için</span><input type="text" id="height_right" placeholder="sol ile aynı"></label>
 <label class="f"><span>Açıklıklar: soldan/yerden/en/boy; …</span><input type="text" id="openings" placeholder="600/0/900/2100; 2000/900/600/1000"></label>
 </div></section>
-<section><h2>Profil ve aralık</h2><div class="grid">
+<section><h2>Profil ve çapraz</h2><div class="grid">
 <label class="f"><span>C gövde (mm)</span><select id="web"></select></label>
 <label class="f"><span>Sac kalınlığı (mm)</span><select id="thickness"></select></label>
-<label class="f"><span id="spacingLabel">En büyük dikme aralığı (mm)</span><input type="text" id="spacing"></label>
 <label class="f"><span>Çapraz</span><select id="bracing"><option value="none">Yok</option><option value="left">Sol uçta</option><option value="edges">İki uçta</option><option value="all">Uygun her gözde</option></select></label>
 </div></section>
-<section><h2>Kaplama</h2><div class="grid">
-<label class="f"><span>Levha</span><select id="cladding"><option value="gypsum">Alçıpan 1200×2500</option><option value="osb">OSB 1220×2440</option><option value="boardex">BoardeX 1200×2400</option><option value="betopan">Betopan 1250×2500</option><option value="custom">Özel ölçü</option></select></label>
+<section><h2>Kaplama ve aks</h2><div class="grid">
+<label class="f"><span id="outerLabel">Dış yüz levhası</span><select id="outer"></select></label>
+<label class="f"><span id="innerLabel">İç yüz levhası</span><select id="inner"></select></label>
+<label class="f"><span id="densityLabel">Dikme sıklığı</span><select id="density"><option value="seyrek">Normal (60–62,5 cm)</option><option value="sik">Sık (40–42 cm)</option><option value="cok_sik">Çok sık (30–31 cm)</option><option value="elle">Sınırı elle gir</option></select></label>
+<label class="f elle"><span>En büyük aks (mm)</span><input type="text" id="spacing"></label>
+<label class="f"><span>Düzeni belirleyen</span><select id="govern"><option value="auto">Dar levha (önerilen)</option><option value="outer">Dış levha</option><option value="inner">İç levha</option></select></label>
 <label class="f"><span>Levha yönü</span><select id="orientation"><option value="vertical">Dikey</option><option value="horizontal">Yatay</option></select></label>
 <label class="f custom"><span>Levha eni (mm)</span><input type="text" id="board_width"></label>
 <label class="f custom"><span>Levha boyu (mm)</span><input type="text" id="board_length"></label>
-</div></section>
+</div><div id="gridInfo" role="status"></div></section>
 <section><details><summary>Diğer ayarlar</summary><div class="grid">
 <label class="f"><span>Ara kayıt</span><select id="blocking"><option value="continuous">Dikmelerden geçen tek parça</option><option value="segmented">Dikme aralarında bölünmüş</option></select></label>
 <label class="f wall"><span>Kapı/pencere başlığı</span><select id="header"><option value="single">Tek C</option><option value="lattice">Kafes (taslak)</option></select></label>
 <label class="f lattice"><span>Kafes yüksekliği (mm)</span><input type="text" id="header_depth"></label>
 <label class="f lattice"><span>Kafes göz aralığı (mm)</span><input type="text" id="header_spacing"></label>
 <label class="f"><span>Çapraz için en dar göz (mm)</span><input type="text" id="brace_bay"></label>
+<label class="f"><span>Fire ve bağlantı payı (%)</span><input type="text" id="allowance"></label>
 <label class="f"><span>Üstten ilave kayıt (mm, 0 = yok)</span><input type="text" id="top_record"></label>
 <label class="f"><span>Statik projedeki en büyük aks (mm)</span><input type="text" id="limit" placeholder="varsa"></label>
 <label class="f wide"><span>Statik proje referansı</span><input type="text" id="reference" placeholder="aks girildiyse zorunlu"></label>
@@ -78,17 +84,18 @@ button:disabled{opacity:.5;cursor:default}
 <footer><div id="status" role="status"></div><div class="row"><button id="close">Kapat</button><button class="p" id="go" disabled>Karkası oluştur</button></div></footer>
 <script>
 var S=null,$=function(i){return document.getElementById(i)};
-var FIELDS=['web','thickness','spacing','bracing','brace_bay','cladding','orientation','board_width','board_length','blocking','header','header_depth','header_spacing','top_record','limit','reference'];
+var FIELDS=['web','thickness','outer','inner','govern','density','spacing','allowance','bracing','brace_bay','orientation','board_width','board_length','blocking','header','header_depth','header_spacing','top_record','limit','reference'];
 var CHECKS=['flip','hide','replace','labels'];
 function show(sel,on){document.querySelectorAll(sel).forEach(function(e){e.hidden=!on})}
 function el(tag,text,cls){var e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
-function sync(){show('.custom',$('cladding').value==='custom');show('.lattice',S.kind==='wall'&&$('header').value==='lattice')}
+function sync(){show('.custom',$('outer').value==='custom'||$('inner').value==='custom');show('.elle',$('density').value==='elle');sketchup.grid(JSON.stringify(values()));show('.lattice',S.kind==='wall'&&$('header').value==='lattice')}
 function init(d){S=d;
  $('title').textContent=d.mode==='new'?'Yeni duvar karkası':d.title+' karkası';
  $('sub').textContent=d.mode==='new'?'Ölçüleri girin; karkas modelin yanına konur.':'Karkas, seçtiğiniz grubun içine kendi kalınlığında yerleşir.';
  d.webs.forEach(function(v){$('web').add(new Option(v,v))});d.sheets.forEach(function(v){$('thickness').add(new Option(String(v).replace('.',','),v))});
+ var slab=d.kind!=='wall';['outer','inner'].forEach(function(k){$(k).add(new Option('Yok','none'));d.boards.forEach(function(b){$(k).add(new Option(b[1],b[0]))});$(k).add(new Option('Özel ölçü','custom'))});
+ if(slab){$('outerLabel').textContent='Üst yüz levhası';$('innerLabel').textContent='Alt yüz levhası';$('densityLabel').textContent='Kiriş sıklığı';$('govern').options[1].text='Üst levha';$('govern').options[2].text='Alt levha'}
  FIELDS.forEach(function(k){$(k).value=d.settings[k]});CHECKS.forEach(function(k){$(k).checked=!!d.settings[k]});
- $('spacingLabel').textContent=d.kind==='wall'?'En büyük dikme aralığı (mm)':'En büyük kiriş aralığı (mm)';
  show('#new',d.mode==='new');show('#list',d.mode!=='new');show('.conv',d.mode!=='new');show('.slab',d.mode!=='new'&&d.kind!=='wall');show('.wall',d.kind==='wall');
  d.items.forEach(function(it,i){var r=el('tr');var c=el('td'),b=el('input');b.type='checkbox';b.checked=!it.error;b.disabled=!!it.error;b.dataset.i=i;b.setAttribute('aria-label',(i+1)+' numaralıyı dönüştür');
   b.onchange=function(){r.className=b.checked?'':'off';count()};c.appendChild(b);r.appendChild(c);r.appendChild(el('td',i+1));
@@ -99,7 +106,9 @@ function note(n,it){n.textContent='';if(it.error){n.appendChild(el('div',it.erro
  it.openings.concat(it.warnings).forEach(function(t){n.appendChild(el('div',t))});if(!n.firstChild)n.textContent='Açıklık yok'}
 function picked(){return Array.prototype.slice.call(document.querySelectorAll('#items input'))}
 function count(){if(S.mode==='new'){$('go').disabled=false;return}var n=picked().filter(function(b){return b.checked}).length;$('go').disabled=!n;$('go').textContent=n+' karkas oluştur'}
-function build(){var s={};FIELDS.forEach(function(k){s[k]=$(k).value.trim()});CHECKS.forEach(function(k){s[k]=$(k).checked});
+function values(){var s={};FIELDS.forEach(function(k){s[k]=$(k).value.trim()});CHECKS.forEach(function(k){s[k]=$(k).checked});return s}
+function gridInfo(g){var n=$('gridInfo');n.textContent='';n.appendChild(el('strong',g.head,g.bad?'bad':''));g.notes.forEach(function(t){n.appendChild(el('div',t))})}
+function build(){var s=values();
  if(S.mode==='new')['width','height','height_right','openings'].forEach(function(k){s[k]=$(k).value.trim()});
  S.items.forEach(function(it,i){note($('note'+i),it)});
  $('go').disabled=true;$('status').textContent='Oluşturuluyor…';
@@ -111,7 +120,8 @@ function done(r){var st=$('status');st.textContent='';count();
  var t=r.created.length?r.created.length+' karkas: '+r.parts+' parça, '+r.metres.toFixed(1).replace('.',',')+' m, yaklaşık '+Math.round(r.kg)+' kg.':'Karkas oluşturulmadı.';
  if(r.failed.length)t+=' '+r.failed.length+' tanesi yapılamadı; nedeni listede.';
  st.appendChild(el('div',t,r.created.length?'':'bad'));
+ if(r.summary&&r.created.length){st.appendChild(el('strong','Modeldeki toplam çelik'));var t2=el('ul');r.summary.forEach(function(w){t2.appendChild(el('li',w))});st.appendChild(t2)}
  if(r.warnings.length){var u=el('ul');r.warnings.forEach(function(w){u.appendChild(el('li',w))});st.appendChild(u)}}
-$('cladding').onchange=sync;$('header').onchange=sync;$('go').onclick=build;$('close').onclick=function(){sketchup.close()};
+['outer','inner','govern','density','orientation','spacing','board_width','board_length','limit'].forEach(function(k){$(k).onchange=sync});$('header').onchange=sync;$('go').onclick=build;$('close').onclick=function(){sketchup.close()};
 window.onload=function(){sketchup.ready()};
 </script></body></html>

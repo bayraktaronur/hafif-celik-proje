@@ -3,23 +3,66 @@ module Prefabrikten
   module Karkas
     module PanelCore
       CLADDING = JSON.parse(File.read(File.join(__dir__, 'cladding-rules.json')))
-      def self.supports(total, sheet)
-        edges=[0.0]; pos=sheet.to_f
-        while pos < total-0.001
-          edges << pos
-          pos += sheet
-          raise ArgumentError, 'Levha sayısı çok fazla.' if edges.length>200
+      # Levha kenarları ve levha içindeki eşit aralıklı vida hatları. Kesilen son
+      # levhada aralık sürer; kısa parçaya yeni orta hat uydurulmaz.
+      def self.supports(total, sheet, pitch=sheet/2.0)
+        lines=[0.0]
+        n=(sheet/pitch).round
+        raise ArgumentError, 'Levha destek sayısı çok fazla.' if total/pitch>400
+        i=1
+        while (pos=(i/n)*sheet.to_f+(i%n)*sheet.to_f/n)<total-0.001
+          lines << pos;i+=1
         end
-        edges << total.to_f
-        # Retain full-sheet middle lines. Continue that spacing into a cut sheet,
-        # rather than inventing a new midpoint for each short remainder.
-        intermediate=[]; pos=sheet.to_f/2
-        while pos<total-0.001
-          intermediate << pos
-          pos+=sheet.to_f/2
-          raise ArgumentError, 'Levha destek sayısı çok fazla.' if intermediate.length>400
+        (lines << total.to_f).uniq
+      end
+      def self.board(key,options={})
+        return nil if key.nil? || key=='none'
+        b=if key=='custom'
+          {'name'=>'Özel levha','width'=>options.fetch(:board_width,1200),'length'=>options.fetch(:board_length,2500),'maxSpacing'=>CLADDING['customMaxSpacing']}
+        else
+          CLADDING.fetch('boards').fetch(key) { raise ArgumentError,'Kaplama seçimi geçersiz.' }
         end
-        (edges+intermediate).sort.uniq
+        raise ArgumentError, 'Levha ölçüleri en az 90 mm olmalı.' unless b.values_at('width','length').all? { |v| v.is_a?(Numeric) && v.finite? && v>=90 }
+        b
+      end
+      # Aks levha eninden çıkar: levha eni, sınırı aşmayan eşit gözlere bölünür.
+      # İki yüz farklıysa dar levha düzeni belirler; geniş levha kesilebilir, dar levha uzatılamaz.
+      def self.grid(width,height,cap,options={})
+        orientation=options.fetch(:orientation,'vertical')
+        raise ArgumentError, 'Döşeme yönü geçersiz.' unless ['vertical','horizontal'].include?(orientation)
+        govern=options.fetch(:govern,'auto')
+        raise ArgumentError, 'Düzen seçimi geçersiz.' unless %w[auto outer inner].include?(govern)
+        faces={'outer'=>board(options.fetch(:cladding,'gypsum'),options),'inner'=>board(options[:inner_cladding],options)}.compact
+        size=faces.transform_values { |b| x,z=b.values_at('width','length').map(&:to_f); orientation=='horizontal' ? [z,x] : [x,z] }
+        rule=govern!='auto' && faces[govern] ? [govern] : faces.keys
+        row_max=CLADDING['maxRowSpacing'].to_f
+        if faces.empty?
+          return {x:nil,z:nil,row_sheet:height,pitch:cap,row_pitch:height/[(height/row_max).ceil,2].max,faces:{},notes:[]}
+        end
+        x=sheet=rule.map { |k| size[k][0] }.min
+        limit=[cap,*rule.map { |k| faces[k]['maxSpacing'] }].min
+        # Sınırı birkaç santim aşan levha için fazladan dikme konmaz; levha en çok %5 kesilir.
+        whole_bays=(x/limit).floor
+        x=whole_bays*limit if whole_bays>=2 && x-whole_bays*limit<=x*0.05
+        pitch=x/[(x/limit-0.0001).ceil,2].max
+        z=rule.map { |k| size[k][1] }.min
+        row=z/(z/row_max).ceil
+        # Tek boy levha duvarı kapatıyorsa yatay ek yoktur; ara kayıt duvar boyuna bölünür.
+        whole=z>=height && row!=z/2 && row<z
+        row=height/[(height/row_max).ceil,2].max if whole
+        names={'outer'=>options[:kind].to_s=~/roof|floor/ ? 'Üst' : 'Dış','inner'=>options[:kind].to_s=~/roof|floor/ ? 'Alt' : 'İç'}
+        notes=faces.filter_map do |k,b|
+          sx,sz=size[k];use=(sx/pitch+0.0001).floor*pitch
+          text="#{names[k]} yüz #{b['name']}"
+          if use<sx*0.9
+            "#{text}: #{(pitch/10).round(1).to_s.tr('.',',')} cm aksa oturmaz, #{use.round} mm'ye kesilirse %#{((1-use/sx)*100).round} fire verir. Düzeni dar levhaya göre seçin."
+          elsif use<sx-1
+            "#{text}: ekler dikmeye gelsin diye #{use.round} mm'ye kesilir (%#{((1-use/sx)*100).round} fire)."
+          elsif sz>z+1 && z<height-1 && sz<height-1
+            "#{text}: yatay ek aynı kayda gelsin diye boyu #{z.round} mm'ye kesilir."
+          end
+        end
+        {x:x,z:z,sheet:sheet,row_sheet:whole ? height : z,pitch:pitch,row_pitch:row,faces:faces.transform_values { |b| b['name'] },notes:notes}
       end
       def self.layout(width, height, spacing, web, thickness, rules, options={})
         raise ArgumentError, 'Ölçüler pozitif ve sonlu olmalı.' unless [width,height,spacing,web,thickness].all? { |v| v.is_a?(Numeric) && v.finite? && v>0 }
@@ -28,20 +71,16 @@ module Prefabrikten
         raise ArgumentError, 'Panel eni en az 2 kanat, yüksekliği 2 kanattan büyük olmalı.' unless width>=2*f && height>2*f
         raise ArgumentError, 'Azami dikme aralığı en az 2 kanat olmalı.' if spacing<2*f
         coating=options.fetch(:cladding,'gypsum'); orientation=options.fetch(:orientation,'vertical')
-        raise ArgumentError, 'Döşeme yönü geçersiz.' unless ['vertical','horizontal'].include?(orientation)
-        board = if coating=='custom'
-          { 'width'=>options.fetch(:board_width,1200), 'length'=>options.fetch(:board_length,2500) }
-        else
-          CLADDING.fetch('boards').fetch(coating) { raise ArgumentError,'Kaplama seçimi geçersiz.' }
-        end
-        raise ArgumentError, 'Levha ölçüleri en az 90 mm olmalı.' unless board.values_at('width','length').all? { |v| v.is_a?(Numeric) && v.finite? && v>=90 }
-        bx,bz=board.values_at('width','length'); bx,bz=bz,bx if orientation=='horizontal'
-        required_x=supports(width,bx); required_z=supports(height,bz)
+        plan=grid(width.to_f,height.to_f,spacing.to_f,options)
+        bx,bz=plan.values_at(:x,:z)
+        required_x=bx ? supports(width,bx,plan[:pitch]) : [0.0,width.to_f]
+        # Yatay eklere ve en çok 1350 mm'de bir ara kayıt.
+        required_z=supports(height,plan[:row_sheet],plan[:row_pitch])
         centres=required_x.map { |x| [[x,f/2.0].max,width-f/2.0].min }.uniq.sort
         # Close board joints retain their support; overlapping draft studs are flagged below.
         extra=[]
         centres.each_cons(2) do |a,b|
-          divisions=((b-a)/spacing).ceil
+          divisions=((b-a-0.005)/spacing).ceil
           (1...divisions).each { |i| extra << a+(b-a)*i/divisions }
         end
         centres=(centres+extra).sort
@@ -98,10 +137,10 @@ module Prefabrikten
         end
         warnings=['Kesme/ezme ve çapraz uç bağlantıları henüz uygulanmadı.','Levhalar başlangıçtan şaşırtmasız ve derz boşluksuz yerleştirildi.','Boylar taslaktır; imalat için doğrulanmalıdır.']
         warnings << 'Yakın levha hatlarında dikmeler kesişiyor; birleşim detayı gerekli.' if close_supports
-        {schema:2,panel_id:'P01',width_mm:width,height_mm:height,web_mm:web,thickness_mm:thickness,cladding:coating,orientation:orientation,
-          board_mm:[bx,bz],required_x_mm:required_x,required_z_mm:required_z,stud_centres_mm:centres,blocking_rows_mm:rows,bracing:bracing,
+        {schema:2,panel_id:'P01',width_mm:width,height_mm:height,web_mm:web,thickness_mm:thickness,cladding:coating,inner_cladding:options[:inner_cladding],grid:plan,orientation:orientation,
+          board_mm:[plan[:sheet],bz],required_x_mm:required_x,required_z_mm:required_z,stud_centres_mm:centres,blocking_rows_mm:rows,bracing:bracing,
           requested_max_spacing_mm:spacing,actual_centre_spacing_mm:centres.each_cons(2).map { |a,b| b-a }.max,parts:parts,
-          support_policy:'sheet_edges_and_half_sheet_grid_no_remainder_midpoint',
+          support_policy:'sheet_edges_and_equal_bays_inside_sheet_no_remainder_midpoint',
           status:'draft_not_for_manufacture',warnings:warnings}
       end
     end
