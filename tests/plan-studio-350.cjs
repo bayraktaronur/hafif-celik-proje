@@ -122,11 +122,15 @@ const assert = require('node:assert/strict');
  await click('#atStory [data-at=previous]');await wait();assert.deepEqual(await panel('#atCaption'),withFrame);
  await click('#atStory [data-at=deck]');await click('#psPreview');
  await L('#psOffline').waitFor({state:'visible',timeout:90000});
+ const extended=await run(w=>Number(w.document.documentElement.dataset.release)>=411);
+ // The shell can enable its download button before the iframe has parsed all pages.
+ await L('#psOffline').locator('xpath=ancestor::dialog').locator('iframe').contentFrame().locator('.page .ps-areas').nth(extended?4:2).waitFor({state:'attached',timeout:30000});
  const pages=await run(w=>{
   const doc=w.document.querySelector('#psOffline').closest('dialog').querySelector('iframe').contentDocument;
   return [...doc.querySelectorAll('.page .ps-areas')].map(el=>[...el.querySelectorAll('dd')].map(d=>d.innerText));
  });
- assert.deepEqual(pages,[total,withFrame,without]);
+ // Current layouts also repeat the per-floor figures on the two technical sheets.
+ assert.deepEqual(pages,extended?[total,withFrame,without,withFrame,without]:[total,withFrame,without]);
  assert.deepEqual(errors,[]);console.log('350 OK. Plan, analysis, two title blocks, PNG, DXF, building, presentation, cover, floor sheets, history and stock.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

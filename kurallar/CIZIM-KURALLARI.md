@@ -1,8 +1,15 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.411** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-411.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-411.html)
+**30 Aralık 2026 · 5.9.412** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-412.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-412.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 412 · Bir değişiklikte korunacaklar
+
+1. Yeni isteği firma, sistem, proje, yapı, kat ve eleman kapsamıyla kaydet. Bir örneği herkese uygulama. Beklenen değişiklikle birlikte sabit kalacakları ve istisnaları yaz. Geçerli durumda, reddedilen veya iptal edilen işlemde, geri alma ve yeniden açmada aynı ölçülü örneği denetle.
+2. Kapı ve pencerenin nominal ölçüsü ile girilen imalat boşluğunu ayır. Açıklık veya kaba boşluk içindeki H ekini makasa geçerli mesnet sayma. Pano sınırı aşılırsa veya tek panoda birden fazla açıklık varsa etkilenen parçaları yerleşim adediyle göster, kesim ve otomatik sevki teyide bırak. Çizimi izinsiz yeniden dizme.
+3. Kalıcı ölçü gerçek dayanağını izler. Komşu odadaki açıklık yerel yüzü değiştirmiyorsa ürün ölçüsünü koru. Seçili pencerenin bağlı uçlarını yeni ölçüye taşı. Bağlantı kaybolursa eski değeri çıktıya taşıma. Aynalama etkin katla sınırlıdır. Beton kaldırılırken bağlı tesisat için onay, iptal ve geri almayı koru.
+4. Uygulama dağıtımından önce ilgili yeni denemeyi ortak listeye ekle ve hedef sürümde tüm grupları çalıştır. Bir sürümdeki hatayı ölçülü örnekle kaydet. İlgisiz bir eski sürümün test sonucunu yeni dağıtıma kanıt sayma. Başarısız ve kapsam dışında kalan kontrolleri açıkla.
 
 ## 411 · Mimari sunum, yazı ve antet
 

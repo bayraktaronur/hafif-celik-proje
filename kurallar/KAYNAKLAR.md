@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[412 · Değişiklik ve kontrol rehberi](../analizler/2026-12-30-plan-studio-412-kontrol.html) · [İnceleme](../analizler/2026-12-30-plan-studio-412.md) · [Kontrol listesi](../tests/plan-studio-kontrol.cjs) · [Bağlantı testi](../tests/plan-studio-412.cjs)
+
 [411 · Mimari sunum ve antet](../analizler/2026-12-30-plan-studio-411.md) · [Denetim](../tests/plan-studio-411.cjs)
 
 [410 · Sunumda elle fiyat ve KDV](../analizler/2026-12-30-plan-studio-410.md) · [Denetim](../tests/plan-studio-410.cjs)

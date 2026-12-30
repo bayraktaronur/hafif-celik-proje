@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan Studio 412 | Değişiklik ve kontrol rehberi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182f34;background:#fbfaf5;font:17px/1.52 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid #9ebbb5}header div,main,footer{width:min(1140px,91%);margin:auto}header div{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:16px 0}header b{color:#135457;font-size:19px}header a,a{color:#006959;text-underline-offset:4px;font-weight:600}
+h1{font:normal clamp(35px,4.2vw,59px)/1.08 Georgia,serif;letter-spacing:-.034em;margin:36px 0 10px}p{margin:6px 0 16px;max-width:75ch}
+nav{display:flex;gap:5px;flex-wrap:wrap;border-bottom:2px solid #123b42;margin-top:26px}
+button{line-height:1.25;font-family:inherit;font-weight:600;font-size:16px;cursor:pointer;border:none;border-radius:4px 4px 0 0;padding:14px 19px;color:#123b42;background:#e6eeeb}button:hover{background:#cfdfda}button[aria-pressed=true]{background:#123b42;color:white}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #bc631f;outline-offset:3px}
+#scene{display:grid;grid-template-columns:42% 1fr;gap:5%;padding:28px 0 30px;border-bottom:1px solid #9ebbb5}
+figure{margin:0;background-color:#123b42;color:#fff;padding:26px 26px 18px;display:flex;flex-direction:column;justify-content:space-between}figcaption{color:#c2e0db;font-size:14px}
+svg{display:block;width:100%;margin:auto;max-width:480px;overflow:visible}
+h2{font:normal 30px/1.2 Georgia,serif;letter-spacing:-.015em;margin:0 0 12px}h3{font-size:16px;color:#006959;margin:14px 0 3px}article p{margin:0;font-size:16px}h3.warn{color:#9b4600}
+#ref{font-size:14px;color:#365c5c;margin:18px 0 0}
+section+section{margin:28px 0 24px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:28px}.facts p{font-size:16px;margin-top:0}details{margin:16px 0;border-block:1px solid #9ebbb5;padding:16px 0}summary{color:#006959;font-weight:700;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:8px;border-bottom:1px solid #d8e2df}td:last-child{font-weight:600;color:#006959}td:first-child{color:#426260}footer{padding:7px 0 32px;font-size:14px;color:#365c5c;overflow-wrap:anywhere}
+@media(max-width:740px){body{font-size:16px}header div{gap:9px}header b,header a{font-size:15px}h1{margin-top:24px}nav{display:grid;grid-template-columns:1fr 1fr}button{padding:11px 6px;border-radius:3px;font-size:15px}#scene,.facts{display:block}#scene{padding-top:16px}figure{margin-bottom:18px;padding:15px 14px 10px}svg{max-width:360px}h2{font-size:26px}}
+@media print{*{print-color-adjust:exact}header a,nav{display:none}figure,article,tr{break-inside:avoid}h1{font-size:34px}}
+</style>
+<header><div><b>Plan Studio 412</b><a href="#results" id="jump">Test sonuçları</a></div></header>
+<main><h1>Bir değişiklik nereyi etkiler?</h1>
+<p>Bir işlem seçin. Aynı projede hangi hesapların yenileneceğini, hangi bilgilerin korunacağını ve hangi durumda teyit gerekeceğini inceleyin.</p>
+<nav aria-label="Örnek işlem"></nav>
+<section id="scene" aria-live="polite">
+<figure><svg viewBox="0 0 402 244" role="img" aria-labelledby="label">
+<defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0H25" stroke="#346067" stroke-width=".75" fill="none"/></pattern></defs>
+<rect width="402" height="244" fill="url(#grid)"/>
+<g stroke="#dff0ed" fill="none" stroke-width="2"><path d="M24 183V93L201 30 378 93V183Z"/><path d="M24 93H378M140 93V183M293 93V183M201 30V93M92 69L201 93 293 63M201 30L92 93M293 93L201 30"/>
+<path d="M157 183V116H200V183M240 112H274V150H240Z"/></g>
+<g id="accent" stroke="#89f5d3" stroke-width="4" fill="none"></g>
+<text id="label" x="201" y="227" text-anchor="middle" fill="#fff" font-size="17" font-weight="600"></text>
+</svg><figcaption>Şematik gösterim. İmalat ölçüsü içermez.</figcaption></figure>
+<article><h2 id="action"></h2><h3>Yeniden hesaplanır</h3><p id="change"></p><h3>Sabit kalır</h3><p id="keep"></p><h3 class="warn">Kontrol noktası</h3><p id="guard"></p><p id="ref"></p></article>
+</section>
+<section>
+<h2>Tek proje, ayrı sorumluluklar</h2>
+<div class="facts"><p>Plan, çatı, tesisat, imalat ve sunum aynı proje kaydını kullanır. Hedefimiz, her bölümün yalnızca kendi işini değiştirebilmesi. Örneğin fiyat eklerken kapı ölçülerine yazma yetkisi gerekmiyor.</p>
+<p>412’de ilk ortak denetim, açıklığın hangi panoya ve makas aksına geldiğini kontrol ediyor. Diğer bölümlerin ayrılması ve firmaya özgü kuralların sürümlenmesi sonraki aşama.</p></div>
+<details id="results"><summary></summary><p>Örnek çizimler üzerinde çalışıldı. Her satır bir test grubudur. Geçmişteki tüm testler ve gerçek müşteri dosyaları bu kapsamın dışındadır.</p><table><thead><tr><th>Test</th><th>Kapsam</th><th>Sonuç</th></tr></thead><tbody></tbody></table></details>
+</section></main>
+<footer>30 Aralık 2026. Bu kontroller yazılım davranışını sınar. Statik hesap, saha, kesim ve montaj onayı ayrıca gerekir.<br>Denetlenen dosyanın SHA-256 özeti <span id="hash"></span></footer>
+<script>
+const data={"version":"412","sha256":"034a59f2707520baaeea1ef63e84ed94fda0fdc3c558d1c6e50a61fbb91af5c0","assets":145,"scope":"full","results":[{"test":"327","name":"Boş proje, pano aksları, duvar sıraları","ok":true,"exit":0},{"test":"347","name":"Pencere ve kapı boyutları, pano, geçmiş","ok":true,"exit":0},{"test":"350","name":"İki kat, veranda alanı, kat paftaları ve metraj","ok":true,"exit":0},{"test":"351","name":"Ortak logo, katlar, çıktı ve kayıt","ok":true,"exit":0},{"test":"367","name":"Telefon sunumu ve yüksek çözünürlüklü çıktı","ok":true,"exit":0},{"test":"371","name":"Veranda, balkon, çatı araçları","ok":true,"exit":0},{"test":"381","name":"Proje ayarları, kalınlık, geri alma ve kayıt","ok":true,"exit":0},{"test":"382","name":"Cumba açıklığı","ok":true,"exit":0},{"test":"383","name":"Cumba yönü","ok":true,"exit":0},{"test":"384","name":"Dört yönde cumba ve eksik örtü","ok":true,"exit":0},{"test":"385","name":"Dönüşler, bölünmüş cephe","ok":true,"exit":0},{"test":"386","name":"Çelik birleşimleri ve yeniden açma","ok":true,"exit":0},{"test":"387","name":"Tezgâh, cihazlar ve sunum","ok":true,"exit":0},{"test":"388","name":"Mutfak, evye ve dönüşüm","ok":true,"exit":0},{"test":"389","name":"Fırın, ocak, katalog ve çakışma","ok":true,"exit":0},{"test":"390","name":"Mutfak ve imalat ayrımı","ok":true,"exit":0},{"test":"391","name":"Dolaplar, kesim, dönüşler","ok":true,"exit":0},{"test":"392","name":"Katalog, yerleşim, çarpışmada geri dönüş","ok":true,"exit":0},{"test":"397","name":"Banyo, cihazlar, tesisat ve kayıt","ok":true,"exit":0},{"test":"401","name":"Temiz su kaynak modülü, tesisat ve malzeme","ok":true,"exit":0},{"test":"402","name":"6 ve 10 cm duvar, CAD aksları, yön değişimi","ok":true,"exit":0},{"test":"404","name":"Ürün ve gider ölçüsü, pafta ve DXF","ok":true,"exit":0},{"test":"406","name":"Ortak kanal, ölçüler, eski kayıt","ok":true,"exit":0},{"test":"407","name":"Çatı, veranda, köşe, 3B ve sabit 407 demosu","ok":true,"exit":0},{"test":"408","name":"Makas doğrultusu, kare ve ayrık yapılar","ok":true,"exit":0},{"test":"409","name":"L plan, H, köşe, iptal, onay ve geri dönüş","ok":true,"exit":0},{"test":"410","name":"KDV, fiyat, sunum ve modelin korunması","ok":true,"exit":0},{"test":"411","name":"A3, telefon, antet ve ölçek","ok":true,"exit":0},{"test":"412","name":"Bölümler arası ölçü, mesnet, sevk, beton ve kat sınırı","ok":true,"exit":0}]};
+const rows=[
+['Pencere','Pencere 120 cm’den 160 cm’ye çıkıyor','M42 112H122V150H42Z M42 102H122 M42 96V108 M122 96V108','120 cm → 160 cm','Pencereye bağlı ölçü, pano yerleşimi, plan ve DXF birlikte güncellenir.','Denemedeki diğer kapının yeri, ölçüsü ve yönü korunur. Komşu odadaki değişiklik banyo ölçüsünü düşürmez.','Nominal en ile girilmiş imalat boşluğu ayrı denetlenir. H aksını kesen boşlukta ilgili pano için otomatik sevk bekler.','347, 404, 412'],
+['Makas yönü','Makas yönü değişiyor','M24 93L201 30 378 93H24Z M24 93V183M378 93V183','Köşe direği ve karşılıklı akslar','Köşe yönü, pano sırası, H ekleri, makas aksları ve varsa dış ölçü farkı birlikte kontrol edilir.','Elle belirlenen yerleşimler ve kilitler gözetilir. İptal edildiğinde önceki düzen korunur.','7 açıklığın pano sınırını aştığı örnekte 9 makasın 2’si mesnet teyidi bekledi. Kare yapılarda yön kararına müşteri ve iniş tercihleri girer.','402, 407, 408, 409, 412'],
+['Banyo ölçüsü','Üst kattaki klozet 7 cm kayıyor','M313 125V156H355V167H327V182 M301 107V124 M296 107H306M296 124H306','104,47 cm → 111,47 cm','Ürüne bağlı net ölçü ve çıktı, ürünün yeni konumunu izler.','Zemin kattaki aynı ölçü 104,47 cm kalır. Yeniden açıldığında katlar birbirine karışmaz.','Ölçü alınan yüzün tam yerine pencere gelirse eski mesafe basılmaz. Geri alındığında geçerli ölçü geri gelir.','404, 412'],
+['Su basmanı','Zemin betonu kaldırılıyor','M14 184H388V196H14Z M346 135V190H394','Onay, iptal ve geri alma','Betonla birlikte silinecek tesisat noktaları kullanıcıya bildirilir. Onayla birlikte beton ve bağlı kayıtlar kaldırılır.','İptal mevcut kaydı korur. Ctrl+Z ile beton ve tesisat birlikte geri gelir.','Bağımsız denemede betonla birlikte 6 tesisat noktası geri geldi. Takım kopyasında yapılan işlem asıl örneği etkilemedi.','397, 406, 412'],
+['Kat aynalama','İki katlı bir evde tek kat çevriliyor','M24 137H378M201 100V181M143 121H259M154 111L143 121 154 131M248 111L259 121 248 131','Yalnız açık kat','“Etkin katın tamamı” seçeneği açık kattaki yerleşimi yansıtır.','Diğer katın konumu korunur. Komutun kapsamı işlem öncesinde gösterilir.','İki kat birlikte aynalanmaz. Ortak düşey bağlantıların konumu çevrimden sonra ayrıca denetlenmelidir.','412'],
+['Fiyat ve sunum','Teklife fiyat ekleniyor','M48 107H125V172H48Z M59 121H111M59 135H111M59 149H86','KDV dahil veya hariç','Girilen tutar ve KDV seçimi müşteri sunumuna yansır. Önizleme, A3 ve telefon çıktısı kontrol edilir.','Örnek yapının duvarları, açıklıkları, çatı ve beton geometrisi korunur.','Fiyat elle girilir. İmalat maliyeti ve müşteri fiyatı arasında otomatik bağlantı kurulmadı.','351, 410, 411']
+];
+const by=id=>document.getElementById(id);
+function show(i){
+ const [name,title,visual,label,change,keep,guard,refs]=rows[i];
+ by('accent').innerHTML='<path d="'+visual+'"/>';
+ for(const [key,v] of Object.entries({action:title,label,change,keep,guard,ref:'İlgili testler '+refs}))by(key).textContent=v;
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+}
+rows.forEach((r,i)=>{const b=document.createElement('button');b.textContent=r[0];b.onclick=()=>show(i);document.querySelector('nav').append(b)});
+show(0);
+const n=data.results.filter(t=>t.ok).length,s=n+' / '+data.results.length+' test grubu geçti';
+document.querySelector('summary').textContent=s;
+by('jump').onclick=()=>{by('results').open=true};
+by('hash').textContent=data.sha256;
+for(const r of data.results){const tr=document.querySelector('tbody').insertRow();for(const t of [r.test,r.name,r.ok?'Geçti':'Kaldı'])tr.insertCell().textContent=t}
+</script></html>

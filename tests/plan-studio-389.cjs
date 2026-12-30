@@ -32,7 +32,10 @@ const {BROWSER_PATH,PS_APP}=process.env;
    const base=fixture('hob',90,30,60,50),unit=fixture('oven',90,30,60,60);
    load([counter],[base]);select();
    document.querySelector('#kitchenPane .kpCatalog').click();
-   assert($('libCategory').value==='kitchen'&&$('libView').value==='Plan'&&$('libCount').textContent==='11','catalog');
+   assert($('libCategory').value==='kitchen'&&$('libView').value==='Plan'&&$('libCount').textContent===(Number(document.documentElement.dataset.release)>=411?'10':'11'),'catalog');
+   if(Number(document.documentElement.dataset.release)>=411){
+    assert(!document.querySelector('.lib-card[data-id=washer]')&&document.querySelector('.lib-card[data-id=dishwasher]'),'washer in bathroom, dishwasher in kitchen');
+   }
    document.querySelector('.lib-card[data-id=oven] .lib-object').click();
    assert($('libNote').textContent.includes('üstten görünmez'),'oven rule in library');
    PlanLibraryUI.close();

@@ -1,0 +1,182 @@
+{
+  "version": "412",
+  "sha256": "034a59f2707520baaeea1ef63e84ed94fda0fdc3c558d1c6e50a61fbb91af5c0",
+  "assets": 145,
+  "scope": "full",
+  "results": [
+    {
+      "test": "327",
+      "name": "Boş proje, pano aksları, duvar sıraları",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "347",
+      "name": "Pencere ve kapı boyutları, pano, geçmiş",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "350",
+      "name": "İki kat, veranda alanı, kat paftaları ve metraj",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "351",
+      "name": "Ortak logo, katlar, çıktı ve kayıt",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "367",
+      "name": "Telefon sunumu ve yüksek çözünürlüklü çıktı",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "371",
+      "name": "Veranda, balkon, çatı araçları",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "381",
+      "name": "Proje ayarları, kalınlık, geri alma ve kayıt",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "382",
+      "name": "Cumba açıklığı",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "383",
+      "name": "Cumba yönü",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "384",
+      "name": "Dört yönde cumba ve eksik örtü",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "385",
+      "name": "Dönüşler, bölünmüş cephe",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "386",
+      "name": "Çelik birleşimleri ve yeniden açma",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "387",
+      "name": "Tezgâh, cihazlar ve sunum",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "388",
+      "name": "Mutfak, evye ve dönüşüm",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "389",
+      "name": "Fırın, ocak, katalog ve çakışma",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "390",
+      "name": "Mutfak ve imalat ayrımı",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "391",
+      "name": "Dolaplar, kesim, dönüşler",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "392",
+      "name": "Katalog, yerleşim, çarpışmada geri dönüş",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "397",
+      "name": "Banyo, cihazlar, tesisat ve kayıt",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "401",
+      "name": "Temiz su kaynak modülü, tesisat ve malzeme",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "402",
+      "name": "6 ve 10 cm duvar, CAD aksları, yön değişimi",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "404",
+      "name": "Ürün ve gider ölçüsü, pafta ve DXF",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "406",
+      "name": "Ortak kanal, ölçüler, eski kayıt",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "407",
+      "name": "Çatı, veranda, köşe, 3B ve sabit 407 demosu",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "408",
+      "name": "Makas doğrultusu, kare ve ayrık yapılar",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "409",
+      "name": "L plan, H, köşe, iptal, onay ve geri dönüş",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "410",
+      "name": "KDV, fiyat, sunum ve modelin korunması",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "411",
+      "name": "A3, telefon, antet ve ölçek",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "412",
+      "name": "Bölümler arası ölçü, mesnet, sevk, beton ve kat sınırı",
+      "ok": true,
+      "exit": 0
+    }
+  ]
+}

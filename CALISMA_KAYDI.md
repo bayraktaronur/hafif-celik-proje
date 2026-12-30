@@ -1,3 +1,9 @@
+## 30 Aralık 2026 · 5.9.412 · Windows
+
+KONTROL-411-01. 411 incelendi. Yeni ortak açıklık kontrolü, ölçü bağlantıları, mesnet ve sevk uyarıları, beton kaldırma ve etkin kat aynalama kapsamı 412'de denendi. Bağımsız mimari, teknik ve yapı incelemelerinden sonra 29 grup geçti. 411'de yeni bağlantı testinin hatayı yakaladığı doğrulandı. [Rapor ve kaynak özetleri](analizler/2026-12-30-plan-studio-412.md) · [Test kaydı](analizler/2026-12-30-plan-studio-412-test.json)
+
+MODUL-412-01. Sonraki adım onaylı firma örneklerini ve kapı/pencere kurallarını ayırmak. Özel mesnet, gerçek ürün, profil ve sevk teyitleri DEVAM tablosunda açık. Müşteri verisi taşınmadı.
+
 ## 30 Aralık 2026 · 5.9.411
 
 SUNUM-411-01. Sunum ekranı ve çıktılarda başlık, mimari görsel, alanlar, fiyat ve antet düzeni yenilendi. Dosyalar Türkçe yazı tipiyle çevrimdışı çalışır. [Kontrol kaydı](analizler/2026-12-30-plan-studio-411.md)

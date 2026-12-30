@@ -1,3 +1,20 @@
+## 30 Aralık 2026 · Plan Studio 5.9.412 · Bölümler arası kontrol
+
+[Program](taslaklar/odak-atolyesi/prefabrik-412.html) · [Etkileşimli rehber](analizler/2026-12-30-plan-studio-412-kontrol.html) · [Rapor](analizler/2026-12-30-plan-studio-412.md) · [Testler](tests/plan-studio-kontrol.cjs)
+
+Tek uygulama, ortak proje ve adım adım modül ayrımı önerildi. Önce 411 üzerinde hatalar üretildi. 412'de aynı örnekler, geçmişten taşınan seçili testler ve bağımsız kontroller tekrarlandı. Dağıtım özeti ve sınırlar raporda. Müşteri çizimleri değiştirilmedi veya dağıtıma katılmadı. Bir sonraki sürümde ilgili yeni testi listeye ekleyip `npm run test:studio` ile hedef dosyayı kontrol et.
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| KONTROL-411-01 | Ortak program ve bölümler arası test | 412'de 29 grup geçti. Ölçü, açıklık, mesnet, metraj, sevk, aynalama ve beton işlemleri yeniden denendi. [Sonuç](analizler/2026-12-30-plan-studio-412-test.json) |
+| MODUL-412-01 | Kademeli ayrım | Açıklık denetimi ayrıldı. Firma profilleri, salt okunur çıktı ve bağımsız kurulum gerektiren eklentiler uygulanmadı. Sırada onaylı örnekler ve kapı/pencere yerleşimi var. |
+| SUNUM-411-01 | Sunum tasarımı | A3, HTML ve 9:16 düzeni, yazılar, antet, sayfa seçimi, ekran yakınlaştırması ve fiyat alanı denetlendi. |
+| SUNUM-410-01 | Müşteri fiyatı | Proje başına bir TL tutarı, KDV dahil veya hariç ve isteğe bağlı oran. A3, HTML ve 9:16 çıktıları kontrol edildi. Maliyet bağlantısı sonraki aşamaya bırakıldı. |
+| MAKAS-407-02 | Taşıyıcılar | Dikey L örneğinde 8 makasın 4'ü için mesnet açık. Yatay örnekte M1 hizası ek H ile sağlanabiliyor. Statik ve bağlantı detayları teyit bekliyor. |
+| GIDER-405-02 | Ayaklı klozet | Gerçek ürünün çıkış ölçüsü teyit bekliyor. |
+| OMEGA-402-02 | Dört ara profil ucu | 12 mm dudak birleşimi ve özel boy sevki açık. |
+| SU-EXCEL-02 | Sevk | Önceki ürün farkları ve saha kontrolü açık. |
+
 ## 30 Aralık 2026 · Plan Studio 5.9.411 · Mimari sunum ve antet
 
 [Program](taslaklar/odak-atolyesi/prefabrik-411.html) · [Denetim](analizler/2026-12-30-plan-studio-411.md) · [Test](tests/plan-studio-411.cjs)
