@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · Tuna 74 ön cumba baş makası · Windows
+
+[T74-417-05 / M01](analizler/2026-12-30-tuna74-veranda-mesnet.md) için DXF’te ön kirişin dört kenar çizgisi iki planda karşılaştırıldı. Üç olası oturum ile üst görünüş dar ve geniş ekranda incelendi. A, B ve C yalnızca karar seçenekleri. Direk ve kiriş boyu, malzeme listesi, proje ve 419 uygulaması korunuyor.
+
 ## 30 Aralık 2026 · Tuna 74 özel baş oturum teyidi · Windows
 
 [T74-417-05 / M07](analizler/2026-12-30-tuna74-veranda-mesnet.md) için kullanıcı sol ucun doğrudan 100 × 100 mm yan kirişe oturduğunu ve ilave direk kullanılmadığını teyit etti. İki ön direk korunuyor. Kulak veya kaynak seçenekleri not edildi. Yöntem, adet ve ölçü belirlenmedi. Yerel ve ortak karar kayıtları karşılaştırıldı. 419 uygulaması, otomatik uyarılar, müşteri çizimi ve malzeme listesi değişmedi. Ç02/M01’in ön kiriş ve direk başlarına oturumu ayrı teyit bekliyor.

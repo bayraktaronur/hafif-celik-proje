@@ -31,6 +31,12 @@ Excel karşılaştırması önceki Tuna 74 sevk okumasına dayanıyor. Kirişler
 
 30 Aralık 2026’da kullanıcı sol ucun doğrudan 100 × 100 mm yan kirişin üzerine oturduğunu doğruladı. X 0 ve Y 7530 mm’de, kirişin ortasına ilave direk konmaz. Mevcut iki ön direk korunur. Bu kayıt Tuna 74’teki M07 konumuyla sınırlıdır.
 
+## Ç02/M01 · Ön direk başı seçenekleri
+
+Makas planında 39AF98 ve 39AF99, montaj planında 39A98A ve 39A992 çizgilerinin her biri 3715 mm. Ön kiriş iki yandaki 100 mm profillerin iç yüzleri arasında çizilmiş. AutoCAD yazısı ve sevk kaydı 3710 mm. Aradaki toplam 5 mm’nin sebebi henüz bilinmiyor. İki direk aksı arasındaki 3815 mm atölye kesim ölçüsü olarak alınmadı.
+
+Üstten çizim düşey oturumu göstermiyor. Ön köşenin ölçeksiz üç olasılığı karşılaştırıldı. A seçeneğinde yan kiriş direk üstünde ve ön kiriş iki yan kiriş arasında. B seçeneğinde makas doğrudan direk başında ve ön kiriş direkler arasında. C seçeneğinde makas ön kiriş üzerinde, ancak kayıtlı 3710 mm boy iki direğin aksına ulaşmıyor. 2400 mm direk etiketiyle 100 mm kirişin toplamı 2500 mm olsa da bu ilişki tek başına oturumu kanıtlamaz. İki uç için firma teyidi bekleniyor. Herhangi bir seçenek uygulamaya aktarılmadı.
+
 ## Açık kalanlar
 
 1. M07 bağlantısı için kulak veya kaynak yalnızca olasılık olarak kaydedildi. Yöntem seçilmedi. Parça, kaynak metrajı ya da maliyet eklenmedi. 419’daki otomatik mesnet kontrolü değiştirilmedi.

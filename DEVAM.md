@@ -6,7 +6,7 @@
 |---|---|---|
 | ASIK-419-01 | Özel başta kısa kalan beş hat | Geometri düzeltildi. Ç02/A01–A05 özel baş aksına kadar 1525 mm. Aynı sıra ölçüleri, 26 aşık, toplam 143,29 m. [Önce ve sonra](analizler/2026-12-30-plan-studio-419.md). |
 | ASIK-419-02 | Ortak saçakta kayıt sırası | Tamamlandı. İki sırada da 7 saçak omegası ve 7 saçak sacı. 1155 mm veranda hattı için yön teyidi açık. |
-| T74-417-05 | Bağlantılar ve mesnetler | [Yerleşim karşılaştırıldı](analizler/2026-12-30-tuna74-veranda-mesnet.md). M07 oturumu teyit edildi. Özel baş doğrudan 100 × 100 mm sol yan kirişe oturur, altına ilave direk konmaz. Kulak veya kaynak yalnız not edildi. Yöntem seçilmedi. Sırada Ç02/M01’in iki ön direk ve ön kirişle bağlantısı var. Kiriş boyları, tek tarafı U ve 100’lük U ayrıca teyit edilecek. |
+| T74-417-05 | Bağlantılar ve mesnetler | [Yerleşim karşılaştırıldı](analizler/2026-12-30-tuna74-veranda-mesnet.md). M07 oturumu teyit edildi. Özel baş doğrudan 100 × 100 mm sol yan kirişe oturur, altına ilave direk konmaz. Kulak veya kaynak yalnız not edildi. Yöntem seçilmedi. Ç02/M01 için [üç olası oturum](analizler/2026-12-30-tuna74-veranda-mesnet.md) karşılaştırıldı. Her iki uçta makasın altında hangi profilin olduğu açık. Ön kiriş çizgisi 3715 mm, etiketi 3710 mm. Farkın nedeni teyit bekliyor. Kiriş boyları, tek tarafı U ve 100’lük U ayrıca teyit edilecek. |
 | T74-417-06 | Çatı ve sevk | Aşık yerleşimi kapandı. On özel hattın stok / ek kararı, omega ve Z sacı 8’er / 9’ar karşılaştırması, örtü, mahya, özel profil maliyeti, kesim ve sevk açık. |
 | T74-417-07 | Açıklıklar | Pencere alt kotu, kapı yönü ve PVC seçimi açık. |
 
