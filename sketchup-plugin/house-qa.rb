@@ -167,7 +167,7 @@ end
 l=[[0,0],[3940,0],[3940,140],[3800,140],[3800,2950],[0,2950]]
 slab=[[l.map { |x,y| [x.to_f,y.to_f,0.0] }],[l.map { |x,y| [x.to_f,y.to_f,160.0] }]]
 s=K::SlabCore.extract([slab],90,'floor')
-ok(s.length==1 && [s[0][:width],s[0][:height]].map(&:round)==[3800,2950] && s[0][:warnings].any?,"L döşeme #{s}")
+ok(s.length==2 && [s[0][:width],s[0][:height]].map(&:round)==[3800,2950] && s[1][:box] && [s[1][:width],s[1][:height]].map(&:round)==[140,140],"L döşeme #{s}")
 ok((s[0][:origin][2]-125).abs<0.01,"döşeme derinliği #{s[0][:origin]}")
 big=[[0,0],[5000,0],[5000,2000],[3000,2000],[3000,4000],[0,4000]]
 ok(K::SlabCore.extract([[[big.map { |x,y| [x.to_f,y.to_f,160.0] }],[big.map { |x,y| [x.to_f,y.to_f,0.0] }]]],90,'floor').length==2,'büyük L iki panel')

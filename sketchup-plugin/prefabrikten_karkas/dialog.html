@@ -76,6 +76,7 @@ button:disabled{opacity:.5;cursor:default}
 </div></details></section>
 <section>
 <label class="c slab"><input type="checkbox" id="flip"><span>Kiriş yönünü çevir</span></label>
+<label class="c floor"><input type="checkbox" id="align"><span>Şaseyi duvar çeliğiyle hizala (cephe kaplaması şasenin önünden düz iner; önce duvarları dönüştürün)</span></label>
 <label class="c conv"><input type="checkbox" id="hide"><span>Karkas görünsün diye kaynak grubu gizle (silinmez)</span></label>
 <label class="c conv"><input type="checkbox" id="replace"><span>İşaretli parçaların önceki karkasını yenile</span></label>
 <label class="c"><input type="checkbox" id="labels"><span>Parça numaralarını modele yaz</span></label>
@@ -85,7 +86,7 @@ button:disabled{opacity:.5;cursor:default}
 <script>
 var S=null,$=function(i){return document.getElementById(i)};
 var FIELDS=['web','thickness','outer','inner','govern','density','spacing','allowance','bracing','brace_bay','orientation','board_width','board_length','blocking','header','header_depth','header_spacing','top_record','limit','reference'];
-var CHECKS=['flip','hide','replace','labels'];
+var CHECKS=['flip','align','hide','replace','labels'];
 function show(sel,on){document.querySelectorAll(sel).forEach(function(e){e.hidden=!on})}
 function el(tag,text,cls){var e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 function sync(){show('.custom',$('outer').value==='custom'||$('inner').value==='custom');show('.elle',$('density').value==='elle');sketchup.grid(JSON.stringify(values()));show('.lattice',S.kind==='wall'&&$('header').value==='lattice')}

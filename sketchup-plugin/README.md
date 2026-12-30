@@ -1,6 +1,6 @@
-# Güncel sürüm: 0.7.4
+# Güncel sürüm: 0.7.5
 
-"Elle değiştirilmiş" uyarısının düzeltmesi için [0.7.4](RELEASE-0.7.4.md), yeniden çizim, köşe dikmeleri ve döşeme yönü için [0.7.3](RELEASE-0.7.3.md), döşeme aksı için [0.7.2](RELEASE-0.7.2.md), zikzak kapı/pencere başlığı için [0.7.1](RELEASE-0.7.1.md), kaplamaya göre aks ve çelik kilosu için [0.7.0 sürüm notunu](RELEASE-0.7.0.md) okuyun. Dört duvarlı oda grupları, eğimli duvarlar, duvar içine yerleşim ve kesim listesi için [0.6.0](RELEASE-0.6.0.md), çapraz kuralı için [0.6.1](RELEASE-0.6.1.md) ve [0.6.2 sürüm notunu](RELEASE-0.6.2.md) okuyun. Aşağısı eski sürümlerin kaydıdır.
+Küçük döşeme çıkıntıları, çizimden güncelleme ve şase hizası için [0.7.5](RELEASE-0.7.5.md), "elle değiştirilmiş" uyarısının düzeltmesi için [0.7.4](RELEASE-0.7.4.md), yeniden çizim, köşe dikmeleri ve döşeme yönü için [0.7.3](RELEASE-0.7.3.md), döşeme aksı için [0.7.2](RELEASE-0.7.2.md), zikzak kapı/pencere başlığı için [0.7.1](RELEASE-0.7.1.md), kaplamaya göre aks ve çelik kilosu için [0.7.0 sürüm notunu](RELEASE-0.7.0.md) okuyun. Dört duvarlı oda grupları, eğimli duvarlar, duvar içine yerleşim ve kesim listesi için [0.6.0](RELEASE-0.6.0.md), çapraz kuralı için [0.6.1](RELEASE-0.6.1.md) ve [0.6.2 sürüm notunu](RELEASE-0.6.2.md) okuyun. Aşağısı eski sürümlerin kaydıdır.
 
 # SketchUp özel karkas eklentisi — başlangıç kuralları
 

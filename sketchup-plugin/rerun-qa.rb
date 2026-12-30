@@ -209,4 +209,38 @@ end
 # Kapı adlı grup duvar sayılmaz, duvar adlı grup sayılır.
 w=group(prism([[0,0],[4000,0],[4000,100],[0,100]],0.0,2700.0));d=group(prism([[1000,20],[1900,20],[1900,80],[1000,80]],0.0,2100.0),[0,0,0],w.entities);d.name='Kapı'
 r=K.scan([w],'wall',90.0);ok(r.length==1 && r[0][:warnings].any? { |t| t.include?('delik açmamış') },"kapı grubu #{r}");d.name='Kapı duvarı';ok(K.scan([w],'wall',90.0).length==2,'duvar grubu atlandı')
-puts "PASS: yeniden çizim, elle değişiklik, gruplama/kopya, döşeme yönü; #{count} köşe/T kenarı destekli, #{warned} kalın duvar kenarı uyarılı, duvar çeliği ortalama %#{(extra.sum/extra.length*100).round(1)} artar."
+# 6) Çizimi değiştirip güncelleme: yalnız değişen parça yenilenir.
+module Sketchup; class Model; def find_entity_by_persistent_id(q) entities.find { |e| e.persistent_id==q } end end end
+M.entities.clear
+ids=lambda { labels.to_h { |l| [l,pid.call(l)] } }
+swap=lambda { |g,faces| g.entities.clear;faces.each { |f| g.entities.put(Sketchup::Face.new(f)) } }
+l=[[0,0],[3940,0],[3940,140],[3800,140],[3800,2950],[0,2950]];sq=[[0,0],[3800,0],[3800,2950],[0,2950]]
+f=group(prism(sq,0.0,160.0));go(f,'floor',set('floor','web'=>150));ok(labels==%w[F01],'döşeme');x=ids.call
+r=K.update_from_sources;ok(r[:updated].empty? && r[:same]==1 && ids.call==x,"değişmeyen döşeme #{r}")
+swap.call(f,prism(l,0.0,160.0));r=K.update_from_sources
+ok(r[:updated]==%w[F02] && ids.call['F01']==x['F01'],"çıkıntı eklenince yalnız kutu çizilmeli #{r}")
+box=K.frames.find { |g| K.layout_of(g)['box'] };ps=K.recorded_parts(box);ok(ps.length==4 && ps.map { |q| q['length_mm'].round(1) }.sort==[137.6,137.6,140.0,140.0].map { |v| v==137.6 ? (140-2*ps[0]['section']['thickness_mm']).round(1) : v }.sort,"kutu parçaları #{ps.map { |q| q['length_mm'] }}")
+swap.call(f,prism(sq,0.0,160.0));r=K.update_from_sources;ok(r[:removed]==%w[F02] && ids.call==x,"silinen çıkıntının karkası kalkmalı #{r}")
+# Eski sürüm karkası (kayıtlı ayarsız) çizimde duran çıkıntıyı güncellemede alır.
+swap.call(f,prism(l,0.0,160.0));K.frames.each { |g| %w[ayar birlikte].each { |k| g.set_attribute(0,k,nil) } }
+r=K.update_from_sources;ok(r[:updated]==%w[F02] && ids.call['F01']==x['F01'],"eski sürüm karkası #{r}")
+# İşareti kaldırılan parça güncellemede geri gelmez.
+M.entities.clear;f=group(prism(l,0.0,160.0));go(f,'floor',set('floor','web'=>150),[1]);r=K.update_from_sources;ok(r[:updated].empty? && labels==%w[F01],"atlanan parça #{r}")
+# Duvarlar: birlikte dönüştürülen iki grup; biri uzayınca öbürü ve elle değiştirilen kalır, kapı açılınca o duvar yenilenir.
+M.entities.clear
+a=group(ring(6000,4000,100,2700.0));b=group(prism([[2500,100],[2600,100],[2600,3900],[2500,3900]],0.0,2700.0))
+go([a,b],'wall',set('wall'));ok(labels.length==5,"beş duvar #{labels}");x=ids.call
+r=K.update_from_sources;ok(r[:updated].empty? && r[:same]==5 && ids.call==x,"birlikte taranan duvar değişmiş sayıldı #{r}")
+K.frames.each { |g| %w[ayar birlikte].each { |k| g.set_attribute(0,k,nil) } };r=K.update_from_sources;ok(r[:updated].empty? && r[:same]==5,"eski sürüm duvarları #{r}")
+b.transformation=Geom::Transformation.new([800/25.4,0,0]);r=K.update_from_sources;moved=x.keys.select { |k| ids.call[k]!=x[k] }
+ok(r[:updated].length==3 && moved.length==3 && labels.length==5 && r[:failed].empty?,"bölme kayınca kendisi ve bağlandığı iki duvar yenilenmeli #{r}")
+M.entities.delete(b);r=K.update_from_sources;ok(r[:missing].length==1 && labels.length==5,"kaynağı silinen karkasa dokunulmaz #{r}")
+# Şase hizası: zemin duvar çeliğinden 25 mm taşıyorsa içeri alınır.
+M.entities.clear
+w=group(ring(6000,4000,140,2700.0),[0,0,160]);f=group(prism([[0,0],[6000,0],[6000,4000],[0,4000]],0.0,160.0))
+go(w,'wall',set('wall'));go(f,'floor',set('floor','web'=>150));rim=lambda { K.floor_rims.flat_map { |q| q['poly'] }.transpose.map(&:minmax) };r0=rim.call
+faces=K.placed_frames.select { |g,_| (K.layout_of(g)['kind'] || 'wall')=='wall' }.flat_map { |g,t| d=K.layout_of(g);[0,d['width_mm']].product([0,d['web_mm']]).map { |p,q| Geom::Point3d.new(p.mm,q.mm,0).transform(t).to_a.first(2).map { |v| v*25.4 } } }.transpose.map(&:minmax)
+ok(r0==[[0.0,6000.0],[0.0,4000.0]] && (faces[0][0]-25).abs<0.1,"hizasız şase #{r0} #{faces}")
+r=K.update_from_sources([f.persistent_id],{'align'=>true});ok(r[:updated].length==1 && rim.call.flatten.zip(faces.flatten).all? { |p,q| (p-q).abs<0.2 },"hizalı şase #{rim.call} #{faces}")
+r=K.update_from_sources;ok(r[:updated].empty?,"hizalı şase güncel sayılmalı #{r}")
+puts "PASS: yeniden çizim, elle değişiklik, gruplama/kopya, döşeme yönü, çizimden güncelleme, şase hizası; #{count} köşe/T kenarı destekli, #{warned} kalın duvar kenarı uyarılı, duvar çeliği ortalama %#{(extra.sum/extra.length*100).round(1)} artar."

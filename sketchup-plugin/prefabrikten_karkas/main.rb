@@ -4,7 +4,7 @@ require_relative 'panel'
 require_relative 'conversion'
 module Prefabrikten
   module Karkas
-    VERSION = '0.7.4' unless const_defined?(:VERSION)
+    VERSION = '0.7.5' unless const_defined?(:VERSION)
     RULES = JSON.parse(File.read(File.join(__dir__, 'profile-rules.json'))) unless const_defined?(:RULES)
     def self.number(value)
       n = Float(value.to_s.strip.tr(',', '.'), exception: false)
@@ -87,7 +87,8 @@ module Prefabrikten
       menu.add_item('Seçili döşemeyi çeliğe dönüştür') { convert_selection('floor') }
       menu.add_item('Yeni duvar paneli…') { create_frame }
       menu.add_separator
-      menu.add_item('Kaynak duvarları göster / gizle') { toggle_sources }
+      menu.add_item('Çizdiğim duvar, zemin ve çatıyı göster / gizle') { toggle_sources }
+      menu.add_item('Karkası güncelle (çizimi değiştirdim)') { update_command }
       menu.add_item('Çelik kilosu (model toplamı)') { show_steel_summary }
       menu.add_item('Kesim listesi (Excel/CSV)…') { export_cut_list }
       menu.add_separator

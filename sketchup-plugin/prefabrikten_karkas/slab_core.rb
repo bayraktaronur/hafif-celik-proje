@@ -5,6 +5,7 @@ module Prefabrikten
     # Çatı ve döşeme gruplarından üst yüzleri bulur; L/T biçimli sınırı dikdörtgen panellere ayırır.
     module SlabCore
       MIN_SIDE=200.0
+      BOX_SIDE=89.0   # bundan dar çıkıntıya iki C kanadı sığmaz
       Unsupported=WallCore::Unsupported
       def self.dot(a,b) a[0]*b[0]+a[1]*b[1]+a[2]*b[2] end
       def self.cross(a,b) [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]] end
@@ -77,7 +78,25 @@ module Prefabrikten
         out
       end
 
-      def self.extract(solids,web,kind,flip=false)
+      # Sınırın dış kenarlarını içeri alır. inset: ->(kenar ortası, yönü, dışa bakan yön, boyu) mm döner; iki yüzün ortak kenarı yerinde kalır.
+      def self.inset_loops(loops_by_face,world,x,z,inset)
+        loops_by_face.map do |ls|
+          l=ls.first
+          l=l.each_index.reject { |i| a,b,c=l[i-1],l[i],l[(i+1)%l.length];(0..1).any? { |k| (a[k]-b[k]).abs<0.5 && (b[k]-c[k]).abs<0.5 } }.map { |i| l[i] }
+          moved=l.each_index.map do |i|
+            a,b=l[i],l[(i+1)%l.length];len=Math.hypot(b[0]-a[0],b[1]-a[1]);flat=(a[1]-b[1]).abs<(a[0]-b[0]).abs
+            mid=[(a[0]+b[0])/2.0,(a[1]+b[1])/2.0];out=flat ? [0.0,1.0] : [1.0,0.0]
+            free=[1,-1].select { |s| loops_by_face.none? { |q| WallCore.inside?(mid[0]+out[0]*s,mid[1]+out[1]*s,q) } }
+            next [flat,flat ? a[1] : a[0]] unless free.length==1
+            s=free.first;n=(0..2).map { |k| s*(x[k]*out[0]+z[k]*out[1]) };along=(0..2).map { |k| flat ? x[k] : z[k] }
+            [flat,(flat ? a[1] : a[0])-s*inset.call(world.call(mid),along,n,len)]
+          end
+          corners=l.each_index.map { |i| p,q=moved[i-1],moved[i]; [(p[0] ? q : p)[1],(p[0] ? p : q)[1]] }
+          [corners,*ls.drop(1)]
+        end
+      end
+
+      def self.extract(solids,web,kind,flip=false,inset=nil)
         solids.each_with_index.flat_map do |faces,index|
           all=planes(faces)
           tops=all.filter_map do |p|
@@ -91,7 +110,9 @@ module Prefabrikten
             z=frame_axes(p,kind);pitched=kind=='roof' && Math.hypot(p[:n][0],p[:n][1])>0.01
             y=p[:n].map(&:-@);x=cross(y,z)
             begin
-              rects=rectangles(p[:faces].map { |ls| ls.map { |l| l.map { |v| [dot(v,x),dot(v,z)] } } })
+              flat=p[:faces].map { |ls| ls.map { |l| l.map { |v| [dot(v,x),dot(v,z)] } } }
+              rects=rectangles(flat)
+              rects=rectangles(inset_loops(flat,lambda { |q| (0..2).map { |i| x[i]*q[0]+z[i]*q[1]+p[:n][i]*p[:k] } },x,z,inset)) if inset
             rescue Unsupported=>e
               next [{solid:index,width:0.0,height:0.0,thickness:p[:thickness],warnings:[],error:e.message}]
             end
@@ -102,14 +123,16 @@ module Prefabrikten
               rects=rects.map { |a,b,c,d| [[a,lx0].max,[b,lz0].max,[c,lx1].min,[d,lz1].min] }
             end
             small,rects=rects.partition { |a,b,c,d| [c-a,d-b].min<MIN_SIDE }
+            boxes,small=small.partition { |a,b,c,d| [c-a,d-b].min>=BOX_SIDE }
             depth=p[:thickness] ? (p[:thickness]-web)/2.0 : 0.0
             notes=[]
             notes << "#{small.length} küçük çıkıntı (#{small.map { |a,b,c,d| "#{(c-a).round}×#{(d-b).round}" }.join(', ')} mm) karkasa katılmadı." if small.any?
             notes << 'Sınır birden çok dikdörtgen panele ayrıldı.' if rects.length>1
             notes << "C gövde (#{web.round} mm) panel kalınlığından (#{p[:thickness].round} mm) büyük." if p[:thickness] && web>p[:thickness]+0.5
-            rects.map do |a,b,c,d|
+            (rects+boxes).map do |a,b,c,d|
+              box=boxes.include?([a,b,c,d])
               # Düz döşemede her parçanın kirişi kendi kısa yönüne gider; eğimli çatıda mertek eğim yönündedir.
-              turn=(!pitched && c-a<d-b-1)^flip
+              turn=box ? c-a<d-b-1 : (!pitched && c-a<d-b-1)^flip
               back=x.map { |v| v.round(6) }.find { |v| v!=0 }.to_f<0
               px,pz,w,h,at=if turn
                 back ? [z,x.map(&:-@),d-b,c-a,[c,b]] : [z.map(&:-@),x,d-b,c-a,[a,d]]
@@ -118,7 +141,8 @@ module Prefabrikten
               end
               origin=(0..2).map { |i| x[i]*at[0]+z[i]*at[1]+p[:n][i]*(p[:k]-depth) }
               {solid:index,width:w,height:h,thickness:p[:thickness],profile:[[0.0,h],[w,h]],
-                openings:[],junctions:[],backing:[],origin:origin,x:px,y:y,z:pz,warnings:notes.dup,error:nil}
+                openings:[],junctions:[],backing:[],origin:origin,x:px,y:y,z:pz,box:box,error:nil,
+                warnings:box ? ["#{w.round}×#{h.round} mm çıkıntı ayrı kutu olarak çizildi; ana panele vidalanır."] : notes.dup}
             end
           end
         end

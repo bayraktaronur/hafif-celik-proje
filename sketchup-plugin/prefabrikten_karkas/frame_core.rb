@@ -50,6 +50,22 @@ module Prefabrikten
         end
         [added,missing]
       end
+      # Dikme ızgarası sığmayan küçük çıkıntı: iki uzun kenarda C, araya yer kalıyorsa iki ucunda birer C.
+      def self.box(width,height,web,thickness,rules,kind)
+        s=rules['section'];f=s['flange'].to_f
+        raise ArgumentError,'Desteklenmeyen kesit veya sac.' unless s['webWidths'].include?(web) && s['thicknessOptions'].include?(thickness)
+        raise ArgumentError,"Çıkıntı en az #{(2*f).round} mm olmalı." if [width,height].min<2*f-1
+        parts=[{role:'alt_kayit',length_mm:width,origin_mm:[width,0,0],axes:[[0,0,1],[0,1,0],[-1,0,0]],centreline_mm:[[width,f/2],[0.0,f/2]]},
+               {role:'ust_kayit',length_mm:width,origin_mm:[0,0,height],axes:[[0,0,-1],[0,1,0],[1,0,0]],centreline_mm:[[0.0,height-f/2],[width,height-f/2]]}]
+        if height>2*f+15
+          len=height-2*thickness
+          parts << {role:'dikme',length_mm:len,origin_mm:[0,0,thickness],axes:[[1,0,0],[0,1,0],[0,0,1]],centreline_mm:[[f/2,thickness],[f/2,height-thickness]]}
+          parts << {role:'dikme',length_mm:len,origin_mm:[width,web,thickness],axes:[[-1,0,0],[0,-1,0],[0,0,1]],centreline_mm:[[width-f/2,thickness],[width-f/2,height-thickness]]}
+        end
+        parts.each { |p| p.merge!(status:'draft_not_for_manufacture',operations:[],placement_reason:'small_projection_box',section:{web_mm:web,flange_mm:f,lip_mm:s['lip'],thickness_mm:thickness,dimension_basis:'outside'}) }
+        {schema:4,width_mm:width,height_mm:height,web_mm:web,thickness_mm:thickness,kind:kind,box:true,top_profile_mm:[[0.0,height],[width,height]],junctions_mm:[],backing_mm:[],openings:[],parts:parts,warnings:[],
+          fabrication_summary:{piece_count:parts.length,total_length_m:parts.sum { |p| p[:length_mm] }/1000.0,nominal_end_faces:2*parts.length,stud_pass_locations:0,machine_cut_count:'not_calculated'}}
+      end
       def self.layout(width,height,spacing,web,thickness,rules,options={})
         kind=options.fetch(:kind,'wall')
         raise ArgumentError,'Panel türü geçersiz.' unless %w[wall roof floor].include?(kind)
