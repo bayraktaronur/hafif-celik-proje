@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[413 · Temel hesaplar, aşık ve düz mahya](../analizler/2026-12-30-plan-studio-413.md) · [Örnekler](../analizler/2026-12-30-plan-studio-413-ornekler.json) · [Sürüm testi](../tests/plan-studio-413.cjs) · [Yerel karşılaştırma](../tests/plan-studio-temel.cjs)
+
 [412 · Değişiklik ve kontrol rehberi](../analizler/2026-12-30-plan-studio-412-kontrol.html) · [İnceleme](../analizler/2026-12-30-plan-studio-412.md) · [Kontrol listesi](../tests/plan-studio-kontrol.cjs) · [Bağlantı testi](../tests/plan-studio-412.cjs)
 
 [411 · Mimari sunum ve antet](../analizler/2026-12-30-plan-studio-411.md) · [Denetim](../tests/plan-studio-411.cjs)

@@ -1,0 +1,205 @@
+{
+  "before": "034a59f2707520baaeea1ef63e84ed94fda0fdc3c558d1c6e50a61fbb91af5c0",
+  "after": "0a8754026c4156419b168d8040b5979ca1a158986cf4861a2aa2d28fe2e20ef5",
+  "notes": "Yerel örnekler. Kayıt tutarlılığı ve sürümler arası karşılaştırma. Üretim onayı verilmedi.",
+  "cases": [
+    {
+      "case": "T40",
+      "level": 0,
+      "panels": 29,
+      "openings": 8,
+      "joints": {
+        "H": 18,
+        "H3": 4,
+        "kose": 5
+      },
+      "trusses": 7,
+      "takeoff": 57,
+      "shipment": 47,
+      "provisionalScrewRows": 1,
+      "fromLayout": 29,
+      "warnings": {
+        "truss-support": 3
+      },
+      "withoutSequence": {
+        "panels": 28,
+        "openingJointWarnings": 2
+      },
+      "consistentOnReload": true,
+      "consistentAcrossProjects": true,
+      "unchangedQuantities": true
+    },
+    {
+      "case": "T74",
+      "level": 0,
+      "panels": 42,
+      "openings": 11,
+      "joints": {
+        "H": 25,
+        "H3": 5,
+        "kose": 8,
+        "U": 3
+      },
+      "trusses": 9,
+      "takeoff": 76,
+      "shipment": 71,
+      "provisionalScrewRows": 1,
+      "fromLayout": 42,
+      "warnings": {
+        "module-axis": 1,
+        "module-width": 2
+      },
+      "withoutSequence": {
+        "panels": 41,
+        "openingJointWarnings": 1
+      },
+      "consistentOnReload": true,
+      "consistentAcrossProjects": true,
+      "unchangedQuantities": true
+    },
+    {
+      "case": "Z54",
+      "level": 0,
+      "panels": 41,
+      "openings": 9,
+      "joints": {
+        "H": 25,
+        "H3": 6,
+        "kose": 7
+      },
+      "trusses": 8,
+      "takeoff": 76,
+      "shipment": 57,
+      "provisionalScrewRows": 1,
+      "fromLayout": null,
+      "warnings": {
+        "truss-crossing": 1,
+        "truss-support": 3
+      },
+      "withoutSequence": {
+        "panels": 39,
+        "openingJointWarnings": 9
+      },
+      "consistentOnReload": true,
+      "consistentAcrossProjects": true,
+      "unchangedQuantities": true
+    },
+    {
+      "case": "L74",
+      "level": 0,
+      "panels": 39,
+      "openings": 9,
+      "joints": {
+        "H": 24,
+        "H3": 4,
+        "kose": 8,
+        "U": 2
+      },
+      "trusses": 19,
+      "takeoff": 94,
+      "shipment": 76,
+      "provisionalScrewRows": 1,
+      "fromLayout": null,
+      "warnings": {
+        "module-axis": 1,
+        "module-width": 1,
+        "truss-support": 2
+      },
+      "withoutSequence": {
+        "panels": 38,
+        "openingJointWarnings": 1
+      },
+      "consistentOnReload": true,
+      "consistentAcrossProjects": true,
+      "unchangedQuantities": true
+    },
+    {
+      "case": "P718",
+      "level": 0,
+      "panels": 36,
+      "openings": 10,
+      "joints": {
+        "H": 24,
+        "H3": 4,
+        "kose": 5,
+        "U": 2
+      },
+      "trusses": 3,
+      "takeoff": 83,
+      "shipment": 68,
+      "provisionalScrewRows": 1,
+      "fromLayout": null,
+      "warnings": {
+        "module-axis": 16,
+        "module-width": 11,
+        "truss-support": 2
+      },
+      "withoutSequence": {
+        "panels": 34,
+        "openingJointWarnings": 1
+      },
+      "consistentOnReload": true,
+      "consistentAcrossProjects": true,
+      "unchangedQuantities": true
+    },
+    {
+      "case": "P718",
+      "level": 1,
+      "panels": 43,
+      "openings": 12,
+      "joints": {
+        "H": 31,
+        "H3": 3,
+        "kose": 5,
+        "U": 5
+      },
+      "trusses": 10,
+      "takeoff": 84,
+      "shipment": 76,
+      "provisionalScrewRows": 1,
+      "fromLayout": null,
+      "warnings": {
+        "module-axis": 28,
+        "module-junction": 8,
+        "module-width": 14,
+        "roof-overlap": 1,
+        "truss-crossing": 6,
+        "truss-support": 11
+      },
+      "withoutSequence": {
+        "panels": 42,
+        "openingJointWarnings": 6
+      },
+      "consistentOnReload": true,
+      "consistentAcrossProjects": true,
+      "unchangedQuantities": true
+    },
+    {
+      "case": "R470",
+      "level": 0,
+      "panels": 221,
+      "openings": 60,
+      "joints": {
+        "H": 140,
+        "H3": 50,
+        "kose": 4,
+        "U": 4
+      },
+      "trusses": 27,
+      "takeoff": 122,
+      "shipment": 59,
+      "provisionalScrewRows": 3,
+      "fromLayout": null,
+      "warnings": {
+        "truss-crossing": 1
+      },
+      "withoutSequence": {
+        "panels": 221,
+        "openingJointWarnings": 0
+      },
+      "consistentOnReload": true,
+      "consistentAcrossProjects": true,
+      "unchangedQuantities": true
+    }
+  ]
+}

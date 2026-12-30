@@ -1,3 +1,9 @@
+## 30 Aralık 2026 · 5.9.413 · Windows
+
+TEMEL-412-01 ve MAHYA-413-01. Altı yapıda yedi kat kaydının 412 ve 413 sonuçları karşılaştırıldı. Düz mahyada daha kısa bindirmeyle bir az parça için hat bazında uyarı ve onay eklendi. İki ayrı hattın montaj bilgisi ve geçici vida oranlarının maliyet açıklaması kontrol edildi. Üç bağımsız inceleme yapıldı. Müşteri dosyaları değiştirilmedi veya dağıtıma alınmadı. [Rapor](analizler/2026-12-30-plan-studio-413.md) · [Testler](analizler/2026-12-30-plan-studio-413-test.json)
+
+ASIK-413-01. Kullanıcı otomatik yerleşimin doğru olduğunu teyit etti. 345 kuralı korundu. Yedi ana makasın sağ eğimindeki 68 omega, ölçü zincirleri ve aynı eğim boyunda otomatik hesap incelendi. Tuna 40’ta toplam makas yüksekliğinden gelen eski eğim ile kesit eğimi geçici kopyada denendi. Aşık miktarı aynı, alın levhaları 4 → 3 ve sandviç taslağı 3055 → 3019 mm. 413’te 147 kaynak ile 30 grubun tamamı doğrulandı. Tuna 40 sipariş farkı ve Limit kademeli ana çatıda açık yerleşim kontrolü DEVAM kaydında. Yerel karşılaştırma outputs/Temel-Kontrol-413/Asik-Karsilastirma.html içinde.
+
 ## 30 Aralık 2026 · 5.9.412 · Windows
 
 KONTROL-411-01. 411 incelendi. Yeni ortak açıklık kontrolü, ölçü bağlantıları, mesnet ve sevk uyarıları, beton kaldırma ve etkin kat aynalama kapsamı 412'de denendi. Bağımsız mimari, teknik ve yapı incelemelerinden sonra 29 grup geçti. 411'de yeni bağlantı testinin hatayı yakaladığı doğrulandı. [Rapor ve kaynak özetleri](analizler/2026-12-30-plan-studio-412.md) · [Test kaydı](analizler/2026-12-30-plan-studio-412-test.json)

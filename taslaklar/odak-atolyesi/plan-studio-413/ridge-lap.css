@@ -1,0 +1,15 @@
+#loadingDialog #ridgeLaps[hidden]{display:none}
+#loadingDialog #ridgeLaps{margin:12px 0;display:grid;gap:8px}
+#loadingDialog #ridgeLaps .rl-line{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:#fff9ed;border:1px solid #f2d9a4;border-left:4px solid #b66b00;border-radius:9px;color:#643b09;padding:12px 15px;font-size:13px;line-height:1.45}
+#loadingDialog #ridgeLaps .rl-line[data-state=active]{background:#edf9f5;border-color:#94cdbc;border-left-color:#0a725a;color:#125749}
+#ridgeLaps .rl-copy{display:grid;flex:1 1 355px;gap:3px;overflow-wrap:anywhere}
+#ridgeLaps .rl-copy strong{font-size:15px}
+#ridgeLaps .rl-form{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+#ridgeLaps .rl-form label{display:flex;flex-direction:column;gap:3px;font-weight:600;font-size:12px}
+#loadingDialog #ridgeLaps input{width:100px;min-height:36px;padding:5px 8px;font-size:15px}
+#loadingDialog #ridgeLaps .rl-apply{background:#086650!important;color:white!important;border-color:#086650!important;font-weight:600}
+#ridgeLaps .rl-form small{font-size:12px;flex-basis:100%;order:2}
+#ridgeLaps .rl-form button{margin-top:19px;min-height:36px}
+#ridgeLaps .rl-form button:disabled{opacity:.5;cursor:default}
+#ridgeLaps .rl-error{color:#a02b16;font-weight:600}
+

@@ -1,11 +1,14 @@
-## 30 Aralık 2026 · Plan Studio 5.9.412 · Bölümler arası kontrol
+## 30 Aralık 2026 · Plan Studio 5.9.413 · Örnek doğrulama
 
-[Program](taslaklar/odak-atolyesi/prefabrik-412.html) · [Etkileşimli rehber](analizler/2026-12-30-plan-studio-412-kontrol.html) · [Rapor](analizler/2026-12-30-plan-studio-412.md) · [Testler](tests/plan-studio-kontrol.cjs)
+[Program](taslaklar/odak-atolyesi/prefabrik-413.html) · [Kararlar ve ölçü zincirleri](analizler/2026-12-30-plan-studio-413.md) · [Sürüm denetimi](analizler/2026-12-30-plan-studio-413-test.json) · [Yerel test](tests/plan-studio-temel.cjs)
 
-Tek uygulama, ortak proje ve adım adım modül ayrımı önerildi. Önce 411 üzerinde hatalar üretildi. 412'de aynı örnekler, geçmişten taşınan seçili testler ve bağımsız kontroller tekrarlandı. Dağıtım özeti ve sınırlar raporda. Müşteri çizimleri değiştirilmedi veya dağıtıma katılmadı. Bir sonraki sürümde ilgili yeni testi listeye ekleyip `npm run test:studio` ile hedef dosyayı kontrol et.
+Yeni özelliklere ara verildi. Altı proje ve yedi kat kaydı ile temel karşılaştırma yapıldı. Ayrıntılı incelemede ilk yapı Tuna 40. Kullanıcı güncel otomatik aşık kuralını teyit etti. Geçmiş paftalar ile uyumsuzlukta önce malzeme, eğim boyu ve kayıtlı aksları ayır. Sıradaki açık kontroller aşağıdaki tabloda.
 
 | Kimlik | İş | Durum |
 |---|---|---|
+| TEMEL-412-01 | Örnek projeler | 451 pano, 119 açıklık, 83 makas ve 454 yükleme satırı karşılaştırıldı. Tuna 40’ta 3 taşıyıcı detayı, pano ve sandviç siparişi, Zey ilk omega, P718 üst örtüşme ve diğer teyitler [raporda](analizler/2026-12-30-plan-studio-413.md). |
+| MAHYA-413-01 | Düz mahya | Tamamlandı. 51–69 mm sadece uyarı. 70 mm ve üstünde hatta sığarsa onayla bir adet azaltma. 8070 mm için iki ek 165 mm denendi. |
+| ASIK-413-01 | Aşık yerleşimi | 345 teyit edildi. Yedi ana kesitin beşinde sıra adedi eşleşti, Tuna 40 ve SP271’de güncel hesap +1. Tuna 40’ta 24 / 30 farkı teyitsiz. Kayıtlı %33,10 ile DXF %28,82 farkı Betopan ve sandviç taslağını etkiliyor. Limit SP251 kademeli ana çatı ile sundurmaların tam hat üretimi ve Tuna 74 kısa cumba parçaları açık. |
 | KONTROL-411-01 | Ortak program ve bölümler arası test | 412'de 29 grup geçti. Ölçü, açıklık, mesnet, metraj, sevk, aynalama ve beton işlemleri yeniden denendi. [Sonuç](analizler/2026-12-30-plan-studio-412-test.json) |
 | MODUL-412-01 | Kademeli ayrım | Açıklık denetimi ayrıldı. Firma profilleri, salt okunur çıktı ve bağımsız kurulum gerektiren eklentiler uygulanmadı. Sırada onaylı örnekler ve kapı/pencere yerleşimi var. |
 | SUNUM-411-01 | Sunum tasarımı | A3, HTML ve 9:16 düzeni, yazılar, antet, sayfa seçimi, ekran yakınlaştırması ve fiyat alanı denetlendi. |
@@ -14,6 +17,12 @@ Tek uygulama, ortak proje ve adım adım modül ayrımı önerildi. Önce 411 ü
 | GIDER-405-02 | Ayaklı klozet | Gerçek ürünün çıkış ölçüsü teyit bekliyor. |
 | OMEGA-402-02 | Dört ara profil ucu | 12 mm dudak birleşimi ve özel boy sevki açık. |
 | SU-EXCEL-02 | Sevk | Önceki ürün farkları ve saha kontrolü açık. |
+
+## 30 Aralık 2026 · Plan Studio 5.9.412 · Bölümler arası kontrol
+
+[Program](taslaklar/odak-atolyesi/prefabrik-412.html) · [Etkileşimli rehber](analizler/2026-12-30-plan-studio-412-kontrol.html) · [Rapor](analizler/2026-12-30-plan-studio-412.md) · [Testler](tests/plan-studio-kontrol.cjs)
+
+Tek uygulama, ortak proje ve adım adım modül ayrımı önerildi. Önce 411 üzerinde hatalar üretildi. 412'de aynı örnekler, geçmişten taşınan seçili testler ve bağımsız kontroller tekrarlandı. Dağıtım özeti ve sınırlar raporda. Müşteri çizimleri değiştirilmedi veya dağıtıma katılmadı. Bir sonraki sürümde ilgili yeni testi listeye ekleyip `npm run test:studio` ile hedef dosyayı kontrol et.
 
 ## 30 Aralık 2026 · Plan Studio 5.9.411 · Mimari sunum ve antet
 
