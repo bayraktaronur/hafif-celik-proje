@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.400** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-400.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-400.html)
+**30 Aralık 2026 · 5.9.401** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-401.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-401.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 401 · Sabit su uçlarında kısa dönüşleri önle
+
+- Ürün veya cihazın sabit su bağlantısı aynı doğrultudaki kolu tutar. Boruyu, köşeyi veya T noktasını taşırken yalnız serbest yönde hareket ettir. Sabit uca ulaşmak için kısa ek parça ve fazladan dirsek üretme. Kullanıcı bu koldan ana boruyu seçip kaydırabilir.
+- Ev-74 zemin katta evyenin iki çıkışı da duvara tek bir düz kolla ulaşır. Mavi T bulaşık makinesine devam eder. Kırmızı boruda ana dönüş korunur. Birbirini kesen iki rengin kesişimini ek parça sayma.
+- Eski elle düzenlenmiş bağlantıları kendiliğinden değiştirme. Ürüne bitişik en fazla 2 cm’lik sapmalarda bağlantıları koruyarak düzleştirme mümkünse kullanıcıya geri alınabilir düzeltme sun. Bu eşik eski çizim hatasını aramak içindir. Sahadaki en kısa boru boyunu tanımlamaz. Çizim, dirsek adedi, boru boyu ve çıktı aynı veriden hesaplanır.
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-401.md)
 
 ## 400 · Temiz su uçlarında gereksiz kesişmeleri önle
 

@@ -1,3 +1,14 @@
+## 30 Aralık 2026 · Plan Studio 5.9.401 · Evye bağlantısı
+
+[Program](taslaklar/odak-atolyesi/prefabrik-401.html) · [Denetim](analizler/2026-12-30-plan-studio-401.md) · [Test](tests/plan-studio-401.cjs)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| SU-401-01 | Ev-74 zemin katında sabit uçların yanında kısa dönüşler | Tamamlandı. Ana boru hareketi ve eski bağlantıyı düzeltme test edildi. Deneme outputs/Banyo/Ev-74-Su-401.html, pafta, CSV ve detay outputs/Plan-Studio-401 içinde. |
+| SU-EXCEL-02 | Ürün ve saha kontrolü | Açık. Batarya yönü, gerçek kotlar, H geçişi, kesişmeler, elektrik ve cihaz uygunluğu, boru serisi ve tapa tipi doğrulanmalı. Önceki sevk farkı korundu. |
+
+Eski el çizimleri korunur. 401’de kısa dönüş bulunursa kullanıcı Bağlantıyı düzelt ile onaylar. Kullanıcının açık 400 oturumu değiştirilmedi. Kişisel çizimler yerel kaldı. Diğer bilgisayardaki proje kopyası doğrulanmadı.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.400 · Lavabo hatları
 
 [Program](taslaklar/odak-atolyesi/prefabrik-400.html) · [Denetim](analizler/2026-12-30-plan-studio-400.md) · [Test](tests/plan-studio-400.cjs)

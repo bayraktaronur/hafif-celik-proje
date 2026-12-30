@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.401
+
+SU-401-01 Ev-74 zemin katta tamamlandı. Aynı sürükleme 400’de üç fazla dirsek oluşturuyordu. 401’de 24 normal dirsek ve 9 düz T korunuyor. Geri alma, yeniden açma, pafta, CSV, 327, 397, 401 testleri ve üç bağımsız kontrol tamamlandı. Kullanıcı kendi kaydında düzeltmeyi seçebilir. SU-EXCEL-02 saha kontrolüne açık. [Denetim ve dosyalar](analizler/2026-12-30-plan-studio-401.md)
+
 ## 30 Aralık 2026 · 5.9.400
 
 SU-400-01 Ev-74 zemin katta tamamlandı. Lavabonun son dirsekleri otomatik planda kesişmeden dönüyor. Üç inceleme, açma, kapatma, sürükleme, geri alma, kayıt, PDF, CSV ve 327, 397, 400 denetimleri tamamlandı. Devam eden kolların geçişi ve SU-EXCEL-02 saha teyidine açık. Sırada kullanıcının kendi yerleşiminde denemesi var. Yerel çıktılar ve boş dağıtım [denetim kaydında](analizler/2026-12-30-plan-studio-400.md) ayrıldı.
