@@ -29,7 +29,9 @@ def audit(d,label)
   studs.combination(2) { |a,b| ok(!((a[0]-b[0]).abs<44.99 && [a[1],b[1]].max<[a[2],b[2]].min-0.05),"#{label}: dikmeler iç içe #{a} #{b}") }
   rails=d[:parts].select { |p| %w[ara_kayit aciklik_basligi denizlik alt_kayit].include?(p[:role]) }.map { |p| [p[:centreline_mm][0][1],*p[:centreline_mm].map(&:first).minmax,p[:role]] }
   rails.combination(2) { |a,b| ok(!((a[0]-b[0]).abs<44.9 && [a[1],b[1]].max<[a[2],b[2]].min-0.05 && d[:top_record_offset_mm]==0 && (d[:blocking_rows_mm] & [a[0],b[0]]).length<2),"#{label}: yataylar iç içe #{a} #{b}") }
-  ok(d[:actual_centre_spacing_mm]<=d[:requested_max_spacing_mm]+0.01,"#{label}: aks")
+  # Açıklık içinde yalnız levha hatları kalır; orada bir flanşlık fark araya dikme koydurmaz.
+  d[:stud_centres_mm].each_cons(2) { |a,b| inside=d[:openings].any? { |o| (a+b)/2>o[:x] && (a+b)/2<o[:x]+o[:width] }
+    ok(b-a<=d[:requested_max_spacing_mm]+(inside ? 45.01 : 0.01),"#{label}: aks") }
   braces(d,label)
 end
 # Çapraz yalnız gerçek dikme gözünde olur: iki yanında boydan boya dikme, arada dikme/açıklık yok, dar göz yok.
@@ -149,7 +151,7 @@ rng=Random.new(20261230);made=0;refused=Hash.new(0);missing=0
     ops << {x:x,z:z,width:ow,height:door ? 2000.0 : rng.rand(400.0..1100.0)} if x+ow<w-20
     x+=ow+rng.rand(60.0..1200.0)
   end
-  opt={openings:ops,top_profile:[[0,a],[w,b]],junctions:rng.rand<0.4 ? [rng.rand(0..w)] : [],blocking_mode:%w[continuous segmented].sample(random:rng),bracing:%w[none left edges all].sample(random:rng),cladding:%w[gypsum osb boardex betopan].sample(random:rng),orientation:%w[vertical horizontal].sample(random:rng),header_type:rng.rand<0.2 ? 'lattice' : 'single',header_depth:200,header_web_spacing:400}
+  opt={openings:ops,top_profile:[[0,a],[w,b]],junctions:rng.rand<0.4 ? [rng.rand(0..w)] : [],blocking_mode:%w[continuous segmented].sample(random:rng),bracing:%w[none left edges all].sample(random:rng),cladding:%w[gypsum osb boardex betopan].sample(random:rng),orientation:%w[vertical horizontal].sample(random:rng),header_type:rng.rand<0.2 ? 'lattice' : (i.even? ? 'truss' : 'single'),header_depth:200,header_web_spacing:400}
   begin
     d=K::FrameCore.layout(w,[a,b].max,[400,600].sample(random:rng),90,1.2,RULES,opt)
   rescue ArgumentError=>e

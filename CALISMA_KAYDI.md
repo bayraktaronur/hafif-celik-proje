@@ -1,3 +1,9 @@
+## 30 Aralık 2026 · Prefabrikten Karkas 0.7.1 (SketchUp)
+
+[Sürüm notu](sketchup-plugin/RELEASE-0.7.1.md) · [Araştırma](analizler/2026-12-30-karkas-baslik-dosema.md)
+
+KARKAS-071-01, 02. Kullanıcı kapı üstündeki orantısız kısa dikmeleri bildirdi; aks sınırı 7 mm aşılınca eklenen dolgu dikmesiydi. Yerine simetrik zikzak çapraz kondu. Döşeme 16 mm betopana göre 625/1250 oldu. Döşeme 150, duvar 80, çatı 120 profil aynı modelde denendi. 0.7.1 kuruldu.
+
 ## 30 Aralık 2026 · Prefabrikten Karkas 0.7.0 (SketchUp)
 
 [Sürüm notu](sketchup-plugin/RELEASE-0.7.0.md) · [Araştırma](analizler/2026-12-30-karkas-kaplama-aks.md)

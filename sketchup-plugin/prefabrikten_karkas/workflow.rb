@@ -9,23 +9,27 @@ module Prefabrikten
     DICT='PrefabriktenKarkas' unless const_defined?(:DICT)
     KINDS={'wall'=>['Duvar','D'],'roof'=>['Çatı','C'],'floor'=>['Döşeme','F']} unless const_defined?(:KINDS)
     DEFAULTS={'web'=>90,'thickness'=>1.2,'outer'=>'boardex','inner'=>'gypsum','govern'=>'auto','density'=>'seyrek','spacing'=>600,'allowance'=>5,'orientation'=>'vertical','board_width'=>1200,'board_length'=>2500,
-      'bracing'=>'edges','brace_bay'=>400,'blocking'=>'continuous','header'=>'single','header_depth'=>250,'header_spacing'=>400,'top_record'=>0,
+      'bracing'=>'edges','brace_bay'=>400,'blocking'=>'continuous','header'=>'truss','header_depth'=>250,'header_spacing'=>400,'top_record'=>0,
       'limit'=>'','reference'=>'','flip'=>false,'hide'=>true,'replace'=>true,'labels'=>false} unless const_defined?(:DEFAULTS)
     # Levha içindeki göz sayısını belirleyen üst sınır (mm); sonuç aks levha eninden çıkar.
     DENSITY={'seyrek'=>625.0,'sik'=>420.0,'cok_sik'=>315.0} unless const_defined?(:DENSITY)
     KIND_DEFAULTS={'wall'=>{},'roof'=>{'blocking'=>'segmented','outer'=>'osb','inner'=>'none'},
-      'floor'=>{'blocking'=>'segmented','bracing'=>'none','outer'=>'betopan','inner'=>'none','density'=>'sik'}} unless const_defined?(:KIND_DEFAULTS)
+      'floor'=>{'blocking'=>'segmented','bracing'=>'none','outer'=>'betopan16','inner'=>'none'}} unless const_defined?(:KIND_DEFAULTS)
     DOOR_NAMES=/doğrama|dograma|kapı|kapi\b|pencere|door|window/i unless const_defined?(:DOOR_NAMES)
 
     def self.settings_for(kind)
       base=DEFAULTS.merge(KIND_DEFAULTS.fetch(kind))
       raw=Sketchup.read_default(DICT,"ayar_#{kind}")
-      raw ? base.merge(JSON.parse(Base64.strict_decode64(raw).force_encoding('UTF-8')).slice(*base.keys)) : base
+      return base unless raw
+      saved=JSON.parse(Base64.strict_decode64(raw).force_encoding('UTF-8'))
+      # 0.7.0 ve öncesinde kaydedilen başlık ve döşeme levhası yeni kuralı ezmesin.
+      %w[header].concat(kind=='floor' ? %w[outer density] : []).each { |k| saved.delete(k) } unless saved['surum']==2
+      base.merge(saved.slice(*base.keys))
     rescue StandardError
       base
     end
     def self.save_settings(kind,settings)
-      Sketchup.write_default(DICT,"ayar_#{kind}",Base64.strict_encode64(JSON.generate(settings.slice(*DEFAULTS.keys))))
+      Sketchup.write_default(DICT,"ayar_#{kind}",Base64.strict_encode64(JSON.generate(settings.slice(*DEFAULTS.keys).merge('surum'=>2))))
     end
 
     def self.frame?(e)

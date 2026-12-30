@@ -62,6 +62,11 @@ module Prefabrikten
             "#{text}: yatay ek aynı kayda gelsin diye boyu #{z.round} mm'ye kesilir."
           end
         end
+        # Üretici yük tablosu: konut için 1,6 katsayılı 314 kg/m² aranır (Betopan kataloğu s. 35).
+        if options[:kind].to_s=='floor' && (o=faces['outer']) && o['floorSpacing'] && pitch>o['floorSpacing']+0.5
+          load=o['floorLoad'].select { |k,_| k.to_f>=pitch-1 }.values.max
+          notes << "#{o['name']}: Betopan tablosunda bu aksta #{load || '220’den az'} kg/m² taşır; konut için aranan 314 kg/m² en çok 50 cm aksta sağlanıyor. Statikçiye onaylatın."
+        end
         {x:x,z:z,sheet:sheet,row_sheet:whole ? height : z,pitch:pitch,row_pitch:row,faces:faces.transform_values { |b| b['name'] },notes:notes}
       end
       def self.layout(width, height, spacing, web, thickness, rules, options={})

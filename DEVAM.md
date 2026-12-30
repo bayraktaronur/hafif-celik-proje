@@ -1,3 +1,15 @@
+## 30 Aralık 2026 · Prefabrikten Karkas 0.7.1 · Zikzak başlık, 16 mm betopan döşeme
+
+[Sürüm notu](sketchup-plugin/RELEASE-0.7.1.md) · [Araştırma](analizler/2026-12-30-karkas-baslik-dosema.md) · [Test](sketchup-plugin/opening-truss-qa.rb)
+
+`karkas-0.6.0` dalında; ana dala alınmadı.
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| KARKAS-071-01 | Kapı/pencere üstünde simetrik zikzak | Tamamlandı. Testler ve model kopyasında canlı deneme geçti. |
+| KARKAS-071-02 | Döşemede 625/1250 düzeni | Tamamlandı. |
+| KARKAS-071-03 | 16 mm betopanın 625 aksta yükü | Açık. Tablo 220, konut örneği 314 kg/m²; kullanıcı ve statikçi kararı. |
+
 ## 30 Aralık 2026 · Prefabrikten Karkas 0.7.0 · Kaplamaya göre aks ve kilo
 
 [Sürüm notu](sketchup-plugin/RELEASE-0.7.0.md) · [Araştırma](analizler/2026-12-30-karkas-kaplama-aks.md) · [Test](sketchup-plugin/cladding-grid-qa.rb)

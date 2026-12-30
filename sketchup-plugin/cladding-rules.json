@@ -8,6 +8,7 @@
     "betopan": {"name": "Betopan 1250×2500", "width": 1250, "length": 2500, "maxSpacing": 625, "thickness": 10},
     "betopan2800": {"name": "Betopan 1250×2800", "width": 1250, "length": 2800, "maxSpacing": 625, "thickness": 10},
     "betopan3000": {"name": "Betopan 1250×3000", "width": 1250, "length": 3000, "maxSpacing": 625, "thickness": 10},
+    "betopan16": {"name": "Betopan 16 mm 1250×2500", "width": 1250, "length": 2500, "maxSpacing": 625, "thickness": 16, "floorSpacing": 500, "floorLoad": {"625": 220, "600": 239, "500": 340, "467": 387, "417": 500}},
     "gypsum": {"name": "Alçıpan 1200×2500", "width": 1200, "length": 2500, "maxSpacing": 600},
     "gypsum2800": {"name": "Alçıpan 1200×2800", "width": 1200, "length": 2800, "maxSpacing": 600},
     "gypsum3000": {"name": "Alçıpan 1200×3000", "width": 1200, "length": 3000, "maxSpacing": 600}
