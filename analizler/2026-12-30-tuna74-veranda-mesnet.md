@@ -27,9 +27,13 @@ Yerel DWG’den alınan DXF model alanında makas yerleşimi ve montaj planı ay
 
 Excel karşılaştırması önceki Tuna 74 sevk okumasına dayanıyor. Kirişlerin tamamı 100 × 100 mm. Ön kiriş iki direk yüzü arasında. Yanlarda duvar dış yüzü ile direk yakın yüzü ölçüldü. Aynı nete tek bir pay ekleyerek üç farklı CAD yazısını üretmek mümkün değil. 338’deki bağlı alın çıkması kuralı bu açık veranda çizimine otomatik uyarlanmadı. CAD ön direk etiketleri 39A995–39A998 içinde 2400 yazıyor. Mevcut bina yüksekliği kararı, Excel ve 419 iki adet 2500 mm flanşlı direk gösteriyor. Gövde, flanş, kiriş üst kotu ve kesim boyu ayrı teyit edilmeli.
 
+## Ç01/M07 · Oturum teyidi
+
+30 Aralık 2026’da kullanıcı sol ucun doğrudan 100 × 100 mm yan kirişin üzerine oturduğunu doğruladı. X 0 ve Y 7530 mm’de, kirişin ortasına ilave direk konmaz. Mevcut iki ön direk korunur. Bu kayıt Tuna 74’teki M07 konumuyla sınırlıdır.
+
 ## Açık kalanlar
 
-1. M07’nin sol yan kirişteki uygulama bağlantısını kullanıcıyla doğrula. Ayrı orta direk varsayma.
+1. M07 bağlantısı için kulak veya kaynak yalnızca olasılık olarak kaydedildi. Yöntem seçilmedi. Parça, kaynak metrajı ya da maliyet eklenmedi. 419’daki otomatik mesnet kontrolü değiştirilmedi.
 2. M01 ön kiriş ve iki direk başındaki oturumu doğrula. Bağlantı kesiti, geçme U, kaynak veya cıvata detayı bu iki plandan kesinleştirilemedi.
 3. T74-417-05 açık kalıyor. Kiriş boyları, tek tarafı U, 100’lük U ve atölye kesim kararı ayrıca incelenecek. Bağlantı ve taşıma yeterliliği için statik veya montaj onayı verilmedi.
 

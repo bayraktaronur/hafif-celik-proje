@@ -4,6 +4,12 @@
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
+## Tuna 74 · Ç01/M07 özel baş makasın sol mesnedi
+
+**T74-417-05 / M07 · 30 Aralık 2026 · Kullanıcı teyidi.** Ön sol verandada özel baş makas, X 0 ve Y 7530 mm noktasında doğrudan 100 × 100 mm sol yan kirişin üzerine oturur. Altına ilave direk konmaz. İki ön direk korunur.
+
+**Bağlantı notu.** Kulak veya kaynak düşünülebilir. Yöntem seçilmedi. Bu nottan bağlantı parçası, kaynak metrajı, kesim veya sevk miktarı türetme. Teyit yalnız Tuna 74’teki M07 oturumunu kapsar. Ç02/M01 bağlantısı ayrı değerlendirilir.
+
 ## 419 · Cumba aşıklarının özel baş makasa oturması
 
 1. **ASIK-419-01 / T74-417-06.** 418’de tarif edilen tek özel baş ve öndeki cumba başı birlikte doğrulanınca içe inen eğimdeki omega aşıklarını arkada özel baş makas aksına kadar götür. Ana çatı alın taşmasının altında kalan bölümü net hat boyuna bir kez kat. Ön saçak ucunu ve saçaktan ölçülen sıra konumunu koru. Örtü, levha ve mahya ayrı hesaplanır.

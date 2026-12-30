@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · Tuna 74 özel baş oturum teyidi · Windows
+
+[T74-417-05 / M07](analizler/2026-12-30-tuna74-veranda-mesnet.md) için kullanıcı sol ucun doğrudan 100 × 100 mm yan kirişe oturduğunu ve ilave direk kullanılmadığını teyit etti. İki ön direk korunuyor. Kulak veya kaynak seçenekleri not edildi. Yöntem, adet ve ölçü belirlenmedi. Yerel ve ortak karar kayıtları karşılaştırıldı. 419 uygulaması, otomatik uyarılar, müşteri çizimi ve malzeme listesi değişmedi. Ç02/M01’in ön kiriş ve direk başlarına oturumu ayrı teyit bekliyor.
+
 ## 30 Aralık 2026 · Tuna 74 veranda mesnetleri · Windows
 
 [T74-417-05 ölçülü inceleme](analizler/2026-12-30-tuna74-veranda-mesnet.md) kaydedildi. 419 ile AutoCAD makas ve montaj planlarında iki ön direk ve özel başın yan kirişe denk geldiği doğrulandı. Ön kiriş aksı 3815, yüz arası 3715, CAD etiketi 3710 mm. Bağlantı ve kesim kararları açık. Önce M07 sol kiriş oturumunu teyit et. Proje, üretim kuralları ve 419 uygulaması korunuyor. Çizimler yerelde kaldı.
