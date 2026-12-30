@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**31 Aralık 2026 · 5.9.422** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-31-plan-studio-422.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-422.html)
+**31 Aralık 2026 · 5.9.423** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-31-plan-studio-423.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-423.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 423 · Pencere alt ve üst panolarının ayrı sevki
+
+**PEN-423 · 31 Aralık 2026.** Sevk biçimi ile PVC ölçüsünü ayır. Kullanıcı Tuna 74’teki 5 mm fark için yeniden karar istemedi. Bu farkı genel kesim toleransı sayma. Firma adına kasa ölçüsü veya kesim payı türetme.
+
+- Ayrı sevki yalnız açıkça seçilirse uygula. Bu sürümde tek bir 100 × 1250 mm dış panoya sığan 120/100 normal pencerede bir alt pano, bir üst pano, bir metal kasa ve bir doğrama takımı say. Bütün pencereli panoyu ikinci kez sayma. Üst pano boyu = duvar yüksekliği − alt kot − nominal kasa açıklığı. Kasa bölgesine yan pano ve yalıtım ekleme. Kolon, H, duvar aksı ve makas yerleşimi aynı kalır.
+- Karkaslı ve oyma panoları bütün sevk et. Ölçülü özel kesimi sessizce değiştirme. Kat seçimi de geçerli. Ayrı sevkte 20 mm önerisini uygulama. PVC ile nominal yükseklik arasındaki fark kasa içindeki net montaj payını vermez. Kasa şematik, iç ölçü teyitli olmalı. PEN-416 ortak ve özel kotları ile eski kayıtlar korunur.
+- **Tuna 74 zemin.** P2–P5 için 1000 + 1000 + 500 = 2500 mm. PVC yüksekliği 985 mm, fark toplam 15 mm. Excel’deki 500 mm sevk boyunu koru, 495 mm kesim yazma. P6 ve P7 için DXF’de 400 + 1605 + 495 = 2500 mm, her biri tek karkaslı pano. P1 oyma vasistas, kot ve oyma ölçüsü açık. Üretim tekniği belirtilmemişse Pres seçme.
 
 ## 422 · Duvar üstü omega ve açıklık direği
 

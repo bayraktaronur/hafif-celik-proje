@@ -1,3 +1,16 @@
+## 31 Aralık 2026 · Plan Studio 5.9.423 · Pencere sevki · Windows
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-423.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-31-plan-studio-423.md) · [Tekrar testi](tests/plan-studio-423.cjs) · [Kontroller](analizler/2026-12-31-plan-studio-423-test.json) · [Katlar](analizler/2026-12-31-plan-studio-423-ornekler.json)
+
+| İş | Konu | Son durum |
+|---|---|---|
+| PEN-423 | Ayrı sevk | Tamamlandı. Alt + kasa + üst ve ayrı PVC takımı, pano ve metal fiyat anahtarları, yalıtım ve şematik montaj. 40/40 test. Yedi eski kat değişmedi. |
+| T74-417-07 | Açıklıklar | P2–P5 için 1000/500 ve P6–P7 için 400/495 doğrulandı. 5 mm farkı yeniden sorma. P1 kotu ve oyma ölçüsü, metal kasa net iç ölçüsü, kapı yönleri ve PVC donanımı açık. |
+
+Yerel örnek `outputs/Plan-Studio-423/Tuna74-423.html` ve pencere karşılaştırması müşteri planının yerine geçmez. Kaynak ve denetim kayıtları ortak depoda izlenir, özel örnekler yerel. İkinci bilgisayarda çalıştırma doğrulanmadı. Saha ve imalat onayı yok.
+
+**Sıradaki adım** T74-417-07 kapı yönlerini ve PVC seçimlerini kaynaklarla karşılaştır. Önceki açık işler korunuyor. T74-417-05 kiriş kesimleri, T74-417-06 veranda ve salon aksları, sağ kiriş, Z sacı, özel mahya, örtü, ASIK-419-02 kısa aşık stokları ve Tuna 40 kalan kontrolleri. Ardından Zey, Limit, P718 ve Rize.
+
 ## 31 Aralık 2026 · Plan Studio 5.9.422 · Windows
 
 [OMEGA-422](analizler/2026-12-31-plan-studio-422.md) ile 60 mm iç duvar ve verandaya bakan 100 mm duvar üstünde pano boyu esas alındı. Açıklık direğinin gerçek yüzündeki 2450 mm hat düzeltildi. Limit zemininde 3B’deki kısmi alın profili ile duvar üstü profilinin karışması giderildi. Altı yapıda yedi kat ve bir direkli seçenek yeniden açıldı. Müşteri örnekleri yerelde tutuldu. Teyit bekleyen yerler [devir kaydında](DEVAM.md).

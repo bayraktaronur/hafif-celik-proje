@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[PEN-423 · Alt pano, kasa, üst pano ve PVC](../analizler/2026-12-31-plan-studio-423.md) · [Test](../tests/plan-studio-423.cjs) · [Örnek katlar](../analizler/2026-12-31-plan-studio-423-ornekler.json) · [Kontroller](../analizler/2026-12-31-plan-studio-423-test.json)
+
 [OMEGA-422 · Pano boyu ve direk yüzünde biten omega](../analizler/2026-12-31-plan-studio-422.md) · [Test](../tests/plan-studio-422.cjs) · [Örnek katlar](../analizler/2026-12-31-plan-studio-422-ornekler.json) · [Kontroller](../analizler/2026-12-31-plan-studio-422-test.json)
 
 [ACIKLIK-421 · Açıklık direği ve tek tarafı U](../analizler/2026-12-30-plan-studio-421.md) · [Test](../tests/plan-studio-421.cjs) · [Örnek katlar](../analizler/2026-12-30-plan-studio-421-ornekler.json) · [Kontroller](../analizler/2026-12-30-plan-studio-421-test.json)

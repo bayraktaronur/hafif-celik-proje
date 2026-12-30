@@ -1,0 +1,141 @@
+{
+  "version": "5.9.423",
+  "sha256": "51f3c76b50bcb4af77d873ea0e65d5648951aafd70c95072d5be8e2bf75c3f0d",
+  "baseline": "5.9.422",
+  "buildings": 6,
+  "floorCount": 7,
+  "floors": [
+    {
+      "sample": "T40",
+      "level": "Zemin",
+      "panels": 29,
+      "openings": 8,
+      "purlinLines": 12,
+      "omegaSpans": 8,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "a0277433eb8564256c562ce693ec16b8575e29151b7fe735a8ab7724eaa4a929",
+      "currentHash": "a0277433eb8564256c562ce693ec16b8575e29151b7fe735a8ab7724eaa4a929"
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin",
+      "panels": 42,
+      "openings": 11,
+      "purlinLines": 26,
+      "omegaSpans": 13,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "1458d72af56749189ab82566df6d2cfd83307ef5917a7838e654c6a4d003c300",
+      "currentHash": "1458d72af56749189ab82566df6d2cfd83307ef5917a7838e654c6a4d003c300"
+    },
+    {
+      "sample": "Z54",
+      "level": "Zemin",
+      "panels": 41,
+      "openings": 9,
+      "purlinLines": 34,
+      "omegaSpans": 24,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "1955e52066351b1a778289cdf0818282510dbc4ff3198acf28bc6a0a756728cf",
+      "currentHash": "1955e52066351b1a778289cdf0818282510dbc4ff3198acf28bc6a0a756728cf"
+    },
+    {
+      "sample": "L74",
+      "level": "Zemin",
+      "panels": 39,
+      "openings": 9,
+      "purlinLines": 0,
+      "omegaSpans": 11,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "cea275eb3cfa854c90994c8104bad29d83833dc3dcd4ddfaf8ef93aa5a47ca9f",
+      "currentHash": "cea275eb3cfa854c90994c8104bad29d83833dc3dcd4ddfaf8ef93aa5a47ca9f"
+    },
+    {
+      "sample": "P718",
+      "level": "Zemin kat",
+      "panels": 36,
+      "openings": 10,
+      "purlinLines": 0,
+      "omegaSpans": 9,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "23e1d4819535bca7b9156f814436a6b28c5a7ca497152a027182ccba3de2ceea",
+      "currentHash": "23e1d4819535bca7b9156f814436a6b28c5a7ca497152a027182ccba3de2ceea"
+    },
+    {
+      "sample": "P718",
+      "level": "1. kat",
+      "panels": 43,
+      "openings": 12,
+      "purlinLines": 22,
+      "omegaSpans": 9,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "dbe2bd501f941fd409b3e77ee735a8e0d06d058687e54ea953fdf0b6b52daefe",
+      "currentHash": "dbe2bd501f941fd409b3e77ee735a8e0d06d058687e54ea953fdf0b6b52daefe"
+    },
+    {
+      "sample": "R470",
+      "level": "Zemin",
+      "panels": 221,
+      "openings": 60,
+      "purlinLines": 24,
+      "omegaSpans": 77,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "39f2a46344688e06027d7355e9e7cb1cf63973f79c964fede97273389ce5b8c9",
+      "currentHash": "39f2a46344688e06027d7355e9e7cb1cf63973f79c964fede97273389ce5b8c9"
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin · açıklık direkli kontrol",
+      "panels": 42,
+      "openings": 11,
+      "purlinLines": 26,
+      "omegaSpans": 13,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "fe309501759649549dc4a71c272ddb43d4cd38ada1fcda853c0078132f882d19",
+      "currentHash": "fe309501759649549dc4a71c272ddb43d4cd38ada1fcda853c0078132f882d19"
+    }
+  ],
+  "separateWindowCase": {
+    "counts": {
+      "lower": 4,
+      "upper": 4,
+      "frame": 4
+    },
+    "heights": [
+      "Alt 1000 + kasa açıklığı 1000 + üst 500 = 2500 mm · PVC yüksekliği 985 mm, toplam fark 15 mm"
+    ],
+    "pvc": 4,
+    "remainingWhole": 3,
+    "confirmedFramed": 2,
+    "steps": [
+      [
+        30,
+        36,
+        42,
+        71
+      ],
+      [
+        30,
+        36,
+        42,
+        71
+      ],
+      [
+        30,
+        36,
+        42,
+        71
+      ]
+    ],
+    "schematic": 4,
+    "insulatedArea": 7.5,
+    "reopened": true
+  }
+}
