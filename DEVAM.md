@@ -1,3 +1,15 @@
+## 30 Aralık 2026 · Temiz su malzeme kayıtları
+
+[Kaynaklar, sevk örneği ve çizim önerisi](analizler/2026-12-30-temiz-su-excel.md) · [T dağıtımı](analizler/2026-12-30-temiz-su-dallanma.md)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| SU-EXCEL-01 | Marka ve adetlerin karşılaştırılması | Tamamlandı. Fıratpen pencere satırında. Tekliflerde Fırat boru kaydı var. Maliyette 20 mm × 4 m var. İki 74 m² işte sevk paketi eşleşiyor. |
+| SU-EXCEL-02 | Boru ve tapa teyidi | Açık. Prefabrik için ürün etiketi veya satın alma kaydıyla seri, marka, diş ve tapa türü doğrulanmalı. Sabit malzeme kararı alınmadı. |
+| SU-ELLE-01 | Hat sürükleme ve malzeme karşılaştırması | Öneri. 397 iki nokta arasında şema çizer. Uygulama aşamasında çizim ihtiyacı ile paket miktarını ayır, kullanıcı tarafından sabitlenen kısmı koru. |
+
+Yalnız inceleme kaydı değişti. Program 5.9.397, çizimler ve kaynak Excel dosyaları aynı kaldı.
+
 ## 30 Aralık 2026 · Temiz su için T bağlantıları
 
 [Karar ve inceleme](analizler/2026-12-30-temiz-su-dallanma.md) · [Ortak taslak hesap](taslaklar/odak-atolyesi/clean-water-branches.js) · [Test](tests/clean-water-branches.cjs)

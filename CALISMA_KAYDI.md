@@ -1,3 +1,9 @@
+## 30 Aralık 2026 · Temiz su malzemelerinin Excel denetimi
+
+[İnceleme ve dosya özetleri](analizler/2026-12-30-temiz-su-excel.md) · SU-EXCEL-01 tamamlandı. Maliyet, teklif, paket ve sevkiyat tabloları karşılaştırıldı. Boru markasını ve tüm hatların çapını sabitleyecek ortak ürün kodu bulunamadı. İki sevkin adetleri birbiriyle uyumlu. Ev-74 zemin taslağının T dağıtım testi tekrar geçti. Bağımsız yapı kontrolünde sevk paketi ile çizim metrajının ayrılması doğrulandı.
+
+SU-EXCEL-02 için ürün etiketini ve tapa türünü doğrula. SU-ELLE-01 elle güzergâh düzenleme ve hesap önerisidir. 5.9.397 ve çizimler değişmedi. Excel dosyaları yerinde kaldı.
+
 ## 30 Aralık 2026 · Temiz su için T bağlantıları
 
 [Karar ve inceleme](analizler/2026-12-30-temiz-su-dallanma.md) · [Ortak taslak hesap](taslaklar/odak-atolyesi/clean-water-branches.js) · [Test](tests/clean-water-branches.cjs)

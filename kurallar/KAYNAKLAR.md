@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[Temiz su · Excel marka kayıtları ve örnek sevkiyat miktarları](../analizler/2026-12-30-temiz-su-excel.md)
+
 [Temiz su · T bağlantılı dağıtım kararı](../analizler/2026-12-30-temiz-su-dallanma.md) · [Denetim](../tests/clean-water-branches.cjs)
 
 [397 · Su basmanı ölçüleri ve boru şeması](../analizler/2026-12-30-plan-studio-397.md) · [Denetim](../tests/plan-studio-397.cjs)
