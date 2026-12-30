@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.419 · Windows
+
+Tuna 74’te işaretlenen kısa omega aşıklarını özel başa kadar uzattık. [419 ölçü denetimi](analizler/2026-12-30-plan-studio-419.md) ASIK-419-01 ve ASIK-419-02 sonuçlarını içerir. Beş hat 270’er mm uzadı. Gerçek ön uç ve sekiz makas aynı kaldı. Ortak saçakta bölüm sırası etkisi giderildi. Altı yapı ve yedi kat, 19 montaj sayfası ve 36 kontrol grubu denetlendi. Uygulama dağıtımı ile müşteri dosyaları ayrı tutuldu. Sıradaki iş T74-417-05. T74-417-06 ve 07 ile önceki örneklerin açıkları DEVAM kaydında.
+
 ## 30 Aralık 2026 · 5.9.418 · Windows
 
 T74-417-04 ve MAKAS-418-01 için kullanıcı kararı [418 raporuna](analizler/2026-12-30-plan-studio-418.md) işlendi. Tuna 74’te özel baş içine cumba eğimi ve ayrı dış cumba başı doğrulandı. Tekrarlanan üst U kaldırıldı. Montaj, 3B ve metraj sekiz makasta buluştu. Makas sevki imalat onayına bırakıldı. Kayıtlı ve otomatik pano 42/42 kaldı. Altı yapı, yedi kat karşılaştırması ve 35 kontrol grubu. Müşteri kayıtları ve çizimler uygulama dağıtımına eklenmedi. Sırada T74-417-05 veranda bağlantıları var. T74-417-06 ve 07, önceki işlerin açık kalanlarıyla birlikte DEVAM kaydında.

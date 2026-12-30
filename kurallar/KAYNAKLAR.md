@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[419 · Cumba aşık uçları ve ortak saçak](../analizler/2026-12-30-plan-studio-419.md) · [Deneme](../tests/plan-studio-419.cjs) · [Kontroller](../analizler/2026-12-30-plan-studio-419-test.json) · [Yedi kat](../analizler/2026-12-30-plan-studio-419-ornekler.json)
+
 [418 · Cumba eğimi ve tek özel baş](../analizler/2026-12-30-plan-studio-418.md) · [AutoCAD karşılaştırması](../analizler/2026-12-30-tuna74-ortak-makas.md) · [Deneme](../tests/plan-studio-418.cjs) · [Kontroller](../analizler/2026-12-30-plan-studio-418-test.json) · [Yedi kat](../analizler/2026-12-30-plan-studio-418-ornekler.json)
 
 [417 · Tuna 74, aynı panodan iki 400 ve ayrı 1170 mm saha kesimi](../analizler/2026-12-30-plan-studio-417.md) · [Deneme](../tests/plan-studio-417.cjs) · [Sürüm kontrolleri](../analizler/2026-12-30-plan-studio-417-test.json) · [Altı örnek](../analizler/2026-12-30-plan-studio-417-ornekler.json)

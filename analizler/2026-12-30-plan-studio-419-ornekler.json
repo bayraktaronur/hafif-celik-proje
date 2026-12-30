@@ -1,0 +1,165 @@
+{
+  "before": "3256712a45c902cc60e04ad1585a4dbf645e778ab7f0352efb44ae38540fe44c",
+  "after": "bd2f435963c72a6a4bc38ad258b4c7d05f38a1e892ca4b7e8d81cdd4fda9f58d",
+  "cases": [
+    {
+      "case": "T40",
+      "level": 0,
+      "panels": 29,
+      "openings": 8,
+      "trusses": 7,
+      "loadingRows": 46,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": 23,
+      "autoAfter": 23,
+      "referenceMatch": 29,
+      "reload": true,
+      "transitions": 2
+    },
+    {
+      "case": "T74",
+      "level": 0,
+      "panels": 42,
+      "openings": 11,
+      "trusses": 8,
+      "loadingRows": 70,
+      "changed": [
+        "shipment",
+        "cost"
+      ],
+      "automaticChanged": [
+        "shipment",
+        "cost"
+      ],
+      "autoBefore": 42,
+      "autoAfter": 42,
+      "referenceMatch": 42,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "Z54",
+      "level": 0,
+      "panels": 41,
+      "openings": 9,
+      "trusses": 8,
+      "loadingRows": 57,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "L74",
+      "level": 0,
+      "panels": 39,
+      "openings": 9,
+      "trusses": 19,
+      "loadingRows": 76,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "P718",
+      "level": 0,
+      "panels": 36,
+      "openings": 10,
+      "trusses": 3,
+      "loadingRows": 68,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "P718",
+      "level": 1,
+      "panels": 43,
+      "openings": 12,
+      "trusses": 10,
+      "loadingRows": 76,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "R470",
+      "level": 0,
+      "panels": 221,
+      "openings": 60,
+      "trusses": 27,
+      "loadingRows": 59,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    }
+  ],
+  "sharedEave": {
+    "case": "T74",
+    "level": 0,
+    "beamNetMm": 2410,
+    "eaveStockBefore": [
+      7,
+      6
+    ],
+    "eaveStockAfter": [
+      7,
+      7
+    ],
+    "sheetStockBefore": [
+      7,
+      6
+    ],
+    "sheetStockAfter": [
+      7,
+      7
+    ],
+    "orientationReviews": 1
+  },
+  "bayPurlins": {
+    "case": "T74",
+    "level": 0,
+    "axisMm": [
+      7530,
+      8785
+    ],
+    "frontEndMm": 9055,
+    "count": 26,
+    "changedRuns": "Ç02/A01–A05",
+    "priorStartMm": 7800,
+    "priorLengthMm": 1255,
+    "lengthMm": 1525,
+    "representativeStationMm": 1142,
+    "sumBeforeMm": 141940,
+    "sumAfterMm": 143290,
+    "netIncreaseMm": 1350,
+    "coverUnchanged": true,
+    "trusses": 8,
+    "supportReview": [
+      "Ç01/M07",
+      "Ç02/M01"
+    ],
+    "customRowsPending": 10,
+    "shipmentApproved": false
+  }
+}

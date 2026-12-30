@@ -1,3 +1,17 @@
+## 30 Aralık 2026 · Plan Studio 5.9.419 · Cumba aşıkları
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-419.html) · [Ölçü karşılaştırması](analizler/2026-12-30-plan-studio-419.md) · [Tekrar testi](tests/plan-studio-419.cjs) · [36 kontrol](analizler/2026-12-30-plan-studio-419-test.json) · [Altı yapı, yedi kat](analizler/2026-12-30-plan-studio-419-ornekler.json)
+
+| Kimlik | Konu | Son durum |
+|---|---|---|
+| ASIK-419-01 | Özel başta kısa kalan beş hat | Geometri düzeltildi. Ç02/A01–A05 özel baş aksına kadar 1525 mm. Aynı sıra ölçüleri, 26 aşık, toplam 143,29 m. [Önce ve sonra](analizler/2026-12-30-plan-studio-419.md). |
+| ASIK-419-02 | Ortak saçakta kayıt sırası | Tamamlandı. İki sırada da 7 saçak omegası ve 7 saçak sacı. 1155 mm veranda hattı için yön teyidi açık. |
+| T74-417-05 | Bağlantılar ve mesnetler | Sırada. Ç01/M07 ve Ç02/M01 veranda direği, kiriş bağlantısı, tek tarafı U direk, 100’lük U ve kiriş boyları AutoCAD ile karşılaştırılacak. |
+| T74-417-06 | Çatı ve sevk | Aşık yerleşimi kapandı. On özel hattın stok / ek kararı, omega ve Z sacı 8’er / 9’ar karşılaştırması, örtü, mahya, özel profil maliyeti, kesim ve sevk açık. |
+| T74-417-07 | Açıklıklar | Pencere alt kotu, kapı yönü ve PVC seçimi açık. |
+
+T74-417-01–04 korundu. Önceki Tuna 40 farkları devam ediyor. Yeni özelliklere ara verildi. Sonraki örnekler Zey, Limit, P718 ve Rize. Kontrol kopyaları outputs/Plan-Studio-419 dizininde yerelde kaldı. Diğer bilgisayardaki müşteri planı eşitliği doğrulanmadı. Geçişte müşteri planını ayrıca karşılaştır.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.418 · Tuna 74 özel baş makası
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-418.html) · [Karar ve kanıt](analizler/2026-12-30-plan-studio-418.md) · [Tekrar testi](tests/plan-studio-418.cjs) · [35 kontrol](analizler/2026-12-30-plan-studio-418-test.json) · [Altı yapı, yedi kat](analizler/2026-12-30-plan-studio-418-ornekler.json)

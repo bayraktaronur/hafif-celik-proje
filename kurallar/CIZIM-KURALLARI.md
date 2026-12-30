@@ -1,8 +1,15 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.418** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-418.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-418.html)
+**30 Aralık 2026 · 5.9.419** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-419.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-419.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 419 · Cumba aşıklarının özel baş makasa oturması
+
+1. **ASIK-419-01 / T74-417-06.** 418’de tarif edilen tek özel baş ve öndeki cumba başı birlikte doğrulanınca içe inen eğimdeki omega aşıklarını arkada özel baş makas aksına kadar götür. Ana çatı alın taşmasının altında kalan bölümü net hat boyuna bir kez kat. Ön saçak ucunu ve saçaktan ölçülen sıra konumunu koru. Örtü, levha ve mahya ayrı hesaplanır.
+2. Gerçek taşmayı geometriden al. Yalnız bu taşmayla kesilen tek parça hatta uygula. Ayrı aralıkların üzerinden atlama. Farklı kot veya yön, eksik ortak mesnet aksı, elle verilmiş pafta ve belirsiz eşleşmelerde otomatik uzatma yapma. Makas veya çatı taşınırsa eşleşmeyi yeniden denetle.
+3. Ortak dış eğimin aynı hizadaki aşıklarını özel başta uç uca tut, iki kez sayma. Çatıların çizilme sırası aşık ölçülerini değiştirmesin. Doğrulanmış ortak saçakta iki bölüme yazılmış kenarları kirişin gerçek boyuna göre birlikte denetle. Kısmi veya çelişen temasları kontrole bırak.
+4. **Tuna 74 zemin ve çatı.** Ç02/A01–A05 için Y 7530–9055 mm. Aks arası 1255 ve ön taşma 270 ile net hat 1525 mm. Karşı yüz A06–A10 da 1525 mm. Bu projedeki 270 mm sabit ek payı değildir. Kesim, stok, bağlantı ve kesin sevk ayrıca teyit edilir.
 
 ## 418 · Cumba eğimli özel baş makas
 
