@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[414 · Prefabrik çatıda başlangıç eğimi](../analizler/2026-12-30-plan-studio-414.md) · [Eğim denetimi](../tests/plan-studio-414.cjs) · [Kontrol kaydı](../analizler/2026-12-30-plan-studio-414-test.json)
+
 [413 · Temel hesaplar, aşık ve düz mahya](../analizler/2026-12-30-plan-studio-413.md) · [Örnekler](../analizler/2026-12-30-plan-studio-413-ornekler.json) · [Sürüm testi](../tests/plan-studio-413.cjs) · [Yerel karşılaştırma](../tests/plan-studio-temel.cjs)
 
 [412 · Değişiklik ve kontrol rehberi](../analizler/2026-12-30-plan-studio-412-kontrol.html) · [İnceleme](../analizler/2026-12-30-plan-studio-412.md) · [Kontrol listesi](../tests/plan-studio-kontrol.cjs) · [Bağlantı testi](../tests/plan-studio-412.cjs)

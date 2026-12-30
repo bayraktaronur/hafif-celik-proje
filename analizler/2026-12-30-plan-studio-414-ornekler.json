@@ -1,0 +1,89 @@
+{
+  "before": "0a8754026c4156419b168d8040b5979ca1a158986cf4861a2aa2d28fe2e20ef5",
+  "after": "87712f4ef156c091100eae6c86cf5d7ac4f4eb1fc3e43c177b69c313822b0720",
+  "cases": [
+    {
+      "case": "T40",
+      "level": 0,
+      "grades": [
+        33.10344827586207
+      ],
+      "trusses": 7,
+      "panels": 29,
+      "loadingRows": 47,
+      "sameAs413": true
+    },
+    {
+      "case": "T74",
+      "level": 0,
+      "grades": [
+        28.818828451883014,
+        28.818828451883014
+      ],
+      "trusses": 9,
+      "panels": 42,
+      "loadingRows": 71,
+      "sameAs413": true
+    },
+    {
+      "case": "Z54",
+      "level": 0,
+      "grades": [
+        28.82
+      ],
+      "trusses": 8,
+      "panels": 41,
+      "loadingRows": 57,
+      "sameAs413": true
+    },
+    {
+      "case": "L74",
+      "level": 0,
+      "grades": [
+        28.82,
+        5,
+        7.5,
+        7.5
+      ],
+      "trusses": 19,
+      "panels": 39,
+      "loadingRows": 76,
+      "sameAs413": true
+    },
+    {
+      "case": "P718",
+      "level": 0,
+      "grades": [
+        12,
+        12
+      ],
+      "trusses": 3,
+      "panels": 36,
+      "loadingRows": 68,
+      "sameAs413": true
+    },
+    {
+      "case": "P718",
+      "level": 1,
+      "grades": [
+        30,
+        30
+      ],
+      "trusses": 10,
+      "panels": 43,
+      "loadingRows": 76,
+      "sameAs413": true
+    },
+    {
+      "case": "R470",
+      "level": 0,
+      "grades": [
+        41.2
+      ],
+      "trusses": 27,
+      "panels": 221,
+      "loadingRows": 59,
+      "sameAs413": true
+    }
+  ]
+}

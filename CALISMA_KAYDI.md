@@ -1,3 +1,9 @@
+## 30 Aralık 2026 · 5.9.414 · Windows
+
+EGIM-414-01. Yeni prefabrik çatılarda düzenlenebilir %28,82 başlangıcı onaylandı. Ondalık adım hatası giderildi. Plandan ana çatı, elle sınır, proje ayarı, seçili çatı, beşik veranda, sundurma ve karga burnu sınandı. Üç bağımsız inceleme tamamlandı. Altı projenin yedi kayıtlı katında 413 ile fark bulunmadı. [Karar ve kaynaklar](analizler/2026-12-30-plan-studio-414.md) · [Kontroller](analizler/2026-12-30-plan-studio-414-test.json)
+
+Eski müşterilerin proje ve sipariş bilgileri değişmedi. Örnekler yerel kaldı. Tuna 40 eğim ve sevk farkları ile Limit ana çatı ve P718 üst katındaki açık kontroller DEVAM tablosunda korunuyor.
+
 ## 30 Aralık 2026 · 5.9.413 · Windows
 
 TEMEL-412-01 ve MAHYA-413-01. Altı yapıda yedi kat kaydının 412 ve 413 sonuçları karşılaştırıldı. Düz mahyada daha kısa bindirmeyle bir az parça için hat bazında uyarı ve onay eklendi. İki ayrı hattın montaj bilgisi ve geçici vida oranlarının maliyet açıklaması kontrol edildi. Üç bağımsız inceleme yapıldı. Müşteri dosyaları değiştirilmedi veya dağıtıma alınmadı. [Rapor](analizler/2026-12-30-plan-studio-413.md) · [Testler](analizler/2026-12-30-plan-studio-413-test.json)

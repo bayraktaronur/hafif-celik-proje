@@ -1,11 +1,12 @@
-## 30 Aralık 2026 · Plan Studio 5.9.413 · Örnek doğrulama
+## 30 Aralık 2026 · Plan Studio 5.9.414 · Yeni prefabrik çatıda eğim
 
-[Program](taslaklar/odak-atolyesi/prefabrik-413.html) · [Kararlar ve ölçü zincirleri](analizler/2026-12-30-plan-studio-413.md) · [Sürüm denetimi](analizler/2026-12-30-plan-studio-413-test.json) · [Yerel test](tests/plan-studio-temel.cjs)
+[Program](taslaklar/odak-atolyesi/prefabrik-414.html) · [Karar ve inceleme](analizler/2026-12-30-plan-studio-414.md) · [Kayıt karşılaştırması](analizler/2026-12-30-plan-studio-414-ornekler.json)
 
-Yeni özelliklere ara verildi. Altı proje ve yedi kat kaydı ile temel karşılaştırma yapıldı. Ayrıntılı incelemede ilk yapı Tuna 40. Kullanıcı güncel otomatik aşık kuralını teyit etti. Geçmiş paftalar ile uyumsuzlukta önce malzeme, eğim boyu ve kayıtlı aksları ayır. Sıradaki açık kontroller aşağıdaki tabloda.
+Yeni prefabrik çatının düzenlenebilir başlangıcı %28,82. Önceden girilmiş proje ayarları ve çatı eğimleri korunur. Eski çizimlerin tümüne bu değeri uygulama. Sıradaki incelemeler 413’teki açık örnekler.
 
 | Kimlik | İş | Durum |
 |---|---|---|
+| EGIM-414-01 | Yeni prefabrik çatı | Kullanıcı onayıyla %28,82. Otomatik ve elle çizim, proje ayarı, veranda ve eski yedi kat kaydı denetlendi. [Test](tests/plan-studio-414.cjs) · [Kontroller](analizler/2026-12-30-plan-studio-414-test.json) |
 | TEMEL-412-01 | Örnek projeler | 451 pano, 119 açıklık, 83 makas ve 454 yükleme satırı karşılaştırıldı. Tuna 40’ta 3 taşıyıcı detayı, pano ve sandviç siparişi, Zey ilk omega, P718 üst örtüşme ve diğer teyitler [raporda](analizler/2026-12-30-plan-studio-413.md). |
 | MAHYA-413-01 | Düz mahya | Tamamlandı. 51–69 mm sadece uyarı. 70 mm ve üstünde hatta sığarsa onayla bir adet azaltma. 8070 mm için iki ek 165 mm denendi. |
 | ASIK-413-01 | Aşık yerleşimi | 345 teyit edildi. Yedi ana kesitin beşinde sıra adedi eşleşti, Tuna 40 ve SP271’de güncel hesap +1. Tuna 40’ta 24 / 30 farkı teyitsiz. Kayıtlı %33,10 ile DXF %28,82 farkı Betopan ve sandviç taslağını etkiliyor. Limit SP251 kademeli ana çatı ile sundurmaların tam hat üretimi ve Tuna 74 kısa cumba parçaları açık. |
@@ -17,6 +18,12 @@ Yeni özelliklere ara verildi. Altı proje ve yedi kat kaydı ile temel karşıl
 | GIDER-405-02 | Ayaklı klozet | Gerçek ürünün çıkış ölçüsü teyit bekliyor. |
 | OMEGA-402-02 | Dört ara profil ucu | 12 mm dudak birleşimi ve özel boy sevki açık. |
 | SU-EXCEL-02 | Sevk | Önceki ürün farkları ve saha kontrolü açık. |
+
+## 30 Aralık 2026 · Plan Studio 5.9.413 · Örnek doğrulama
+
+[Program](taslaklar/odak-atolyesi/prefabrik-413.html) · [Kararlar ve ölçü zincirleri](analizler/2026-12-30-plan-studio-413.md) · [Sürüm denetimi](analizler/2026-12-30-plan-studio-413-test.json) · [Yerel test](tests/plan-studio-temel.cjs)
+
+Yeni özelliklere ara verildi. Altı proje ve yedi kat kaydı ile temel karşılaştırma yapıldı. Ayrıntılı incelemede ilk yapı Tuna 40. Kullanıcı güncel otomatik aşık kuralını teyit etti. Geçmiş paftalar ile uyumsuzlukta önce malzeme, eğim boyu ve kayıtlı aksları ayır. Sıradaki açık kontroller aşağıdaki tabloda.
 
 ## 30 Aralık 2026 · Plan Studio 5.9.412 · Bölümler arası kontrol
 

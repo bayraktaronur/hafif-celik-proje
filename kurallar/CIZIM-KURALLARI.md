@@ -1,8 +1,15 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.413** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-413.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-413.html)
+**30 Aralık 2026 · 5.9.414** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-414.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-414.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 414 · Yeni prefabrik çatının başlangıç eğimi
+
+1. Yeni prefabrik çatı için varsayılan eğim **%28,82**. Oran, saçaktan mahyaya düşey yükselmenin aynı doğrunun yatay izdüşümüne bölümünün yüz katıdır. Toplam makas yüksekliğini eğim hesabına sokma. Kullanıcı teknik özelliklerde, sınır çiziminde veya seçili çatı üzerinde eğimi ondalıklı değiştirebilir.
+2. Projede açıkça seçilmiş başlangıç değerini ve çizilmiş her çatının kendi eğimini ayrı koru. %33 de geçerli bir eski tercihtir. Farklı projeye, kata veya çatıya geçerken, yeniden açarken ya da başka bir alanı değiştirirken eğimi topluca değiştirme. Paftaya bağlı özel ölçüleri koru.
+3. Plandan ve sınırdan yeni ana çatıda ve yeni beşik verandada proje eğimini kullan. Tek eğimli veranda sundurması %5 ile başlar. Karga burnu ana eğimi izler. Kayıtlı yardımcı çatıların ve hafif çelik sisteminin kurallarını koru.
+4. Denetim örneği 2.900 mm yatayda %28,82 ile 835,78 mm yükselme ve 3.018,03 mm eğik boy verir. 8.070 mm boyunca OSB’siz sandviç örneğinde iki yüzde 6’şar hat, toplam 24 adet 4.200 mm aşık hesaplandı. Boyu tam mm’ye yukarı yuvarlayan kesim taslağı 3.019 mm verir. Bu değer sipariş boyu değildir.
 
 ## 413 · Düz mahya, aşık ve örnek proje karşılaştırması
 
@@ -10,7 +17,6 @@ Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesin
 2. Üst değer 50 mm ve altındaysa daha az parçayı önerme. 51–69 mm’de yalnız uyarı ver, adedi düşürme. En az 70 mm kalıyorsa kullanıcıya o hattın sığan aralığını göster ve sadece onayladığı tam mm değerini kullan. Kendiliğinden azaltma. 8.070 mm örneğinde 4 standart parça yerine 3 parça ve 2 × 165 mm onayla tam kapatır. Bu firmanın saha kararıdır. Eğik, özel ve OSB mahya ile aşık ekleri ayrı kalır. Hattın geometrisi veya kimliği değişirse eski onayı uygulama.
 3. Kullanıcı 345’teki otomatik aşık kuralını tekrar doğruladı. Eğim üstünde OSB’siz trapez ve sandviç için saçaktan 0 ve 342 mm, sonra 800 mm ara adım, mahyadan 120 mm. OSB’li 400 mm düzeni aynı uçları kullanır. Metal kiremit ve OSB için ilk sıra 20 mm, ilk aralık 342,48 mm, ardından 350 mm, mahya payı 150 mm. Çakışma, özel ayar ve geometriyle eşleşen kayıtlı makas paftası için 345 geçerlidir.
 4. Eski bir kesiti yorumlamadan önce onaylı kuralı, kaplamayı, eğim boyunu ve varsa kayıtlı paftayı kontrol et. Tek kesit, iki yüzün stok hesabı veya sevkiyat için yeterli değildir. Tuna 40’ın güncel 12 hattı 24 adet 4.200 mm profil verir. Arşivdeki 30 adedin 6’sını teyitsiz yedek sayma. Kademeli çatıda yalnız tek kesit doğrulandıysa bütün çatıyı onaylama.
-
 5. Makasın toplam yüksekliği ile üst başlığın saçaktan mahyaya düşey yükselmesini ayır. Eğim kontrolünde aynı eğik kesitin iki ucunu kullan. Tuna 40 örneğinin kayıtlı %33,10 eğimi ile DXF %28,82 farkını yalnız bu örneğe işle. Asıl proje ve onaylı siparişi karşılaştırma sırasında değiştirme.
 
 ## 412 · Bir değişiklikte korunacaklar
