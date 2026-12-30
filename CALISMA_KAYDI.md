@@ -1,3 +1,11 @@
+## 30 Aralık 2026 · Temiz su için T bağlantıları
+
+[Karar ve inceleme](analizler/2026-12-30-temiz-su-dallanma.md) · [Ortak taslak hesap](taslaklar/odak-atolyesi/clean-water-branches.js) · [Test](tests/clean-water-branches.cjs)
+
+**Karar** Ekibin kullandığı prefabrik sistemde sıcak ve soğuk su boruları ayrı ilerler. Ürünler T ile bağlanır. Kolektör yoktur. Ev-74 zemin katta makineyi taşıma, silme ve lavabonun beslemesini koruma denendi. Karar ve hesap kaydedildi. Yayımdaki program 5.9.397 olarak kaldı. Yerel deneme projesi dağıtıma eklenmedi.
+
+**Açık iş** Otomatik öneriyi programda etkinleştirmeden önce gerçek geçiş yüzleri, eksenler, ürün bilgileri ve elle sabitlenen hatlarla birlikte düzenlemeyi çöz. Sonra uygula, geri al, kaydet ve tekrar aç işlemlerini sınayıp paftayı doğrula. Kontrol listesinde H profili, vasistas alt kotu ve donma riski yer alacak.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.397 · Su basmanı ölçüleri ve boru şeması
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-397.html) · [İnceleme](analizler/2026-12-30-plan-studio-397.md) · [Test](tests/plan-studio-397.cjs)

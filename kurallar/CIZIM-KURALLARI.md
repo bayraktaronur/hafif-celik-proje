@@ -4,6 +4,12 @@
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
 
+## 30 Aralık 2026 · Temiz su dağıtım kararı
+
+- Bu ekibin prefabrik konutlarında kolektör kullanma. Sıcak ve soğuk su iki ayrı ana borudan ilerler. Ürünlere aynı tür borudan T bağlantısıyla dal al. Kesişen sıcak ve soğuk boruları birleştirme. Bir ürün kalktığında yalnız ona ait dalı ve boşa çıkan T'yi kaldır, sonraki ürünün beslemesini koru.
+- Öneri yalnız kullanıcı istediğinde hazırlanır. Dışarıda sıcak su hazırlanıyorsa iki dış giriş göster. Isıtıcının yerini, geçiş aralığını, boru çapını ve kotu varsayımla kesinleştirme. Duşta seçili batarya duvarını kullan. Temiz su bağlantılarını gider merkezlerinden, atık su ve beton boşluğu çiziminden ayrı tut. H ve taşıyıcı üzerinden kendiliğinden geçiş açma.
+- Bu karar taslak hesap ve testte kayıtlıdır. 5.9.397 dağıtımında elle boru çizimi korunur.
+
 ## 397 · Su basmanı ölçüleri ve boru şeması
 
 30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-397.md)
