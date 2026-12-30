@@ -37,6 +37,21 @@ Makas planında 39AF98 ve 39AF99, montaj planında 39A98A ve 39A992 çizgilerini
 
 Üstten çizim düşey oturumu göstermiyor. Ön köşenin ölçeksiz üç olasılığı karşılaştırıldı. A seçeneğinde yan kiriş direk üstünde ve ön kiriş iki yan kiriş arasında. B seçeneğinde makas doğrudan direk başında ve ön kiriş direkler arasında. C seçeneğinde makas ön kiriş üzerinde, ancak kayıtlı 3710 mm boy iki direğin aksına ulaşmıyor. 2400 mm direk etiketiyle 100 mm kirişin toplamı 2500 mm olsa da bu ilişki tek başına oturumu kanıtlamaz. İki uç için firma teyidi bekleniyor. Herhangi bir seçenek uygulamaya aktarılmadı.
 
+## Ç02/M01 · SketchUp köşe detayıyla karşılaştırma
+
+**Önceki yorumun düzeltmesi.** 25 Aralık tarihli SketchUp görüntüleri ve [338 geçme U kaydı](2026-12-25-plan-studio-338.md) birlikte incelendi. Direğin iki komşu yüzünde birer U var. Yan ve ön kutu kirişler kendi U’larının üzerine yatay geçiyor. Kanatlar kutu profil içinde kalıyor. Direk ve iki kiriş aynı üst kotta bitiyor. Bu geometri önceki karşılaştırmada B’ye karşılık geliyor. B şemasında yan kiriş ve U’lar gösterilmemişti. 2400 ile 100 mm’yi toplayarak A’yı öne çıkarmak hatalıydı.
+
+**Tuna 74’e uygulanma sınırı.** [Proje kaydında](2026-11-26-yeni-dwg-karsilastirma-is-akisi.md) ve devirde model ve yükleme için 2500 mm direk korunur. DXF’in 2400 mm etiketi ayrıca açıklanmalıdır. Yerel planda e166 verandası w12_0, w13_0 ve w14_0 kenarları, n16 ve n17 serbest direkleri ile kayıtlı. 338’deki bağlı alın sırası ile aynı veri türünde olmadığı için bu iki köşede geçme U’nun kendiliğinden üretildiği varsayılamaz. Ön kirişin iki direk arasında çizilmesi referansa uyuyor. SketchUp görüntülerinde makas görünmüyor. M01’in iki ucunda bu detayın kullanımı ve makasın sabitleme yöntemi henüz doğrulanmadı. M07’deki makas ile yan kiriş teması ayrı konudur. Kiriş ile direk arasındaki U’ları M07’ye ekleme. Çizim, metraj ve program değişmedi.
+
+Kullanıcının özgün ekran görüntülerinin değişmemiş kopyaları yerelde outputs/Tuna74-SketchUp-karsilastirma içinde saklandı. Bu örneğin Tuna 74’e ait olduğu varsayılmadı. Görseller dağıtıma eklenmedi.
+
+- 01-taban.png · codex-clipboard-72557e23-f287-495c-af4a-1d7a481bdab1.png · 88a1d62670b47c587c95cb3e9cb77bc6938cf0b481d6421e57ccc4fdf142c620
+- 02-kose-kulaklari.png · codex-clipboard-c4612e48-9b3a-4547-acc9-0fa0c6e2ee09.png · c3442f51164eef1365678d1f2ae1a431a58966a3949a023b194ff44c4dc438d7
+- 03-yan-kiris-gecme.png · codex-clipboard-80234219-6147-43f7-bf38-e9c6297603b2.png · 202d2e0ab79fe7ee1364115421bf01470df274d2133a6d60f3641e21f97bd319
+- 04-yan-kiris-takili.png · codex-clipboard-ccac6655-d08f-4375-bde9-b74854e15086.png · 3327f105cba0de830a1297bf0224c69bed250c35b301761803a0d6ef97c17617
+- 05-on-kiris-gecme.png · codex-clipboard-85bd827b-78a0-438b-8631-d733f7be0403.png · 8fe1f1dc3887385deae2448d75ffb347f98cebfc68776be094039ffd20394c2c
+- 06-birlesik-kose.png · codex-clipboard-d9061e63-d390-4648-93ef-bdb051f8b928.png · 65ba8f37f5192f40517a2941797b637752d4ad9f0d6e3e674505bab81174e300
+
 ## Açık kalanlar
 
 1. M07 bağlantısı için kulak veya kaynak yalnızca olasılık olarak kaydedildi. Yöntem seçilmedi. Parça, kaynak metrajı ya da maliyet eklenmedi. 419’daki otomatik mesnet kontrolü değiştirilmedi.

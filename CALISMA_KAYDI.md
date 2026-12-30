@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · Geçme U ve Tuna 74 ön köşesi · Windows
+
+[T74-417-05 / M01](analizler/2026-12-30-tuna74-veranda-mesnet.md) için kullanıcının 25 Aralık tarihli altı SketchUp görüntüsü ile 338 kararı karşılaştırıldı. A yorumu geri çekildi. Referans B ile uyumlu, direk başında iki ayrı U var. M01’in projeye özel teyidi açık. Kaynak görseller yerelde korunuyor. Yalnız inceleme ve devir notları güncellendi.
+
 ## 30 Aralık 2026 · Tuna 74 ön cumba baş makası · Windows
 
 [T74-417-05 / M01](analizler/2026-12-30-tuna74-veranda-mesnet.md) için DXF’te ön kirişin dört kenar çizgisi iki planda karşılaştırıldı. Üç olası oturum ile üst görünüş dar ve geniş ekranda incelendi. A, B ve C yalnızca karar seçenekleri. Direk ve kiriş boyu, malzeme listesi, proje ve 419 uygulaması korunuyor.
