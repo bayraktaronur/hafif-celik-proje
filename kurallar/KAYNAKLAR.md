@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[417 · Tuna 74, aynı panodan iki 400 ve ayrı 1170 mm saha kesimi](../analizler/2026-12-30-plan-studio-417.md) · [Deneme](../tests/plan-studio-417.cjs) · [Sürüm kontrolleri](../analizler/2026-12-30-plan-studio-417-test.json) · [Altı örnek](../analizler/2026-12-30-plan-studio-417-ornekler.json)
+
 [416 · Dolu pano neti ve ortak pencere alt kotu](../analizler/2026-12-30-plan-studio-416.md) · [Deneme](../tests/plan-studio-416.cjs) · [Sürüm kontrolleri](../analizler/2026-12-30-plan-studio-416-test.json) · [Altı örnek](../analizler/2026-12-30-plan-studio-416-ornekler.json)
 
 [415 · Dolu panoların tam sevki ve yerinde kesim](../analizler/2026-12-30-plan-studio-415.md) · [Deneme](../tests/plan-studio-415.cjs) · [Sürüm kontrolleri](../analizler/2026-12-30-plan-studio-415-test.json) · [Altı örnek](../analizler/2026-12-30-plan-studio-415-ornekler.json)

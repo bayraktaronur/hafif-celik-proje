@@ -1,0 +1,148 @@
+{
+  "before": "bbdd58921027b60a23133266d62fc5f400706f1e28a98b6c4b977bb579effc84",
+  "after": "edcd24be6df313e5d3d198c5372abbcebc76d8f66af104b5e7101e4cbe23b2c2",
+  "cases": [
+    {
+      "case": "T40",
+      "level": 0,
+      "panels": 29,
+      "openings": 8,
+      "trusses": 7,
+      "loadingRows": 46,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": 23,
+      "autoAfter": 23,
+      "referenceMatch": 29,
+      "reload": true,
+      "transitions": 2
+    },
+    {
+      "case": "T74",
+      "level": 0,
+      "panels": 42,
+      "openings": 11,
+      "trusses": 9,
+      "loadingRows": 69,
+      "changed": [
+        "warnings",
+        "shipment",
+        "cost"
+      ],
+      "automaticChanged": [
+        "panels",
+        "joints",
+        "warnings",
+        "takeoff",
+        "shipment",
+        "cost"
+      ],
+      "autoBefore": 38,
+      "autoAfter": 42,
+      "referenceMatch": 42,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "Z54",
+      "level": 0,
+      "panels": 41,
+      "openings": 9,
+      "trusses": 8,
+      "loadingRows": 57,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "L74",
+      "level": 0,
+      "panels": 39,
+      "openings": 9,
+      "trusses": 19,
+      "loadingRows": 76,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "P718",
+      "level": 0,
+      "panels": 36,
+      "openings": 10,
+      "trusses": 3,
+      "loadingRows": 68,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "P718",
+      "level": 1,
+      "panels": 43,
+      "openings": 12,
+      "trusses": 10,
+      "loadingRows": 76,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "R470",
+      "level": 0,
+      "panels": 221,
+      "openings": 60,
+      "trusses": 27,
+      "loadingRows": 59,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    }
+  ],
+  "separateTrial": {
+    "case": "T74",
+    "level": 0,
+    "courseCm": [
+      125.5,
+      40,
+      166,
+      40,
+      125.5
+    ],
+    "outerPieces": 19,
+    "outerBoards": 18,
+    "innerPieces": 12,
+    "innerBoards": 11,
+    "siteCutsMm": [
+      [
+        400,
+        400
+      ],
+      [
+        1170
+      ]
+    ],
+    "windowPairStockAreaM2": 3.125,
+    "manualCourseRemoved": true
+  }
+}

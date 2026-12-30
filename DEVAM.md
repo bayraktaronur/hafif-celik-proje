@@ -1,3 +1,19 @@
+## 30 Aralık 2026 · Plan Studio 5.9.417 · Tuna 74 pano kontrolü
+
+[Program](taslaklar/odak-atolyesi/prefabrik-417.html) · [Kararlar, kaynaklar, ölçüler ve açık işler](analizler/2026-12-30-plan-studio-417.md) · [Tekrar testi](tests/plan-studio-417.cjs) · [34 kontrol](analizler/2026-12-30-plan-studio-417-test.json) · [Yedi kat](analizler/2026-12-30-plan-studio-417-ornekler.json)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| T74-417-01 | Salon Ö2 ve Ö3 | Tamamlandı. Kullanıcı iki 400 mm için tek tam 1250 sevk ve montajda kesim dedi. Dış dolu stok 18/18. |
+| T74-417-02 | İç dönüş Ö9 | Tamamlandı. 117,5 cm yerleşim, 1170 mm net, tek tam 1250 sevk ve yerinde kesim. İç dolu stok 11/11. |
+| T74-417-03 | Pano ve H dizisi | Tamamlandı. Otomatik 38/42 → 42/42. Kayıtlı dizi 42/42. Dış ölçü değişmedi. |
+| T74-417-04 | Ortak baş makas | Sırada. Y 753 cm’de ilk 381,5 cm üst üste. Çizim ve Excel 8, model 9. Özel başın bu akstaki görevini ölçüyle gösterip sor. |
+| T74-417-05 | Bağlantılar | Açık. Tek tarafı U direk, 100’lük U ve kiriş sipariş boyları. |
+| T74-417-06 | Çatı | Açık. Omega, Z, aşık, örtü ve özel mahya ayrımı. |
+| T74-417-07 | Açıklıklar | Açık. Yüksek pencereler ve 120/100 alt kotları, kapı yönleri, PVC seçimi. |
+
+Deneme yalnız yerelde outputs/Plan-Studio-417/Tuna74-417.html ve Tuna74-417.json olarak açılıyor. Dışa aktarılan ayrı kopyada yalnız salonun özel sırası kaldırıldı. Müşteri dosyaları ve arşivler dağıtıma girmedi. Kaynak ve karşılaştırma dosyalarının konumları ile özetleri raporda. Önceki Tuna 40 farkları devam ediyor. Yeni özelliklere ara sürüyor. Tuna 74 sonrası sıra Zey, Limit, P718 ve Rize.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.416 · Dolu pano ve pencere kotları
 
 [Program](taslaklar/odak-atolyesi/prefabrik-416.html) · [Karar ve kapsam](analizler/2026-12-30-plan-studio-416.md) · [Test](tests/plan-studio-416.cjs) · [33 kontrol](analizler/2026-12-30-plan-studio-416-test.json) · [Yedi kat](analizler/2026-12-30-plan-studio-416-ornekler.json)

@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.417 · Windows
+
+Tuna 74 zemin katında kullanıcı A ve B için bir tam pano, iç dönüş için ayrı tam pano sevkini ve montajda kesimi doğruladı. T74-417-01, 02 ve 03 tamamlandı. Kayıtlı ve otomatik 42/42. Dış 18, iç 11 tam stok. İlk denemenin Zey ve P718 üst katına etkisi kaldırıldı. 34 test grubu ve yedi kat karşılaştırması geçti. Mimar, mühendis ve yapı kontrolü son dağıtımı tekrar inceledi. [Ölçü ve doğrulama kaydı](analizler/2026-12-30-plan-studio-417.md) yerel örneklerin konumlarını da içeriyor. Örnekler ve özel dosyalar ortak dağıtım dışında. Sırada T74-417-04 ortak baş makası var. Bağlantılar, çatı kalemleri ile açıklıklar T74-417-05–07 olarak açık.
+
 ## 30 Aralık 2026 · 5.9.416 · Windows
 
 PANO-416-01, PEN-416-01 ve PEN-416-02. Dolu panoda 1050 ve 625 mm netler ile iki yarım için tek tam sevk doğrulandı. Pencere kotu projeden ve özel pencereden yönetiliyor. Üretim boşluğu, ürün ve model ayrı kontrol edildi. Mimar, mühendis ve yapı kontrolü incelemelerinde çıkan eski fiyat eşleştirmesi düzeltildi. Yerel örnekte arşiv ve model markaları ayrıldı. 33 kontrol grubu, altı yapı ve yedi katın eski sonuçları, ayrıca Tuna 40 kopyasının 29 pano yerleşimi doğrulandı.
