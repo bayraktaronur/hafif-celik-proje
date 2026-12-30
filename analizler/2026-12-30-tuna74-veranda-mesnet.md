@@ -1,5 +1,7 @@
 # Tuna 74 · Ön sol veranda mesnet karşılaştırması
 
+**Güncel karar · [VER-U-420](2026-12-30-plan-studio-420.md)** Kullanıcı geçme U birleşimini bütün standart veranda direk ve kirişlerinde teyit etti. M01 altındaki iki ön direğe de uygulanır. Aşağıdaki 419 kaydında açık görünen bu konu kapandı. Makas sabitleme ve kesim detayları ayrı tutulur.
+
 30 Aralık 2026 · Zemin katı ve çatı · 5.9.419 · T74-417-05
 
 Kullanıcı, teyit bekleyen iki makasın veranda direk ve kirişleriyle ilişkisini AutoCAD üzerinde görmek istedi. Bu adım ölçülü incelemedir. Firma kuralı, hesap, dağıtım, müşteri çizimi ve sevk kararı değiştirilmedi.

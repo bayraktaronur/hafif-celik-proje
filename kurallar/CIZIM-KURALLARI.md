@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.419** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-419.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-419.html)
+**30 Aralık 2026 · 5.9.420** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-420.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-420.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 420 · Standart veranda direği ve kiriş bağlantısı
+
+**VER-U-420 · Genel firma kuralı · 30 Aralık 2026.** Kullanıcı, SketchUp’taki geçme U detayını bütün standart prefabrik veranda direk ve kirişleri için teyit etti. 338’de baş makasla bağlantılı sıraya uygulanan detay, planda çizilmiş standart serbest veranda direklerini ve bunlarla eşleşen yavru çatı mesnetlerini de kapsar. Standart durumda aynı kararı tekrar sorma. Yeni bir özel imalat, farklı kesit, çelişen ölçü veya eşleşmeyen mesnet varsa yalnız o farkı sor.
+
+1. Her gerçek direk yüzüne bağlanan kiriş ucu için bir geçme U say. Sırtı direğe dayanır, kanatları kirişin içine girer. Ön ve yan kirişin birleştiği köşede iki ayrı yüzde birbirine dik iki U bulunur. Düz ara direkte karşılıklı iki bağlantı, üç kirişli direkte üç bağlantı vardır. Duvar ucuna ve çatı konturundaki boş köşeye hayali direk veya U ekleme.
+2. Standart 100 × 100 mm profilin net kiriş boyunu direk ve duvar yüzleri arasında ölç. Direk ile kirişin üstü aynı kotta biter. Modelde direk başına bir 200 × 200 × 5 mm taban flanşı vardır. Flanş dahil 2500 mm üst kot, 2495 mm gövde ve 5 mm flanşa karşılık gelir. Gerçek mesnet kotunu her katta ayrı al. Model kotu ile profilin sipariş ve kesim boylarını ayrı tut.
+3. Geometri, montaj ve yükleme aynı birleşimi izler. Kirişin sevk boyuna mevcut 100 mm payı bir kez kat. Direği, kirişi veya flanşı ikinci kez fiyatlama. Yetersiz direk stoğunu otomatik sevke çıkarma. Serbest veranda direği, baş makas direği, duvar köşe direği, iç duvarın tek tarafı U kutu profili ve çektirme U ayrı kalemlerdir.
+4. Tuna 74 ön verandasında iki direk, iki flanş, üç kiriş ve dört geçme U vardır. M07’nin yan kirişe oturması ayrı bir proje kararıdır. Makas altında ek direk veya otomatik bağlantı parçası oluşturma. U kesimi, delikleri, kaynak ve sabitleme detayları, taşıma yeterliliği ve kesin sevk bu kuralla onaylanmaz.
 
 ## Tuna 74 · Ç01/M07 özel baş makasın sol mesnedi
 

@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · Plan Studio 5.9.420 · Windows
+
+[VER-U-420](analizler/2026-12-30-plan-studio-420.md) kullanıcının onayıyla standart veranda birleşimlerine genellendi. İki ön direk ve dört U Tuna 74’te doğrulandı. Eski stok ayarları, flanş maliyeti, kesirli ölçüler, montaj ve yedi kat tekrar denetlendi. İç bölme ucundaki tek tarafı U, veranda bağlantısından ayrı inceleniyor. Projeler ve referans görseller yerelde kaldı.
+
 ## 30 Aralık 2026 · Geçme U ve Tuna 74 ön köşesi · Windows
 
 [T74-417-05 / M01](analizler/2026-12-30-tuna74-veranda-mesnet.md) için kullanıcının 25 Aralık tarihli altı SketchUp görüntüsü ile 338 kararı karşılaştırıldı. A yorumu geri çekildi. Referans B ile uyumlu, direk başında iki ayrı U var. M01’in projeye özel teyidi açık. Kaynak görseller yerelde korunuyor. Yalnız inceleme ve devir notları güncellendi.

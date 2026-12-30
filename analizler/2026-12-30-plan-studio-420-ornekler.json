@@ -1,0 +1,208 @@
+{
+  "version": "5.9.420",
+  "sha256": "cd2f08b5e782bdfcb0cddd8806fc12bf5ca62dc6ed0722426c591fe97b8ef357",
+  "rule": "VER-U-420",
+  "buildings": 6,
+  "floors": [
+    {
+      "sample": "T40",
+      "level": "Zemin",
+      "counts": {
+        "post": 0,
+        "beam": 0,
+        "plate": 0,
+        "socket": 0
+      },
+      "postTopsMm": [],
+      "beamNetAndStockMm": [],
+      "pricedFlanges": 0,
+      "blockedShortStockPosts": 0,
+      "assemblyMatchesIncludingUpperLevel": 0,
+      "unmatched": 0,
+      "planUnchanged": true
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin",
+      "counts": {
+        "post": 2,
+        "beam": 3,
+        "plate": 2,
+        "socket": 4
+      },
+      "postTopsMm": [
+        2500
+      ],
+      "beamNetAndStockMm": [
+        [
+          1155,
+          1255
+        ],
+        [
+          2410,
+          2510
+        ],
+        [
+          3715,
+          3815
+        ]
+      ],
+      "pricedFlanges": 2,
+      "blockedShortStockPosts": 2,
+      "assemblyMatchesIncludingUpperLevel": 11,
+      "unmatched": 0,
+      "planUnchanged": true
+    },
+    {
+      "sample": "Z54",
+      "level": "Zemin",
+      "counts": {
+        "post": 0,
+        "beam": 0,
+        "plate": 0,
+        "socket": 0
+      },
+      "postTopsMm": [],
+      "beamNetAndStockMm": [],
+      "pricedFlanges": 0,
+      "blockedShortStockPosts": 0,
+      "assemblyMatchesIncludingUpperLevel": 0,
+      "unmatched": 0,
+      "planUnchanged": true
+    },
+    {
+      "sample": "L74",
+      "level": "Zemin",
+      "counts": {
+        "post": 3,
+        "beam": 5,
+        "plate": 3,
+        "socket": 7
+      },
+      "postTopsMm": [
+        2500
+      ],
+      "beamNetAndStockMm": [
+        [
+          1155,
+          1255
+        ],
+        [
+          1155,
+          1255
+        ],
+        [
+          3665,
+          3765
+        ],
+        [
+          4292.5,
+          4392.5
+        ],
+        [
+          4970,
+          5070
+        ]
+      ],
+      "pricedFlanges": 3,
+      "blockedShortStockPosts": 3,
+      "assemblyMatchesIncludingUpperLevel": 18,
+      "unmatched": 0,
+      "planUnchanged": true
+    },
+    {
+      "sample": "P718",
+      "level": "Zemin kat",
+      "counts": {
+        "post": 4,
+        "beam": 6,
+        "plate": 4,
+        "socket": 8
+      },
+      "postTopsMm": [
+        2414.8,
+        2415.4
+      ],
+      "beamNetAndStockMm": [
+        [
+          1155,
+          1255
+        ],
+        [
+          1155,
+          1255
+        ],
+        [
+          2410,
+          2510
+        ],
+        [
+          2410,
+          2510
+        ],
+        [
+          2412.5,
+          2512.5
+        ],
+        [
+          6175,
+          6275
+        ]
+      ],
+      "pricedFlanges": 4,
+      "blockedShortStockPosts": 4,
+      "assemblyMatchesIncludingUpperLevel": 33,
+      "unmatched": 0,
+      "planUnchanged": true
+    },
+    {
+      "sample": "P718",
+      "level": "1. kat",
+      "counts": {
+        "post": 2,
+        "beam": 3,
+        "plate": 2,
+        "socket": 4
+      },
+      "postTopsMm": [
+        2500
+      ],
+      "beamNetAndStockMm": [
+        [
+          1150,
+          1250
+        ],
+        [
+          1150,
+          1250
+        ],
+        [
+          3665,
+          3765
+        ]
+      ],
+      "pricedFlanges": 2,
+      "blockedShortStockPosts": 2,
+      "assemblyMatchesIncludingUpperLevel": 11,
+      "unmatched": 0,
+      "planUnchanged": true
+    },
+    {
+      "sample": "R470",
+      "level": "Zemin",
+      "counts": {
+        "post": 0,
+        "beam": 0,
+        "plate": 0,
+        "socket": 0
+      },
+      "postTopsMm": [],
+      "beamNetAndStockMm": [],
+      "pricedFlanges": 0,
+      "blockedShortStockPosts": 0,
+      "assemblyMatchesIncludingUpperLevel": 0,
+      "unmatched": 0,
+      "planUnchanged": true
+    }
+  ]
+}

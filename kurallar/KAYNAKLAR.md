@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[VER-U-420 · Tüm standart veranda direk ve kirişlerinde geçme U](../analizler/2026-12-30-plan-studio-420.md) · [Test](../tests/plan-studio-420.cjs) · [Örnek katlar](../analizler/2026-12-30-plan-studio-420-ornekler.json) · [Kontroller](../analizler/2026-12-30-plan-studio-420-test.json)
+
 [T74-417-05 · Tuna 74 veranda mesnetleri, M07 oturum teyidi ve kiriş etiketleri](../analizler/2026-12-30-tuna74-veranda-mesnet.md)
 
 [419 · Cumba aşık uçları ve ortak saçak](../analizler/2026-12-30-plan-studio-419.md) · [Deneme](../tests/plan-studio-419.cjs) · [Kontroller](../analizler/2026-12-30-plan-studio-419-test.json) · [Yedi kat](../analizler/2026-12-30-plan-studio-419-ornekler.json)

@@ -1,3 +1,15 @@
+## 30 Aralık 2026 · Plan Studio 5.9.420 · Veranda bağlantıları
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-420.html) · [Kural defteri](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-30-plan-studio-420.md) · [Tekrar testi](tests/plan-studio-420.cjs) · [Kontroller](analizler/2026-12-30-plan-studio-420-test.json) · [Altı yapı, yedi kat](analizler/2026-12-30-plan-studio-420-ornekler.json)
+
+**Genel karar VER-U-420 kapandı.** Bütün standart veranda direk ve kirişlerinde SketchUp’taki geçme U birleşimi uygulanır. Birleşim yönünü yeniden sorma. Köşe başında karşılanan iki kiriş için dik iki U, bir direk ve bir flanş sayılır. Üst kotlar ortaktır. Her katta kiriş uçları ve direk yüzleri üzerinden doğrula. Bağlantı parçasını çektirme U ile karıştırma.
+
+**Tuna 74 zemin · T74-417-05.** Ön iki direkte geçme U teyit edildi. M07 altına yeni direk konmaz. Makas sabitleme yöntemi yalnız not olarak kaldı. Excel ve modeldeki 2500 mm flanşlı direk kararı korunuyor. 2400 mm AutoCAD yazısı eski fark olarak kaydedildi. Üç kirişin kesim boylarını kendiliğinden değiştirme.
+
+**Sıradaki konu** 6 cm mutfak bölmesinin serbest ucundaki tek tarafı U kutu profil. DXF merkezi (3815, 5020) mm, pano yüzü (3815, 5050) mm. Excel’de 60 × 60 × 2500 mm bir adet. Program bu uçta 60 × 2440 mm çektirme U sayıyor. Tek tarafı U profilin kullanım koşulunu ve çektirme U’nun ayrıca sayılıp sayılmadığını netleştir. 1170 mm pano için bir tam stok sevki daha önce kararlaştırıldı. Tekrar sorma. Sonra 100 × 2440 mm iki U kalemini kontrol et.
+
+419’daki ASIK-419-02, T74-417-06–07 ve önceki Tuna 40 açık kayıtları korunuyor. Yeni özelliklere ara verildi. Örnekler sırasıyla Zey, Limit, P718 ve Rize. Yerel inceleme dosyaları outputs/Plan-Studio-420 içinde. Diğer cihazdaki müşteri projelerinin eşitliği doğrulanmadı. Müşteri dosyalarını uygulama dağıtımına alma.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.419 · Cumba aşıkları
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-419.html) · [Ölçü karşılaştırması](analizler/2026-12-30-plan-studio-419.md) · [Tekrar testi](tests/plan-studio-419.cjs) · [36 kontrol](analizler/2026-12-30-plan-studio-419-test.json) · [Altı yapı, yedi kat](analizler/2026-12-30-plan-studio-419-ornekler.json)
