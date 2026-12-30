@@ -1,3 +1,16 @@
+## 30 Aralık 2026 · Plan Studio 5.9.411 · Mimari sunum ve antet
+
+[Program](taslaklar/odak-atolyesi/prefabrik-411.html) · [Denetim](analizler/2026-12-30-plan-studio-411.md) · [Test](tests/plan-studio-411.cjs)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| SUNUM-411-01 | Sunum tasarımı | A3, HTML ve 9:16 düzeni, yazılar, antet, sayfa seçimi, ekran yakınlaştırması ve fiyat alanı denetlendi. |
+| SUNUM-410-01 | Müşteri fiyatı | Proje başına bir TL tutarı, KDV dahil veya hariç ve isteğe bağlı oran. A3, HTML ve 9:16 çıktıları kontrol edildi. Maliyet bağlantısı sonraki aşamaya bırakıldı. |
+| MAKAS-407-02 | Taşıyıcılar | Dikey L örneğinde 8 makasın 4'ü için mesnet açık. Yatay örnekte M1 hizası ek H ile sağlanabiliyor. Statik ve bağlantı detayları teyit bekliyor. |
+| GIDER-405-02 | Ayaklı klozet | Gerçek ürünün çıkış ölçüsü teyit bekliyor. |
+| OMEGA-402-02 | Dört ara profil ucu | 12 mm dudak birleşimi ve özel boy sevki açık. |
+| SU-EXCEL-02 | Sevk | Önceki ürün farkları ve saha kontrolü açık. |
+
 ## 30 Aralık 2026 · Plan Studio 5.9.410 · Sunumda fiyat ve KDV
 
 [Program](taslaklar/odak-atolyesi/prefabrik-410.html) · [Denetim](analizler/2026-12-30-plan-studio-410.md) · [Test](tests/plan-studio-410.cjs)

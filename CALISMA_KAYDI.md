@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.411
+
+SUNUM-411-01. Sunum ekranı ve çıktılarda başlık, mimari görsel, alanlar, fiyat ve antet düzeni yenilendi. Dosyalar Türkçe yazı tipiyle çevrimdışı çalışır. [Kontrol kaydı](analizler/2026-12-30-plan-studio-411.md)
+
 ## 30 Aralık 2026 · 5.9.410
 
 SUNUM-410-01. Müşteri sunumuna isteğe bağlı TL fiyatı eklendi. Kullanıcı KDV dahil veya hariç seçer. Oran girilirse tutarlar ortak hesapla ayrıştırılır. [Kontrol kaydı](analizler/2026-12-30-plan-studio-410.md)

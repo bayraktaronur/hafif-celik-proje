@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.410** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-410.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-410.html)
+**30 Aralık 2026 · 5.9.411** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-411.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-411.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 411 · Mimari sunum, yazı ve antet
+
+1. Müşteri sunumunda proje adı ve konumu ile aks alanlarını üstte, mimari görseli ayrı bir alanda, iletişim ve isteğe bağlı fiyatı görselin altında tut. Seçili pafta türlerine göre plan, iç yerleşim, cephe, çatı ve teknik özellikleri ortak başlık düzeninde ver. Antette kullanıcı logosu ve ikinci logo, proje, çizim, ölçek ve pafta numarası için yer ayır. Kapalı logo yerine başka marka ekleme.
+2. A3 ve 9:16 sayfalarda Türkçe destekli Poppins ailesini, koyu petrol ve turkuaz vurguları kullan. Çevrimdışı HTML yazı tiplerini ve lisansı içerir. Baskı ölçeğini ekran yakınlaştırmasından bağımsız koru. Ana başlık normal uzunlukta yaklaşık 20 punto, bölüm adı 9 punto. Uzun metni kalan alana sığdır. Ölçü ve teknik bilgileri silme.
+3. Sunum önizlemesinde doğrudan sayfa seçimi, Tam sayfa ve Sayfa genişliği seçenekleri bulunur. A3 plan çizimi 390 × 220 mm alandadır. Telefon sayfaları 1080 × 1920 piksel. 410 fiyat ve KDV kuralları sürer. Tasarım değişikliği yapı geometrisini, atölye hesabını ve metrajı etkilemez.
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-411.md)
 
 ## 410 · Müşteri sunumunda fiyat ve KDV
 
