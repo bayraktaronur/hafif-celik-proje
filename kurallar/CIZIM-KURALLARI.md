@@ -12,6 +12,7 @@ Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesin
 - Önceki net + 100 mm hesabı özel sevk ölçüsü yoksa taslak öneridir. Yükleme listesinde standart veranda kirişi satırına mm olarak girilen sevk boyuna yeni pay ekleme. Aynı satırın tüm kirişlerine uygula. Geometri değişince eski düzeltmeyi otomatik aktarma. Uzunluğu, maliyeti, montajı ve dışa aktarmayı aynı sevk üzerinden denetle. Kısa kalan sevki farkıyla işaretle. Nominal fark tek başına U kalınlığı, imalat toleransı veya montaj onayı vermez.
 - **Tuna 74 zemin.** VK01 / VK02 / VK03 netleri 2410 / 3715 / 1155 mm. AutoCAD yazıları ve Excel sevkleri 2500 / 3710 / 1250 mm. Bunlar örnek kayıttır. 90, −5 veya 95 mm başka kirişlerde varsayılan olmaz. Ön kiriş 5 mm kısa göründüğü için birleşim kontrolü sürer.
 - Veranda omega başlangıcını yalnız deneme kopyasında sol kiriş iç yüzünden 1255 mm al. İki ara omega X1305 ve X2560 mm olur. Salon X5070 mm korunur. CAD’deki X5100 mm için tüm mahali kaydırma. Tek uçtaki H veya duvar yüzü, genel hizalama kuralını değiştirmez.
+- **T74-417-06 · Salon kararı, 31 Aralık 2026.** Standart omega aks aralığı 125,50 cm olarak kalır. Tuna 74 zemin katta ilk salon hattı 60 mm bölmenin X5070 mm merkezinde kalır. AutoCAD’de sağ yüzdeki X5100 mm hattına göre 30 mm fark kullanıcı tarafından kabul edildi. Sonraki X6325 mm hattı ve 3685 mm net boy değişmez. Bu karar diğer farklar için 30 mm tolerans oluşturmaz. Sağ veranda kirişinin omega türü ayrı değerlendirilir.
 
 ## 423 · Pencere alt ve üst panolarının ayrı sevki
 

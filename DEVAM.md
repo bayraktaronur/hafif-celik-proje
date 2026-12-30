@@ -7,6 +7,7 @@
 | VER-424 | Sevk boyu | Tamamlandı. Montaja yakın veya sahada kesilmek üzere uzun sevk. Net + 100 mm yalnız varsayılan. Özel boydan sonra pay ekleme. 41/41 kontrol, 7 eski kat aynı. |
 | T74-417-05 | Veranda | Sol, ön, sağ sevk 2500, 3710, 1250 mm. Ön kiriş netten 5 mm kısa, U ve montaj teyidi açık. M07 altına direk ekleme. |
 | T74-417-06 | Omega | Deneme kopyasında iki veranda aksı DXF ile eşleşti. Salonda X5070 korundu, DXF X5100. Sağ kirişte 220 mm örtüşme, omega türü açık. |
+| T74-417-06 · Salon | Karar kapandı | Kullanıcı 1255 mm aksı onayladı. X5070 korunur. Bu projedeki 30 mm farkı yeniden sorma. Sağ kiriş VK03 incelemesi ayrı. |
 | T74-417-07 | Açıklıklar | PEN-423 kararı korunuyor. Teknik konular öncelikli. P1, kasa neti, kapı yönü ve PVC donanımı ertelendi. |
 
 Yerel örnek `outputs/Plan-Studio-424/Tuna74-424.html` ve `Tuna74-Veranda-Kontrol.html` ortak dağıtıma dahil edilmedi. İkinci bilgisayarda çalıştırma doğrulanmadı. Sırada sağ kiriş omega türü, Z sacı, mahya, örtü ve ASIK-419-02 kısa aşık stokları var. Tuna 40 kalan konuları ile Zey, Limit, P718 ve Rize sırası korunuyor. Üretim veya montaj onayı yok.

@@ -8,6 +8,16 @@ p.setDefaultTimeout(25000);await p.goto(pathToFileURL(path.resolve(__dirname,'..
 await p.click('#homeNew');await p.fill('#nameBox','Makas denemesi');await p.click('#rename .primary');
 await p.waitForFunction(()=>document.querySelector('iframe.active')?.contentWindow?.Studio?.state()?.projectName==='Makas denemesi');
 const f=await(await p.$('iframe.active')).contentFrame();
+// A single 60 mm partition face must not break a normal 1255 mm pitch.
+const placement=await f.evaluate(()=>{
+ const C=PrefabOmega60, options=C.settings(), pts=[[0,0],[512,0],[512,376.5],[0,376.5]].map(([x,y])=>({x,y}));
+ const edges=pts.map((a,i)=>({a,b:pts[(i+1)%4],k:i===0?6:10,id:i}));
+ const base=C.layout(edges,90,options);
+ const refs=[133.5,256,381.5].flatMap(x=>[0,376.5].map(y=>({x,y})));
+ const result=C.panelLayout(edges,90,options,base,refs);
+ return {step:options.step,axes:result.axes,net:result.parts.map(p=>p.netMm),pairs:result.hCheck.count,moved:result.hCheck.moved};
+});
+assert.deepEqual(placement,{step:125.5,axes:[130.5,256,381.5],net:[3685,3685,3685],pairs:2,moved:false});
 
 
 async function sample(w,d,v=0,k=6,dir='yatay'){
