@@ -1,3 +1,16 @@
+## 30 Aralık 2026 · Plan Studio 5.9.418 · Tuna 74 özel baş makası
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-418.html) · [Karar ve kanıt](analizler/2026-12-30-plan-studio-418.md) · [Tekrar testi](tests/plan-studio-418.cjs) · [35 kontrol](analizler/2026-12-30-plan-studio-418-test.json) · [Altı yapı, yedi kat](analizler/2026-12-30-plan-studio-418-ornekler.json)
+
+| Kimlik | Konu | Son durum |
+|---|---|---|
+| T74-417-04 / MAKAS-418-01 | Cumba ve özel baş makas | Tamamlandı. Kullanıcı iç eğimin özel başa işlendiğini ve en önde ayrı kısa baş olduğunu doğruladı. Y 753 ve 878,5 cm. 9 → 8 konum. [Ölçülü kontrol](analizler/2026-12-30-plan-studio-418.md). |
+| T74-417-05 | Bağlantılar ve mesnetler | Sırada. Ç01/M07 ve Ç02/M01 için veranda direği ve kiriş bağlantılarını, tek tarafı U direği, 100’lük U ve kiriş boylarını AutoCAD ile karşılaştır. |
+| T74-417-06 | Çatı ve sevk | Açık. Omega ve Z sacı 8’er / 9’ar. Kısa aşıklar, örtü, mahya, özel profil maliyeti, kesim ve kesin sevk ayrı kontrol edilecek. |
+| T74-417-07 | Açıklıklar | Açık. Pencere alt kotları, kapı yönleri ve PVC seçimi. |
+
+T74-417-01–03 sonuçları korundu. Önceki Tuna 40 farkları açık. Yeni özelliklere ara sürüyor. Sonraki örnekler Zey, Limit, P718 ve Rize. Bu bilgisayarda outputs/Plan-Studio-418 içindeki proje, 3B ve pafta yalnızca yerel kontrol kopyaları. Orijinal değiştirilmedi. Diğer bilgisayardaki müşteri kaydı ve yerel çizimlerin eşitliği doğrulanmadı.
+
 ## 30 Aralık 2026 · Plan Studio 5.9.417 · Tuna 74 pano kontrolü
 
 [Program](taslaklar/odak-atolyesi/prefabrik-417.html) · [Kararlar, kaynaklar, ölçüler ve açık işler](analizler/2026-12-30-plan-studio-417.md) · [Tekrar testi](tests/plan-studio-417.cjs) · [34 kontrol](analizler/2026-12-30-plan-studio-417-test.json) · [Yedi kat](analizler/2026-12-30-plan-studio-417-ornekler.json)
@@ -7,7 +20,7 @@
 | T74-417-01 | Salon Ö2 ve Ö3 | Tamamlandı. Kullanıcı iki 400 mm için tek tam 1250 sevk ve montajda kesim dedi. Dış dolu stok 18/18. |
 | T74-417-02 | İç dönüş Ö9 | Tamamlandı. 117,5 cm yerleşim, 1170 mm net, tek tam 1250 sevk ve yerinde kesim. İç dolu stok 11/11. |
 | T74-417-03 | Pano ve H dizisi | Tamamlandı. Otomatik 38/42 → 42/42. Kayıtlı dizi 42/42. Dış ölçü değişmedi. |
-| T74-417-04 | Ortak baş makas | [Plan ve imalat detayı](analizler/2026-12-30-tuna74-ortak-makas.md) incelendi. Y 753 cm’de Ç01/M07 ve Ç02/M01 aynı aksı ve üst U yüzlerini tekrarlıyor. 39B8E1 özel baş, 39C178 ayrı ön baş eşlemesi kullanıcı teyidini bekliyor. |
+| T74-417-04 | Ortak baş makas | [Plan ve imalat detayı](analizler/2026-12-30-tuna74-ortak-makas.md) incelendi. Y 753 cm’de Ç01/M07 ve Ç02/M01 aynı aksı ve üst U yüzlerini tekrarlıyor. 39B8E1 özel baş, 39C178 ayrı ön baş eşlemesi 418’de kullanıcı teyidiyle kapandı. |
 | T74-417-05 | Bağlantılar | Açık. Tek tarafı U direk, 100’lük U ve kiriş sipariş boyları. |
 | T74-417-06 | Çatı | Açık. Omega, Z, aşık, örtü ve özel mahya ayrımı. |
 | T74-417-07 | Açıklıklar | Açık. Yüksek pencereler ve 120/100 alt kotları, kapı yönleri, PVC seçimi. |

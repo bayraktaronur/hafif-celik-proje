@@ -1,0 +1,149 @@
+{
+  "before": "edcd24be6df313e5d3d198c5372abbcebc76d8f66af104b5e7101e4cbe23b2c2",
+  "after": "3256712a45c902cc60e04ad1585a4dbf645e778ab7f0352efb44ae38540fe44c",
+  "cases": [
+    {
+      "case": "T40",
+      "level": 0,
+      "panels": 29,
+      "openings": 8,
+      "trusses": 7,
+      "loadingRows": 46,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": 23,
+      "autoAfter": 23,
+      "referenceMatch": 29,
+      "reload": true,
+      "transitions": 2
+    },
+    {
+      "case": "T74",
+      "level": 0,
+      "panels": 42,
+      "openings": 11,
+      "trusses": 8,
+      "loadingRows": 70,
+      "changed": [
+        "trusses",
+        "takeoff",
+        "shipment",
+        "cost"
+      ],
+      "automaticChanged": [
+        "trusses",
+        "takeoff",
+        "shipment",
+        "cost"
+      ],
+      "autoBefore": 42,
+      "autoAfter": 42,
+      "referenceMatch": 42,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "Z54",
+      "level": 0,
+      "panels": 41,
+      "openings": 9,
+      "trusses": 8,
+      "loadingRows": 57,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "L74",
+      "level": 0,
+      "panels": 39,
+      "openings": 9,
+      "trusses": 19,
+      "loadingRows": 76,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "P718",
+      "level": 0,
+      "panels": 36,
+      "openings": 10,
+      "trusses": 3,
+      "loadingRows": 68,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "P718",
+      "level": 1,
+      "panels": 43,
+      "openings": 12,
+      "trusses": 10,
+      "loadingRows": 76,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    },
+    {
+      "case": "R470",
+      "level": 0,
+      "panels": 221,
+      "openings": 60,
+      "trusses": 27,
+      "loadingRows": 59,
+      "changed": [],
+      "automaticChanged": [],
+      "autoBefore": null,
+      "autoAfter": null,
+      "referenceMatch": null,
+      "reload": true,
+      "transitions": 1
+    }
+  ],
+  "sharedHeadTrial": {
+    "case": "T74",
+    "level": 0,
+    "placement": {
+      "Baş makas": 1,
+      "Orta makas": 5,
+      "Özel baş makas": 1,
+      "Cumba baş makas": 1
+    },
+    "axisMm": [
+      7530,
+      8785
+    ],
+    "spanMm": [
+      8885,
+      3815
+    ],
+    "spacingMm": 1255,
+    "upperUfacesBefore": 52,
+    "upperUfacesAfter": 39,
+    "purlinRuns": 26,
+    "mountingFrames": 8,
+    "supportReview": [
+      "Ç01/M07",
+      "Ç02/M01"
+    ],
+    "shipmentApproved": false
+  }
+}

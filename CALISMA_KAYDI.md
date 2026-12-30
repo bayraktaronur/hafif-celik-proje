@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.418 · Windows
+
+T74-417-04 ve MAKAS-418-01 için kullanıcı kararı [418 raporuna](analizler/2026-12-30-plan-studio-418.md) işlendi. Tuna 74’te özel baş içine cumba eğimi ve ayrı dış cumba başı doğrulandı. Tekrarlanan üst U kaldırıldı. Montaj, 3B ve metraj sekiz makasta buluştu. Makas sevki imalat onayına bırakıldı. Kayıtlı ve otomatik pano 42/42 kaldı. Altı yapı, yedi kat karşılaştırması ve 35 kontrol grubu. Müşteri kayıtları ve çizimler uygulama dağıtımına eklenmedi. Sırada T74-417-05 veranda bağlantıları var. T74-417-06 ve 07, önceki işlerin açık kalanlarıyla birlikte DEVAM kaydında.
+
 ## 30 Aralık 2026 · Windows · Tuna 74 çatı karşılaştırması
 
 [T74-417-04](analizler/2026-12-30-tuna74-ortak-makas.md) için AutoCAD aksları, iki farklı cumba baş detayı, Excel ve 417 modelinin yüzleri incelendi. Aynı sıranın iki kez yerleştiği görüldü. Özel baş eşlemesi teyit bekliyor. Program 5.9.417, çizim ve sevk hesabı değişmedi. Önceki açık kayıtlar sürüyor.

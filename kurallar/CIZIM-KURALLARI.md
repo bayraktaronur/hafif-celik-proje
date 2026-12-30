@@ -1,15 +1,22 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.417** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-417.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-417.html)
+**30 Aralık 2026 · 5.9.418** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-418.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-418.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 418 · Cumba eğimli özel baş makas
+
+1. **T74-417-04 / MAKAS-418-01.** Firma kuralı kullanıcı tarafından doğrulandı. Aynı saçak eğimini paylaşan ana beşik ile dar cumba ortak uç aksında buluştuğunda uzun özel baş makası bir kez yerleştir. Cumbanın ortak dış eğimi ana üst başlıkla devam eder. İçe inen eğimi bu makasın içine işle. Cumbanın en önüne bir bağımsız cumba baş makası yerleştir. Arada kalan orta makasları koru.
+2. İki dikdörtgen beşiğin uçları birbirini izlemeli, küçük açıklık büyük açıklığın içinde tek yana dayanmalı. Gerçek makas aksını, aynı kotu, ortak saçak kenarını ve çakışan eğim düzlemini kontrol et. Aynı hizada iki çizgi görmek yeterli olmaz. Farklı kot, farklı eğim, ayrık veya belirsiz çoklu birleşimlerde otomatik birleştirme yapma. Özel veranda, bağlı yavru ve otomatik çıkma kurallarını koru.
+3. **Tuna 74 zemin ve çatı.** Y 753 cm’de tek özel baş, Y 878,5 cm’de dış cumba başı. İki aks arası 125,5 cm. Bir normal baş ve beş orta ile toplam sekiz. Plan ve 3B’deki konum, montaj adımı, metraj ve hesaplanan adet aynı makası izler. Travers için ortak aksı referans olarak koru.
+4. Mesnet açıklıkları 8885 ve 3815 mm, saçaklı plan enleri 9565 ve 4495 mm, AutoCAD imalat detayı enleri 9560 ve 4500 mm. 4500 + 5060 mm birleşim konumunu verir. Buradan kesim listesi çıkarma. Mesnet, profil kesimi, maliyet ve kesin sevk onayını ayrı takip et.
 
 ## 417 · Tuna 74 zemin katı, salon penceresi ve iç dönüş
 
 1. **T74-417-01.** Kullanıcı, salonun 160/160 penceresinin iki yanındaki 400 mm dolu parçalar için bir tam 1250 mm pano sevk edildiğini ve montajcının iki parçayı bu panodan kestiğini doğruladı. İki yerleşim, iki kesim, tek stok. Aynı pencerede, aynı kalınlık, yükseklik, tip ve dolgu grubunda eşleştir. Başka bir pencerenin parçasını veya balkon kesimini bu stoka karıştırma. Testere payı öncesi 450 mm farkı yeniden kullanılabilir stok sayma.
 2. **T74-417-02.** Mutfak ile salon arasındaki 60 mm tek iç pano serbest uçtan başlar. 122,5 cm aks boyundan 5 cm birleşim payı düşünce 117,5 cm yerleşir. AutoCAD etiketi 1170 mm net kesimdir. Kullanıcı bir tam 1250 mm pano sevkini ve montaj yerinde kesimi doğruladı. Genişliği aynı olan çok panolu bir duvara bu kararı aktarma.
 3. **T74-417-03.** Makas dizilimine dik, 100 mm, iki ucunda 5 cm pay bulunan kesintisiz 507 cm dış duvarda tek ortalı 160/160 pencere için sıra 125,5 + 40 + 166 + 40 + 125,5 cm. Karkası bölme. H noktalarını ve açıklığın ortasını gerçek yüzlerden denetle. Yerel aks istisnasını bu doğrulanmış diziyle sınırla. Elle kaydedilen sıraları koru. Bu iki kesimden genel bir cm → mm kesim formülü çıkarma.
-4. Saha stoklarını sevk, maliyet ve dolgu hesabında bir kez say. Konumları çizim, 3B ve montajda ayrı göster. Tuna 74’ün makas birleşimi, bağlantı profilleri ve pencere kotları ayrı inceleme bekliyor.
+4. Saha stoklarını sevk, maliyet ve dolgu hesabında bir kez say. Konumları çizim, 3B ve montajda ayrı göster. Ortak makas için 418 kararını uygula. Bağlantı profilleri ve pencere kotları ayrı inceleme bekliyor.
 
 ## 416 · Dolu pano neti ve pencere alt kotu
 
