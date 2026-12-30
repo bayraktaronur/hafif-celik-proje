@@ -1,3 +1,15 @@
+## 30 Aralık 2026 · Plan Studio 5.9.408 · Ana çatı, köşe ve pano
+
+[Program](taslaklar/odak-atolyesi/prefabrik-408.html) · [Denetim](analizler/2026-12-30-plan-studio-408.md) · [Test](tests/plan-studio-408.cjs)
+
+| Kimlik | İş | Durum |
+|---|---|---|
+| CATI-408-01 | Ana sınır ve yön, zemin kat | Üst üste ana çatı engellendi. Elle sınır, eski çakışmayı seçerek kaldırma, yön önizlemesi, köşe ve uç pano ölçüleri, H ve kayıt dönüşü denetlendi. |
+| MAKAS-407-02 | Taşıyıcılar | L denemesinde kısa açıklık seçeneğinde sekiz makasın dördünün altında duvar yok. Mesnet ve bağlantı detayı açık. Veranda ve boşluk üstü ayrıca kontrol edilir. |
+| GIDER-405-02 | Ayaklı klozet | Gerçek ürünün çıkış ölçüsü teyit bekliyor. |
+| OMEGA-402-02 | Dört ara profil ucu | 12 mm dudak birleşimi ve özel boy sevki açık. |
+| SU-EXCEL-02 | Sevk | Önceki ürün farkları ve saha kontrolü açık. |
+
 ## 30 Aralık 2026 · Plan Studio 5.9.407 · Makas yerleşimi
 
 [Program](taslaklar/odak-atolyesi/prefabrik-407.html) · [3B deneme](taslaklar/odak-atolyesi/makas-demo-407.html) · [Denetim](analizler/2026-12-30-plan-studio-407.md) · [Test](tests/plan-studio-407.cjs)

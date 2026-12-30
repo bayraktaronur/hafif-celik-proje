@@ -1,3 +1,7 @@
+## 30 Aralık 2026 · 5.9.408
+
+CATI-408-01. Ana çatının mesnet alanı çakışmaya karşı korundu. Çatı planında elle sınır ve köşe/pano yerleşimi öne alındı. L dönüşü, karma duvar kalınlıkları ve ayrı gövdeler denetlendi. [Kontrol kaydı](analizler/2026-12-30-plan-studio-408.md)
+
 ## 30 Aralık 2026 · 5.9.407
 
 MAKAS-407-01. Dikdörtgen ana çatıda kısa açıklık ve karede açık seçim. Ortak veya ayrı veranda, köşe direği, pano aksları ve döndürülebilen 3B deneme eklendi. [Kontrol kaydı](analizler/2026-12-30-plan-studio-407.md)

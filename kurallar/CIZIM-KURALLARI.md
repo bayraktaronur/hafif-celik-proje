@@ -1,8 +1,18 @@
 # Plan Studio çizim kuralları
 
-**30 Aralık 2026 · 5.9.407** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-407.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-407.html)
+**30 Aralık 2026 · 5.9.408** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-30-plan-studio-408.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-408.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 408 · Ana çatı sınırı, yön, köşe ve pano yerleşimi
+
+1. Bir katta aynı mesnet alanını ikinci ana çatıyla kapatma. Tam veya kısmi çakışmayı gerçek dönmüş sınırda denetle. Ortak kenar, saçak taşması, bağlı yavru çatı ve farklı gövdeyi üst üste ana çatı sayma. Eski çakışmalarda iki bölümü de koru, kullanıcı fazla bölümü seçerek kaldırsın. Bu sırada makas metrajını beklet ve sevki uyar.
+2. L planda önce ana çatının oturduğu kısmı çiz, ek kanadı ilgili kenara yavru çatı olarak bağla. Boş girintiyi dikdörtgen zarfla kendiliğinden örtme. Sağ veranda karga burnunu uygun veranda düzeni için kullan. Ana ve yavru sınır çizimini çatı planında doğrudan erişilebilir tut.
+3. Kısa açıklığı, mevcut makas dizilimini ve geçilen açıklığı ayrı göster. İlk elle çizilen sınırın kısa yönü mevcut pano düzenine uymuyorsa duvar akslarını koru, engeli ve yerleşimi göster. Kayıt açılışında imalat yönünü kendiliğinden değiştirme. Pano adedini korumak için dış ölçü değişecekse en ve derinlik farklarını önceden gösterip açık seçim al. Açıklık, özel taşıyıcı, kilitli makas ve özel birleşim denetimlerini atlama.
+4. Yön değişiminde köşe direği, aksa kadar devam eden cephe, karşı saçaklardaki H yerleri ve uç paylarını birlikte çöz. Yarım modül ötelenmiş kanatta iki tarafın uygun H eklerini izle. Paralel iç pano payını birleştiği duvar yüzünden al. 10 cm dış ve 6 cm iç duvarda 376,50 cm aks boyunca 120,50 + 125,50 + 120,50 cm, 6/6 cm'de 122,50 + 125,50 + 122,50 cm yerleşir. Bunlar yerleşim enleridir. Atölye kesim payı ayrıca teyit edilir.
+5. Bir duvar kanat boyunca kesiliyorsa, yalnız geometrik ölçü için aynı duvarın doğrulanabilen aksını devam ettir. Bu hattı mevcut taşıyıcı sayma. Altında duvar olmayan veya H dışında kalan uçları ve kapı ya da pencere üstünü ayrıca denetle. Mesnet teyidini planda ve sevkte açık tut.
+
+30 Aralık 2026 · [Sürüm ve kontrol](../analizler/2026-12-30-plan-studio-408.md)
 
 ## 407 · Prefabrik beşik çatıda kısa açıklık ve makas dizilimi
 
