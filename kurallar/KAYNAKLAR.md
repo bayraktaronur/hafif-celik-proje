@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[VER-425 · Cumba ve veranda yan kirişi, kesintisiz saçak omegası](../analizler/2026-12-31-plan-studio-425.md) · [Test](../tests/plan-studio-425.cjs) · [Örnek katlar](../analizler/2026-12-31-plan-studio-425-ornekler.json) · [Kontroller](../analizler/2026-12-31-plan-studio-425-test.json)
+
 [T74-417-06 · Onaylı salon aksı ve VK03 denemesi](../analizler/2026-12-31-plan-studio-424.md#salon-kararı-ve-sağ-kiriş-karşılaştırması)
 
 [VER-424 · Veranda kiriş sevki, omega başlangıcı ve sağ saçak](../analizler/2026-12-31-plan-studio-424.md) · [Test](../tests/plan-studio-424.cjs) · [Örnek katlar](../analizler/2026-12-31-plan-studio-424-ornekler.json) · [Kontroller](../analizler/2026-12-31-plan-studio-424-test.json)

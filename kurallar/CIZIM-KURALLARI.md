@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**31 Aralık 2026 · 5.9.424** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-31-plan-studio-424.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-424.html)
+**31 Aralık 2026 · 5.9.425** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-31-plan-studio-425.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-425.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 425 · Veranda yan kirişinde kesintisiz saçak omegası
+
+**VER-425 · 31 Aralık 2026 · Firma kararı.** Ana çatı ve cumba aynı özel baş makasta birleşiyorsa, ana çatının alın çıkmasının örttüğü kısımda da yan kiriş üstündeki saçak omegası devam eder. Duvar dış yüzünden ön direğin yakın yüzüne kadar tek parça al. Görünen iki bölüm için ayrıca profil sayma.
+
+- Örtülü bölümü ancak standart yan kiriş aynı aksı baştan sona izliyorsa, dış duvar ve ön direk uçları doğrulanıyorsa ve iç saçak tam olarak ortak alın kenarında bitiyorsa tamamla. Yönü bağımsız bir çatıda veya başka bir boşlukta bu birleşimden türetme. Eksik veya çelişkili örtüşmeyi kontrolde bırak.
+- Net omega boyunu kirişin sevk boyundan bağımsız hesapla. Stok boyunu aşan hatları tek parça gösterme. Ek yerini ayrıca kontrol et. Toplam metrajdan çıkan stok adedi, kesin kesim planı veya bağlantı onayı vermez.
+- **T74-417-06 kapandı.** Sağ yan VK03, 1255 mm aks üzerinde 50 + 50 mm düşülerek tek 1155 mm saçak omegası alır. Örtülü 220 mm ve görünen 935 mm aynı hattır. Bu değerleri diğer projelere sabitleme. Ön VK02 baş makas omegası olarak kalır. Salonun 1255 mm adımı korunur.
 
 ## 424 · Veranda kirişinde montaj ve sevk boyu
 
@@ -12,7 +20,7 @@ Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesin
 - Önceki net + 100 mm hesabı özel sevk ölçüsü yoksa taslak öneridir. Yükleme listesinde standart veranda kirişi satırına mm olarak girilen sevk boyuna yeni pay ekleme. Aynı satırın tüm kirişlerine uygula. Geometri değişince eski düzeltmeyi otomatik aktarma. Uzunluğu, maliyeti, montajı ve dışa aktarmayı aynı sevk üzerinden denetle. Kısa kalan sevki farkıyla işaretle. Nominal fark tek başına U kalınlığı, imalat toleransı veya montaj onayı vermez.
 - **Tuna 74 zemin.** VK01 / VK02 / VK03 netleri 2410 / 3715 / 1155 mm. AutoCAD yazıları ve Excel sevkleri 2500 / 3710 / 1250 mm. Bunlar örnek kayıttır. 90, −5 veya 95 mm başka kirişlerde varsayılan olmaz. Ön kiriş 5 mm kısa göründüğü için birleşim kontrolü sürer.
 - Veranda omega başlangıcını yalnız deneme kopyasında sol kiriş iç yüzünden 1255 mm al. İki ara omega X1305 ve X2560 mm olur. Salon X5070 mm korunur. CAD’deki X5100 mm için tüm mahali kaydırma. Tek uçtaki H veya duvar yüzü, genel hizalama kuralını değiştirmez.
-- **T74-417-06 · Salon kararı, 31 Aralık 2026.** Standart omega aks aralığı 125,50 cm olarak kalır. Tuna 74 zemin katta ilk salon hattı 60 mm bölmenin X5070 mm merkezinde kalır. AutoCAD’de sağ yüzdeki X5100 mm hattına göre 30 mm fark kullanıcı tarafından kabul edildi. Sonraki X6325 mm hattı ve 3685 mm net boy değişmez. Bu karar diğer farklar için 30 mm tolerans oluşturmaz. Sağ veranda kirişinin omega türü ayrı değerlendirilir.
+- **T74-417-06 · Salon kararı, 31 Aralık 2026.** Standart omega aks aralığı 125,50 cm olarak kalır. Tuna 74 zemin katta ilk salon hattı 60 mm bölmenin X5070 mm merkezinde kalır. AutoCAD’de sağ yüzdeki X5100 mm hattına göre 30 mm fark kullanıcı tarafından kabul edildi. Sonraki X6325 mm hattı ve 3685 mm net boy değişmez. Bu karar diğer farklar için 30 mm tolerans oluşturmaz. Sağ veranda kirişinin omega türü VER-425 ile sonuçlandı.
 
 ## 423 · Pencere alt ve üst panolarının ayrı sevki
 
@@ -885,7 +893,7 @@ Plan Studio, prefabrik yapı sektörüne özel bir yapı bilgi modelleme (BIM) v
 
 - Çatıları kat ve gövde bazında ele al. Ana çatı, yavru çatı, çıkma ve veranda bağlantılarını, bağlı mahyanın göreli açısını koru. Makasın iki mesnedini, H’yi, açıklığı, çıkmayı ve yönü karşılaştır. Dış direğin üstü ilgili baş makasın oturma düzlemine ulaşmalı. Planda ve 3B’de askıda kalan direği bildir.
 - Makas ve aşık numaralarını filtreye göre değiştirme. Her iki uç konumu, kümülatif aks, önceki aralık ve açıklığı göster. Eğim boyu ve yatay izdüşümü ayır. Açıklık üzerine veya H dışına gelen mesnedi ayrıca incele. Temsilî iç dikme ve çaprazlardan üretim reçetesi çıkarma.
-- Açık kiriş boyunu duvar veya direk yüzleri arasında al. Çıkma payı sonrası saçak altındaysa saçak omegası, alındaysa baş makas omegası, duvar üzerinde ise duvar omegası olarak değerlendir. Kısmi veya belirsiz örtüşmeyi kontrol listesine bırak. Profile özgü kesim, bindirme ve sevk değerlerini kendi kaydından al.
+- Açık kiriş boyunu duvar veya direk yüzleri arasında al. Çıkma payı sonrası saçak altındaysa saçak omegası, alındaysa baş makas omegası, duvar üzerinde ise duvar omegası olarak değerlendir. VER-425 ile doğrulanan birleşim dışında kısmi veya belirsiz örtüşmeyi kontrol listesine bırak. Profile özgü kesim, bindirme ve sevk değerlerini kendi kaydından al.
 - Baş makas menfezi sabit açık ve yatay lamellidir. Köşe direğinden başlayarak 125 cm aralıklı aday yerler oluştur. **125 cm menfez aralığı ile 125,50 cm pano modülünü ayır.** Kasa ve kotun alın üçgenine sığmasını, makas başlıklarıyla ve dikme veya çaprazlarla ilişkisini denetle. Adedi zorunlu 1–3 ile sınırlama. 300 × 1.400 mm başlangıç ölçüsünü, merkezleri ve alt kotu projede doğrula.
 - Yeni ara katta tanımlı 16 mm levha seçimini ve eski kayıttaki malzemeyi koru. Şase yerleşimiyle imalat boyunu ayır. 700,25 cm yerleşim için onaylı 7.000 mm değerini başka ölçülerden düşülecek sabit paya çevirme. Balkon, merdiven, sahanlık, kat geçişi ve korkulukları katlar arasında birlikte incele.
 - Ahşap damar yataydır. Gerçekte olmayan yatay fugaları çizme. H latası düşey, pencere üst ve alt söveleri yataydır. Lata kesimini açıklık kotlarına, stok boyuna ve seçili söve tipine göre çıkar. Ortak yan söve ve H latasını bir kez say. Levha, H latası, söve, panel rengi ve ilave kaplama metrajının iki kez sayılmadığını kontrol et.

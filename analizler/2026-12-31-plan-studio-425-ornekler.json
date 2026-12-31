@@ -1,0 +1,243 @@
+{
+  "version": 425,
+  "baseline": 424,
+  "sha256": "064224ccba768627e937ac47acfe1586236d0f1731acdd6a1b423a765af422f4",
+  "buildings": 6,
+  "floorCount": 7,
+  "floors": [
+    {
+      "sample": "T40",
+      "level": "Zemin",
+      "manualQuantity": "preserved",
+      "panels": 29,
+      "openings": 8,
+      "purlinLines": 12,
+      "omegaSpans": 8,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "0b289f28926420e68900d48b0a100d18f147489a7c98bc28d71efeb6aba22473",
+      "currentHash": "0b289f28926420e68900d48b0a100d18f147489a7c98bc28d71efeb6aba22473"
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin",
+      "manualQuantity": "changed-length-review",
+      "panels": 42,
+      "openings": 11,
+      "purlinLines": 26,
+      "omegaSpans": 13,
+      "changedGroups": [
+        "beams",
+        "rows"
+      ],
+      "reopened": true,
+      "baselineHash": "d0c69ebee77a5ebb23cc0b0c465ce26a4ba1d5657f144f2392c94bace139ee4f",
+      "currentHash": "343dc3e0b89f6fbab0e0cfca1e418c426be03463200f9b5e3355fc6da095df67",
+      "before": [
+        [
+          "Saçak omegası",
+          2410,
+          "eave"
+        ],
+        [
+          "Baş makas omegası",
+          3715,
+          "verge"
+        ],
+        [
+          "Omega — yön kontrolü",
+          1155,
+          "review"
+        ]
+      ],
+      "after": [
+        [
+          "Saçak omegası",
+          2410,
+          "eave"
+        ],
+        [
+          "Baş makas omegası",
+          3715,
+          "verge"
+        ],
+        [
+          "Saçak omegası",
+          1155,
+          "eave"
+        ]
+      ],
+      "removed": [
+        [
+          "Omega — yön kontrolü",
+          "100 × 2500 mm",
+          1,
+          null,
+          "Kural bekliyor",
+          null
+        ],
+        [
+          "Saçak omegası",
+          "100 × 2500 mm",
+          7,
+          7,
+          "Otomatik omega",
+          1621.5
+        ]
+      ],
+      "added": [
+        [
+          "Saçak omegası",
+          "100 × 2500 mm",
+          7,
+          7,
+          "Otomatik omega",
+          1737
+        ]
+      ]
+    },
+    {
+      "sample": "Z54",
+      "level": "Zemin",
+      "manualQuantity": "n/a",
+      "panels": 41,
+      "openings": 9,
+      "purlinLines": 34,
+      "omegaSpans": 24,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "d4c654b8551960c2e64751e5bde992cd09c43b5d9647e7b8e69d064bc90293d9",
+      "currentHash": "d4c654b8551960c2e64751e5bde992cd09c43b5d9647e7b8e69d064bc90293d9"
+    },
+    {
+      "sample": "L74",
+      "level": "Zemin",
+      "manualQuantity": "preserved",
+      "panels": 39,
+      "openings": 9,
+      "purlinLines": 0,
+      "omegaSpans": 11,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "883cdebf687165bd2f0e48c524d577d9a1e991ed8510f97ca96415c031d1ed1b",
+      "currentHash": "883cdebf687165bd2f0e48c524d577d9a1e991ed8510f97ca96415c031d1ed1b"
+    },
+    {
+      "sample": "P718",
+      "level": "Zemin kat",
+      "manualQuantity": "preserved",
+      "panels": 36,
+      "openings": 10,
+      "purlinLines": 0,
+      "omegaSpans": 9,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "79b729442f4ea63bf0eea88738d157ef67e9740f428f330a43fae87bce1cb5dd",
+      "currentHash": "79b729442f4ea63bf0eea88738d157ef67e9740f428f330a43fae87bce1cb5dd"
+    },
+    {
+      "sample": "P718",
+      "level": "1. kat",
+      "manualQuantity": "preserved",
+      "panels": 43,
+      "openings": 12,
+      "purlinLines": 22,
+      "omegaSpans": 9,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "732edb200aa1053bcc2380f85166e20c46d7998a03992324b186c654c3e26612",
+      "currentHash": "732edb200aa1053bcc2380f85166e20c46d7998a03992324b186c654c3e26612"
+    },
+    {
+      "sample": "R470",
+      "level": "Zemin",
+      "manualQuantity": "preserved",
+      "panels": 221,
+      "openings": 60,
+      "purlinLines": 24,
+      "omegaSpans": 77,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "37f10fa1d5317004bded7c7bdfb8bcbb50e9303b397fba373272d43673c2da1e",
+      "currentHash": "37f10fa1d5317004bded7c7bdfb8bcbb50e9303b397fba373272d43673c2da1e"
+    }
+  ],
+  "additional": {
+    "sample": "T74",
+    "level": "Zemin · 424 kiriş kontrolü",
+    "manualQuantity": "changed-length-review",
+    "panels": 42,
+    "openings": 11,
+    "purlinLines": 26,
+    "omegaSpans": 13,
+    "changedGroups": [
+      "beams",
+      "rows"
+    ],
+    "reopened": true,
+    "baselineHash": "1d52db9547cdb465284d13f98eab4ec62fd0766cffc23d1f74e7e854996edaa9",
+    "currentHash": "f504d0dd6c7e1ef56ca19cc88eb97e0dac6cfc6823e5e1bc0167c9cee020b4f4",
+    "before": [
+      [
+        "Saçak omegası",
+        2410,
+        "eave"
+      ],
+      [
+        "Baş makas omegası",
+        3715,
+        "verge"
+      ],
+      [
+        "Omega — yön kontrolü",
+        1155,
+        "review"
+      ]
+    ],
+    "after": [
+      [
+        "Saçak omegası",
+        2410,
+        "eave"
+      ],
+      [
+        "Baş makas omegası",
+        3715,
+        "verge"
+      ],
+      [
+        "Saçak omegası",
+        1155,
+        "eave"
+      ]
+    ],
+    "removed": [
+      [
+        "Omega — yön kontrolü",
+        "100 × 2500 mm",
+        1,
+        null,
+        "Kural bekliyor",
+        null
+      ],
+      [
+        "Saçak omegası",
+        "100 × 2500 mm",
+        7,
+        7,
+        "Otomatik omega",
+        1621.5
+      ]
+    ],
+    "added": [
+      [
+        "Saçak omegası",
+        "100 × 2500 mm",
+        7,
+        7,
+        "Otomatik omega",
+        1737
+      ]
+    ]
+  }
+}

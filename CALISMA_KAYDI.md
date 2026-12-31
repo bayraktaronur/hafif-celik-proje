@@ -1,3 +1,15 @@
+## 31 Aralık 2026 · Plan Studio 5.9.425 · Veranda yan kirişi ve saçak omegası · Windows
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-425.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-31-plan-studio-425.md) · [Tekrar testi](tests/plan-studio-425.cjs) · [Kontroller](analizler/2026-12-31-plan-studio-425-test.json) · [Katlar](analizler/2026-12-31-plan-studio-425-ornekler.json)
+
+| İş | Durum | Sonuç |
+|---|---|---|
+| VER-425 · T74-417-06 | Kapandı | Ortak özel baş bağlantısında sağ yan kirişin üzeri duvardan ön direğe tek parça saçak omegası. VK03 üstünde 1155 mm. Salon 1255 mm aksında. |
+| T74-417-05 | Açık | VK02 ön kiriş sevki 3710 mm, net boşluk 3715 mm. Geçme U ile montaj uygunluğu ayrıca teyit edilecek. M07 altına ek direk koyma. |
+| Denetim | 42/42 | Altı yapı ve yedi kat yeniden açıldı. T74 saçak metrajı 17370 mm oldu. Stok 7 boy. Diğer altı katın miktarları korundu. |
+
+Yerel deneme `outputs/Plan-Studio-425/Tuna74-425.html`. Proje dosyası ortak dağıtıma eklenmedi. Sırada baş makas Z sacı, mahya, örtü ve ASIK-419-02 kısa aşık stokları var. Eski kayıttaki sağ kiriş sorusunu tekrarlama. İmalat ve sevk onayı açık.
+
 ## 31 Aralık 2026 · Plan Studio 5.9.424 · Veranda kirişleri ve akslar · Windows
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-424.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-31-plan-studio-424.md) · [Tekrar testi](tests/plan-studio-424.cjs) · [Kontroller](analizler/2026-12-31-plan-studio-424-test.json) · [Katlar](analizler/2026-12-31-plan-studio-424-ornekler.json)
