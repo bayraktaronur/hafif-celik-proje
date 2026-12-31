@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[Z-426 · Eğimli baş makas Z hattı ve ön hesap](../analizler/2026-12-31-plan-studio-426.md) · [Test](../tests/plan-studio-426.cjs) · [Örnek katlar](../analizler/2026-12-31-plan-studio-426-ornekler.json) · [Kontroller](../analizler/2026-12-31-plan-studio-426-test.json)
+
 [VER-425 · Cumba ve veranda yan kirişi, kesintisiz saçak omegası](../analizler/2026-12-31-plan-studio-425.md) · [Test](../tests/plan-studio-425.cjs) · [Örnek katlar](../analizler/2026-12-31-plan-studio-425-ornekler.json) · [Kontroller](../analizler/2026-12-31-plan-studio-425-test.json)
 
 [T74-417-06 · Onaylı salon aksı ve VK03 denemesi](../analizler/2026-12-31-plan-studio-424.md#salon-kararı-ve-sağ-kiriş-karşılaştırması)

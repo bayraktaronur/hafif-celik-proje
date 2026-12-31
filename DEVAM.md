@@ -1,3 +1,16 @@
+## 31 Aralık 2026 · Plan Studio 5.9.426 · Baş makas Z sacı
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-426.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-31-plan-studio-426.md) · [Tekrar testi](tests/plan-studio-426.cjs) · [Kontroller](analizler/2026-12-31-plan-studio-426-test.json) · [Katlar](analizler/2026-12-31-plan-studio-426-ornekler.json)
+
+| İş | Durum | Sonuç |
+|---|---|---|
+| Z-426 · DEV-L-CATI-Z | Hat kuralı kapandı | Z, Alın V'nin eğimli kenarlarını izler. Omega eşlemesi kaldırıldı. T74 toplam 22.247,52 mm, 9 boy ön hesap. Excel sevki 9. |
+| Kesit ve bağlantılar | Açık | Alın V'nin bindirmesini veya arşivdeki Z kesitlerini otomatik uygulama. 3B gösterim eğim kontrolü içindir. Kesit, büküm, ek, fire, kesim ve kesin sevk bekliyor. |
+| T74-417-05 | Açık | VK02 net 3715 mm, sevk 3710 mm. Geçme U ve oturma boyu kontrolü ayrıca yapılacak. |
+| Denetim | 43/43 | Altı yapı ve yedi kat ayrı kontrol edildi. Z dışındaki miktarlar, makas ve aşık yerleşimini etkileyen çatı verileri ve veranda omega sonuçları korundu. |
+
+Yerel denemeler `outputs/Plan-Studio-426/Tuna74-426.html` ve `Tuna74-Z-3B.html`. Müşteri dosyaları genel pakete girmez. Sırada Tuna 74 mahya, örtü ve ASIK-419-02 kısa aşık stokları var. P718 alt katta kırma çatı teyidi ve üst katta çatı çakışması uyarısı ayrıca incelenecek. Diğer açık işler önceki kayıtlarda.
+
 ## 31 Aralık 2026 · Plan Studio 5.9.425 · Veranda yan kirişi ve saçak omegası
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-425.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-31-plan-studio-425.md) · [Tekrar testi](tests/plan-studio-425.cjs) · [Kontroller](analizler/2026-12-31-plan-studio-425-test.json) · [Katlar](analizler/2026-12-31-plan-studio-425-ornekler.json)

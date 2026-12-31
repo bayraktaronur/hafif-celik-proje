@@ -1,8 +1,18 @@
 # Plan Studio çizim kuralları
 
-**31 Aralık 2026 · 5.9.425** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-31-plan-studio-425.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-425.html)
+**31 Aralık 2026 · 5.9.426** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-31-plan-studio-426.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-426.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 426 · Baş makas Z sacı ve Alın V
+
+**Z-426 · 31 Aralık 2026 · Firma kararı.** Alın V sacının takılacağı Z sacı, Alın V ile aynı eğimli hatları izler. Kesiti ayrıca netleştirilecek. Önceki geçici baş makas omegası ile bire bir adet eşlemesi kaldırıldı.
+
+- Çatı modelinde görünen eğimli alın kenarını ve kot farkının eğimli üst kenarını birer kez say. Yatay kademe, mahya, dere, saçak ve örtülü hatlar bu hesaba girmez. Galvaniz seçimi hattı değiştirmez. Gerçek eğimli boyu üç boyutlu uçlardan al. Baş makas omegası, Alın V, aşık kapama U ve Z sacını ayrı ürün olarak tut.
+- **Ön hesap.** Eğimli boyların kat toplamını 2500 mm stok boyuna böl ve en son yukarı yuvarla. Alın V’nin 2800 mm stoku ile 300 mm bindirmesini Z sacına aktarma. Ek, kesim, fire ve yedek kararı açık. Stok adedi veya sevkiyatla eşleşme imalat onayı vermez.
+- Yükleme listesinde Z için girilen toplamı diğer ürünlerden bağımsız sakla. Hat değişirse tekrar teyit iste. Eski omega bağlantılı elle girilen düzeltmeleri yeni Z hesabına uygulama. Kırma çatı ve ara kat sevk kontrolleri devam eder.
+- 3B montajda şematik hat göster. Arşiv kesitlerinden veya 70 × 2500 mm stok adından kanat, et, büküm açısı, sabitleme ve imalat boyu çıkarma.
+- Tuna 74 denemesi 7 hat, 22.247,52 mm ve 9 boy. Bu adet diğer yapılara taşınmaz. Baş makas omegası 8 boy kalır.
 
 ## 425 · Veranda yan kirişinde kesintisiz saçak omegası
 
