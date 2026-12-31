@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**31 Aralık 2026 · 5.9.426** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-31-plan-studio-426.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-426.html)
+**31 Aralık 2026 · 5.9.427** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-31-plan-studio-427.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-427.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 427 · Baş makas Betopanı, aşık ucu ve Alın V
+
+**ALIN-427 · 31 Aralık 2026 · Firma kararı.** Baş makas Betopanı eğim boyunca makasın üst başlığında biter. Aşıklar levhanın üzerinden geçer. Aşıklar için çentik açılmaz. Aşık kapama U’su (AK) tamamlanmış görünüşte Alın V’nin arkasında kalsın. Z kodu, ayrı bir parça olan baş makas Z sacının eğimli yerleşim hattını gösterir. Z-426 kararı korunur.
+
+- Prefabrik beşik çatılarda kesim, metraj ve 3B montaj için aynı makas üst başlık kotunu kullan. Eğim, çatı katmanları ve omega yüksekliğini birlikte değerlendir. Bitişik yüzleri bu sınırdan sonra kırp. Levhanın alt omega yuvasına oturmasını koru.
+- Özel başa kadar uzatılan sırada kısa dere hattı, aşık boyundan daha kısa olabilir. O taraftaki saçak düzlemi kontrolünü özel başa uzanan bölümde de sürdür. 3B görünüşteki bu sınırdan uç kesimi üretme. Aks, sıra ve boy hesabını koru.
+- Kapama U’nun kapalı yüzünü aşık ucuna, dönüşlerini çatı içine yönelt. İç tarafı o kenarın kendi Alın V yüzünden bul. Yönü doğrulanamayan kapama için uyarı ver. Z’yi kapama U ile birleştirme.
+- **Hesap.** Düzeltilen üst kenara göre Betopan net alanını, kesim parçalarını ve levha ihtiyacını yeniden hesapla. Tuna 74’te bu düzen 15,0712 m², 18 parça ve 7 levha verir. Sabit bir düşüm veya levha adedi tanımlama. Z kesiti ve bükümü açık. U’nun şematik dönüş ölçülerinden imalat ölçüsü çıkarma.
 
 ## 426 · Baş makas Z sacı ve Alın V
 

@@ -1,0 +1,317 @@
+{
+  "version": 427,
+  "baseline": 426,
+  "sha256": "c72f2e974787994640670a074eab01226829e5426bc9996e59576d8872b1375d",
+  "buildings": 6,
+  "floorCount": 7,
+  "floors": [
+    {
+      "sample": "T40",
+      "level": "Zemin",
+      "edges": 4,
+      "caps": 4,
+      "zGuides": 4,
+      "inside": true,
+      "gableParts": 2,
+      "purlins3D": 12,
+      "gableTriangles": 48,
+      "intersections": 0,
+      "detail": 2,
+      "previousPurlinsIntersected": 12,
+      "otherRowsUnchanged": true,
+      "previous": {
+        "areaM2": 7.2964,
+        "qty": 4,
+        "pieces": 10
+      },
+      "current": {
+        "areaM2": 6.838928,
+        "qty": 4,
+        "pieces": 10
+      },
+      "otherHash": "28ba001fb1dfa8c11c459aef707dd899c7ebbb6bb21808142a9002c45b9ce2f1",
+      "otherNow": "28ba001fb1dfa8c11c459aef707dd899c7ebbb6bb21808142a9002c45b9ce2f1",
+      "trusses": 7,
+      "panels": 29,
+      "openings": 8,
+      "purlinLines": 12,
+      "omegaSpans": 8,
+      "changedGroups": [
+        "betopan"
+      ],
+      "reopened": true,
+      "baselineHash": "4abb0352f39cdb43dceee4cdf2deb6a3c1a038b8c29889fdf6526b77fef78445",
+      "currentHash": "beff50e14e8a8bce7aa79ac5b2d9044e202fd26d503ddda5590a53fcbeabb754"
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin",
+      "edges": 7,
+      "caps": 7,
+      "zGuides": 7,
+      "inside": true,
+      "gableParts": 3,
+      "purlins3D": 26,
+      "gableTriangles": 80,
+      "intersections": 0,
+      "detail": 3,
+      "outsideXmm": 4154.6,
+      "lengthMm": 1525,
+      "previousPurlinsIntersected": 26,
+      "otherRowsUnchanged": true,
+      "previous": {
+        "areaM2": 15.903076,
+        "qty": 7,
+        "pieces": 18
+      },
+      "current": {
+        "areaM2": 15.071156,
+        "qty": 7,
+        "pieces": 18
+      },
+      "otherHash": "fe1756be8d4dafad0497615120b0ef404b82c5f2fdb3d30fd82301b1c82d0ae1",
+      "otherNow": "fe1756be8d4dafad0497615120b0ef404b82c5f2fdb3d30fd82301b1c82d0ae1",
+      "trusses": 8,
+      "panels": 42,
+      "openings": 11,
+      "purlinLines": 26,
+      "omegaSpans": 13,
+      "changedGroups": [
+        "betopan"
+      ],
+      "reopened": true,
+      "baselineHash": "eecfab1ff1e55dc3ee52e27cc1e3f97457f610a23cf908e5aef6a2836648d0e3",
+      "currentHash": "4f2347f8c2f569d285e2c52501d12b73c12bbb73ce3aa59ffe008108349b3113"
+    },
+    {
+      "sample": "Z54",
+      "level": "Zemin",
+      "edges": 7,
+      "caps": 7,
+      "zGuides": 7,
+      "inside": true,
+      "gableParts": 4,
+      "purlins3D": 34,
+      "gableTriangles": 65,
+      "intersections": 0,
+      "detail": 4,
+      "previousPurlinsIntersected": 34,
+      "otherRowsUnchanged": true,
+      "previous": {
+        "areaM2": 13.783701,
+        "qty": 7,
+        "pieces": 18
+      },
+      "current": {
+        "areaM2": 12.754977,
+        "qty": 6,
+        "pieces": 18
+      },
+      "otherHash": "f0e753a7d1b1fbb549bdb5ca922bcda3c548d2d669c7207a8e9dd47e4995dffc",
+      "otherNow": "f0e753a7d1b1fbb549bdb5ca922bcda3c548d2d669c7207a8e9dd47e4995dffc",
+      "trusses": 8,
+      "panels": 41,
+      "openings": 9,
+      "purlinLines": 34,
+      "omegaSpans": 24,
+      "changedGroups": [
+        "betopan",
+        "rows"
+      ],
+      "reopened": true,
+      "baselineHash": "901a74c0e149682b9c2eedaa32edc9c0f6f379a0396998b3b279da1026f9bb66",
+      "currentHash": "fdc9ce9fca7eb7bc0002a8e3443b3a941b0755f41d673975ee78d96866f0fb9c"
+    },
+    {
+      "sample": "L74",
+      "level": "Zemin",
+      "edges": 11,
+      "caps": 11,
+      "zGuides": 10,
+      "inside": true,
+      "gableParts": 4,
+      "purlins3D": 0,
+      "gableTriangles": 101,
+      "intersections": null,
+      "detail": 4,
+      "previousPurlinsIntersected": null,
+      "otherRowsUnchanged": true,
+      "previous": {
+        "areaM2": 12.91738,
+        "qty": 6,
+        "pieces": 18
+      },
+      "current": {
+        "areaM2": 11.938534,
+        "qty": 6,
+        "pieces": 18
+      },
+      "otherHash": "3806d06b3c6f8683d5d7d95920110fad3837e017a1f374664c8a04647bfe9c73",
+      "otherNow": "3806d06b3c6f8683d5d7d95920110fad3837e017a1f374664c8a04647bfe9c73",
+      "trusses": 19,
+      "panels": 39,
+      "openings": 9,
+      "purlinLines": 0,
+      "omegaSpans": 11,
+      "changedGroups": [
+        "betopan"
+      ],
+      "reopened": true,
+      "baselineHash": "ff05820527baa1d32f16261b5aa5aa516597cf100ef483233f8048609587e6d7",
+      "currentHash": "4e71f5ba73901f5a7dc4cfb50cf81a3c869bc88ff73e929f2dd3c74a30c8dbbd"
+    },
+    {
+      "sample": "P718",
+      "level": "Zemin kat",
+      "edges": 4,
+      "caps": 4,
+      "zGuides": 4,
+      "inside": true,
+      "gableParts": 1,
+      "purlins3D": 0,
+      "gableTriangles": 24,
+      "intersections": null,
+      "detail": 0,
+      "previousPurlinsIntersected": null,
+      "otherRowsUnchanged": true,
+      "previous": {
+        "areaM2": 0.633003,
+        "qty": 1,
+        "pieces": 4
+      },
+      "current": {
+        "areaM2": 0.633003,
+        "qty": 1,
+        "pieces": 4
+      },
+      "otherHash": "a265d6af75cef041eb576cdff32bd3edc748e244b2c40f2c2f12489ef8af5702",
+      "otherNow": "a265d6af75cef041eb576cdff32bd3edc748e244b2c40f2c2f12489ef8af5702",
+      "trusses": 3,
+      "panels": 36,
+      "openings": 10,
+      "purlinLines": 0,
+      "omegaSpans": 9,
+      "changedGroups": [],
+      "reopened": true,
+      "baselineHash": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8",
+      "currentHash": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8"
+    },
+    {
+      "sample": "P718",
+      "level": "1. kat",
+      "edges": 6,
+      "caps": 6,
+      "zGuides": 6,
+      "inside": true,
+      "gableParts": 3,
+      "purlins3D": 22,
+      "gableTriangles": 96,
+      "intersections": 0,
+      "detail": 3,
+      "previousPurlinsIntersected": 22,
+      "otherRowsUnchanged": true,
+      "previous": {
+        "areaM2": 8.872659,
+        "qty": 5,
+        "pieces": 16
+      },
+      "current": {
+        "areaM2": 8.171431,
+        "qty": 4,
+        "pieces": 16
+      },
+      "otherHash": "083e377ef915b0c56a7509e438bc2070bd305944791d2b41081dbe1d31c532ec",
+      "otherNow": "083e377ef915b0c56a7509e438bc2070bd305944791d2b41081dbe1d31c532ec",
+      "trusses": 10,
+      "panels": 43,
+      "openings": 12,
+      "purlinLines": 22,
+      "omegaSpans": 9,
+      "changedGroups": [
+        "betopan",
+        "rows"
+      ],
+      "reopened": true,
+      "baselineHash": "cfe658e47dbc25e2165ef79cb4c760be692f8efb2cbb6679aa11438b75a431ab",
+      "currentHash": "f7b4391c7c90fb1ccb28227d79ef431c9d0077d6dfd30e9d32d96cfd82be160b"
+    },
+    {
+      "sample": "R470",
+      "level": "Zemin",
+      "edges": 4,
+      "caps": 4,
+      "zGuides": 4,
+      "inside": true,
+      "gableParts": 2,
+      "purlins3D": 24,
+      "gableTriangles": 80,
+      "intersections": 0,
+      "detail": 2,
+      "previousPurlinsIntersected": 24,
+      "otherRowsUnchanged": true,
+      "previous": {
+        "areaM2": 51.030753,
+        "qty": 20,
+        "pieces": 34
+      },
+      "current": {
+        "areaM2": 49.790266,
+        "qty": 20,
+        "pieces": 34
+      },
+      "otherHash": "391674ab061538252225c7d20ba51b8da7cdba06c6010b5fac7c35ac94883101",
+      "otherNow": "391674ab061538252225c7d20ba51b8da7cdba06c6010b5fac7c35ac94883101",
+      "trusses": 27,
+      "panels": 221,
+      "openings": 60,
+      "purlinLines": 24,
+      "omegaSpans": 77,
+      "changedGroups": [
+        "betopan"
+      ],
+      "reopened": true,
+      "baselineHash": "f65e0f6440e5023d5f6ed7f20ddab684fbcf35de0d5d73f55b2042dadf933009",
+      "currentHash": "60c9d1fc6ad5a8d07dc6676ef1e6cb08c3c3b64d530ee1e64d59b9cf2e55ea04"
+    }
+  ],
+  "additional": {
+    "sample": "T74",
+    "level": "Zemin · 426 alın kontrolü",
+    "edges": 7,
+    "caps": 7,
+    "zGuides": 7,
+    "inside": true,
+    "gableParts": 3,
+    "purlins3D": 26,
+    "gableTriangles": 80,
+    "intersections": 0,
+    "detail": 3,
+    "outsideXmm": 4154.6,
+    "lengthMm": 1525,
+    "previousPurlinsIntersected": 26,
+    "otherRowsUnchanged": true,
+    "previous": {
+      "areaM2": 15.903076,
+      "qty": 7,
+      "pieces": 18
+    },
+    "current": {
+      "areaM2": 15.071156,
+      "qty": 7,
+      "pieces": 18
+    },
+    "otherHash": "2c7b060144960a97c7386bf25a0e709930e4c2fa1d1aa83d121ef34b14c974d3",
+    "otherNow": "2c7b060144960a97c7386bf25a0e709930e4c2fa1d1aa83d121ef34b14c974d3",
+    "trusses": 8,
+    "panels": 42,
+    "openings": 11,
+    "purlinLines": 26,
+    "omegaSpans": 13,
+    "changedGroups": [
+      "betopan"
+    ],
+    "reopened": true,
+    "baselineHash": "7fd0a5a9c4c11d2bbc76b0e58eb3905e987f3785ac274c7b698d66ab92cd6830",
+    "currentHash": "160b7b7b9f82a4baeb2d610b8d226dc755c23c7c5c73f255afb2741cf4430f1a"
+  }
+}

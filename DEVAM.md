@@ -1,3 +1,16 @@
+## 31 Aralık 2026 · Plan Studio 5.9.427 · Alın, Betopan ve aşık uçları
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-427.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-31-plan-studio-427.md) · [Tekrar testi](tests/plan-studio-427.cjs) · [Kontroller](analizler/2026-12-31-plan-studio-427-test.json) · [Katlar](analizler/2026-12-31-plan-studio-427-ornekler.json)
+
+| İş | Durum | Sonuç |
+|---|---|---|
+| ALIN-427 | Firma kararı | T74’te Betopan’ı kesen aşık sayısı 26’dan sıfıra indi. Ç02/A01 özel başa kadar 1525 mm. AK07, Alın V içinde. Z07 eğimli hat. |
+| Kesim | Kural kesinleşti | Alın levhası üst başlıkta biter. Aşıklar üzerinden geçer. Çentik yok. T74 net alanı 15,90 → 15,07 m² oldu. 7 levha ve 18 parça korundu. Z kesiti, bükümü, ek ve kesin sevk açık. |
+| T74-417-05 | Açık | VK02 net 3715 mm, sevk 3710 mm. Geçme U ve oturma boyu kontrolü ayrıca yapılacak. |
+| Denetim | 44/44 | Altı yapı, yedi kat ve eski T74 kaydı yeniden açıldı. 43 kapama iç tarafta. L74 ve P718 zeminde 3B aşık yüzeyi yok. Z54 için 7 → 6, P718 üst kat için 5 → 4 Betopan levhası hesaplandı. Diğer malzeme miktarları korundu. |
+
+Yerel denemeler `outputs/Plan-Studio-427/Tuna74-427.html` ve `Tuna74-Alin-3B.html`. Örnek kayıtlar dağıtıma girmez. Sırada Tuna 74 mahya, örtü ve ASIK-419-02 kısa aşık stokları var. P718 alt katta kırma çatı teyidi ve üst katta çatı çakışması uyarısı açık. Diğer açık işler önceki kayıtlarda.
+
 ## 31 Aralık 2026 · Plan Studio 5.9.426 · Baş makas Z sacı
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-426.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-31-plan-studio-426.md) · [Tekrar testi](tests/plan-studio-426.cjs) · [Kontroller](analizler/2026-12-31-plan-studio-426-test.json) · [Katlar](analizler/2026-12-31-plan-studio-426-ornekler.json)

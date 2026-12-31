@@ -1,4 +1,4 @@
-// node tests/plan-studio-kontrol.cjs --version 426 [--only 327,401,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426] [--json result.json]
+// node tests/plan-studio-kontrol.cjs --version 427 [--only 327,401,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427] [--json result.json]
 // Each original regression runs in its own process. No customer data or temp test copies.
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
@@ -33,7 +33,8 @@ const tests={
  423:'Ayrı pencere sevki, metal kasa, PVC, yalıtım ve montaj eşlemesi',
  424:'Veranda kirişlerinde net açıklık, özel sevk boyu, montaj ve maliyet',
  425:'Özel baş makas birleşiminde duvardan direğe kesintisiz saçak omegası',
- 426:'Eğimli baş makas Z hattı, kot farkı, stok, manuel sevk ve 3B rehber'
+ 426:'Eğimli baş makas Z hattı, kot farkı, stok, manuel sevk ve 3B rehber',
+ 427:'Baş makas Betopanı, aşık uçları ve Alın V içinde kapama U'
 };
 function verify(version){
  const base=path.join(dir,'plan-studio-'+version),file=path.join(dir,'prefabrik-'+version+'.html');
