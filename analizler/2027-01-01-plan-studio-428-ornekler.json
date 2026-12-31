@@ -1,0 +1,438 @@
+{
+  "version": 428,
+  "baseline": 427,
+  "sha256": "58b1220f4af53ceb48db22443e9e36e88d6c047cc473a3b2a4cb2a7319f6d525",
+  "buildings": 6,
+  "floorCount": 7,
+  "floors": [
+    {
+      "sample": "T40",
+      "level": "Zemin",
+      "flat": 4,
+      "special": 0,
+      "runs": [
+        [
+          [
+            8070,
+            4,
+            null
+          ]
+        ]
+      ],
+      "cost": [
+        4
+      ],
+      "osbSteps": [],
+      "separate": true,
+      "straight3D": 4,
+      "lower3D": 0,
+      "steps": 0,
+      "otherRowsUnchanged": true,
+      "previous": [
+        [
+          "Düz mahya",
+          4
+        ]
+      ],
+      "otherHash": "2b0ae6966c247714e7f655115e593d109e97b813f83fd4dfded9da5025ee7c37",
+      "otherNow": "2b0ae6966c247714e7f655115e593d109e97b813f83fd4dfded9da5025ee7c37",
+      "trusses": 7,
+      "panels": 29,
+      "openings": 8,
+      "purlinLines": 12,
+      "omegaSpans": 8,
+      "reopened": true,
+      "baselineHash": "beff50e14e8a8bce7aa79ac5b2d9044e202fd26d503ddda5590a53fcbeabb754",
+      "currentHash": "beff50e14e8a8bce7aa79ac5b2d9044e202fd26d503ddda5590a53fcbeabb754"
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin",
+      "flat": 5,
+      "special": 1,
+      "runs": [
+        [
+          [
+            8070,
+            4,
+            null
+          ],
+          [
+            1255,
+            1,
+            null
+          ]
+        ],
+        [
+          [
+            2338.969,
+            1,
+            null
+          ]
+        ]
+      ],
+      "cost": [
+        5,
+        1
+      ],
+      "osbSteps": [],
+      "separate": true,
+      "straight3D": 5,
+      "lower3D": 1,
+      "steps": 1,
+      "otherRowsUnchanged": true,
+      "previous": [
+        [
+          "Düz mahya",
+          5
+        ]
+      ],
+      "otherHash": "2a5756fb910ea3fcc58c0447e2e25ead8a01d6b9157807c49f3405c5a8079d35",
+      "otherNow": "2a5756fb910ea3fcc58c0447e2e25ead8a01d6b9157807c49f3405c5a8079d35",
+      "trusses": 8,
+      "panels": 42,
+      "openings": 11,
+      "purlinLines": 26,
+      "omegaSpans": 13,
+      "reopened": true,
+      "baselineHash": "4f2347f8c2f569d285e2c52501d12b73c12bbb73ce3aa59ffe008108349b3113",
+      "currentHash": "006ef13a17023adcafa00acc4dd8becf897dd5b2177a36bdd564194c2b894a91"
+    },
+    {
+      "sample": "Z54",
+      "level": "Zemin",
+      "flat": 4,
+      "special": 1,
+      "runs": [
+        [
+          [
+            7575,
+            3,
+            null
+          ],
+          [
+            2510,
+            1,
+            null
+          ]
+        ],
+        [
+          [
+            2335.074,
+            1,
+            null
+          ]
+        ]
+      ],
+      "cost": [
+        4,
+        1
+      ],
+      "osbSteps": [
+        4
+      ],
+      "separate": true,
+      "straight3D": 4,
+      "lower3D": 1,
+      "steps": 2,
+      "otherRowsUnchanged": true,
+      "previous": [
+        [
+          "Düz mahya",
+          4
+        ],
+        [
+          "Özel mahya",
+          1
+        ]
+      ],
+      "otherHash": "8b8dbfdd988c2c55128bb394da48ffdd4c156c10bf36da848b6972239cc49cdb",
+      "otherNow": "8b8dbfdd988c2c55128bb394da48ffdd4c156c10bf36da848b6972239cc49cdb",
+      "trusses": 8,
+      "panels": 41,
+      "openings": 9,
+      "purlinLines": 34,
+      "omegaSpans": 24,
+      "reopened": true,
+      "baselineHash": "fdc9ce9fca7eb7bc0002a8e3443b3a941b0755f41d673975ee78d96866f0fb9c",
+      "currentHash": "fdc9ce9fca7eb7bc0002a8e3443b3a941b0755f41d673975ee78d96866f0fb9c"
+    },
+    {
+      "sample": "L74",
+      "level": "Zemin",
+      "flat": 4,
+      "special": 1,
+      "runs": [
+        [
+          [
+            6815,
+            3,
+            null
+          ],
+          [
+            1882.5,
+            1,
+            null
+          ]
+        ],
+        [
+          [
+            2338.976,
+            1,
+            null
+          ]
+        ]
+      ],
+      "cost": [
+        4,
+        1
+      ],
+      "osbSteps": [
+        4
+      ],
+      "separate": true,
+      "straight3D": 4,
+      "lower3D": 1,
+      "steps": 3,
+      "otherRowsUnchanged": true,
+      "previous": [
+        [
+          "Düz mahya",
+          4
+        ],
+        [
+          "Özel mahya",
+          1
+        ]
+      ],
+      "otherHash": "5559b9969afafe90f6b3b33cf7644dd97f083a653e596f27d69cf3d534fb4fda",
+      "otherNow": "5559b9969afafe90f6b3b33cf7644dd97f083a653e596f27d69cf3d534fb4fda",
+      "trusses": 19,
+      "panels": 39,
+      "openings": 9,
+      "purlinLines": 0,
+      "omegaSpans": 11,
+      "reopened": true,
+      "baselineHash": "4e71f5ba73901f5a7dc4cfb50cf81a3c869bc88ff73e929f2dd3c74a30c8dbbd",
+      "currentHash": "4e71f5ba73901f5a7dc4cfb50cf81a3c869bc88ff73e929f2dd3c74a30c8dbbd"
+    },
+    {
+      "sample": "P718",
+      "level": "Zemin kat",
+      "flat": 0,
+      "special": 0,
+      "runs": [],
+      "cost": [],
+      "osbSteps": [],
+      "separate": true,
+      "straight3D": 0,
+      "lower3D": 0,
+      "steps": 0,
+      "otherRowsUnchanged": true,
+      "previous": [],
+      "otherHash": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8",
+      "otherNow": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8",
+      "trusses": 3,
+      "panels": 36,
+      "openings": 10,
+      "purlinLines": 0,
+      "omegaSpans": 9,
+      "reopened": true,
+      "baselineHash": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8",
+      "currentHash": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8"
+    },
+    {
+      "sample": "P718",
+      "level": "1. kat",
+      "flat": 5,
+      "special": 0,
+      "runs": [
+        [
+          [
+            8100,
+            4,
+            null
+          ],
+          [
+            1470,
+            1,
+            null
+          ]
+        ]
+      ],
+      "cost": [
+        5
+      ],
+      "osbSteps": [],
+      "separate": true,
+      "straight3D": 5,
+      "lower3D": 0,
+      "steps": 0,
+      "otherRowsUnchanged": true,
+      "previous": [
+        [
+          "Düz mahya",
+          5
+        ]
+      ],
+      "otherHash": "dfc1450bbc843aef7486172f06d4a101457cfb6ce68ca781f3013eb7755d8558",
+      "otherNow": "dfc1450bbc843aef7486172f06d4a101457cfb6ce68ca781f3013eb7755d8558",
+      "trusses": 10,
+      "panels": 43,
+      "openings": 12,
+      "purlinLines": 22,
+      "omegaSpans": 9,
+      "reopened": true,
+      "baselineHash": "f7b4391c7c90fb1ccb28227d79ef431c9d0077d6dfd30e9d32d96cfd82be160b",
+      "currentHash": "f7b4391c7c90fb1ccb28227d79ef431c9d0077d6dfd30e9d32d96cfd82be160b"
+    },
+    {
+      "sample": "R470",
+      "level": "Zemin",
+      "flat": 13,
+      "special": 0,
+      "runs": [
+        [
+          [
+            32502.5,
+            13,
+            null
+          ]
+        ]
+      ],
+      "cost": [
+        13
+      ],
+      "osbSteps": [],
+      "separate": true,
+      "straight3D": 13,
+      "lower3D": 0,
+      "steps": 0,
+      "otherRowsUnchanged": true,
+      "previous": [
+        [
+          "Düz mahya",
+          13
+        ]
+      ],
+      "otherHash": "5664f50b182bb26a9ae744f19b45be1c53a7f9bd17528fcebbefcb05bc4d0a60",
+      "otherNow": "5664f50b182bb26a9ae744f19b45be1c53a7f9bd17528fcebbefcb05bc4d0a60",
+      "trusses": 27,
+      "panels": 221,
+      "openings": 60,
+      "purlinLines": 24,
+      "omegaSpans": 77,
+      "reopened": true,
+      "baselineHash": "60c9d1fc6ad5a8d07dc6676ef1e6cb08c3c3b64d530ee1e64d59b9cf2e55ea04",
+      "currentHash": "60c9d1fc6ad5a8d07dc6676ef1e6cb08c3c3b64d530ee1e64d59b9cf2e55ea04"
+    }
+  ],
+  "additional": [
+    {
+      "sample": "T74",
+      "level": "Zemin · 427",
+      "flat": 5,
+      "special": 1,
+      "runs": [
+        [
+          [
+            8070,
+            4,
+            null
+          ],
+          [
+            1255,
+            1,
+            null
+          ]
+        ],
+        [
+          [
+            2338.969,
+            1,
+            null
+          ]
+        ]
+      ],
+      "cost": [
+        5,
+        1
+      ],
+      "osbSteps": [],
+      "separate": true,
+      "straight3D": 5,
+      "lower3D": 1,
+      "steps": 1,
+      "otherRowsUnchanged": true,
+      "previous": [
+        [
+          "Düz mahya",
+          5
+        ]
+      ],
+      "otherHash": "2b9eb5d689de3fa23940d5467758a9a06829eddf63b918528e75be1f7130f7b7",
+      "otherNow": "2b9eb5d689de3fa23940d5467758a9a06829eddf63b918528e75be1f7130f7b7",
+      "trusses": 8,
+      "panels": 42,
+      "openings": 11,
+      "purlinLines": 26,
+      "omegaSpans": 13,
+      "reopened": true,
+      "baselineHash": "160b7b7b9f82a4baeb2d610b8d226dc755c23c7c5c73f255afb2741cf4430f1a",
+      "currentHash": "e1e6cb0a12a83cbdc324c8cf530b8aa57613e959997fc9db305b3b29206b2f36"
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin · 428 onaylı",
+      "flat": 4,
+      "special": 1,
+      "runs": [
+        [
+          [
+            8070,
+            3,
+            165
+          ],
+          [
+            1255,
+            1,
+            null
+          ]
+        ],
+        [
+          [
+            2338.969,
+            1,
+            null
+          ]
+        ]
+      ],
+      "cost": [
+        4,
+        1
+      ],
+      "osbSteps": [],
+      "separate": true,
+      "straight3D": 4,
+      "lower3D": 1,
+      "steps": 1,
+      "otherRowsUnchanged": true,
+      "previous": [
+        [
+          "Düz mahya",
+          5
+        ]
+      ],
+      "otherHash": "2b9eb5d689de3fa23940d5467758a9a06829eddf63b918528e75be1f7130f7b7",
+      "otherNow": "2b9eb5d689de3fa23940d5467758a9a06829eddf63b918528e75be1f7130f7b7",
+      "trusses": 8,
+      "panels": 42,
+      "openings": 11,
+      "purlinLines": 26,
+      "omegaSpans": 13,
+      "reopened": true,
+      "baselineHash": "160b7b7b9f82a4baeb2d610b8d226dc755c23c7c5c73f255afb2741cf4430f1a",
+      "currentHash": "ff5e52bc325aeedd8602f5378cdf4469bbcba820cc9b72729a53a18cff49bed2"
+    }
+  ]
+}

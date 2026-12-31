@@ -1,0 +1,279 @@
+{
+  "version": "428",
+  "sha256": "58b1220f4af53ceb48db22443e9e36e88d6c047cc473a3b2a4cb2a7319f6d525",
+  "assets": 147,
+  "scope": "full",
+  "results": [
+    {
+      "test": "327",
+      "name": "Boş proje, pano aksları, duvar sıraları",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "347",
+      "name": "Pencere ve kapı boyutları, pano, geçmiş",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "350",
+      "name": "İki kat, veranda alanı, kat paftaları ve metraj",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "351",
+      "name": "Ortak logo, katlar, çıktı ve kayıt",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "367",
+      "name": "Telefon sunumu ve yüksek çözünürlüklü çıktı",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "371",
+      "name": "Veranda, balkon, çatı araçları",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "381",
+      "name": "Proje ayarları, kalınlık, geri alma ve kayıt",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "382",
+      "name": "Cumba açıklığı",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "383",
+      "name": "Cumba yönü",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "384",
+      "name": "Dört yönde cumba ve eksik örtü",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "385",
+      "name": "Dönüşler, bölünmüş cephe",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "386",
+      "name": "Çelik birleşimleri ve yeniden açma",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "387",
+      "name": "Tezgâh, cihazlar ve sunum",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "388",
+      "name": "Mutfak, evye ve dönüşüm",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "389",
+      "name": "Fırın, ocak, katalog ve çakışma",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "390",
+      "name": "Mutfak ve imalat ayrımı",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "391",
+      "name": "Dolaplar, kesim, dönüşler",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "392",
+      "name": "Katalog, yerleşim, çarpışmada geri dönüş",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "397",
+      "name": "Banyo, cihazlar, tesisat ve kayıt",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "401",
+      "name": "Temiz su kaynak modülü, tesisat ve malzeme",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "402",
+      "name": "6 ve 10 cm duvar, CAD aksları, yön değişimi",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "404",
+      "name": "Ürün ve gider ölçüsü, pafta ve DXF",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "406",
+      "name": "Ortak kanal, ölçüler, eski kayıt",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "407",
+      "name": "Çatı, veranda, köşe, 3B ve sabit 407 demosu",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "408",
+      "name": "Makas doğrultusu, kare ve ayrık yapılar",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "409",
+      "name": "L plan, H, köşe, iptal, onay ve geri dönüş",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "410",
+      "name": "KDV, fiyat, sunum ve modelin korunması",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "411",
+      "name": "A3, telefon, antet ve ölçek",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "412",
+      "name": "Bölümler arası ölçü, mesnet, sevk, beton ve kat sınırı",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "413",
+      "name": "Aşık dizilimi, düz mahya, bindirme, onay, sevk ve maliyet",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "414",
+      "name": "Prefabrik çatı eğimi, elle değişiklik ve kayıtlı hesapların korunması",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "415",
+      "name": "Dolu panoda tam stok, yarım pano ve sahada kesim",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "416",
+      "name": "Ürün, pano kesimi, ortak ve özel pencere alt kotu, iki kat ve 3B",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "417",
+      "name": "Geniş pencere, iki 400 mm için bir tam pano ve 1170 mm iç pano sevki",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "418",
+      "name": "Tek özel başın içindeki cumba eğimi ve öndeki ayrı baş makas",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "419",
+      "name": "Cumba aşıklarının özel baş aksına kadar kesintisiz uzaması",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "420",
+      "name": "Veranda direğinde yandan geçme U, ortak üst kot ve tekil malzeme",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "421",
+      "name": "Elle açıklık direği, duvar yüzü, çektirme U, montaj ve kayıt",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "422",
+      "name": "Açıklık direğinde ara omega, 60 ve 100 mm pano boyu, veranda ve stok",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "423",
+      "name": "Ayrı pencere sevki, metal kasa, PVC, yalıtım ve montaj eşlemesi",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "424",
+      "name": "Veranda kirişlerinde net açıklık, özel sevk boyu, montaj ve maliyet",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "425",
+      "name": "Özel baş makas birleşiminde duvardan direğe kesintisiz saçak omegası",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "426",
+      "name": "Eğimli baş makas Z hattı, kot farkı, stok, manuel sevk ve 3B rehber",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "427",
+      "name": "Baş makas Betopanı, aşık uçları ve Alın V içinde kapama U",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "428",
+      "name": "Düz mahya bindirmesi, cumba ve B alt birleşimi",
+      "ok": true,
+      "exit": 0
+    }
+  ],
+  "batches": 4
+}

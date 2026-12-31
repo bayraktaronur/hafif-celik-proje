@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**31 Aralık 2026 · 5.9.427** &nbsp; [Sürüm ve denetim kaydı](../analizler/2026-12-31-plan-studio-427.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-427.html)
+**1 Ocak 2027 · 5.9.428** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-01-plan-studio-428.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-428.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 428 · Özel mahya B hattı ve düz mahya onayı
+
+**MAHYA-428 · 1 Ocak 2027 · Firma kararı.** Özel mahya B hattına, cumbanın alçak eğimiyle düşey yüzün alt birleşimine takılır. Bu karar 280’de kayda geçti. 428’de ayrı çizilen beşik çatıların ortak baş birleşimi için de doğrulandı. Daha önce karara bağlanan B konumunu yeniden sorma. Program ile kayıt ayrıştığında önce 280, 413 ve 428 kararlarını, sonra çizim türünü ve hesaplanan alt kotları karşılaştır.
+
+- Tek bölümdeki kademe ile özel baş makasta birleşen iki beşik çatı için aynı alt hat hesabını kullan. İki bölümde ortak baş geometrisini kontrol et. Tek eğimli çatı geçişlerini, bağımsız kot farklarını, sac uygulanmayan kenarları ve üst kırığı dışarıda bırak. Alın V ve Z-426 ayrı kalemlerdir.
+- B boyunu iki alt uç arasındaki üç boyutlu mesafeden al. Aynı doğru üzerindeki bitişik ve üst üste binen parçaları tek hat say. Ayrık hatları ayrı hesapla. Stok 2.500 mm. Bir boyu aşan hatlarda asgari boy adedini göster, ek payı ve sevk onayını bekle. Şematik konumdan kesit veya büküm üretme.
+- Düz mahyada 413 geçerli. Her hat için standart 2.800 mm stok ve 200 mm bindirme ile başla. Uygun azaltmayı yalnız ilgili hat için kullanıcı onaylayınca sakla. Hat kimliği veya geometrisi değişirse onayı yeni hatta taşıma.
+- **Tuna 74 onaylı örnek.** Ana hat 8.070 mm = 3 × 2.800 − 2 × 165 mm. Cumba tepesi 1.255 mm, eksiz bir düz boy. B01 alt eğimi 2.338,97 mm, bir özel boy. Toplam 4 düz + 1 özel. 165 mm değerini başka işlere otomatik uygulama. Yalnız toplam adedi karşılaştırmak bu örnekteki ürün türü hatasını gizler. Düz ile özel mahyayı çizim, sevk, maliyet ve montajda ayrı denetle.
 
 ## 427 · Baş makas Betopanı, aşık ucu ve Alın V
 

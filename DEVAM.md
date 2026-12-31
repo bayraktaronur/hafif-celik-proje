@@ -1,3 +1,15 @@
+## 1 Ocak 2027 · Plan Studio 5.9.428 · Düz ve özel mahya
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-428.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2027-01-01-plan-studio-428.md) · [Tekrar testi](tests/plan-studio-428.cjs) · [Kontroller](analizler/2027-01-01-plan-studio-428-test.json) · [Katlar](analizler/2027-01-01-plan-studio-428-ornekler.json)
+
+| İş | Durum | Sonuç |
+|---|---|---|
+| MAHYA-428 | Firma kararı | Özel mahya B alt birleşimine takılır. 280 ve 413 kararları geçerli. Tek bölüm ve iki ayrı beşik çatı aynı alt hat kuralını kullanır. B’nin yerini tekrar sorma. |
+| T74 | Hat onayı | Ana 8.070 mm, 3 × 2.800 mm ve 2 × 165 mm ek. Cumba 1.255 mm, 1 düz boy. B01 2.338,97 mm, 1 × 2.500 mm özel. Excel ile aynı 4 düz ve 1 özel. Eski onaysız kayıtlar 200 mm ile başlar. |
+| Denetim | 45/45 | Altı yapı ve yedi kat yeniden açıldı. Özel mahya düz mahyadan ayrıldı. Z54 ve L74’te OSB montaj bağı korundu. Diğer hesaplarda fark yok. |
+
+Onaylı yerel kopyalar `outputs/Plan-Studio-428/Tuna74-428.html` ve `Tuna74-Mahya-3B.html`. Örnek dosyaları dağıtıma ekleme. Sırada Tuna 74 örtü ve ASIK-419-02 kısa aşık stokları var. T74-417-05 geçme U ve oturma kontrolü, Z-426 kesiti ve P718 açık işleri önceki kayıtlarda.
+
 ## 31 Aralık 2026 · Plan Studio 5.9.427 · Alın, Betopan ve aşık uçları
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-427.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2026-12-31-plan-studio-427.md) · [Tekrar testi](tests/plan-studio-427.cjs) · [Kontroller](analizler/2026-12-31-plan-studio-427-test.json) · [Katlar](analizler/2026-12-31-plan-studio-427-ornekler.json)

@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[MAHYA-428 · B alt birleşimi ve hat bazında düz mahya onayı](../analizler/2027-01-01-plan-studio-428.md) · [İlk B kararı](../analizler/2026-12-21-special-280.md) · [Test](../tests/plan-studio-428.cjs) · [Katlar](../analizler/2027-01-01-plan-studio-428-ornekler.json) · [Kontroller](../analizler/2027-01-01-plan-studio-428-test.json)
+
 [ALIN-427 · Alın, Betopan ve aşık uçları](../analizler/2026-12-31-plan-studio-427.md) · [Test](../tests/plan-studio-427.cjs) · [Örnek katlar](../analizler/2026-12-31-plan-studio-427-ornekler.json) · [Kontroller](../analizler/2026-12-31-plan-studio-427-test.json)
 
 [Z-426 · Eğimli baş makas Z hattı ve ön hesap](../analizler/2026-12-31-plan-studio-426.md) · [Test](../tests/plan-studio-426.cjs) · [Örnek katlar](../analizler/2026-12-31-plan-studio-426-ornekler.json) · [Kontroller](../analizler/2026-12-31-plan-studio-426-test.json)
