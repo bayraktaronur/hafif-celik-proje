@@ -1,3 +1,17 @@
+## 1 Ocak 2027 · Plan Studio 5.9.429 · Cumba örtüsü ve alın birleşimi · Windows
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-429.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2027-01-01-plan-studio-429.md) · [Tekrar testi](tests/plan-studio-429.cjs) · [Kontroller](analizler/2027-01-01-plan-studio-429-test.json) · [Katlar](analizler/2027-01-01-plan-studio-429-ornekler.json)
+
+| İş | Durum | Sonuç |
+|---|---|---|
+| ÖRTÜ-429 | 372 ve 428 birlikte denetlendi | Bir yamacı ortak düzlemdeki iki beşik birleşince alçak örtü, üst saçağın altından gerçek alın yüzüne uzar. Özel mahya B aynı yerde kalır. |
+| T74 | Kapanan açıklık | 209,5 mm dönüşle net 86,20 → 86,69 m². L20 kapatma eni 464,5 mm, L22 525 mm. 22 yerleşim parçası, onaylı kopyada 4 düz ve 1 özel mahya korunur. |
+| Kontrol | 46/46 | Altı yapı, yedi kat ve T74’ün 428 onaylı kopyası açıldı. Tümünde taşıyıcılar, panolar, açıklıklar ve sevk adetleri önceki sürümle aynı. |
+
+Yerel `outputs/Plan-Studio-429/Tuna74-Cumba-3B.html` son montaj adımında açılır. Düzenlenebilir proje `Tuna74-429.html`. Geçmiş HTML’ler kendi sürümlerini kullanır. Örnek dosyaları dağıtıma ekleme.
+
+Tuna 74 çatı kaplamasında eski 255 mm, hatalı açık şeride ait yerleşim sonucuydu. Dar şeritlerin birlikte kesimi, ana örtünün iki ucundaki pay ve sevk hesabı henüz onaylanmadı. B hattının yerini yeniden sorma. Kesit ve büküm açık. ASIK-419-02 kısa aşık stoku, T74-417-05 bağlantısı, Z-426 kesiti ve P718 açık işleri önceki kayıtlarda.
+
 ## 1 Ocak 2027 · Plan Studio 5.9.428 · Düz ve özel mahya · Windows
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-428.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2027-01-01-plan-studio-428.md) · [Tekrar testi](tests/plan-studio-428.cjs) · [Kontroller](analizler/2027-01-01-plan-studio-428-test.json) · [Katlar](analizler/2027-01-01-plan-studio-428-ornekler.json)

@@ -1,0 +1,523 @@
+{
+  "version": 429,
+  "baseline": 428,
+  "sha256": "6eefac78aea3cedfbf4c185b436c9b67a00db337f5c53179c338b31c5baecbc3",
+  "buildings": 6,
+  "floorCount": 7,
+  "floors": [
+    {
+      "sample": "T40",
+      "level": "Zemin",
+      "before": {
+        "net": 49.30393561735209,
+        "gross": [
+          51.769132398219696
+        ],
+        "cuts": 18,
+        "edges": 7,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 303,
+        "guide": 0
+      },
+      "after": {
+        "net": 49.30393561735209,
+        "gross": [
+          51.769132398219696
+        ],
+        "cuts": 18,
+        "edges": 7,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 303,
+        "guide": 0
+      },
+      "trusses": 7,
+      "panels": 29,
+      "openings": 8,
+      "purlins": 12,
+      "omegaSpans": 8,
+      "reopened": true,
+      "rowChanges": 0,
+      "sameStructure": true,
+      "baselineHash": "beff50e14e8a8bce7aa79ac5b2d9044e202fd26d503ddda5590a53fcbeabb754",
+      "currentHash": "beff50e14e8a8bce7aa79ac5b2d9044e202fd26d503ddda5590a53fcbeabb754"
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin",
+      "before": {
+        "net": 86.2018282534441,
+        "gross": [
+          90.51191966611631
+        ],
+        "cuts": 22,
+        "edges": 14,
+        "returns": 0,
+        "steps": 0,
+        "bay": 1,
+        "specialMm": 2338.969,
+        "parts": 521,
+        "guide": 1
+      },
+      "after": {
+        "net": 86.69184224384102,
+        "gross": [
+          91.02643435603308
+        ],
+        "cuts": 22,
+        "edges": 14,
+        "returns": 1,
+        "steps": 0,
+        "bay": 1,
+        "specialMm": 2338.969,
+        "parts": 521,
+        "guide": 1,
+        "depthMm": [
+          209.5
+        ],
+        "skinMatch": true,
+        "contactMm": 7590.5,
+        "bLine": [
+          [
+            7590.5,
+            7590.5
+          ]
+        ],
+        "b3Dmm": [
+          [
+            7590.5,
+            7640.5
+          ]
+        ],
+        "cover3Dmm": [
+          [
+            7590.5,
+            8590.5
+          ],
+          [
+            8590.5,
+            9055
+          ]
+        ],
+        "panel3D": 22,
+        "aligned": true,
+        "strips": [
+          [
+            9,
+            70,
+            true
+          ],
+          [
+            18,
+            70,
+            true
+          ],
+          [
+            20,
+            464.5,
+            true
+          ],
+          [
+            22,
+            525,
+            true
+          ]
+        ],
+        "flat3D": 5,
+        "visibleWidthMm": [
+          1000,
+          464.5
+        ]
+      },
+      "trusses": 8,
+      "panels": 42,
+      "openings": 11,
+      "purlins": 26,
+      "omegaSpans": 13,
+      "reopened": true,
+      "rowChanges": 0,
+      "sameStructure": true,
+      "baselineHash": "006ef13a17023adcafa00acc4dd8becf897dd5b2177a36bdd564194c2b894a91",
+      "currentHash": "006ef13a17023adcafa00acc4dd8becf897dd5b2177a36bdd564194c2b894a91"
+    },
+    {
+      "sample": "Z54",
+      "level": "Zemin",
+      "before": {
+        "net": 77.17327151929166,
+        "gross": [
+          83.97412781802521
+        ],
+        "cuts": 38,
+        "edges": 13,
+        "returns": 0,
+        "steps": 2,
+        "bay": 0,
+        "specialMm": 2335.074,
+        "parts": 335,
+        "guide": 1
+      },
+      "after": {
+        "net": 77.17327151929166,
+        "gross": [
+          83.97412781802521
+        ],
+        "cuts": 38,
+        "edges": 13,
+        "returns": 0,
+        "steps": 2,
+        "bay": 0,
+        "specialMm": 2335.074,
+        "parts": 335,
+        "guide": 1
+      },
+      "trusses": 8,
+      "panels": 41,
+      "openings": 9,
+      "purlins": 34,
+      "omegaSpans": 24,
+      "reopened": true,
+      "rowChanges": 0,
+      "sameStructure": true,
+      "baselineHash": "fdc9ce9fca7eb7bc0002a8e3443b3a941b0755f41d673975ee78d96866f0fb9c",
+      "currentHash": "fdc9ce9fca7eb7bc0002a8e3443b3a941b0755f41d673975ee78d96866f0fb9c"
+    },
+    {
+      "sample": "L74",
+      "level": "Zemin",
+      "before": {
+        "net": 85.32321224572246,
+        "gross": [
+          89.58937285800857
+        ],
+        "cuts": 31,
+        "edges": 23,
+        "returns": 0,
+        "steps": 2,
+        "bay": 0,
+        "specialMm": 2338.976,
+        "parts": 363,
+        "guide": 1
+      },
+      "after": {
+        "net": 85.32321224572246,
+        "gross": [
+          89.58937285800857
+        ],
+        "cuts": 31,
+        "edges": 23,
+        "returns": 0,
+        "steps": 2,
+        "bay": 0,
+        "specialMm": 2338.976,
+        "parts": 363,
+        "guide": 1
+      },
+      "trusses": 19,
+      "panels": 39,
+      "openings": 9,
+      "purlins": 0,
+      "omegaSpans": 11,
+      "reopened": true,
+      "rowChanges": 0,
+      "sameStructure": true,
+      "baselineHash": "4e71f5ba73901f5a7dc4cfb50cf81a3c869bc88ff73e929f2dd3c74a30c8dbbd",
+      "currentHash": "4e71f5ba73901f5a7dc4cfb50cf81a3c869bc88ff73e929f2dd3c74a30c8dbbd"
+    },
+    {
+      "sample": "P718",
+      "level": "Zemin kat",
+      "before": {
+        "net": 18.23303938440946,
+        "gross": [
+          19.14469135362993
+        ],
+        "cuts": 16,
+        "edges": 14,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 927,
+        "guide": 0
+      },
+      "after": {
+        "net": 18.23303938440946,
+        "gross": [
+          19.14469135362993
+        ],
+        "cuts": 16,
+        "edges": 14,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 927,
+        "guide": 0
+      },
+      "trusses": 3,
+      "panels": 36,
+      "openings": 10,
+      "purlins": 0,
+      "omegaSpans": 9,
+      "reopened": true,
+      "rowChanges": 0,
+      "sameStructure": true,
+      "baselineHash": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8",
+      "currentHash": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8"
+    },
+    {
+      "sample": "P718",
+      "level": "1. kat",
+      "before": {
+        "net": 64.23904934472898,
+        "gross": [
+          67.45100181196544
+        ],
+        "cuts": 22,
+        "edges": 12,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 480,
+        "guide": 0
+      },
+      "after": {
+        "net": 64.23904934472898,
+        "gross": [
+          67.45100181196544
+        ],
+        "cuts": 22,
+        "edges": 12,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 480,
+        "guide": 0
+      },
+      "trusses": 10,
+      "panels": 43,
+      "openings": 12,
+      "purlins": 22,
+      "omegaSpans": 9,
+      "reopened": true,
+      "rowChanges": 0,
+      "sameStructure": true,
+      "baselineHash": "f7b4391c7c90fb1ccb28227d79ef431c9d0077d6dfd30e9d32d96cfd82be160b",
+      "currentHash": "f7b4391c7c90fb1ccb28227d79ef431c9d0077d6dfd30e9d32d96cfd82be160b"
+    },
+    {
+      "sample": "R470",
+      "level": "Zemin",
+      "before": {
+        "net": 528.4372120110601,
+        "gross": [
+          554.8590726116131
+        ],
+        "cuts": 66,
+        "edges": 7,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 2118,
+        "guide": 0
+      },
+      "after": {
+        "net": 528.4372120110601,
+        "gross": [
+          554.8590726116131
+        ],
+        "cuts": 66,
+        "edges": 7,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 2118,
+        "guide": 0
+      },
+      "trusses": 27,
+      "panels": 221,
+      "openings": 60,
+      "purlins": 24,
+      "omegaSpans": 77,
+      "reopened": true,
+      "rowChanges": 0,
+      "sameStructure": true,
+      "baselineHash": "60c9d1fc6ad5a8d07dc6676ef1e6cb08c3c3b64d530ee1e64d59b9cf2e55ea04",
+      "currentHash": "60c9d1fc6ad5a8d07dc6676ef1e6cb08c3c3b64d530ee1e64d59b9cf2e55ea04"
+    }
+  ],
+  "additional": {
+    "sample": "T74",
+    "level": "Zemin · 428 onaylı",
+    "before": {
+      "net": 86.2018282534441,
+      "gross": [
+        90.51191966611631
+      ],
+      "cuts": 22,
+      "edges": 14,
+      "returns": 0,
+      "steps": 0,
+      "bay": 1,
+      "specialMm": 2338.969,
+      "parts": 521,
+      "guide": 1
+    },
+    "after": {
+      "net": 86.69184224384102,
+      "gross": [
+        91.02643435603308
+      ],
+      "cuts": 22,
+      "edges": 14,
+      "returns": 1,
+      "steps": 0,
+      "bay": 1,
+      "specialMm": 2338.969,
+      "parts": 521,
+      "guide": 1,
+      "depthMm": [
+        209.5
+      ],
+      "skinMatch": true,
+      "contactMm": 7590.5,
+      "bLine": [
+        [
+          7590.5,
+          7590.5
+        ]
+      ],
+      "b3Dmm": [
+        [
+          7590.5,
+          7640.5
+        ]
+      ],
+      "cover3Dmm": [
+        [
+          7590.5,
+          8590.5
+        ],
+        [
+          8590.5,
+          9055
+        ]
+      ],
+      "panel3D": 22,
+      "aligned": true,
+      "strips": [
+        [
+          9,
+          70,
+          true
+        ],
+        [
+          18,
+          70,
+          true
+        ],
+        [
+          20,
+          464.5,
+          true
+        ],
+        [
+          22,
+          525,
+          true
+        ]
+      ],
+      "flat3D": 4,
+      "visibleWidthMm": [
+        1000,
+        464.5
+      ]
+    },
+    "trusses": 8,
+    "panels": 42,
+    "openings": 11,
+    "purlins": 26,
+    "omegaSpans": 13,
+    "reopened": true,
+    "rowChanges": 0,
+    "sameStructure": true,
+    "baselineHash": "ff5e52bc325aeedd8602f5378cdf4469bbcba820cc9b72729a53a18cff49bed2",
+    "currentHash": "ff5e52bc325aeedd8602f5378cdf4469bbcba820cc9b72729a53a18cff49bed2"
+  },
+  "contactChecks": [
+    {
+      "overhangMm": 220,
+      "wallMm": 60,
+      "depthMm": 179.5,
+      "offsetErrorMm": 0
+    },
+    {
+      "overhangMm": 220,
+      "wallMm": 100,
+      "depthMm": 159.5,
+      "offsetErrorMm": 0
+    },
+    {
+      "overhangMm": 220,
+      "wallMm": 150,
+      "depthMm": 134.5,
+      "offsetErrorMm": 0
+    },
+    {
+      "overhangMm": 220,
+      "wallMm": 100,
+      "depthMm": 159.5,
+      "offsetErrorMm": 0
+    },
+    {
+      "overhangMm": 270,
+      "wallMm": 60,
+      "depthMm": 229.5,
+      "offsetErrorMm": 0
+    },
+    {
+      "overhangMm": 270,
+      "wallMm": 100,
+      "depthMm": 209.5,
+      "offsetErrorMm": 0
+    },
+    {
+      "overhangMm": 270,
+      "wallMm": 150,
+      "depthMm": 184.5,
+      "offsetErrorMm": 0
+    },
+    {
+      "overhangMm": 270,
+      "wallMm": 100,
+      "depthMm": 209.5,
+      "offsetErrorMm": 0
+    },
+    {
+      "overhangMm": 350,
+      "wallMm": 60,
+      "depthMm": 309.5,
+      "offsetErrorMm": 0
+    },
+    {
+      "overhangMm": 350,
+      "wallMm": 100,
+      "depthMm": 289.5,
+      "offsetErrorMm": 0
+    },
+    {
+      "overhangMm": 350,
+      "wallMm": 150,
+      "depthMm": 264.5,
+      "offsetErrorMm": 0
+    },
+    {
+      "overhangMm": 350,
+      "wallMm": 100,
+      "depthMm": 289.5,
+      "offsetErrorMm": 0
+    }
+  ]
+}

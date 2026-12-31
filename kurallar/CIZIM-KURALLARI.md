@@ -1,8 +1,19 @@
 # Plan Studio çizim kuralları
 
-**1 Ocak 2027 · 5.9.428** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-01-plan-studio-428.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-428.html)
+**1 Ocak 2027 · 5.9.429** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-01-plan-studio-429.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-429.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 429 · Cumba örtüsünün ana alına dönüşü
+
+**ÖRTÜ-429 · 1 Ocak 2027.** 372’deki kaplama sürekliliği ve 428’deki B alt hattı birlikte uygulanır. Cumbanın bir yamacı ana eğimle aynı düzlemde olsa da diğer yamaçta ana alın önünde açık şerit bırakılamaz. Bu iki çatıyı ayrı beşik olarak çizmek kuralı değiştirmez.
+
+- Ortak baş makas geometrisini ve gerçek alt düzlemi doğrula. Ortak yamaçta aynı yüzeyi iki kez sayma. Alçak eğimde kaplamayı üst saçağın altından, takılı ana alın Betopanının dış yüzüne kadar sürdür. Dönüş derinliğini o kenardaki oturmadan hesapla. Sabit bir pay ekleme. Oturma çelişkiliyse uyar. 427’deki üst başlık ve aşık geçiş kuralını koru.
+- B özel mahya alt birleşimi izler. Düşey yüzün alt ve üst uçları planda aynı çizgidedir. Dış Alın V ve Z hattını, üst saçak ucunu, makas ve aşık akslarını geriye çekme. Düz tepe mahyası ayrı kalır.
+- Dönüş alanı aynı yamaçta kaplama, alt katman, yerleşim ve metraja bir kez girer. Birleşim içinde serbest alın ve yeni mahya üretme. Tek bölümdeki kademe dönüşünü ikinci kez ekleme. Ayrık, farklı grupta veya uyumsuz çatılara hayalî uzatma verme.
+- Tam levha eni, yerleşimde kapattığı en ve sevk adedi ayrı tutulur. Artan şeritlerin ortak stoktan kesilebildiği sadece en toplamından anlaşılamaz. Kesit, geçme yönü ve kesim payı doğrulanmadan stok birleştirme.
+- Denetimde bitmiş 3B montajın son adımını, iki eğik görünüşü, alt görünüşü, B kesitini, kaplama çokgenlerini ve metrajı karşılaştır. Alt çatı ile alın arasında tavan veya aşık görünüyorsa birleştirmeyi tamamlanmış sayma. Sadece mahya adedi kontrolü yeterli değildir.
+- **Tuna 74 sınaması.** Y 7.800 mm saçak ile 7.590,5 mm alın yüzü arasında 209,5 mm dönüş. B01 2.338,97 mm. Sağ kapatma 1.000 + 464,5 mm, sol 1.000 + 525 mm. Net alan 86,69184 m². Bu ölçüler sadece bu örneğe aittir.
 
 ## 428 · Özel mahya B hattı ve düz mahya onayı
 
