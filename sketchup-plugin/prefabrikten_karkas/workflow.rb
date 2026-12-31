@@ -294,8 +294,11 @@ module Prefabrikten
     # Blok, elle değiştirilmiş karkaslar için onay sorar. Bütün iş tek "Geri Al" adımıdır.
     def self.update_from_sources(force=[],extra={},&ask)
       model=Sketchup.active_model
-      raise 'Grup düzenlemesinden çıkın.' if model.active_path
-      out={updated:[],removed:[],same:0,missing:[],kept:[],failed:[],warnings:[],chain:false}
+      model.close_active while model.active_path
+      out={updated:[],removed:[],same:0,missing:[],kept:[],nested:[],failed:[],warnings:[],notes:[],chain:false}
+      if revise_state
+        out[:notes]=finish_revise;out[:chain]=true
+      end
       # Duvarlar önce: şase hizası onlara göre bulunur.
       %w[wall floor roof].each do |kind|
         all=placed_frames.select { |g,_| (layout_of(g)['kind'] || 'wall')==kind }
@@ -304,7 +307,10 @@ module Prefabrikten
         by=all.group_by { |g,_| layout_of(g)['source_pid'] };src={}
         by.each do |pid,list|
           e=pid && model.find_entity_by_persistent_id(pid)
-          e && e.valid? && (e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)) ? src[pid]=e : out[:missing].concat(list.map { |g,_| label_of(g) })
+          next out[:missing].concat(list.map { |g,_| label_of(g) }) unless e && e.valid? && (e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance))
+          # Kutu bir grubun içindeyse yeri dıştaki grupla kaymış olabilir; karkas yanlış yere çizilmesin.
+          next out[:nested].concat(list.map { |g,_| label_of(g) }) unless e.parent.is_a?(Sketchup::Model)
+          src[pid]=e
         end
         # Birlikte dönüştürülen gruplar yine birlikte taranır; aralarındaki birleşim dikmeleri korunur.
         sets=src.keys.to_h { |pid| [pid,by[pid].map { |g,_| g.get_attribute(DICT,'birlikte') }.tally.max_by(&:last)[0]] }
@@ -333,16 +339,17 @@ module Prefabrikten
     def self.update_set(kind,sources,pids,placed,force,extra,out)
       scans=Hash.new { |h,s| h[s]=scan(sources,kind,number(s[0]),s[1],s[2]) }
       key=lambda { |s| s.values_at('web','flip','align') }
-      taken={};gone=[]
+      taken={};gone=[];same=placed.map { |g,_| [layout_of(g)['source_pid'],label_of(g)] }.tally
       placed.each do |g,t|
         s=settings_of(g);at=placed_at(g,t);must=force.include?(layout_of(g)['source_pid'])
         i=item_of(scans[key.call(s)],at)
-        next gone << g unless i
+        # Kopyalanan evin karkası asıl kutuyu gösterir ama yeri başkadır; silinmez.
+        next (same[[layout_of(g)['source_pid'],label_of(g)]]>1 ? out[:kept] << label_of(g) : gone << g) unless i
         # Eski sürüm kiriş yönünü yazmamış; karkasın kendisinden okunur.
         s['flip']=!s['flip'] if kind=='floor' && !g.get_attribute(DICT,'ayar') && scans[key.call(s)][i][:x].zip(at[:x]).sum { |p,q| p*q }.abs<0.5
-        same=!must && same_frame?(kind,s,scans[key.call(s)][i],g,at)
+        fresh=!must && same_frame?(kind,s,scans[key.call(s)][i],g,at)
         s=s.merge(extra) if must
-        (taken[i]||=[]) << [g,s,same]
+        (taken[i]||=[]) << [g,s,fresh]
       end
       base=placed.group_by { |g,_| layout_of(g)['source_pid'] }.transform_values { |l| s=settings_of(l[0][0]);force.include?(layout_of(l[0][0])['source_pid']) ? s.merge(extra) : s }
       jobs=[]
@@ -384,17 +391,21 @@ module Prefabrikten
       t=[];gone=r[:removed]-r[:updated]
       t << "Yenilenen karkas: #{r[:updated].join(', ')}." if r[:updated].any?
       t << "Çizimden silindiği için kaldırılan: #{gone.join(', ')}." if gone.any?
-      t << 'Çizimde değişiklik yok; karkaslar güncel.' if t.empty? && [:kept,:failed,:missing].all? { |k| r[k].empty? }
+      t << 'Çizimde değişiklik yok; karkaslar güncel.' if t.empty? && [:kept,:nested,:failed,:missing].all? { |k| r[k].empty? }
       t << "Çizimi modelde bulunamadığı için dokunulmayan: #{r[:missing].join(', ')}." if r[:missing].any?
-      t << "Elle değiştirildiği ya da kopyalandığı için bırakılan: #{r[:kept].join(', ')}." if r[:kept].any?
+      t << "Ana kutusu bir grubun içinde olduğu için dokunulmayan: #{r[:nested].join(', ')}. Dıştaki grubu patlatıp yeniden deneyin." if r[:nested].any?
+      t << "Elle değiştirildiği ya da kopyalandığı için bırakılan: #{r[:kept].uniq.join(', ')}." if r[:kept].any?
       t << "Yapılamayan: #{r[:failed].join(' · ')}" if r[:failed].any?
-      t
+      t+r[:notes].to_a
     end
     def self.ask_edited(edited)
       UI.messagebox("#{edited.map(&:name).join("\n")}\n\nBu karkaslar elle değiştirilmiş. Silinip çizimden yeniden oluşturulsun mu?",MB_YESNO)==IDYES
     end
     def self.update_command
       raise 'Modelde karkas yok. Önce duvar, çatı veya döşemeyi dönüştürün.' if frames.empty?
+      # Kaplama Metraj kuruluysa karkası o yeniler ve ardından değişen kaplamaları çizer.
+      k=defined?(Prefabrikten::Kaplama) ? Prefabrikten::Kaplama : nil
+      return k.guard { k.update_all } if k && k.respond_to?(:update_all) && k.claddings.any?
       UI.messagebox(update_text(update_from_sources { |e| ask_edited(e) }).join("\n\n"))
     rescue StandardError=>e
       UI.messagebox(e.message)
@@ -559,8 +570,93 @@ module Prefabrikten
       UI.messagebox(e.message)
     end
 
+    # ---------- ana kutuya dön ----------
+    # Çalışma sürerken modelde saklanır: gizlenenler, ana kutular, önceden açık duran kutular ve o anki bütün nesneler.
+    def self.revise_state
+      raw=Sketchup.active_model.get_attribute(DICT,'revize')
+      raw.to_s.empty? ? nil : JSON.parse(raw)
+    end
+    def self.top_objects
+      Sketchup.active_model.entities.select { |e| e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance) || e.is_a?(Sketchup::Image) }
+    end
+    # Karkasın çizildiği kutuları gösterir, kalan her şeyi gizler.
+    def self.start_revise
+      model=Sketchup.active_model
+      model.close_active while model.active_path
+      boxes=placed_frames.map { |g,_| layout_of(g)['source_pid'] }.compact.uniq.filter_map { |q| model.find_entity_by_persistent_id(q) }.select { |e| e.valid? && (e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)) }
+      raise 'Karkasın çizildiği ana kutu modelde bulunamadı. Silinmiş ya da patlatılmış olabilir.' if boxes.empty?
+      boxes=boxes.select { |e| e.parent.is_a?(Sketchup::Model) }
+      raise 'Ana kutular bir grubun içinde. Önce dıştaki grubu patlatın, sonra yeniden deneyin.' if boxes.empty?
+      hide=top_objects.reject { |e| e.hidden? || boxes.include?(e) }
+      tags=boxes.map(&:layer).compact.uniq.reject(&:visible?)
+      state={'gizli'=>hide.map(&:persistent_id),'kutu'=>boxes.map(&:persistent_id),'acik'=>boxes.reject(&:hidden?).map(&:persistent_id),'hepsi'=>top_objects.map(&:persistent_id),'etiket'=>tags.map(&:name)}
+      model.start_operation('Ana kutuya dön',true)
+      begin
+        model.set_attribute(DICT,'revize',JSON.generate(state))
+        hide.each { |e| e.hidden=true }
+        boxes.each { |e| e.hidden=false }
+        tags.each { |l| l.visible=true }
+        model.selection.clear
+        model.commit_operation
+      rescue StandardError
+        model.abort_operation
+        raise
+      end
+      # Kaplama'nın boyama aracı açık kalırsa kutuya çift tıklama duvarı boyar.
+      model.select_tool(nil)
+      boxes.length
+    end
+    # Kutuları gizler, gizlenenleri geri açar. Silinen kutunun karkasını sorarak kaldırır; söylenecekleri döndürür.
+    def self.finish_revise
+      model=Sketchup.active_model;state=revise_state
+      return [] unless state
+      model.close_active while model.active_path
+      find=lambda { |q| e=model.find_entity_by_persistent_id(q);e && e.valid? ? e : nil }
+      lost=state['kutu'].reject { |q| find.call(q) }
+      doomed=placed_frames.map(&:first).uniq.select { |g| lost.include?(layout_of(g)['source_pid']) }
+      doomed=[] unless doomed.empty? || ask_lost(doomed)
+      fresh=top_objects.reject { |e| state['hepsi'].include?(e.persistent_id) || e.hidden? || frame?(e) }
+      names=doomed.map { |g| label_of(g) }
+      model.start_operation('Ana kutudan çık',true)
+      begin
+        state['gizli'].each { |q| (e=find.call(q)) && e.hidden=false }
+        (state['kutu']-state['acik']).each { |q| (e=find.call(q)) && e.hidden=true }
+        state['etiket'].to_a.each { |n| (l=model.layers[n]) && l.visible=false }
+        doomed.each(&:erase!)
+        model.set_attribute(DICT,'revize','') # Model#delete_attribute kaydı silmiyor
+        model.selection.clear;model.selection.add(fresh) if fresh.any?
+        model.commit_operation
+      rescue StandardError
+        model.abort_operation
+        raise
+      end
+      notes=[]
+      notes << "Kutusu silindiği için kaldırılan karkas: #{names.join(', ')}." if names.any?
+      notes << "Yeni çizdiğiniz #{fresh.length} kutu henüz karkas değil; seçili duruyor. \"Seçili duvarları (çatıyı, döşemeyi) çeliğe dönüştür\"e basın." if fresh.any?
+      notes
+    end
+    def self.ask_lost(list)
+      UI.messagebox("#{list.map(&:name).join("\n")}\n\nBu karkasların ana kutusunu sildiniz. Karkasları da silinsin mi?",MB_YESNO)==IDYES
+    end
+    def self.revise_command
+      if revise_state
+        notes=finish_revise
+        Sketchup.status_text='Ana kutudan çıkıldı. Kutuları değiştirdiyseniz "Güncelle"ye basın.'
+        UI.messagebox(notes.join("\n\n")) if notes.any?
+      else
+        raise 'Modelde karkas yok. Önce duvar, çatı veya döşemeyi dönüştürün.' if frames.empty?
+        start_revise
+        text='Ana kutular açıldı. Kutuya çift tıklayıp istediğiniz değişikliği yapın, sonra "Güncelle"ye basın.'
+        Sketchup.status_text=text
+        UI.messagebox(text)
+      end
+    rescue StandardError=>e
+      UI.messagebox(e.message)
+    end
+
     def self.toggle_sources
       model=Sketchup.active_model
+      return revise_command if revise_state
       list=model.entities.select { |e| e.get_attribute(DICT,'kaynak') }
       return UI.messagebox('Karkasa dönüştürülmüş kaynak grup yok.') if list.empty?
       hide=list.none?(&:hidden?)

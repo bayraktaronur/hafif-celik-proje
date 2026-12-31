@@ -4,7 +4,7 @@ require_relative 'panel'
 require_relative 'conversion'
 module Prefabrikten
   module Karkas
-    VERSION = '0.7.5' unless const_defined?(:VERSION)
+    VERSION = '0.8.0' unless const_defined?(:VERSION)
     RULES = JSON.parse(File.read(File.join(__dir__, 'profile-rules.json'))) unless const_defined?(:RULES)
     def self.number(value)
       n = Float(value.to_s.strip.tr(',', '.'), exception: false)
@@ -87,12 +87,28 @@ module Prefabrikten
       menu.add_item('Seçili döşemeyi çeliğe dönüştür') { convert_selection('floor') }
       menu.add_item('Yeni duvar paneli…') { create_frame }
       menu.add_separator
-      menu.add_item('Çizdiğim duvar, zemin ve çatıyı göster / gizle') { toggle_sources }
-      menu.add_item('Karkası güncelle (çizimi değiştirdim)') { update_command }
+      c_box = UI::Command.new('Ana kutuya dön') { revise_command }
+      c_box.tooltip = 'Ana kutuya dön'
+      c_box.status_bar_text = 'Karkasın çizildiği kutuları açar, kalan her şeyi gizler. Yeniden basınca değiştirmeden çıkar.'
+      c_box.set_validation_proc { revise_state ? MF_CHECKED : MF_UNCHECKED }
+      c_upd = UI::Command.new('Güncelle (karkas ve kaplama)') { update_command }
+      c_upd.tooltip = 'Güncelle (karkas ve kaplama)'
+      c_upd.status_bar_text = 'Kutusu değişen karkasları ve onların kaplamasını yeniden çizer; değişmeyene dokunmaz.'
+      { c_box => 'kutu', c_upd => 'guncelle' }.each do |cmd, icon|
+        cmd.small_icon = cmd.large_icon = File.join(__dir__, 'icons', "#{icon}.svg")
+      end
+      menu.add_item(c_box)
+      menu.add_item(c_upd)
+      menu.add_separator
+      tb = UI::Toolbar.new('Prefabrikten Revize')
+      tb.add_item(c_box)
+      tb.add_item(c_upd)
+      tb.get_last_state == TB_NEVER_SHOWN ? tb.show : tb.restore
       menu.add_item('Çelik kilosu (model toplamı)') { show_steel_summary }
       menu.add_item('Kesim listesi (Excel/CSV)…') { export_cut_list }
       menu.add_separator
       extra = menu.add_submenu('Az kullanılanlar')
+      extra.add_item('Çizdiğim kutuları göster / gizle') { toggle_sources }
       extra.add_item('Karkas uyarılarını göster') { inspect_frames }
       extra.add_item('Seçili panelin paftası (SVG/JSON/CSV)…') { export_frame_sheet }
       extra.add_item('Parça parça taslak liste (JSON/CSV)') { export_panel }

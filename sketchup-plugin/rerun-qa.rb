@@ -57,10 +57,14 @@ module Sketchup
     def bounds; q=entities.grep(Face).flat_map { |f| f.outer_loop.vertices.map { |v| v.position.transform(@transformation).a } };Struct.new(:center).new(Pt.new((0..2).map { |k| q.map { |p| p[k] }.minmax.sum/2 })) end
   end
   class ComponentInstance<Group;end
+  class Image<Entity;end
   class Model
     attr_reader :entities,:selection,:commits;attr_accessor :active_path
     def initialize; @entities=Ents.new;@selection=Ents.new;@commits=0 end
-    def layers; Class.new { def add(n) n end }.new end
+    def get_attribute(_,k,v=nil) (@at||={}).fetch(k,v) end
+    def set_attribute(_,k,v) (@at||={})[k]=v end
+    def layers; Class.new { def add(n) n end;def [](n) end }.new end
+    def select_tool(*) end
     def start_operation(*) end
     def commit_operation; @commits+=1 end
     def abort_operation; end
@@ -102,6 +106,8 @@ module Prefabrikten
   end
 end
 M=Sketchup::M
+M.entities.define_singleton_method(:is_a?) { |c| c==Sketchup::Model || super(c) }
+M.selection.define_singleton_method(:add) { |l| concat(Array(l)) }
 def ok(v,m) raise m unless v end
 def set(kind,h={}) K::DEFAULTS.merge(K::KIND_DEFAULTS[kind]).merge(h) end
 def prism(poly,z0,z1)
@@ -235,6 +241,27 @@ K.frames.each { |g| %w[ayar birlikte].each { |k| g.set_attribute(0,k,nil) } };r=
 b.transformation=Geom::Transformation.new([800/25.4,0,0]);r=K.update_from_sources;moved=x.keys.select { |k| ids.call[k]!=x[k] }
 ok(r[:updated].length==3 && moved.length==3 && labels.length==5 && r[:failed].empty?,"bölme kayınca kendisi ve bağlandığı iki duvar yenilenmeli #{r}")
 M.entities.delete(b);r=K.update_from_sources;ok(r[:missing].length==1 && labels.length==5,"kaynağı silinen karkasa dokunulmaz #{r}")
+# Ana kutuya dön: kutular açılır, kalan her şey gizlenir; güncelleme eski görünürlüğü geri getirir.
+M.entities.clear
+w=group(ring(6000,4000,140,2700.0),[0,0,160]);f=group(prism([[0,0],[6000,0],[6000,4000],[0,4000]],0.0,160.0));go(w,'wall',set('wall'));go(f,'floor',set('floor','web'=>150))
+süs=M.entities.add_group;gizli=M.entities.add_group;gizli.hidden=true;n=K.frames.length
+K.start_revise;ok(!w.hidden? && !f.hidden? && süs.hidden? && K.frames.all?(&:hidden?) && K.revise_state,'kutular açık, kalanı gizli olmalı')
+r=K.update_from_sources;ok(w.hidden? && f.hidden? && !süs.hidden? && gizli.hidden? && K.frames.none?(&:hidden?) && K.revise_state.nil?,'çıkınca eski görünürlük dönmeli')
+ok(r[:updated].empty? && r[:notes].empty? && K.frames.length==n,"değişiklik yoksa karkas yenilenmez #{r}")
+K.start_revise;M.entities.delete(f);yeni=M.entities.add_group;$answer=7;r=K.update_from_sources;ok(K.frames.length==n && r[:missing].length==1,"hayır denince karkas kalmalı #{r}")
+ok(!yeni.hidden? && M.selection.include?(yeni) && r[:notes].length==1,"yeni kutu söylenmeli #{r[:notes]}");$answer=6
+M.entities.clear
+w=group(ring(6000,4000,140,2700.0),[0,0,160]);f=group(prism([[0,0],[6000,0],[6000,4000],[0,4000]],0.0,160.0));go(w,'wall',set('wall'));go(f,'floor',set('floor','web'=>150));n=K.frames.length
+K.start_revise;M.entities.delete(f);r=K.update_from_sources;ok(K.frames.length<n && r[:missing].empty? && r[:notes][0]=~/kaldırılan karkas: F/,"silinen kutunun karkası kalkmalı #{r}")
+# Kopyalanan evin karkası asıl kutuya bağlı görünür; güncelleme onu silmez.
+M.entities.clear
+w=group(ring(6000,4000,140,2700.0),[0,0,160]);go(w,'wall',set('wall'));n=K.frames.length
+K.frames.each { |g| c=M.entities.add_group;c.definition=g.definition;c.name=g.name;%w[panel_schema label expected_part_count layout_json ayar birlikte].each { |k| v=g.get_attribute(0,k);c.set_attribute(0,k,v) if v };c.transformation=Geom::Transformation.new([20000/25.4,0,0])*g.transformation }
+r=K.update_from_sources;ok(K.frames.length==2*n && r[:kept].length==n && r[:removed].empty?,"kopya ev silinmemeli #{r}")
+# Kutu bir grubun içine alınmışsa karkasa dokunulmaz.
+M.entities.clear
+w=group(ring(6000,4000,140,2700.0),[0,0,160]);go(w,'wall',set('wall'));w.parent=Sketchup::Ents.new;n=K.frames.length;r=K.update_from_sources;ok(K.frames.length==n && r[:nested].length==n,"gruptaki kutu #{r}")
+M.selection.clear
 # Şase hizası: zemin duvar çeliğinden 25 mm taşıyorsa içeri alınır.
 M.entities.clear
 w=group(ring(6000,4000,140,2700.0),[0,0,160]);f=group(prism([[0,0],[6000,0],[6000,4000],[0,4000]],0.0,160.0))
@@ -243,4 +270,4 @@ faces=K.placed_frames.select { |g,_| (K.layout_of(g)['kind'] || 'wall')=='wall' 
 ok(r0==[[0.0,6000.0],[0.0,4000.0]] && (faces[0][0]-25).abs<0.1,"hizasız şase #{r0} #{faces}")
 r=K.update_from_sources([f.persistent_id],{'align'=>true});ok(r[:updated].length==1 && rim.call.flatten.zip(faces.flatten).all? { |p,q| (p-q).abs<0.2 },"hizalı şase #{rim.call} #{faces}")
 r=K.update_from_sources;ok(r[:updated].empty?,"hizalı şase güncel sayılmalı #{r}")
-puts "PASS: yeniden çizim, elle değişiklik, gruplama/kopya, döşeme yönü, çizimden güncelleme, şase hizası; #{count} köşe/T kenarı destekli, #{warned} kalın duvar kenarı uyarılı, duvar çeliği ortalama %#{(extra.sum/extra.length*100).round(1)} artar."
+puts "PASS: yeniden çizim, elle değişiklik, gruplama/kopya, döşeme yönü, çizimden güncelleme, ana kutuya dön, şase hizası; #{count} köşe/T kenarı destekli, #{warned} kalın duvar kenarı uyarılı, duvar çeliği ortalama %#{(extra.sum/extra.length*100).round(1)} artar."
