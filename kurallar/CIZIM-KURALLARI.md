@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**1 Ocak 2027 · 5.9.429** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-01-plan-studio-429.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-429.html)
+**1 Ocak 2027 · 5.9.430** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-01-plan-studio-430.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-430.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 430 · Sandviç panelde Alın V payı ve ortak cumba kesimi
+
+**PANEL-430 · 1 Ocak 2027.** 429’daki açık karar kapandı. Kullanıcı iki tarafta Alın V altında 35’er mm kaldığını ve cumbanın 464,5 ile 525 mm şeritlerinin tek panelin karşı kenarlarından kesildiğini doğruladı. Bu kararı tekrar sorma. Müşteri veya proje adıyla çalışan özel hesap ekleme.
+
+- Net kapatma eni 1000 mm olan düz, orta mahyalı beşik çatıda ana örtünün tam panel sayısını aşan farkını iki dış uçta eşit karşıla. Uç başına en çok 35 mm kullan. Her iki alın hattının varlığını ve düşülen şeritlerin gerçekten kapandığını denetle. Toplam fark 70 mm’yi geçerse ilave kesim korunur. Saçak, makas, duvar, Alın V, Z, aşık, mahya ve alt örtü ölçülerinden pay düşme. Elle boy ilavesi ve azami boyla bölünmüş levhalarda mevcut hesabı koru.
+- Ortak düzlemdeki cumbanın ana çatıyla birleştiği hatta Alın V payı yoktur. Cumba önce çizilse de ortak yüzeyi baş makas aksından ayır ve aksın ötesindeki örtüyü cumbada say. ÖRTÜ-429 dönüşü ve MAHYA-428 B hattı gerçek alın yüzünde kalır. İki ayrı yamaçta son kesimler dikdörtgense, aynı bölüme aitse ve boyları eşitse, karşı kenarlardan iki kesimi tek levha numarasına bağla. İki montaj parçasını koru. Stok, sevk alanı ve maliyette ortak paneli bir kez say.
+- T74’te 8070 − 35 − 35 = 8000 mm. Ana çatıda iki yamaçta 8’er panel. Cumbada iki tam, bir ortak panel. 1000 − 464,5 − 525 = 10,5 mm, kesim kaybından önceki toplam farktır. Bu değer bir testere kalınlığı veya onaylanmış genel asgari pay değildir. Daha dar paylı denemelerde ek teyit olmadan ortak kesim varsayma, ayrı panel ve uyarı göster.
+- Net kesim boyu ve sevk boyu ayrıdır. Bölümün sevk boyu proje verisidir. T74 örneğinde 4978 mm için 5000, 2339 mm için 2500 mm kullanıldı. Başka binalara bu boyları dayatma. Eksik veya yetersiz boyda hesaplanan panel ve taslak maliyet görünür. Kesin sevk adedini boş bırak.
 
 ## 429 · Cumba örtüsünün ana alına dönüşü
 

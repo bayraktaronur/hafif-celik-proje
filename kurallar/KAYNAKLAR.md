@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[PANEL-430 · Alın V payı ve ortak cumba kesimi](../analizler/2027-01-01-plan-studio-430.md) · [Test](../tests/plan-studio-430.cjs) · [Katlar](../analizler/2027-01-01-plan-studio-430-ornekler.json) · [Kontroller](../analizler/2027-01-01-plan-studio-430-test.json)
+
 [ÖRTÜ-429 · Cumba alt çatısı ve gerçek alın yüzü](../analizler/2027-01-01-plan-studio-429.md) · [Test](../tests/plan-studio-429.cjs) · [Katlar](../analizler/2027-01-01-plan-studio-429-ornekler.json) · [Kontroller](../analizler/2027-01-01-plan-studio-429-test.json)
 
 [MAHYA-428 · B alt birleşimi ve hat bazında düz mahya onayı](../analizler/2027-01-01-plan-studio-428.md) · [İlk B kararı](../analizler/2026-12-21-special-280.md) · [Test](../tests/plan-studio-428.cjs) · [Katlar](../analizler/2027-01-01-plan-studio-428-ornekler.json) · [Kontroller](../analizler/2027-01-01-plan-studio-428-test.json)

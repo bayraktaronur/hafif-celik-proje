@@ -1,0 +1,874 @@
+{
+  "version": 430,
+  "baseline": 429,
+  "sha256": "17350dc5fe05f66b98291666bea98726fba0063e176af111f983b49eefeda3ac",
+  "buildings": 6,
+  "floorCount": 7,
+  "floors": [
+    {
+      "sample": "T40",
+      "level": "Zemin",
+      "before": {
+        "sheets": [
+          18
+        ],
+        "blank": [
+          54.99
+        ],
+        "plans": [],
+        "loads": [
+          [
+            18,
+            null,
+            "Çatı hesabı · sevk kuralı bekliyor"
+          ]
+        ],
+        "cost": [
+          [
+            18,
+            true
+          ]
+        ],
+        "install": [
+          [
+            18,
+            null,
+            true
+          ]
+        ],
+        "net": 49.30393561735209,
+        "gross": [
+          51.769132398219696
+        ],
+        "cuts": 18,
+        "edges": 7,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 303,
+        "guide": 0
+      },
+      "after": {
+        "sheets": [
+          16
+        ],
+        "blank": [
+          48.88
+        ],
+        "plans": [
+          [
+            35,
+            3055,
+            0,
+            16,
+            16,
+            null
+          ]
+        ],
+        "loads": [
+          [
+            16,
+            null,
+            "Sevk boyu bekliyor"
+          ]
+        ],
+        "cost": [
+          [
+            16,
+            true
+          ]
+        ],
+        "install": [
+          [
+            16,
+            null,
+            true
+          ]
+        ],
+        "net": 49.30393561735209,
+        "gross": [
+          51.769132398219696
+        ],
+        "cuts": 16,
+        "edges": 7,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 301,
+        "guide": 0
+      },
+      "reopened": true,
+      "baselineHash": "2b2f4a2c1cd16516df3d9f53a54255fe48158576ad5f6381eea3d7f1b98cd425",
+      "currentHash": "2b2f4a2c1cd16516df3d9f53a54255fe48158576ad5f6381eea3d7f1b98cd425"
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin",
+      "before": {
+        "sheets": [
+          22
+        ],
+        "blank": [
+          98.95999999999998
+        ],
+        "plans": [],
+        "loads": [
+          [
+            18,
+            null,
+            "Çatı hesabı · sevk kuralı bekliyor"
+          ],
+          [
+            4,
+            null,
+            "Çatı hesabı · sevk kuralı bekliyor"
+          ]
+        ],
+        "cost": [
+          [
+            18,
+            true
+          ],
+          [
+            4,
+            true
+          ]
+        ],
+        "install": [
+          [
+            18,
+            null,
+            true
+          ],
+          [
+            4,
+            null,
+            true
+          ]
+        ],
+        "net": 86.69184224384102,
+        "gross": [
+          91.02643435603308
+        ],
+        "cuts": 22,
+        "edges": 14,
+        "returns": 1,
+        "steps": 0,
+        "bay": 1,
+        "specialMm": 2338.969,
+        "parts": 521,
+        "guide": 1,
+        "depthMm": [
+          209.5
+        ],
+        "skinMatch": true,
+        "contactMm": 7590.5,
+        "bLine": [
+          [
+            7590.5,
+            7590.5
+          ]
+        ],
+        "b3Dmm": [
+          [
+            7590.5,
+            7640.5
+          ]
+        ],
+        "cover3Dmm": [
+          [
+            7590.5,
+            8590.5
+          ],
+          [
+            8590.5,
+            9055
+          ]
+        ],
+        "panel3D": 22,
+        "aligned": true,
+        "strips": [
+          [
+            9,
+            70,
+            true
+          ],
+          [
+            18,
+            70,
+            true
+          ],
+          [
+            20,
+            464.5,
+            true
+          ],
+          [
+            22,
+            525,
+            true
+          ]
+        ],
+        "flat3D": 5,
+        "visibleWidthMm": [
+          1000,
+          464.5
+        ]
+      },
+      "after": {
+        "sheets": [
+          19
+        ],
+        "blank": [
+          86.66499999999999
+        ],
+        "plans": [
+          [
+            35,
+            4978,
+            0,
+            16,
+            16,
+            null
+          ],
+          [
+            0,
+            2339,
+            0,
+            4,
+            3,
+            10.5
+          ]
+        ],
+        "loads": [
+          [
+            16,
+            null,
+            "Sevk boyu bekliyor"
+          ],
+          [
+            3,
+            null,
+            "Sevk boyu bekliyor"
+          ]
+        ],
+        "cost": [
+          [
+            16,
+            true
+          ],
+          [
+            3,
+            true
+          ]
+        ],
+        "install": [
+          [
+            16,
+            null,
+            true
+          ],
+          [
+            4,
+            null,
+            true
+          ]
+        ],
+        "net": 86.69184224384102,
+        "gross": [
+          91.02643435603308
+        ],
+        "cuts": 20,
+        "edges": 14,
+        "returns": 1,
+        "steps": 0,
+        "bay": 1,
+        "specialMm": 2338.969,
+        "parts": 519,
+        "guide": 1,
+        "depthMm": [
+          209.5
+        ],
+        "skinMatch": true,
+        "contactMm": 7590.5,
+        "bLine": [
+          [
+            7590.5,
+            7590.5
+          ]
+        ],
+        "b3Dmm": [
+          [
+            7590.5,
+            7640.5
+          ]
+        ],
+        "cover3Dmm": [
+          [
+            7590.5,
+            8590.5
+          ],
+          [
+            8590.5,
+            9055
+          ]
+        ],
+        "panel3D": 20,
+        "aligned": true,
+        "strips": [
+          [
+            18,
+            464.5,
+            true
+          ],
+          [
+            20,
+            525,
+            true
+          ]
+        ],
+        "flat3D": 5,
+        "visibleWidthMm": [
+          1000,
+          464.5
+        ]
+      },
+      "reopened": true,
+      "baselineHash": "d23a52e42037ee919050b013cbd95676448d327d0c86cd368130b51bb11f0473",
+      "currentHash": "d23a52e42037ee919050b013cbd95676448d327d0c86cd368130b51bb11f0473"
+    },
+    {
+      "sample": "Z54",
+      "level": "Zemin",
+      "before": {
+        "sheets": [
+          38
+        ],
+        "blank": [
+          85.69999999999996
+        ],
+        "plans": [],
+        "loads": [],
+        "cost": [],
+        "install": [],
+        "net": 77.17327151929166,
+        "gross": [
+          83.97412781802521
+        ],
+        "cuts": 38,
+        "edges": 13,
+        "returns": 0,
+        "steps": 2,
+        "bay": 0,
+        "specialMm": 2335.074,
+        "parts": 335,
+        "guide": 1
+      },
+      "after": {
+        "sheets": [
+          38
+        ],
+        "blank": [
+          85.69999999999996
+        ],
+        "plans": [],
+        "loads": [],
+        "cost": [],
+        "install": [],
+        "net": 77.17327151929166,
+        "gross": [
+          83.97412781802521
+        ],
+        "cuts": 38,
+        "edges": 13,
+        "returns": 0,
+        "steps": 2,
+        "bay": 0,
+        "specialMm": 2335.074,
+        "parts": 335,
+        "guide": 1
+      },
+      "reopened": true,
+      "baselineHash": "fdc9ce9fca7eb7bc0002a8e3443b3a941b0755f41d673975ee78d96866f0fb9c",
+      "currentHash": "fdc9ce9fca7eb7bc0002a8e3443b3a941b0755f41d673975ee78d96866f0fb9c"
+    },
+    {
+      "sample": "L74",
+      "level": "Zemin",
+      "before": {
+        "sheets": [
+          31
+        ],
+        "blank": [
+          90.02900000000005
+        ],
+        "plans": [],
+        "loads": [],
+        "cost": [],
+        "install": [],
+        "net": 85.32321224572246,
+        "gross": [
+          89.58937285800857
+        ],
+        "cuts": 31,
+        "edges": 23,
+        "returns": 0,
+        "steps": 2,
+        "bay": 0,
+        "specialMm": 2338.976,
+        "parts": 363,
+        "guide": 1
+      },
+      "after": {
+        "sheets": [
+          31
+        ],
+        "blank": [
+          90.02900000000005
+        ],
+        "plans": [],
+        "loads": [],
+        "cost": [],
+        "install": [],
+        "net": 85.32321224572246,
+        "gross": [
+          89.58937285800857
+        ],
+        "cuts": 31,
+        "edges": 23,
+        "returns": 0,
+        "steps": 2,
+        "bay": 0,
+        "specialMm": 2338.976,
+        "parts": 363,
+        "guide": 1
+      },
+      "reopened": true,
+      "baselineHash": "4e71f5ba73901f5a7dc4cfb50cf81a3c869bc88ff73e929f2dd3c74a30c8dbbd",
+      "currentHash": "4e71f5ba73901f5a7dc4cfb50cf81a3c869bc88ff73e929f2dd3c74a30c8dbbd"
+    },
+    {
+      "sample": "P718",
+      "level": "Zemin kat",
+      "before": {
+        "sheets": [
+          16
+        ],
+        "blank": [
+          21.911
+        ],
+        "plans": [],
+        "loads": [],
+        "cost": [],
+        "install": [],
+        "net": 18.23303938440946,
+        "gross": [
+          19.14469135362993
+        ],
+        "cuts": 16,
+        "edges": 14,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 927,
+        "guide": 0
+      },
+      "after": {
+        "sheets": [
+          16
+        ],
+        "blank": [
+          21.911
+        ],
+        "plans": [],
+        "loads": [],
+        "cost": [],
+        "install": [],
+        "net": 18.23303938440946,
+        "gross": [
+          19.14469135362993
+        ],
+        "cuts": 16,
+        "edges": 14,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 927,
+        "guide": 0
+      },
+      "reopened": true,
+      "baselineHash": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8",
+      "currentHash": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8"
+    },
+    {
+      "sample": "P718",
+      "level": "1. kat",
+      "before": {
+        "sheets": [
+          22
+        ],
+        "blank": [
+          73.03600000000002
+        ],
+        "plans": [],
+        "loads": [],
+        "cost": [],
+        "install": [],
+        "net": 64.23904934472898,
+        "gross": [
+          67.45100181196544
+        ],
+        "cuts": 22,
+        "edges": 12,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 480,
+        "guide": 0
+      },
+      "after": {
+        "sheets": [
+          22
+        ],
+        "blank": [
+          73.03600000000002
+        ],
+        "plans": [],
+        "loads": [],
+        "cost": [],
+        "install": [],
+        "net": 64.23904934472898,
+        "gross": [
+          67.45100181196544
+        ],
+        "cuts": 22,
+        "edges": 12,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 480,
+        "guide": 0
+      },
+      "reopened": true,
+      "baselineHash": "f7b4391c7c90fb1ccb28227d79ef431c9d0077d6dfd30e9d32d96cfd82be160b",
+      "currentHash": "f7b4391c7c90fb1ccb28227d79ef431c9d0077d6dfd30e9d32d96cfd82be160b"
+    },
+    {
+      "sample": "R470",
+      "level": "Zemin",
+      "before": {
+        "sheets": [
+          66
+        ],
+        "blank": [
+          536.5799999999998
+        ],
+        "plans": [],
+        "loads": [],
+        "cost": [],
+        "install": [],
+        "net": 528.4372120110601,
+        "gross": [
+          554.8590726116131
+        ],
+        "cuts": 66,
+        "edges": 7,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 2118,
+        "guide": 0
+      },
+      "after": {
+        "sheets": [
+          66
+        ],
+        "blank": [
+          536.5799999999998
+        ],
+        "plans": [],
+        "loads": [],
+        "cost": [],
+        "install": [],
+        "net": 528.4372120110601,
+        "gross": [
+          554.8590726116131
+        ],
+        "cuts": 66,
+        "edges": 7,
+        "returns": 0,
+        "steps": 0,
+        "bay": 0,
+        "parts": 2118,
+        "guide": 0
+      },
+      "reopened": true,
+      "baselineHash": "60c9d1fc6ad5a8d07dc6676ef1e6cb08c3c3b64d530ee1e64d59b9cf2e55ea04",
+      "currentHash": "60c9d1fc6ad5a8d07dc6676ef1e6cb08c3c3b64d530ee1e64d59b9cf2e55ea04"
+    }
+  ],
+  "additional": {
+    "sample": "T74",
+    "level": "Zemin · 430 onaylı",
+    "before": {
+      "sheets": [
+        22
+      ],
+      "blank": [
+        98.95999999999998
+      ],
+      "plans": [],
+      "loads": [
+        [
+          18,
+          null,
+          "Çatı hesabı · sevk kuralı bekliyor"
+        ],
+        [
+          4,
+          null,
+          "Çatı hesabı · sevk kuralı bekliyor"
+        ]
+      ],
+      "cost": [
+        [
+          18,
+          true
+        ],
+        [
+          4,
+          true
+        ]
+      ],
+      "install": [
+        [
+          18,
+          null,
+          true
+        ],
+        [
+          4,
+          null,
+          true
+        ]
+      ],
+      "net": 86.69184224384102,
+      "gross": [
+        91.02643435603308
+      ],
+      "cuts": 22,
+      "edges": 14,
+      "returns": 1,
+      "steps": 0,
+      "bay": 1,
+      "specialMm": 2338.969,
+      "parts": 521,
+      "guide": 1,
+      "depthMm": [
+        209.5
+      ],
+      "skinMatch": true,
+      "contactMm": 7590.5,
+      "bLine": [
+        [
+          7590.5,
+          7590.5
+        ]
+      ],
+      "b3Dmm": [
+        [
+          7590.5,
+          7640.5
+        ]
+      ],
+      "cover3Dmm": [
+        [
+          7590.5,
+          8590.5
+        ],
+        [
+          8590.5,
+          9055
+        ]
+      ],
+      "panel3D": 22,
+      "aligned": true,
+      "strips": [
+        [
+          9,
+          70,
+          true
+        ],
+        [
+          18,
+          70,
+          true
+        ],
+        [
+          20,
+          464.5,
+          true
+        ],
+        [
+          22,
+          525,
+          true
+        ]
+      ],
+      "flat3D": 4,
+      "visibleWidthMm": [
+        1000,
+        464.5
+      ]
+    },
+    "after": {
+      "sheets": [
+        19
+      ],
+      "blank": [
+        87.5
+      ],
+      "plans": [
+        [
+          35,
+          4978,
+          5000,
+          16,
+          16,
+          null
+        ],
+        [
+          0,
+          2339,
+          2500,
+          4,
+          3,
+          10.5
+        ]
+      ],
+      "loads": [
+        [
+          16,
+          16,
+          "Sandviç stok kesimi"
+        ],
+        [
+          3,
+          3,
+          "Sandviç stok kesimi"
+        ]
+      ],
+      "cost": [
+        [
+          16,
+          false
+        ],
+        [
+          3,
+          false
+        ]
+      ],
+      "install": [
+        [
+          16,
+          16,
+          false
+        ],
+        [
+          4,
+          3,
+          false
+        ]
+      ],
+      "net": 86.69184224384102,
+      "gross": [
+        91.02643435603308
+      ],
+      "cuts": 20,
+      "edges": 14,
+      "returns": 1,
+      "steps": 0,
+      "bay": 1,
+      "specialMm": 2338.969,
+      "parts": 519,
+      "guide": 1,
+      "depthMm": [
+        209.5
+      ],
+      "skinMatch": true,
+      "contactMm": 7590.5,
+      "bLine": [
+        [
+          7590.5,
+          7590.5
+        ]
+      ],
+      "b3Dmm": [
+        [
+          7590.5,
+          7640.5
+        ]
+      ],
+      "cover3Dmm": [
+        [
+          7590.5,
+          8590.5
+        ],
+        [
+          8590.5,
+          9055
+        ]
+      ],
+      "panel3D": 20,
+      "aligned": true,
+      "strips": [
+        [
+          18,
+          464.5,
+          true
+        ],
+        [
+          20,
+          525,
+          true
+        ]
+      ],
+      "flat3D": 4,
+      "visibleWidthMm": [
+        1000,
+        464.5
+      ]
+    },
+    "reopened": true,
+    "baselineHash": "189580f6dfd045cae946c0a855fcf47b9c266100dad168cedc1a751f40710e94",
+    "currentHash": "189580f6dfd045cae946c0a855fcf47b9c266100dad168cedc1a751f40710e94"
+  },
+  "orientations": {
+    "count": 32,
+    "side": [
+      -1,
+      1
+    ],
+    "far": [
+      false,
+      true
+    ],
+    "angle": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "reversed": [
+      false,
+      true
+    ],
+    "sheets": 19,
+    "parts": 20,
+    "pairedWidthsMm": [
+      464.5,
+      525
+    ],
+    "shipmentAreaM2": 87.5
+  }
+}

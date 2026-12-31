@@ -1,3 +1,17 @@
+## 1 Ocak 2027 · Plan Studio 5.9.430 · Sandviç panel sevki ve karşı kenar kesimi · Windows
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-430.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2027-01-01-plan-studio-430.md) · [Tekrar testi](tests/plan-studio-430.cjs) · [Kontroller](analizler/2027-01-01-plan-studio-430-test.json) · [Katlar](analizler/2027-01-01-plan-studio-430-ornekler.json)
+
+| İş | Durum | Sonuç |
+|---|---|---|
+| PANEL-430 | Alın V payı ve ortak kesim kaydedildi | 35’er mm iki gerçek uçta. Ortak yamaç ve 209,5 mm dönüş korunur. |
+| T74 | Sevkiyat karşılaştırması | 16 × 5000 mm ana, 3 × 2500 mm cumba. L18 ve L20 aynı 18 numaralı panelden. 20 montaj parçası, 19 stok panel, 87,50 m². |
+| Denetim | 47/47 | Altı yapı, yedi kat ve T74’ün sevk boylu kopyası. Diğer beş katta kaplama adedi ve montaj adımları korundu. |
+
+Düzenlenebilir yerel kopya `outputs/Plan-Studio-430/Tuna74-430.html`. Aynı klasörde `Tuna74-Panel-3B.html`, `Tuna74-L18-3B.html`, `Tuna74-L20-3B.html` ve `Tuna74-Cati-Kesimi.csv` bulunur. Örnekler dağıtımdan ayrı kalır. Eski HTML kendi sürümünü kullanır. Boylar bölüm bazında Çatı planı → Malzeme alanında girilir.
+
+T74 Betopan dönüşünü, özel mahya B hattını ve 35’er mm ile ortak kenar kararını yeniden sorma. 10,5 mm’den az kalan kesimler için doğrulanmış alt sınır yok. Bu nedenle iki panel korunur ve uyarı verilir. Önceki açık teknik işler ASIK-419-02, T74-417-05, Z-426 ve P718 kayıtlarında.
+
 ## 1 Ocak 2027 · Plan Studio 5.9.429 · Cumba örtüsü ve alın birleşimi · Windows
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-429.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2027-01-01-plan-studio-429.md) · [Tekrar testi](tests/plan-studio-429.cjs) · [Kontroller](analizler/2027-01-01-plan-studio-429-test.json) · [Katlar](analizler/2027-01-01-plan-studio-429-ornekler.json)
