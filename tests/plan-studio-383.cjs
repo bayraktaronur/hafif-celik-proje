@@ -29,6 +29,9 @@ const {BROWSER_PATH,PS_APP,PS_CATALOG,PS_EXTRA,PS_FRAME}=process.env;
    const folder=fs.readdirSync(PS_CATALOG).find(x=>x.startsWith(id+'-'));
    rows.push([id,JSON.parse(fs.readFileSync(path.join(PS_CATALOG,folder,id+'.json'),'utf8').replace(/^\uFEFF/,'')),expected]);
   }
+  // 435 joins the same three exposed faces at one point on the rear wall.
+  const release=await f.evaluate(()=>Number(document.documentElement.dataset.release));
+  const pointed=release>=435,bayHeight=release>=384?220:225;
   const synthetic=await f.evaluate(()=>{
    const zone=RoofStudio.make({x:58,y:46,w:244,d:58,h:225,wallTop:225,material:'shingle',type:'bay',pitch:20,fasciaDepth:12,datum:'trim',eaves:[12,12,12,12],autoBay:{key:'bay',left:58,right:58}});
    return [0,90,180,270].map(angle=>{
@@ -39,7 +42,7 @@ const {BROWSER_PATH,PS_APP,PS_CATALOG,PS_EXTRA,PS_FRAME}=process.env;
    });
   });
   for(const a of synthetic){
-   assert.deepEqual(a.slice(0,4),[3,true,3,0]);assert(Math.abs(a[4]-synthetic[0][4])<.0001);
+   assert.deepEqual(a.slice(0,4),[pointed?2:3,true,3,0]);assert(Math.abs(a[4]-synthetic[0][4])<.0001);
   }
   console.log('PASS independent bay orientation and exposed edges');
   const report=()=>f.evaluate(()=>{
@@ -73,7 +76,7 @@ const {BROWSER_PATH,PS_APP,PS_CATALOG,PS_EXTRA,PS_FRAME}=process.env;
      axis:line.reduce((s,e)=>s+e.length,0),transfer:check?.calculated,pending:check?.qty===null,
      end:[x(sorted[0][0]),x(sorted.at(-1)[1])-z.w],dims:[z.h,+G.opt.h]};
    });
-   const heights=rows.flatMap(r=>(r.sources||[]).filter(s=>s.bayHeightMm).map(s=>[r.group,s.bayHeightMm,r.warning.includes('2250 mm')]));
+   const heights=rows.flatMap(r=>(r.sources||[]).filter(s=>s.bayHeightMm).map(s=>[r.group,s.bayHeightMm,r.warning.includes(s.bayHeightMm+' mm')]));
    return {caps,heights,mapped:map.filter(t=>t.marks.some(o=>o.a&&o.b)).length,trim:trim.length,v:total(V),u:total(U),corners:corners.length,stockPosts:total(post),
     qty:flow.length,wall:m.lengths.bayWall||0,area:m.area,net:m.planArea,
     outside:R.vergeEdges(m).some(e=>ids.has(e.zoneId)),bill:R.billRows().filter(r=>r.kalem==='Cumba · duvar birleşimi').map(r=>r.miktar)};
@@ -89,14 +92,16 @@ const {BROWSER_PATH,PS_APP,PS_CATALOG,PS_EXTRA,PS_FRAME}=process.env;
    assert.equal(d.v,id==='P724'&&!level?0:11);assert.equal(d.u,d.v);
    assert.equal(d.heights.filter(h=>h[0]==='Panel').length,3*n);
    assert.equal(d.heights.filter(h=>h[0]==='Metal').length,2*n);
-   assert(d.heights.every(([,mm,shown])=>mm===2250&&shown));
+   assert(d.heights.every(([,mm,shown])=>mm===bayHeight*10&&shown));
    assert(Math.abs(d.wall-d.bill[0])<.0001);
    for(const c of d.caps){
     assert(!c.hits);assert(!c.gap&&c.pending&&c.header>0);
-    assert.deepEqual(c.types,['bayWall','bayWall','bayWall','eave','eave','eave','hip','hip']);
+    if(pointed){
+     assert.deepEqual(c.types.map(t=>t==='fold'?'hip':t).sort(),['bayWall','bayWall','eave','eave','eave','hip','hip']);
+    }else assert.deepEqual(c.types,['bayWall','bayWall','bayWall','eave','eave','eave','hip','hip']);
     assert(Math.abs(c.axis-c.transfer)<.001);
-    assert(c.end[0]<0&&c.end[1]>0);assert.deepEqual(c.front,[225,225]);
-    for(const a of c.data)assert.deepEqual(a,[250,225,250,false]);
+    assert(c.end[0]<0&&c.end[1]>0);assert.deepEqual(c.front,[bayHeight,bayHeight]);
+    for(const a of c.data)assert.deepEqual(a,[250,bayHeight,250,false]);
    }
    assert.deepEqual(await f.evaluate(()=>Studio.state()),state);
   }

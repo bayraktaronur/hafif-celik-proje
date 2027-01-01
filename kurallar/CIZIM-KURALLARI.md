@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**2 Ocak 2027 · 5.9.434** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-02-plan-studio-434.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-434.html)
+**2 Ocak 2027 · 5.9.435** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-02-plan-studio-435.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-435.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 435 · Cumba çatısında tek tepe
+
+**CUMBA-435 · 2 Ocak 2027 · Kullanıcı kararı.** Dış duvardan çıkan üç yüzlü pencere cumbasında ön ve iki yan çatı yüzü, arka duvarın dış yüzünde tam ortadaki tek noktada birleşir. Arkada düz bir üst kenar bırakma. Üç açık saçak aynı kottadır. Ön yüzde girilen eğimi koru. Tepe yükselişi, ön saçak dahil yatay derinlik ile ön eğimin çarpımıdır. Her yan yüzün eğimini bu yükselişi tepeden kendi saçak doğrusuna olan dik mesafeye bölerek bul. Farklı saçak veya duvarlarda yan eğimler değişebilir. Yan yüz eğimini erken yuvarlayıp çift tepe oluşturma.
+
+- Bu kural otomatik üç yüzlü küçük çıkma çatısını kapsar. Ana çatı, yavru beşik ve özel baş makasın cumba eğimi için önceki kurallar sürer. Arka duvar birleşimi iki eğik hattan oluşur. Şingıl örtünün iki eğik köşesini ayrıca metal mahya sayma.
+- D1207 örneğinde duvar 220 cm, alın yüksekliği 12 cm, ön mesafe 59 + 12 = 71 cm, ön eğim %20. Yanlarda hesaplanan %14,296486, ekranda %14,3 gösterilir. Tepe 232 + 14,2 = 246,20 cm, kesintisiz omega altı 247 cm. Aradaki 8 mm yalnız bu çizimdeki farktır. Yeni bir montaj toleransı belirlenmedi.
+- Ürün eğimini her görünür yüz için denetle. Seçili ürünün önerisinin altında bir yüz varsa çatı ve yükleme listelerinde aynı uyarıyı göster. Kendiliğinden kaplama, duvar kotu, pencere veya eğim değiştirme. Bu örnekte şingıl kartının %20 önerisi yanlarda sağlanmıyor. Kaplama ve duvar üst birleşimi teyit bekliyor.
 
 ## 434 · Pencere yanları ve üç yüzlü cumba arkasındaki omega
 

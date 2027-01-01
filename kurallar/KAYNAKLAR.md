@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[CUMBA-435 · Tek sivri tepe, üç gerçek eğim ve kaplama uyarısı](../analizler/2027-01-02-plan-studio-435.md) · [Test](../tests/plan-studio-435.cjs) · [Katlar](../analizler/2027-01-02-plan-studio-435-ornekler.json) · [Kontroller](../analizler/2027-01-02-plan-studio-435-test.json)
+
 [PANO-434-01 ve CUMBA-434-02 · Pencere yanları, baş makas omegası ve teknik tarama](../analizler/2027-01-02-plan-studio-434.md) · [Test](../tests/plan-studio-434.cjs) · [Katlar](../analizler/2027-01-02-plan-studio-434-ornekler.json) · [Kontroller](../analizler/2027-01-02-plan-studio-434-test.json)
 
 [DEV-OMEGA258-KONTROL · SP263 ve SP251 güncel stok karşılaştırması](../analizler/2027-01-01-omega-433.md)

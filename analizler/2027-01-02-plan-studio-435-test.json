@@ -1,0 +1,158 @@
+{
+  "version": "435",
+  "sha256": "629be6361ecb49357399410b2c6099a747f41f753248b24628d0828785355c74",
+  "assets": 148,
+  "scope": "selected",
+  "results": [
+    {
+      "test": "435",
+      "name": "Üç yüzlü cumbada tek tepe, ön eğim, şingıl ve omega kotu",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "327",
+      "name": "Boş proje, pano aksları, duvar sıraları",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "382",
+      "name": "Cumba açıklığı",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "383",
+      "name": "Cumba yönü",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "384",
+      "name": "Dört yönde cumba ve eksik örtü",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "385",
+      "name": "Dönüşler, bölünmüş cephe",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "407",
+      "name": "Çatı, veranda, köşe, 3B ve sabit 407 demosu",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "408",
+      "name": "Makas doğrultusu, kare ve ayrık yapılar",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "409",
+      "name": "L plan, H, köşe, iptal, onay ve geri dönüş",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "412",
+      "name": "Bölümler arası ölçü, mesnet, sevk, beton ve kat sınırı",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "413",
+      "name": "Aşık dizilimi, düz mahya, bindirme, onay, sevk ve maliyet",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "414",
+      "name": "Prefabrik çatı eğimi, elle değişiklik ve kayıtlı hesapların korunması",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "416",
+      "name": "Ürün, pano kesimi, ortak ve özel pencere alt kotu, iki kat ve 3B",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "418",
+      "name": "Tek özel başın içindeki cumba eğimi ve öndeki ayrı baş makas",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "419",
+      "name": "Cumba aşıklarının özel baş aksına kadar kesintisiz uzaması",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "425",
+      "name": "Özel baş makas birleşiminde duvardan direğe kesintisiz saçak omegası",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "426",
+      "name": "Eğimli baş makas Z hattı, kot farkı, stok, manuel sevk ve 3B rehber",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "427",
+      "name": "Baş makas Betopanı, aşık uçları ve Alın V içinde kapama U",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "428",
+      "name": "Düz mahya bindirmesi, cumba ve B alt birleşimi",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "429",
+      "name": "Cumba alt çatısı ve alın birleşiminde kaplama sürekliliği",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "430",
+      "name": "Sandviç panelde Alın V payı ve iki kenardan ortak kesim",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "431",
+      "name": "Cumba aşıklarında ortak boy, kesim, sevk, pafta ve maliyet",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "432",
+      "name": "Ara omega başlangıcı, iç yüz, arşiv, mahal ve kat yalıtımı",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "433",
+      "name": "Makas pafta kodu, iç geçiş, yerleşim ve küsuratlı metraj",
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "test": "434",
+      "name": "Pencere yanları, yavru alın omegası ve çatı tarama kotu",
+      "ok": true,
+      "exit": 0
+    }
+  ]
+}

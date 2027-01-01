@@ -1,3 +1,14 @@
+## 2 Ocak 2027 · 5.9.435 · Tek tepeli pencere cumbası
+
+[Kararlar ve inceleme](analizler/2027-01-02-plan-studio-435.md) · [Uygulama](taslaklar/odak-atolyesi/prefabrik-435.html) · [25 kontrol](analizler/2027-01-02-plan-studio-435-test.json) · [Katlar](analizler/2027-01-02-plan-studio-435-ornekler.json)
+
+| İş | Durum | Sonuç ve sonraki adım |
+|---|---|---|
+| CUMBA-435 | Geometri tamamlandı | 220 cm duvar, ön %20. Yan eğimler arka ortadaki aynı tepeye bağlandı. D1207 yan %14,30, tepe 246,20 cm, omega altında 8 mm. 16 geometri, 12 katalog katı ve altı yapıda yedi kat karşılaştırıldı. |
+| CUMBA-435-KAPLAMA | Açık | Şingıl için ürün kartındaki %20 önerisi yanlarda sağlanmıyor. Çatı ve yükleme listesinde uyarı var. Kaplama, üst birleşim ve eğik pano teyit edilecek. 2.510 mm omega için 2.500 mm stok ek ve kesim planı açık. |
+| D1207-MAHYA, D1207-MESNET | Açık | Sırada T birleşimindeki yaklaşık 4,61 m ana mahya eksiği, 10 mesnet, arka oluk ve pano yalıtımı var. Önceki açık işler sürüyor. |
+| D1207-AKTARIM | Yerel deneme | outputs/Deneme-1207-435 içindeki düzenlenebilir deneme, kaynak görsel ve proje çıktıları bu bilgisayarda. 434 saklandı. Dağıtım dosyası proje içermez. 434 uzak sürümü ddb464e ile doğrulandı. |
+
 ## 2 Ocak 2027 · 5.9.434 · Pencere yanları ve kesintisiz omega
 
 [Kararlar ve inceleme](analizler/2027-01-02-plan-studio-434.md) · [Uygulama](taslaklar/odak-atolyesi/prefabrik-434.html) · [51 kontrol](analizler/2027-01-02-plan-studio-434-test.json) · [Katlar](analizler/2027-01-02-plan-studio-434-ornekler.json)
