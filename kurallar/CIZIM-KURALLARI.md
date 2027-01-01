@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**2 Ocak 2027 · 5.9.435** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-02-plan-studio-435.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-435.html)
+**2 Ocak 2027 · 5.9.436** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-02-plan-studio-436.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-436.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 436 · Köşe direği ve çektirme U
+
+**BAGLANTI-436 · 2 Ocak 2027 · Genel karar.** Prefabrik planda, 3B'de, montajda ve AutoCAD çıktısında aynı pano kolunu ve aynı temas yüzünü kullan. Bağlantıyı çıktı hazırlanırken yeniden seçme. Kayıt açıldığında, makas yönü veya pano kalınlığı değiştiğinde kesiti güncel plandan üret.
+
+- Köşe gövdesini makas dizilimiyle, yönünü gerçek dış duvarlarla belirle. Dönüşler köşeyi kuran iki panoyu izler. Köşeye gelen bir iç duvarda, yalnız o iç kol yönünde, onun nominal kalınlığında bir çektirme U açılır. İç kol için dış pano dönüşünü tekrarlama. T'de ana pano yüzünü, serbest uçta uç düzlemini esas al. Üçlü ve dörtlü H sınıflandırmasını koru. Aynı bağlantı için bir U say, yedeği ilgili ürün kuralıyla ayrı ekle.
+- D1207 N19 örneğinde dış duvarlar 100, bölme 60 mm. Sağdaki U, X 627,5 mm merkezden 50 mm ilerideki X 677,5 mm yüzünden başlar. Yükseklik 2500 mm iken 30'ar mm alt ve üst payla U 2440 mm. 50 mm'yi her köşeye sabit uygulama. N25'teki T için yüz payı 30 mm. Bu örneğin yönlerini ve adetlerini başka yere taşıma.
+- Eğik pano kanatları, panonun başlangıcından itibaren o duvarın doğrultusunda ve iki nominal yüzünde gösterilir. Açı, yerleşim ve aralık çizim bilgisidir. Sac bükümü, vidalama ve montaj toleransı bu kararla belirlenmedi. Küçük cumba kanadı cumba kotunda, ana gövde ve ana duvar kanadı kendi kotlarında kalır.
 
 ## 435 · Cumba çatısında tek tepe
 

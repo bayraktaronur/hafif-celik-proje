@@ -1,3 +1,15 @@
+## 2 Ocak 2027 · 5.9.436 · Köşe direği ve çektirme U
+
+[Sürüm ve kontrol](analizler/2027-01-02-plan-studio-436.md) · [Plan Studio 436](taslaklar/odak-atolyesi/prefabrik-436.html) · [Testler](analizler/2027-01-02-plan-studio-436-test.json) · [Katlar](analizler/2027-01-02-plan-studio-436-ornekler.json)
+
+| İş | Durum | Sonuç ve sonraki adım |
+|---|---|---|
+| D1207-U, BAGLANTI-436 | Çizim düzeltildi | Tek birleşim hesabı. Dört köşede sekiz fazla 3B U kaldırıldı. N19, N3, N8, N15 ve N25'te aynı U yönü ve eni planda, 3B'de ve DXF'de ölçüldü. 5 adet 60 × 2440 mm + 1 yedek. |
+| KÖŞE-436-DETAY | Teyit açık | D1207, P528, P724'te eğik kollar nominal yüzlerde. 1 mm aralık tolerans kararı değildir. Köşe vidalama ve büküm kesitini imalat öncesinde doğrula. |
+| D1207-AKTARIM | Yerel deneme | outputs/Deneme-1207-436 içinde düzenlenebilir bağımsız proje, DXF, A3 ve Inceleme.html. Müşteri çizimi ve saha dosyaları dağıtıma alınmadı. 435 inceleme kaydı 9b9ad97 uzak dalda doğrulandı. |
+| D1207-MAHYA, D1207-MESNET | Sırada | T birleşiminde 4,6058 m ana mahya eksiği, yapay 30 cm kademe ve 10 mesnet uyarısı. M5–M8 altına teyitsiz eleman ekleme. |
+| D1207-KAPLAMA, D1207-YAGMUR, D1207-MUTFAK, CUMBA-435-KAPLAMA | Açık | Önceki incelemedeki kaplama ve aşıklar, omega, oluk, tezgâh, yalıtım, şingıl ve diğer teyitler sürüyor. |
+
 ## 2 Ocak 2027 · D1207 · 5.9.435 zemin kat incelemesi
 
 [İnceleme ve ölçüler](analizler/2027-01-02-d1207-inceleme.md) · Kullanıcı önce bulguları istedi. Proje, uygulama ve kurallar değişmedi.

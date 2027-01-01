@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[BAGLANTI-436 · Köşe direği ve çektirme U, plan, 3B, DXF](../analizler/2027-01-02-plan-studio-436.md) · [Test](../tests/plan-studio-436.cjs) · [Katlar](../analizler/2027-01-02-plan-studio-436-ornekler.json) · [Kontroller](../analizler/2027-01-02-plan-studio-436-test.json)
+
 [CUMBA-435 · Tek sivri tepe, üç gerçek eğim ve kaplama uyarısı](../analizler/2027-01-02-plan-studio-435.md) · [Test](../tests/plan-studio-435.cjs) · [Katlar](../analizler/2027-01-02-plan-studio-435-ornekler.json) · [Kontroller](../analizler/2027-01-02-plan-studio-435-test.json)
 
 [PANO-434-01 ve CUMBA-434-02 · Pencere yanları, baş makas omegası ve teknik tarama](../analizler/2027-01-02-plan-studio-434.md) · [Test](../tests/plan-studio-434.cjs) · [Katlar](../analizler/2027-01-02-plan-studio-434-ornekler.json) · [Kontroller](../analizler/2027-01-02-plan-studio-434-test.json)
