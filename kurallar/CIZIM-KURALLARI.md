@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**1 Ocak 2027 · 5.9.432** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-01-plan-studio-432.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-432.html)
+**1 Ocak 2027 · 5.9.433** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-01-plan-studio-433.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-433.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 433 · Makas konumu, pafta kodu ve taslak maliyet
+
+**MAKAS-433-01 · 1 Ocak 2027 · Yazılım kontrolü.** Aynı makası plan, yükleme ve montajda katı ve çatı bölümüyle izle. M numarası katta, Ç kodu açık dosyadaki çatı sırasıyla, paftadaki M kodu ilgili çatı bölümünde belirlenir. Bir kat ayrı dosya açılırsa Ç sırası yeniden başlayabilir.
+
+- Dış mesnet uyarısını, iç bölme geçişini ve henüz doğrulanmamış makas ucunu ayrı değerlendir. Sundurma ve cumba teyitlerini de göster. İç geçiş tek başına ara mesnet kararı oluşturmaz. Açıklığın ortasına kendiliğinden H veya direk koyma.
+- İki çatı bölümünün makasları planda aynı hat üzerinde kalıyorsa ortak uzunluğu ve her iki kodu göster. Kot ve birleşim teyidine kadar iki yerleşimi de koru. Uçların yalnızca değmesi ortak hat sayılmaz.
+- Küsuratlı açıklığı ön maliyete gerçek boyuyla taşı. Sevki girilmemiş yerleşimi kat ve bina ön maliyetinde taslak olarak belirt. Bu işlem sevk veya yedek adedi vermez. Çizimdeki miktarı imalat onayı olarak kullanma.
+- **DEV-MESNET-330** açık. Z54 M2 ve M5’in 59,5 cm elemanı, M4’ün vasistas ve iç kapı geçişleri, Limit M13/M19 ve P718 üst kat M8/M9 birleşimleri ayrıca doğrulanacak. Önceki onaylı kurallar korunur.
 
 ## 432 · Ara omega için seçime bağlı 50 cm başlangıç
 

@@ -1,3 +1,19 @@
+## 1 Ocak 2027 · Plan Studio 5.9.433 · Makas kontrolü ve ön maliyet
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-433.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Rapor ve kaynaklar](analizler/2027-01-01-plan-studio-433.md) · [Tekrar testi](tests/plan-studio-433.cjs) · [50 kontrol](analizler/2027-01-01-plan-studio-433-test.json) · [Yedi kat](analizler/2027-01-01-plan-studio-433-ornekler.json)
+
+| İş | Durum | Bulgular ve devam |
+|---|---|---|
+| MAKAS-433-01 | Yazılım kontrolü tamamlandı | Sundurma ve cumba teyitleri, plan ile montaj eşlemesi, iç geçişlerin ayrı seçimi ve ortak hat uyarısı düzeltildi. 6 yapıda 82 yerleşim, 28 satır. 432 ile karşılaştırılan geometri, adet ve kayıt alanları eşit. |
+| MALIYET-433-02 | Tamamlandı | Küsuratlı açıklıklı 39 makasta maliyet hesabı ve P718 binasının 13 makasında taslak maliyet doğrulandı. Sevk ve yedek boş kaldı. |
+| DEV-MESNET-330 | Teknik karar açık | Yedi katta 30 makas teyit bekliyor. 21 dış uyarı noktası ve 17 iç geçiş var. Limit SP251 için M9’da H farkı 5 cm, M10’da pencere var. M13/M19 ortak hattı 130,5 cm. P718 üst katta M8/M9 ortak hattı 386,5 cm. Kot ve bağlantıyı görmeden silme, birleştirme veya sevk çıkarma. |
+| Z54-MESNET-01 | Bekliyor | [AutoCAD bulguları](analizler/2027-01-01-z54-makas-mesnetleri.md) korundu. 4 Ocak 2027 Pazartesi öğlen imalat şefi yanıtını bekle. M2 ve M5 pencere üstü elemanı ile M4 vasistas ve iç kapı geçişini ayrı değerlendir. |
+| DEV-OMEGA258-KONTROL | Açık | Sırada SP251 ve SP263 stok farklarını gerçek kesim ve artık kullanımıyla karşılaştırmak var. Z54 iç yüzden 50 cm kararı kapandı. |
+
+T74-417-05 için geçme U ve oturma kontrolü, Z-426 için kesit ve büküm, Boardex ve Alın V karşılaştırmaları ve önceki açık işler sürüyor. Mimar, mühendis ve yapı kontrolü incelemeleri sonrası etiketler, pafta seçimi ve bina maliyeti yeniden denetlendi. Bu denetim üretim ve montaj onayı vermez.
+
+Bu bilgisayardaki genel dağıtım `outputs/Plan-Studio-433/Plan-Studio-433.html`. Örnek projeler ve çalışma görselleri yerelde. Müşteri projeleri değiştirilmedi ve dağıtıma eklenmedi. Diğer bilgisayarda açılış doğrulanmadı.
+
 ## 1 Ocak 2027 · Zey 54 zemin kat · AutoCAD makas paftası
 
 [Pafta bulguları ve yerel çıktıların dosya bilgileri](analizler/2027-01-01-z54-makas-mesnetleri.md) · Plan Studio 5.9.432

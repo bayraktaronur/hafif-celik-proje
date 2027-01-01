@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[MAKAS-433-01 · Makasların eşleştirilmesi ve ön maliyet](../analizler/2027-01-01-plan-studio-433.md) · [Test](../tests/plan-studio-433.cjs) · [Katlar](../analizler/2027-01-01-plan-studio-433-ornekler.json) · [Kontroller](../analizler/2027-01-01-plan-studio-433-test.json)
+
 [OMEGA-432 · Ara omega ilk aksı ve iç yüz](../analizler/2027-01-01-plan-studio-432.md) · [Test](../tests/plan-studio-432.cjs) · [Katlar](../analizler/2027-01-01-plan-studio-432-ornekler.json) · [Kontroller](../analizler/2027-01-01-plan-studio-432-test.json)
 
 [ASIK-431 · Kısa cumba aşıkları ve 3000 mm ortak stok](../analizler/2027-01-01-plan-studio-431.md) · [Test](../tests/plan-studio-431.cjs) · [Katlar](../analizler/2027-01-01-plan-studio-431-ornekler.json) · [Kontroller](../analizler/2027-01-01-plan-studio-431-test.json)
