@@ -1,3 +1,16 @@
+## 2 Ocak 2027 · D1207 · 5.9.435 zemin kat incelemesi
+
+[İnceleme ve ölçüler](analizler/2027-01-02-d1207-inceleme.md) · Kullanıcı önce bulguları istedi. Proje, uygulama ve kurallar değişmedi.
+
+| İş | Durum | Sonuç ve sonraki adım |
+|---|---|---|
+| D1207-KONTROL | İncelendi | Mimari, teknik ve bağımsız yapı kontrolü tamamlandı. Yerel inceleme görselleri outputs/Deneme-1207-435-Kontrol içinde. Üretim onayı verilmedi. |
+| D1207-U | Açık | N19, N3, N8 ve N15 için planda doğru iç kol 60 mm. 3B'de her köşede iki fazla 100 mm U ve 20 mm oturma farkı, DXF'de ters veya yanlış kol var. N25 ve 5 + 1 sevk hesabını koru. |
+| D1207-MAHYA | Açık | 4,6058 m mahya eksik, standart hesap 8 yerine 7 boy. Yapay 30 cm kademe ile iki gerçek dereyi ayır. |
+| D1207-MESNET | Açık | M5–M8 uçlarında çizilmiş mesnet yok. M1–M4, M9 ve M10 ayrıca kontrol edilecek. Taşıma düzenini teyit etmeden parça ekleme. |
+| D1207-KAPLAMA, CUMBA-435-KAPLAMA | Açık | Otomatik aşık hesabı boş, salon 19 mm taslağı, alın omegası sürekliliği, şingıl eğimi, omega eki ve yalıtım bekliyor. |
+| D1207-YAGMUR, D1207-MUTFAK | Açık | Arka sağ oluk uçları, sağ veranda inişi ve tezgâh arkasındaki 2 cm yüz farkı incelenecek. Önceki açık işler korunuyor. |
+
 ## 2 Ocak 2027 · 5.9.435 · Tek tepeli pencere cumbası
 
 [Kararlar ve inceleme](analizler/2027-01-02-plan-studio-435.md) · [Uygulama](taslaklar/odak-atolyesi/prefabrik-435.html) · [25 kontrol](analizler/2027-01-02-plan-studio-435-test.json) · [Katlar](analizler/2027-01-02-plan-studio-435-ornekler.json)
