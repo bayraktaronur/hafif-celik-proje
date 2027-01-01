@@ -1,3 +1,13 @@
+## 1 Ocak 2027 · Plan Studio 5.9.432 · Ara omega ilk aksı
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-432.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2027-01-01-plan-studio-432.md) · [Tekrar testi](tests/plan-studio-432.cjs) · [Kontroller](analizler/2027-01-01-plan-studio-432-test.json) · [Katlar](analizler/2027-01-01-plan-studio-432-ornekler.json)
+
+**OMEGA-432-01 kapandı.** Z54 zemin katında yatay ara omega ilk aksı üst duvarın iç yüzünden 50 cm başlar. Sonraki adım 50 cm. Bu istisna yalnız seçili katta etkin. Eski dosyalarda tek başına 50 cm aralığı uygulama nedeni değildir. Diğer işlerde varsayılan 125,50 cm ve özel iş / ters tavan 60 cm. Z54’te 24/24 DXF eşleşmesi, 24 parça ve 92,36 m yuvarlanmış kesim. Seçim “60 mm omega yerleşimi” veya “Teknik özellikler” üzerinden yapılır.
+
+Yerel kontrol kopyası `outputs/Plan-Studio-432/Zey54-432.html` ve `SP263-Proje-432.json`. Eski SP263 kontrol kaydı değişmedi. Müşteri dosyaları ve CAD kaynakları yereldir. Genel dağıtım, uygulama kaynakları, kurallar ve denetim özetleri ortak depoya aittir. Diğer bilgisayarda dosyanın ayrıca açıldığı doğrulanmadı.
+
+**Devam eden işler** Z54’te üç makas mesnedi ve M4 kesişimini kontrol et. Boardex ve Alın V karşılaştırmaları açık. DEV-OMEGA258-KONTROL içinde SP263 ilk aks kararı kapandı, eski stok farkı ve SP251 incelemesi ayrı kalır. T74-417-05 ve Z-426 ile önceki diğer açık işlere dokunulmadı. Sonraki örnekler Limit, P718 ve Rize. Mühendislik ve montaj onayı verilmedi.
+
 ## 1 Ocak 2027 · Plan Studio 5.9.431 · Kısa cumba aşıkları
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-431.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2027-01-01-plan-studio-431.md) · [Tekrar testi](tests/plan-studio-431.cjs) · [Kontroller](analizler/2027-01-01-plan-studio-431-test.json) · [Katlar](analizler/2027-01-01-plan-studio-431-ornekler.json)

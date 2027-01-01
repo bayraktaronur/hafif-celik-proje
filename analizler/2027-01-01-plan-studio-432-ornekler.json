@@ -1,0 +1,146 @@
+{
+  "version": 432,
+  "baseline": 431,
+  "sha256": "b999e9873b705fb1f29dd498b8b67e91759669a9426f7a888bf5635d4d21501a",
+  "buildings": 6,
+  "floorCount": 7,
+  "floors": [
+    {
+      "sample": "T40",
+      "level": "Zemin",
+      "baselineHash": "a3809a04c6f014acd3bb63dd43d5ced9611ec37509d1700728d501dbd709b7f5",
+      "currentHash": "a3809a04c6f014acd3bb63dd43d5ced9611ec37509d1700728d501dbd709b7f5",
+      "pieces": 8,
+      "reopened": true
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin",
+      "baselineHash": "9d3f86ef7392c751f10a704af18e3950bb73f6a7f9cf9f19fea567cd9ba95865",
+      "currentHash": "9d3f86ef7392c751f10a704af18e3950bb73f6a7f9cf9f19fea567cd9ba95865",
+      "pieces": 13,
+      "reopened": true
+    },
+    {
+      "sample": "Z54",
+      "level": "Zemin",
+      "baselineHash": "fdc9ce9fca7eb7bc0002a8e3443b3a941b0755f41d673975ee78d96866f0fb9c",
+      "currentHash": "fdc9ce9fca7eb7bc0002a8e3443b3a941b0755f41d673975ee78d96866f0fb9c",
+      "pieces": 24,
+      "reopened": true
+    },
+    {
+      "sample": "L74",
+      "level": "Zemin",
+      "baselineHash": "4e71f5ba73901f5a7dc4cfb50cf81a3c869bc88ff73e929f2dd3c74a30c8dbbd",
+      "currentHash": "4e71f5ba73901f5a7dc4cfb50cf81a3c869bc88ff73e929f2dd3c74a30c8dbbd",
+      "pieces": 11,
+      "reopened": true
+    },
+    {
+      "sample": "P718",
+      "level": "Zemin kat",
+      "baselineHash": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8",
+      "currentHash": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8",
+      "pieces": 9,
+      "reopened": true
+    },
+    {
+      "sample": "P718",
+      "level": "1. kat",
+      "baselineHash": "f7b4391c7c90fb1ccb28227d79ef431c9d0077d6dfd30e9d32d96cfd82be160b",
+      "currentHash": "f7b4391c7c90fb1ccb28227d79ef431c9d0077d6dfd30e9d32d96cfd82be160b",
+      "pieces": 9,
+      "reopened": true
+    },
+    {
+      "sample": "R470",
+      "level": "Zemin",
+      "baselineHash": "60c9d1fc6ad5a8d07dc6676ef1e6cb08c3c3b64d530ee1e64d59b9cf2e55ea04",
+      "currentHash": "60c9d1fc6ad5a8d07dc6676ef1e6cb08c3c3b64d530ee1e64d59b9cf2e55ea04",
+      "pieces": 77,
+      "reopened": true
+    }
+  ],
+  "additional": {
+    "sample": "Z54",
+    "level": "Zemin · iç yüzden 50 cm",
+    "before": {
+      "matched": 0,
+      "total": 24,
+      "firstCm": [
+        13.75,
+        38.25,
+        8.75,
+        47
+      ],
+      "axes": [
+        6,
+        3,
+        6,
+        9
+      ],
+      "notes": [],
+      "netMm": 92352.5,
+      "cutTotalMm": 92360,
+      "cutMmAndCount": [
+        [
+          1780,
+          5
+        ],
+        [
+          3040,
+          6
+        ],
+        [
+          3660,
+          6
+        ],
+        [
+          6180,
+          7
+        ]
+      ]
+    },
+    "after": {
+      "matched": 24,
+      "total": 24,
+      "firstCm": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "axes": [
+        6,
+        3,
+        6,
+        9
+      ],
+      "notes": [],
+      "netMm": 92352.5,
+      "cutTotalMm": 92360,
+      "cutMmAndCount": [
+        [
+          1780,
+          5
+        ],
+        [
+          3040,
+          6
+        ],
+        [
+          3660,
+          6
+        ],
+        [
+          6180,
+          7
+        ]
+      ]
+    },
+    "reopened": true,
+    "otherBeforeHash": "1c9b7bc13b56cda164265610479133c1bbe64730212aaebd0f144a8d4025e83d",
+    "otherAfterHash": "1c9b7bc13b56cda164265610479133c1bbe64730212aaebd0f144a8d4025e83d"
+  }
+}

@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**1 Ocak 2027 · 5.9.431** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-01-plan-studio-431.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-431.html)
+**1 Ocak 2027 · 5.9.432** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-01-plan-studio-432.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-432.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 432 · Ara omega için seçime bağlı 50 cm başlangıç
+
+**OMEGA-432-01 · 1 Ocak 2027 · Karar verildi.** Kullanıcı Z54 zemin katta ilk ara omega aksını duvarın **iç yüzünden 50 cm** başlatıyor. Bu istisnayı yalnız aynı düzen açıkça istenen başka bir işte kullan. Z54’te bu kararı yeniden sorma.
+
+- “60 mm omega yerleşimi” bölümünde “İç yüzden 50 cm” seçilince etkin katın ara omega adımı 50 cm olur. Yatay hatlarda ilk aks üst, dikey hatlarda sol iç yüzden 50 cm içeridedir. Önce duvar kalınlığından gerçek net yüzü bul, sonraki aksları aynı yönde 50 cm arayla diz. Her hattı mahalin kendi iç sınırları ve merdiven boşluklarıyla kes. Z54 salonunda üst referans banyo bölmesinin iç yüzüdür. İlk iki hat kısa kalır.
+- Seçimi katla sakla. Aynı yönde ve aralıkta daha önce elle verilmiş mahal başlangıcı önceliklidir. Veranda, serbest duvar, belirsiz yön ve eğik hat için otomatik ilk yüz varsayma. Kontrol uyarısı göster. Boş kat ve yalnız kabuk kopyasında bu istisnayı taşıma. Tam kat kopyası ayarlarını korur.
+- Yeni işte standart adım 125,50 cm kalır. Özel iş ve ters tavan 60 cm kalır. Tipi olmayan eski 50 cm aralığını, proje adını veya alanını otomatik seçim sayma. Duvar üstü omega, çatı aşığı, tavan levhası, Mini H ve diğer katları değiştirme.
+- Z54’te sırasıyla 6, 3, 6, 9 hat var. DXF karşılığı 24/24. Net toplam 92.352,5 mm ve yuvarlanmış kesim toplamı 92.360 mm. Stok toplamı ayrı izlenir.
 
 ## 431 · Kısa cumba aşıklarının ortak kesimi
 
