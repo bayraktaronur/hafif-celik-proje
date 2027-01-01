@@ -1,3 +1,15 @@
+## 1 Ocak 2027 · 5.9.433 · 60 mm omega stok karşılaştırması
+
+[Sevk ve kesim karşılaştırması](analizler/2027-01-01-omega-433.md) · [Son uygulama ve kontroller](analizler/2027-01-01-plan-studio-433.md) · 433 sürümü GitHub’da `50bafc4` ile doğrulandı.
+
+| İş | Durum | Sonuç |
+|---|---|---|
+| DEV-OMEGA258-KONTROL / SP263 | Tamamlandı | Zey 54 zemin katta dört boy grubu birebir eşleşti. 24 kesim, 22 stok, 93.280 mm. Eski +4 farkını yeniden açma. |
+| DEV-OMEGA258-KONTROL / SP251 | SP251-STOK-377 altında sürüyor | Eski +3 farkının yerine güncel karşılaştırmayı kullan. Limit zemin katta hesap ve Excel 16 boy. Program 50.760 mm, Excel 52.200 mm. |
+| SP251-STOK-377 ve SP251-O27 | Açık | Veranda birleşimi ve iki 3.800 mm stoktan hangi parçaların çıktığı doğrulanacak. Fazla görünen 2.500 mm kendiliğinden yedek sayılmıyor. Dokuz boyun sevki henüz boş. |
+
+Yalnız denetim kaydı değişti. Önceki teknik işler sürüyor. Zey 54 makas kararı 4 Ocak öğlen imalat şefi yanıtını bekliyor. Çizimler ve özgün tablolar yerelde, diğer bilgisayarda açılmaları doğrulanmadı.
+
 ## 1 Ocak 2027 · Plan Studio 5.9.433 · Makas kontrolü ve ön maliyet
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-433.html) · [Kurallar](kurallar/CIZIM-KURALLARI.md) · [Rapor ve kaynaklar](analizler/2027-01-01-plan-studio-433.md) · [Tekrar testi](tests/plan-studio-433.cjs) · [50 kontrol](analizler/2027-01-01-plan-studio-433-test.json) · [Yedi kat](analizler/2027-01-01-plan-studio-433-ornekler.json)
