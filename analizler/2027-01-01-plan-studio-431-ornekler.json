@@ -1,0 +1,1787 @@
+{
+  "version": 431,
+  "baseline": 430,
+  "sha256": "90522f57eb1bd947e2c36fa3558baae489ef2e9031d915d02c19b9e159817133",
+  "buildings": 6,
+  "floorCount": 7,
+  "floors": [
+    {
+      "sample": "T40",
+      "level": "Zemin",
+      "before": {
+        "rows": [
+          [
+            "4200 mm",
+            24,
+            null,
+            12,
+            "Otomatik omega aşık"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık",
+            100.8,
+            "m"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık",
+            12,
+            24,
+            false
+          ]
+        ],
+        "runs": [
+          [
+            12,
+            0,
+            0
+          ]
+        ]
+      },
+      "after": {
+        "rows": [
+          [
+            "4200 mm",
+            24,
+            null,
+            12,
+            "Otomatik omega aşık"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık",
+            100.8,
+            "m"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık",
+            12,
+            24,
+            false
+          ]
+        ],
+        "runs": [
+          [
+            12,
+            0,
+            0
+          ]
+        ]
+      },
+      "reopened": true,
+      "baselineHash": "a62edd2f31f8a3e7ccc0b82119cf1489cbfd92928ef7c024854b5c016bbf1350",
+      "currentHash": "a62edd2f31f8a3e7ccc0b82119cf1489cbfd92928ef7c024854b5c016bbf1350"
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin",
+      "before": {
+        "rows": [
+          [
+            "Veranda cumba çatısı / sıra 1 · 1525 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Veranda cumba çatısı / sıra 10 · 1525 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Veranda cumba çatısı / sıra 2 · 1525 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Veranda cumba çatısı / sıra 3 · 1525 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Veranda cumba çatısı / sıra 4 · 1525 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Veranda cumba çatısı / sıra 5 · 1525 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Veranda cumba çatısı / sıra 6 · 1525 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Veranda cumba çatısı / sıra 7 · 1525 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Veranda cumba çatısı / sıra 8 · 1525 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Veranda cumba çatısı / sıra 9 · 1525 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "4200 mm",
+            32,
+            null,
+            16,
+            "Otomatik omega aşık"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık",
+            134.4,
+            "m"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık",
+            16,
+            32,
+            false
+          ]
+        ],
+        "runs": [
+          [
+            16,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            10
+          ]
+        ]
+      },
+      "after": {
+        "rows": [
+          [
+            "3000 mm",
+            5,
+            "5 × 3000 mm → 10 × 1500 mm",
+            10,
+            "Cumba · ortak aşık kesimi"
+          ],
+          [
+            "4200 mm",
+            32,
+            null,
+            16,
+            "Otomatik omega aşık"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık",
+            15,
+            "m"
+          ],
+          [
+            "Omega aşık",
+            134.4,
+            "m"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık",
+            10,
+            5,
+            false
+          ],
+          [
+            "Omega aşık",
+            16,
+            32,
+            false
+          ]
+        ],
+        "runs": [
+          [
+            16,
+            0,
+            0
+          ],
+          [
+            10,
+            10,
+            0
+          ]
+        ]
+      },
+      "reopened": true,
+      "baselineHash": "50eebef0052076db0f930d220c2355f1caf576741544302111d8fa21f529e4e1",
+      "currentHash": "50eebef0052076db0f930d220c2355f1caf576741544302111d8fa21f529e4e1"
+    },
+    {
+      "sample": "Z54",
+      "level": "Zemin",
+      "before": {
+        "rows": [
+          [
+            "3000 mm",
+            7,
+            null,
+            7,
+            "Aşık · kesim denemesi"
+          ],
+          [
+            "4200 mm",
+            59,
+            null,
+            33,
+            "Aşık · kesim denemesi"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık",
+            21,
+            "m"
+          ],
+          [
+            "Omega aşık",
+            247.8,
+            "m"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık",
+            7,
+            7,
+            false
+          ],
+          [
+            "Omega aşık",
+            33,
+            59,
+            false
+          ]
+        ],
+        "runs": [
+          [
+            34,
+            0,
+            0
+          ]
+        ]
+      },
+      "after": {
+        "rows": [
+          [
+            "3000 mm",
+            7,
+            null,
+            7,
+            "Aşık · kesim denemesi"
+          ],
+          [
+            "4200 mm",
+            59,
+            null,
+            33,
+            "Aşık · kesim denemesi"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık",
+            21,
+            "m"
+          ],
+          [
+            "Omega aşık",
+            247.8,
+            "m"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık",
+            7,
+            7,
+            false
+          ],
+          [
+            "Omega aşık",
+            33,
+            59,
+            false
+          ]
+        ],
+        "runs": [
+          [
+            34,
+            0,
+            0
+          ]
+        ]
+      },
+      "reopened": true,
+      "baselineHash": "fbf3774a4957269bd32f70e564f78d904efe1c27cb4af13341a1fd7aef30eebc",
+      "currentHash": "fbf3774a4957269bd32f70e564f78d904efe1c27cb4af13341a1fd7aef30eebc"
+    },
+    {
+      "sample": "L74",
+      "level": "Zemin",
+      "before": {
+        "rows": [
+          [
+            "Ana çatı",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Sundurma 1 · eğim taslağı",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Sundurma 2 · eğim taslağı",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Sundurma 3 · eğim taslağı",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık — yerleşim kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            1,
+            "adet"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık — yerleşim kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            0,
+            null,
+            true
+          ]
+        ],
+        "runs": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "after": {
+        "rows": [
+          [
+            "Ana çatı",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Sundurma 1 · eğim taslağı",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Sundurma 2 · eğim taslağı",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Sundurma 3 · eğim taslağı",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık — yerleşim kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            1,
+            "adet"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık — yerleşim kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            0,
+            null,
+            true
+          ]
+        ],
+        "runs": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "reopened": true,
+      "baselineHash": "7c48b5c1bb7d86326e56061162d23a6288070294552f07498ba7b41d868fb385",
+      "currentHash": "7c48b5c1bb7d86326e56061162d23a6288070294552f07498ba7b41d868fb385"
+    },
+    {
+      "sample": "P718",
+      "level": "Zemin kat",
+      "before": {
+        "rows": [
+          [
+            "Balkon çevresi · üç yöne eğim",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Dışa eğimli sundurma",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık — yerleşim kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            1,
+            "adet"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık — yerleşim kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık",
+            12,
+            24,
+            false
+          ]
+        ],
+        "runs": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            10
+          ]
+        ]
+      },
+      "after": {
+        "rows": [
+          [
+            "Balkon çevresi · üç yöne eğim",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Dışa eğimli sundurma",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık — yerleşim kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            1,
+            "adet"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık — yerleşim kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — yerleşim kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık",
+            12,
+            24,
+            false
+          ]
+        ],
+        "runs": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            10
+          ]
+        ]
+      },
+      "reopened": true,
+      "baselineHash": "7f67aba8c88393fbf561e9bb880ca781e63bc468e9796c7fb4900f1154d9a6bf",
+      "currentHash": "7f67aba8c88393fbf561e9bb880ca781e63bc468e9796c7fb4900f1154d9a6bf"
+    },
+    {
+      "sample": "P718",
+      "level": "1. kat",
+      "before": {
+        "rows": [
+          [
+            "Ek çatı 1 / sıra 1 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 10 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 2 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 3 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 4 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 5 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 6 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 7 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 8 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 9 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "4200 mm",
+            24,
+            null,
+            12,
+            "Otomatik omega aşık"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık",
+            100.8,
+            "m"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık",
+            12,
+            24,
+            false
+          ]
+        ],
+        "runs": [
+          [
+            12,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            10
+          ]
+        ]
+      },
+      "after": {
+        "rows": [
+          [
+            "Ek çatı 1 / sıra 1 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 10 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 2 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 3 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 4 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 5 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 6 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 7 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 8 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "Ek çatı 1 / sıra 9 · 1470 mm",
+            null,
+            null,
+            1,
+            "Kural bekliyor"
+          ],
+          [
+            "4200 mm",
+            24,
+            null,
+            12,
+            "Otomatik omega aşık"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            1,
+            "adet"
+          ],
+          [
+            "Omega aşık",
+            100.8,
+            "m"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık — boy kontrolü",
+            0,
+            null,
+            true
+          ],
+          [
+            "Omega aşık",
+            12,
+            24,
+            false
+          ]
+        ],
+        "runs": [
+          [
+            12,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            10
+          ]
+        ]
+      },
+      "reopened": true,
+      "baselineHash": "25e2575ec979a095ffd45985e829fc5525a6522b6fdb6c333aa0aef2a66156bc",
+      "currentHash": "25e2575ec979a095ffd45985e829fc5525a6522b6fdb6c333aa0aef2a66156bc"
+    },
+    {
+      "sample": "R470",
+      "level": "Zemin",
+      "before": {
+        "rows": [
+          [
+            "3000 mm",
+            96,
+            null,
+            24,
+            "Otomatik omega aşık"
+          ],
+          [
+            "4200 mm",
+            120,
+            null,
+            24,
+            "Otomatik omega aşık"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık",
+            288,
+            "m"
+          ],
+          [
+            "Omega aşık",
+            504,
+            "m"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık",
+            24,
+            96,
+            false
+          ],
+          [
+            "Omega aşık",
+            24,
+            120,
+            false
+          ]
+        ],
+        "runs": [
+          [
+            24,
+            0,
+            0
+          ]
+        ]
+      },
+      "after": {
+        "rows": [
+          [
+            "3000 mm",
+            96,
+            null,
+            24,
+            "Otomatik omega aşık"
+          ],
+          [
+            "4200 mm",
+            120,
+            null,
+            24,
+            "Otomatik omega aşık"
+          ]
+        ],
+        "cost": [
+          [
+            "Omega aşık",
+            288,
+            "m"
+          ],
+          [
+            "Omega aşık",
+            504,
+            "m"
+          ]
+        ],
+        "install": [
+          [
+            "Omega aşık",
+            24,
+            96,
+            false
+          ],
+          [
+            "Omega aşık",
+            24,
+            120,
+            false
+          ]
+        ],
+        "runs": [
+          [
+            24,
+            0,
+            0
+          ]
+        ]
+      },
+      "reopened": true,
+      "baselineHash": "949125aa1872ea79086848a3aa785d5df6bb7ef27054c2f5c679400244d57b68",
+      "currentHash": "949125aa1872ea79086848a3aa785d5df6bb7ef27054c2f5c679400244d57b68"
+    }
+  ],
+  "additional": {
+    "sample": "T74",
+    "level": "Zemin · 431 onaylı",
+    "before": {
+      "rows": [
+        [
+          "Veranda cumba çatısı / sıra 1 · 1525 mm",
+          null,
+          null,
+          1,
+          "Kural bekliyor"
+        ],
+        [
+          "Veranda cumba çatısı / sıra 10 · 1525 mm",
+          null,
+          null,
+          1,
+          "Kural bekliyor"
+        ],
+        [
+          "Veranda cumba çatısı / sıra 2 · 1525 mm",
+          null,
+          null,
+          1,
+          "Kural bekliyor"
+        ],
+        [
+          "Veranda cumba çatısı / sıra 3 · 1525 mm",
+          null,
+          null,
+          1,
+          "Kural bekliyor"
+        ],
+        [
+          "Veranda cumba çatısı / sıra 4 · 1525 mm",
+          null,
+          null,
+          1,
+          "Kural bekliyor"
+        ],
+        [
+          "Veranda cumba çatısı / sıra 5 · 1525 mm",
+          null,
+          null,
+          1,
+          "Kural bekliyor"
+        ],
+        [
+          "Veranda cumba çatısı / sıra 6 · 1525 mm",
+          null,
+          null,
+          1,
+          "Kural bekliyor"
+        ],
+        [
+          "Veranda cumba çatısı / sıra 7 · 1525 mm",
+          null,
+          null,
+          1,
+          "Kural bekliyor"
+        ],
+        [
+          "Veranda cumba çatısı / sıra 8 · 1525 mm",
+          null,
+          null,
+          1,
+          "Kural bekliyor"
+        ],
+        [
+          "Veranda cumba çatısı / sıra 9 · 1525 mm",
+          null,
+          null,
+          1,
+          "Kural bekliyor"
+        ],
+        [
+          "4200 mm",
+          32,
+          null,
+          16,
+          "Otomatik omega aşık"
+        ]
+      ],
+      "cost": [
+        [
+          "Omega aşık — boy kontrolü",
+          1,
+          "adet"
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          1,
+          "adet"
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          1,
+          "adet"
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          1,
+          "adet"
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          1,
+          "adet"
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          1,
+          "adet"
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          1,
+          "adet"
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          1,
+          "adet"
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          1,
+          "adet"
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          1,
+          "adet"
+        ],
+        [
+          "Omega aşık",
+          134.4,
+          "m"
+        ]
+      ],
+      "install": [
+        [
+          "Omega aşık — boy kontrolü",
+          0,
+          null,
+          true
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          0,
+          null,
+          true
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          0,
+          null,
+          true
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          0,
+          null,
+          true
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          0,
+          null,
+          true
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          0,
+          null,
+          true
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          0,
+          null,
+          true
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          0,
+          null,
+          true
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          0,
+          null,
+          true
+        ],
+        [
+          "Omega aşık — boy kontrolü",
+          0,
+          null,
+          true
+        ],
+        [
+          "Omega aşık",
+          16,
+          32,
+          false
+        ]
+      ],
+      "runs": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          10
+        ]
+      ]
+    },
+    "after": {
+      "rows": [
+        [
+          "3000 mm",
+          5,
+          "5 × 3000 mm → 10 × 1500 mm",
+          10,
+          "Cumba · ortak aşık kesimi"
+        ],
+        [
+          "4200 mm",
+          32,
+          null,
+          16,
+          "Otomatik omega aşık"
+        ]
+      ],
+      "cost": [
+        [
+          "Omega aşık",
+          15,
+          "m"
+        ],
+        [
+          "Omega aşık",
+          134.4,
+          "m"
+        ]
+      ],
+      "install": [
+        [
+          "Omega aşık",
+          10,
+          5,
+          false
+        ],
+        [
+          "Omega aşık",
+          16,
+          32,
+          false
+        ]
+      ],
+      "runs": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          10,
+          10,
+          0
+        ]
+      ]
+    },
+    "reopened": true,
+    "baselineHash": "2b08b9fc0a7df0e732b46ab0697a88d4f68e58ddd9940a981b3a29d9b508aa27",
+    "currentHash": "2b08b9fc0a7df0e732b46ab0697a88d4f68e58ddd9940a981b3a29d9b508aa27"
+  }
+}

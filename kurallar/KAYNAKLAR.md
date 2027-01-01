@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[ASIK-431 · Kısa cumba aşıkları ve 3000 mm ortak stok](../analizler/2027-01-01-plan-studio-431.md) · [Test](../tests/plan-studio-431.cjs) · [Katlar](../analizler/2027-01-01-plan-studio-431-ornekler.json) · [Kontroller](../analizler/2027-01-01-plan-studio-431-test.json)
+
 [PANEL-430 · Alın V payı ve ortak cumba kesimi](../analizler/2027-01-01-plan-studio-430.md) · [Test](../tests/plan-studio-430.cjs) · [Katlar](../analizler/2027-01-01-plan-studio-430-ornekler.json) · [Kontroller](../analizler/2027-01-01-plan-studio-430-test.json)
 
 [ÖRTÜ-429 · Cumba alt çatısı ve gerçek alın yüzü](../analizler/2027-01-01-plan-studio-429.md) · [Test](../tests/plan-studio-429.cjs) · [Katlar](../analizler/2027-01-01-plan-studio-429-ornekler.json) · [Kontroller](../analizler/2027-01-01-plan-studio-429-test.json)

@@ -1,3 +1,13 @@
+## 1 Ocak 2027 · Plan Studio 5.9.431 · Kısa cumba aşıkları · Windows
+
+[Uygulama](taslaklar/odak-atolyesi/prefabrik-431.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2027-01-01-plan-studio-431.md) · [Tekrar testi](tests/plan-studio-431.cjs) · [Kontroller](analizler/2027-01-01-plan-studio-431-test.json) · [Katlar](analizler/2027-01-01-plan-studio-431-ornekler.json)
+
+**ASIK-431-01.** Kısa cumba aşıklarının stok kararı kapandı. Aynı cumbada 1500–1525 mm otomatik hatlarda mesnetler uygunsa 3000 mm boy ikiye bölünür. 25 mm farkı ve mevcut sıra aralığını yeniden sorma. T74 Ç02’de 10 × 1525 mm hat, 10 × 1500 mm kesim, 5 × 3000 mm stok. Ç01’de 32 × 4200 mm. Eski Excel 4 kısa ve 36 uzun boy gösteriyor. Farkı otomatik yedek veya başka boydan kesim sayma.
+
+Yerel kontrol kopyası `outputs/Plan-Studio-431/Tuna74-431.html`. Aynı klasörde `Tuna74-Montaj.html` 18. paftayı, `Tuna74-Kisa-Asik-3B.html` Ç02/A03’ü açar. Dağıtım ve depoda müşteri projesi yok. 147 kaynak dosyası doğrulandı. 48 test grubu geçti. Altı yapı ve yedi kat karşılaştırıldı. Sürüm ve kaynak özetleri denetim kaydında. Önceki HTML dosyaları kendi sürümünde kalır.
+
+Önceki kararlar korunur. T74-417-05 makas sabitlemesi ve Z-426 kesit teyidi açık. Sıradaki örnek Zey, ardından Limit, P718 ve Rize. P718 üst kattaki 1470 mm hatları bu toleransa dahil etme. Önceki açık işlerin ayrıntıları aşağıdadır.
+
 ## 1 Ocak 2027 · Plan Studio 5.9.430 · Sandviç panel sevki ve karşı kenar kesimi · Windows
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-430.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2027-01-01-plan-studio-430.md) · [Tekrar testi](tests/plan-studio-430.cjs) · [Kontroller](analizler/2027-01-01-plan-studio-430-test.json) · [Katlar](analizler/2027-01-01-plan-studio-430-ornekler.json)

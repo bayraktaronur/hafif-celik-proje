@@ -1,8 +1,17 @@
 # Plan Studio çizim kuralları
 
-**1 Ocak 2027 · 5.9.430** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-01-plan-studio-430.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-430.html)
+**1 Ocak 2027 · 5.9.431** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-01-plan-studio-431.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-431.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 431 · Kısa cumba aşıklarının ortak kesimi
+
+**ASIK-431-01 · 1 Ocak 2027.** Kullanıcı 3000 mm omega aşığın ortadan ikiye kesilip iki 1500 mm parça olarak kullanıldığını ve 1525 mm hatta 25 mm farkın kabul edildiğini doğruladı. Önceki kısa aşık stok sorusu bu kapsamda kapandı. Aşık sıra kuralını koru.
+
+- Özel baş ve cumba baş makası arasındaki tek parça otomatik cumba hattında, iki mesneti de karşılayan 1500 mm parçayı 1500–1525 mm aralığında kullan. Plandaki uzunluğu, özel başa dönüşü, sıra konumlarını ve makas akslarını değiştirme. 25 mm farkı her iki uçta ayrı ayrı uygulama. Hangi uçta kalacağını varsayma.
+- Aynı kattaki aynı cumba içinde iki hat bir tam stok boyu kullanır. Tek kalan hat bir tam boy gerektirir ve 1500 mm artan ayrı yazılır. Sevk ve maliyet stok üzerinden, montaj kesilen parça adedinden ilerler. Deneme hesabında da bu hatlara ek veya bindirme ekleme.
+- Bu izni ana çatıya, mesnet açıklığı 1500 mm’yi geçen hatta, başka boylara, belirsiz temaslara veya elle tanımlı paftaya yayma. Testere kaybı ve ek kesim payı tanımlanmadı. Bunlar nominal kesim ölçüleridir.
+- **Tuna 74 Ç02.** İki yamaçta beşer sıra. Hat 1255 + 270 = 1525 mm. 10 parça için 5 × 3000 mm, ana çatı için 32 × 4200 mm. Excel’deki 4 ve 36 boy geçmiş sevktir. Bu adetlere ulaşmak için sıra eksiltme veya fazlalığa otomatik yedek yazma.
 
 ## 430 · Sandviç panelde Alın V payı ve ortak cumba kesimi
 
