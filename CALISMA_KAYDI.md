@@ -1,3 +1,14 @@
+## 2 Ocak 2027 · Cumbalı 2+1 · Veranda dönüşü ve eşit mahyalar
+
+[Ölçüler, karşılaştırma ve üç inceleme](analizler/2027-01-02-cumbali-1207-cati.md) · 5.9.433 korundu. Çizim denemesi üretim onayı içermez.
+
+| İş | Durum | Sonuç ve sonraki adım |
+|---|---|---|
+| D1207-CATI | Yerelde çizildi, yeniden açıldı | Ön direk ve kiriş 62,75 cm geride. Ana ve salon mahyaları 391,077575 cm. İki kademe yüzü kalktı. Kısa oluk dönüşü 54,75 cm. 18 açıklık temiz. |
+| D1207-MAHYA | Açık | Eşit kotlu T birleşiminde 4,6058 m ana mahya kırık çizgisi sayılıyor. 17,78875 m yerine 13,18295 m. Önce aynı kot, yakın kot ve gerçek kırık örneklerini test et. Teslim kotunu oynatma. |
+| D1207-MESNET | Açık | M1–M10 teyit bekliyor. Öncelik salon M5–M8, M2 ve M6 açıklıkları. Arka oluk uçları ve küçük cumba birleşimi de açık. |
+| D1207-AKTARIM | Yalnız kontrol kaydı | Yerel outputs/Deneme-1207-Cati. Önceki deneme korundu. Dağıtıma çizim ve görsel eklenmedi. |
+
 ## 1 Ocak 2027 · Cumbalı 2+1 · 5.9.433 ile zemin kat denemesi
 
 [Kararlar, ölçüler, üç inceleme ve açık noktalar](analizler/2027-01-01-cumbali-1207.md) · Uygulama aynı sürümde. Aşağıdaki kararlar yalnız bu deneme için. Önceki çalışmaların açık işleri devam ediyor.
