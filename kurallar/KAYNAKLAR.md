@@ -1,5 +1,7 @@
 # Çizim ve üretim notları dizini
 
+[MAHYA-437 · Eş kotlu beşik çatılarda T birleşimi](../analizler/2027-01-02-plan-studio-437.md) · [Test](../tests/plan-studio-437.cjs) · [Katlar](../analizler/2027-01-02-plan-studio-437-ornekler.json) · [Kontroller](../analizler/2027-01-02-plan-studio-437-test.json)
+
 [BAGLANTI-436 · Köşe direği ve çektirme U, plan, 3B, DXF](../analizler/2027-01-02-plan-studio-436.md) · [Test](../tests/plan-studio-436.cjs) · [Katlar](../analizler/2027-01-02-plan-studio-436-ornekler.json) · [Kontroller](../analizler/2027-01-02-plan-studio-436-test.json)
 
 [CUMBA-435 · Tek sivri tepe, üç gerçek eğim ve kaplama uyarısı](../analizler/2027-01-02-plan-studio-435.md) · [Test](../tests/plan-studio-435.cjs) · [Katlar](../analizler/2027-01-02-plan-studio-435-ornekler.json) · [Kontroller](../analizler/2027-01-02-plan-studio-435-test.json)

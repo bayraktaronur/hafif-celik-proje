@@ -1,8 +1,14 @@
 # Plan Studio çizim kuralları
 
-**2 Ocak 2027 · 5.9.436** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-02-plan-studio-436.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-436.html)
+**2 Ocak 2027 · 5.9.437** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-02-plan-studio-437.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-437.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 437 · Eş kotlu mahya birleşimi
+
+**MAHYA-437 · 2 Ocak 2027 · Geometri düzeltmesi.** Aynı gruptaki dik kesişen iki beşik çatıda, arka taşması olmayan ve dereyle bağlanan yavru çatının mahyası ana mahyayla aynı kottaysa birleşimi gerçek kesişimde bitir. İki çatının yüzleri de o noktaya ulaşıyor olmalı. Eski hesapta arka uca eklenen küçük sayısal fazlalığın ana mahyayı kesmesine veya yapay bir kot farkı üretmesine izin verme. Yeni çizimde ve eski kayıttan hesapta mahya sürekliliğini, gerçek dere sayısını, yüz alanını ve siparişi birlikte kontrol et.
+
+Bu düzeltmeden imalat toleransı çıkarma. Daha düşük yavruya, paralel mahyaya, kırma çatıya veya çokgen çıkma örtüsüne bu kısaltmayı uygulama. Düz mahya stok ve bindirme kararlarını koru. Projeye özel azaltılmış bindirmeyi kendiliğinden başka bir hatta aktarma.
 
 ## 436 · Köşe direği ve çektirme U
 

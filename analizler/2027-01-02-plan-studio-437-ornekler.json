@@ -1,0 +1,315 @@
+{
+  "version": 437,
+  "baseline": 436,
+  "sha256": "b3556ab69b3e2f0c6a2c40c7341050c5555d97745583defeab3acdbe7cbc0f6f",
+  "buildings": 6,
+  "floorCount": 7,
+  "floors": [
+    {
+      "sample": "T40",
+      "level": "Zemin",
+      "channels": {
+        "count": 0,
+        "corners": 5,
+        "atCorner": 0
+      },
+      "baselineHash": "a3809a04c6f014acd3bb63dd43d5ced9611ec37509d1700728d501dbd709b7f5",
+      "currentHash": "a3809a04c6f014acd3bb63dd43d5ced9611ec37509d1700728d501dbd709b7f5",
+      "reopened": true,
+      "summary": {
+        "total": 7,
+        "unconfirmed": 3,
+        "shared": 0
+      },
+      "sheetMatches": true,
+      "frameCount": 7,
+      "placementRows": 2,
+      "positions": 7,
+      "manualOrShipped": 0,
+      "knownCost": 2,
+      "crossings": 0,
+      "outer": 3,
+      "roofOverlap": 0
+    },
+    {
+      "sample": "T74",
+      "level": "Zemin",
+      "channels": {
+        "count": 3,
+        "corners": 8,
+        "atCorner": 1
+      },
+      "baselineHash": "9d3f86ef7392c751f10a704af18e3950bb73f6a7f9cf9f19fea567cd9ba95865",
+      "currentHash": "9d3f86ef7392c751f10a704af18e3950bb73f6a7f9cf9f19fea567cd9ba95865",
+      "reopened": true,
+      "summary": {
+        "total": 8,
+        "unconfirmed": 2,
+        "shared": 0
+      },
+      "sheetMatches": true,
+      "frameCount": 8,
+      "placementRows": 4,
+      "positions": 8,
+      "manualOrShipped": 0,
+      "knownCost": 4,
+      "crossings": 0,
+      "outer": 0,
+      "roofOverlap": 0
+    },
+    {
+      "sample": "Z54",
+      "level": "Zemin",
+      "channels": {
+        "count": 0,
+        "corners": 7,
+        "atCorner": 0
+      },
+      "baselineHash": "fdc9ce9fca7eb7bc0002a8e3443b3a941b0755f41d673975ee78d96866f0fb9c",
+      "currentHash": "fdc9ce9fca7eb7bc0002a8e3443b3a941b0755f41d673975ee78d96866f0fb9c",
+      "reopened": true,
+      "summary": {
+        "total": 8,
+        "unconfirmed": 3,
+        "shared": 0
+      },
+      "sheetMatches": true,
+      "frameCount": 8,
+      "placementRows": 4,
+      "positions": 8,
+      "manualOrShipped": 0,
+      "knownCost": 4,
+      "crossings": 1,
+      "outer": 3,
+      "roofOverlap": 0
+    },
+    {
+      "sample": "L74",
+      "level": "Zemin",
+      "channels": {
+        "count": 2,
+        "corners": 8,
+        "atCorner": 1
+      },
+      "baselineHash": "4e71f5ba73901f5a7dc4cfb50cf81a3c869bc88ff73e929f2dd3c74a30c8dbbd",
+      "currentHash": "4e71f5ba73901f5a7dc4cfb50cf81a3c869bc88ff73e929f2dd3c74a30c8dbbd",
+      "reopened": true,
+      "summary": {
+        "total": 19,
+        "unconfirmed": 11,
+        "shared": 1
+      },
+      "sheetMatches": true,
+      "frameCount": 19,
+      "placementRows": 11,
+      "positions": 19,
+      "manualOrShipped": 0,
+      "knownCost": 11,
+      "crossings": 0,
+      "outer": 2,
+      "roofOverlap": 0
+    },
+    {
+      "sample": "P718",
+      "level": "Zemin kat",
+      "channels": {
+        "count": 2,
+        "corners": 5,
+        "atCorner": 0
+      },
+      "baselineHash": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8",
+      "currentHash": "450efe840089ff98b18e77c1374f48289fb1b6aecfedc64556f5c40ae5c60ef8",
+      "reopened": true,
+      "summary": {
+        "total": 3,
+        "unconfirmed": 3,
+        "shared": 0
+      },
+      "sheetMatches": true,
+      "frameCount": 3,
+      "placementRows": 2,
+      "positions": 3,
+      "manualOrShipped": 0,
+      "knownCost": 2,
+      "crossings": 0,
+      "outer": 2,
+      "roofOverlap": 0
+    },
+    {
+      "sample": "P718",
+      "level": "1. kat",
+      "channels": {
+        "count": 5,
+        "corners": 5,
+        "atCorner": 0
+      },
+      "baselineHash": "f7b4391c7c90fb1ccb28227d79ef431c9d0077d6dfd30e9d32d96cfd82be160b",
+      "currentHash": "f7b4391c7c90fb1ccb28227d79ef431c9d0077d6dfd30e9d32d96cfd82be160b",
+      "reopened": true,
+      "summary": {
+        "total": 10,
+        "unconfirmed": 8,
+        "shared": 1
+      },
+      "sheetMatches": true,
+      "frameCount": 10,
+      "placementRows": 3,
+      "positions": 10,
+      "manualOrShipped": 0,
+      "knownCost": 3,
+      "crossings": 8,
+      "outer": 11,
+      "roofOverlap": 1
+    },
+    {
+      "sample": "R470",
+      "level": "Zemin",
+      "channels": {
+        "count": 4,
+        "corners": 4,
+        "atCorner": 0
+      },
+      "baselineHash": "60c9d1fc6ad5a8d07dc6676ef1e6cb08c3c3b64d530ee1e64d59b9cf2e55ea04",
+      "currentHash": "60c9d1fc6ad5a8d07dc6676ef1e6cb08c3c3b64d530ee1e64d59b9cf2e55ea04",
+      "reopened": true,
+      "summary": {
+        "total": 27,
+        "unconfirmed": 0,
+        "shared": 0
+      },
+      "sheetMatches": true,
+      "frameCount": 27,
+      "placementRows": 2,
+      "positions": 27,
+      "manualOrShipped": 0,
+      "knownCost": 2,
+      "crossings": 8,
+      "outer": 0,
+      "roofOverlap": 0
+    }
+  ],
+  "additional": {
+    "sample": "Z54",
+    "level": "50 cm",
+    "channels": {
+      "count": 0,
+      "corners": 7,
+      "atCorner": 0
+    },
+    "baselineHash": "c0866b0fcfe27c31f1f4c6c55e34c14567750a2cede93b0ae799f20baeb76d80",
+    "currentHash": "c0866b0fcfe27c31f1f4c6c55e34c14567750a2cede93b0ae799f20baeb76d80",
+    "reopened": true,
+    "summary": {
+      "total": 8,
+      "unconfirmed": 3,
+      "shared": 0
+    },
+    "sheetMatches": true,
+    "frameCount": 8,
+    "placementRows": 4,
+    "positions": 8,
+    "manualOrShipped": 0,
+    "knownCost": 4,
+    "crossings": 1,
+    "outer": 3,
+    "roofOverlap": 0
+  },
+  "combinedP718": {
+    "floors": 2,
+    "positions": 13,
+    "costPositions": 13,
+    "shipmentConfirmed": 0,
+    "zoneFrames": [
+      [
+        "Ç01",
+        0
+      ],
+      [
+        "Ç02",
+        3
+      ],
+      [
+        "Ç03",
+        8
+      ],
+      [
+        "Ç04",
+        2
+      ]
+    ]
+  },
+  "catalog": [
+    {
+      "sample": "P511",
+      "level": 0,
+      "angles": 0,
+      "bays": 0
+    },
+    {
+      "sample": "P528",
+      "level": 0,
+      "angles": 8,
+      "bays": 2
+    },
+    {
+      "sample": "P531",
+      "level": 0,
+      "angles": 0,
+      "bays": 0
+    },
+    {
+      "sample": "P538",
+      "level": 0,
+      "angles": 0,
+      "bays": 0
+    },
+    {
+      "sample": "P717",
+      "level": 0,
+      "angles": 0,
+      "bays": 0
+    },
+    {
+      "sample": "P717",
+      "level": 1,
+      "angles": 0,
+      "bays": 0
+    },
+    {
+      "sample": "P718",
+      "level": 0,
+      "angles": 0,
+      "bays": 0
+    },
+    {
+      "sample": "P718",
+      "level": 1,
+      "angles": 0,
+      "bays": 0
+    },
+    {
+      "sample": "P724",
+      "level": 0,
+      "angles": 8,
+      "bays": 1
+    },
+    {
+      "sample": "P724",
+      "level": 1,
+      "angles": 4,
+      "bays": 1
+    },
+    {
+      "sample": "P725",
+      "level": 0,
+      "angles": 0,
+      "bays": 0
+    },
+    {
+      "sample": "P725",
+      "level": 1,
+      "angles": 0,
+      "bays": 0
+    }
+  ]
+}

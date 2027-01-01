@@ -1,4 +1,4 @@
-// node tests/plan-studio-kontrol.cjs --version 436 [--only 327,401,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436] [--json result.json]
+// node tests/plan-studio-kontrol.cjs --version 437 [--only 327,401,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436,437] [--json result.json]
 // Each original regression runs in its own process. No customer data or temp test copies.
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
@@ -43,7 +43,8 @@ const tests={
  433:'Makas pafta kodu, iç geçiş, yerleşim ve küsuratlı metraj',
  434:'Pencere yanları, yavru alın omegası ve çatı tarama kotu',
  435:'Üç yüzlü cumbada tek tepe, ön eğim, şingıl ve omega kotu',
- 436:'Köşe direği ve çektirme U yönü, temas yüzü, 3B ve DXF'
+ 436:'Köşe direği ve çektirme U yönü, temas yüzü, 3B ve DXF',
+ 437:'Eş kotlu beşik çatı birleşiminde mahya, dere ve gerçek kademeler'
 };
 function verify(version){
  const base=path.join(dir,'plan-studio-'+version),file=path.join(dir,'prefabrik-'+version+'.html');

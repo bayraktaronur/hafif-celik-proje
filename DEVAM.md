@@ -1,3 +1,15 @@
+## 2 Ocak 2027 · 5.9.437 · Eş kotlu mahya birleşimi
+
+[Sürüm ve kontrol](analizler/2027-01-02-plan-studio-437.md) · [Plan Studio 437](taslaklar/odak-atolyesi/prefabrik-437.html) · [Testler](analizler/2027-01-02-plan-studio-437-test.json) · [Katlar](analizler/2027-01-02-plan-studio-437-ornekler.json)
+
+| İş | Durum | Sonuç ve sonraki adım |
+|---|---|---|
+| MAHYA-437, D1207-MAHYA | Düzeltildi | Salon ve ana mahya 391,08 cm kotunda birleşiyor. Ana mahyanın 4,6058 m eksiği tamamlandı. Yapay 30 cm kademe kaldırıldı. İki dere korundu. Dört hat toplam 17,78875 m ve normal bindirme ile 8 boy. |
+| BAGLANTI-436, D1207-U | Yeniden kontrol edildi | Ocak ve diğer dört U aynı konumda. 436 plan, DXF ve A3 paftasıyla dosya düzeyinde aynı. 436 sürümü 5d3e58e uzak dalda doğrulandı. |
+| D1207-AKTARIM | Yerel deneme | outputs/Deneme-1207-437 içinde düzenlenebilir proje, DXF, A3 ve Inceleme.html. Dağıtım boş. |
+| D1207-MESNET | Sırada | 13 makasın 10'unda teyit var. M5–M8 ön uçlarında çizilmiş mesnet görünmüyor. Kiriş veya direk eklemeden önce gerçek birleşimi belirle. M2 ve M6 açıklıklarını ayrıca kontrol et. |
+| KÖŞE-436-DETAY, D1207-KAPLAMA, D1207-YAGMUR, D1207-MUTFAK, CUMBA-435-KAPLAMA | Açık | Eğik köşe aralığı ve büküm, 19 mm parça, aşıklar, yağmur suyu, omega, tezgâh, yalıtım ve şingıl teyitleri sürüyor. İmalat onayı yok. |
+
 ## 2 Ocak 2027 · 5.9.436 · Köşe direği ve çektirme U
 
 [Sürüm ve kontrol](analizler/2027-01-02-plan-studio-436.md) · [Plan Studio 436](taslaklar/odak-atolyesi/prefabrik-436.html) · [Testler](analizler/2027-01-02-plan-studio-436-test.json) · [Katlar](analizler/2027-01-02-plan-studio-436-ornekler.json)
