@@ -1,3 +1,11 @@
+## 1 Ocak 2027 · Z54 makas kontrolü · Plan Studio 5.9.432
+
+[Ölçüler, kaynaklar ve kalan işler](analizler/2027-01-01-z54-makas-mesnetleri.md) · [Uygulama](taslaklar/odak-atolyesi/prefabrik-432.html)
+
+**Z54-MESNET-01** için AutoCAD ile konumlar eşleşti. M2 ve M5 salonun 160 × 160 karkaslı pencerelerinde, M4 arka banyo vasistasında. M4’ün banyo kapısındaki iç geçişi ayrıca değerlendir. Sırada iki salon penceresinin üstünde makasın fiilen oturduğu parçayı netleştirmek var. Bu bağlantı teyit edilmeden H ekleme veya sevki kapatma.
+
+Altı örneğin yedi katında 21 dış mesnet uyarısı var. 11’i pencere veya kapı üstünde. 28 makas yerleşim satırında sevk adedi henüz boş. P718 üst kattaki örtüşme ve önceki açık işler korunuyor. Yalnız denetim kaydı güncellendi. Uygulama ve projeler değişmedi. Referanslar yerel, diğer bilgisayarda açılmaları doğrulanmadı.
+
 ## 1 Ocak 2027 · Plan Studio 5.9.432 · Ara omega ilk aksı
 
 [Uygulama](taslaklar/odak-atolyesi/prefabrik-432.html) · [Kural](kurallar/CIZIM-KURALLARI.md) · [Denetim](analizler/2027-01-01-plan-studio-432.md) · [Tekrar testi](tests/plan-studio-432.cjs) · [Kontroller](analizler/2027-01-01-plan-studio-432-test.json) · [Katlar](analizler/2027-01-01-plan-studio-432-ornekler.json)
