@@ -1,8 +1,16 @@
 # Plan Studio çizim kuralları
 
-**1 Ocak 2027 · 5.9.433** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-01-plan-studio-433.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-433.html)
+**2 Ocak 2027 · 5.9.434** &nbsp; [Sürüm ve denetim kaydı](../analizler/2027-01-02-plan-studio-434.md) · [Konu dizini](KAYNAKLAR.md) · [Uygulama](../taslaklar/odak-atolyesi/prefabrik-434.html)
 
 Bu dosyayı yeni çizim, içe aktarma, sürüm değişikliği ve teslim öncesinde kullan. Her yapı, kat ve bağımsız bina gövdesini ayrı denetle. Son kullanıcı kararını ve dayandığı kontrolü burada güncelle. Önceki örnekler [dizinde](KAYNAKLAR.md) durur. Çelişki varsa güncel proje kararı ile eski örneği ayır. Yurtiçi veya yurtdışı tek bir işin özel imalatını diğer işlere uygulama.
+
+## 434 · Pencere yanları ve üç yüzlü cumba arkasındaki omega
+
+**PANO-434-01 · 2 Ocak 2027 · Firma kararı.** Düz, ön veya eğik hiçbir prefabrik panoda doğramanın alt ve üst kotlarını kasanın iki yanından pano kenarlarına uzanan çizgilerle gösterme. Pencereyi açmak için hesapta bölünen tek parça pano yüzlerinde yatay birleşim yoktur. Aynı yüzün iç sınırlarını 3B’de, sunumda ve teknik görünüşte kaldır. Gerçek kasa çevresi, köşe dönüşleri, H birleşimleri, taşıyıcı profiller, kaplama sıraları ve gerçek imalat parçaları korunur. Bu görünüm kuralı pencere ölçülerini, ayrı alt ve üst parça kararını, kesim ve sevk listesini değiştirmez. Teknik çıktıda çatı taramasına binayla aynı su basmanı yüksekliğini bir kez ekle.
+
+**CUMBA-434-02 · 384 ve 385’in uygulanması.** Üç yüzlü çıkmanın arkasında gerçek baş makas varsa yatay baş makas omegasını arka köşe aksları arasında kesintisiz sürdür. Bu kural, açık U ile bağlanan yavru beşiğin serbest alnı için de geçerlidir. Hem serbest alın hem baş makas arka hattı tam karşılamalı. İç birleşimde, kısmi örtüde veya makassız ara katta hayalî profil üretme. 3B, metraj, imalat ve montaj aynı hattı bir kez alır. Otomatik 220 cm kuralı sürer. Şingıl tepesini omega varsa alt yüzüne, yoksa duvar üstüne göre kontrol et. Elle girilmiş kotları ve eğimi kendiliğinden değiştirme.
+
+- Cumbalı 2+1 denemesinde kullanıcı 220 cm kotunu korudu. Tepe 246,20 cm ve omega altı 247 cm. 8 mm yalnız bu modelin geometrik farkıdır. Ara hat 251 cm, toplam baş makas omegası 17,62 m. Kesintisiz hat tek stok parçası anlamına gelmez. 2.510 mm hat için 2.500 mm stokta ek ve kesim detayı açıktır.
 
 ## 433 · Makas konumu, pafta kodu ve taslak maliyet
 

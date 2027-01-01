@@ -1,3 +1,15 @@
+## 2 Ocak 2027 · 5.9.434 · Pencere yanları ve kesintisiz omega
+
+[Kararlar ve inceleme](analizler/2027-01-02-plan-studio-434.md) · [Uygulama](taslaklar/odak-atolyesi/prefabrik-434.html) · [51 kontrol](analizler/2027-01-02-plan-studio-434-test.json) · [Katlar](analizler/2027-01-02-plan-studio-434-ornekler.json)
+
+| İş | Durum | Sonuç ve sonraki adım |
+|---|---|---|
+| PANO-434-01 | Tamamlandı | Pencere yanlarındaki yapay yatay kenarlar kaldırıldı. Çatı taraması su basmanı kotunu izliyor. Kasa, köşeler, H ve gerçek imalat ayrımları korundu. |
+| CUMBA-434-02 | Yerleşim ve metraj doğrulandı | Kullanıcı 220 cm kotunu korudu. Tüm arka hattı taşıyan yavru alın da kontrol ediliyor. D1207 orta 251 cm, toplam baş omegası 17,62 m ve 8 boy. 2510 mm hat için ek ve 2500 mm stok kesimi açık. |
+| CUMBA-435 | Açık | Son kullanıcı çizgisine göre üç eğimi arka duvarda tek sivri noktada birleştir, omega ve doğrama kotlarını denetle. 434 ara sürümünde orta hat henüz düz. |
+| D1207-AKTARIM | Uygulama ve kontrol kaydı | Yerel outputs/Deneme-1207-434 ayrı düzenlenebilir proje. Çizim, referans ve müşteri çıktıları depoya eklenmedi. Önceki deneme korundu. |
+| D1207-MAHYA, D1207-MESNET | Açık | Eş kotta 4,61 m ana mahya kaybı, M1–M10 mesnetleri, arka oluk ve küçük çıkma üst kapaması bekliyor. Önceki açık işlere devam. |
+
 ## 2 Ocak 2027 · Cumbalı 2+1 · Veranda dönüşü ve eşit mahyalar
 
 [Ölçüler, karşılaştırma ve üç inceleme](analizler/2027-01-02-cumbali-1207-cati.md) · 5.9.433 korundu. Çizim denemesi üretim onayı içermez.
