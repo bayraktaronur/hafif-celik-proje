@@ -19,6 +19,21 @@
 - Program M4 için iç bölme geçişi bildiriyor. Kapı üzerinden geçtiği doğrudan uyarı metninde görünmüyor. Makas detayı, plan kontrolü ve sevk listesi konumu ortak referansla göstermeli.
 - Üç bağımsız incelemede konumlar doğrulandı. Kullanıcıya önce salonun iki karkaslı penceresinde üstteki temas parçasını sor. Oyma vasistas ve iç kapı için aynı sonucu otomatik kullanma. Bu inceleme mühendislik, kesim, sevk veya montaj onayı vermez.
 
+## Z54-PAFTA-01 · AutoCAD makas planı ve karkas detayı
+
+AutoCAD 2026 ile yerel SP-202600263 zemin kat DWG kopyasından makas, karkas ve montaj paftaları alındı. M numaraları ve renkli işaretler inceleme sayfasına eklendi. Diğer üç sayfa işaretsiz. Özgün kaynak dosyanın özeti işlem öncesiyle aynı.
+
+- Sekiz kesik çizginin altısı uzun, ikisi kısa. Salonun sol penceresindeki M2’nin yanındaki sürekli siyah çizgi 39ACB1 ölçüsüne ait. Gerçekte 830,25 cm, paftada 830. İkinci bir makas veya direk sayılmaz. Bu sayı saçak uzantılarını içerir.
+- M2 ile M5'in denk geldiği 166 × 280 cm pano tipinde 160,5 cm yüksekliğindeki boşluğun üstünde tam ortada 59,5 cm düşey çizgi var (39A2BC). Altında aynı hizada 60 cm çizgi var (39A2BB). İkisi de pencere açıklığının kenarında bitiyor. 60 + 160,5 + 59,5 = 280 cm. Çizim bu düşey çizginin parça adını, yük aktarımını ve makas sabitlemesini tanımlamıyor. Bu kanıttan otomatik H veya mesnet onayı üretme.
+- M4 vasistas ve iç kapı üzerinden geçiyor. Karkaslı salon penceresini burada örnek kabul etme. Z54-MESNET-01 açık kalıyor.
+- Üç bağımsız kontrol yapıldı. İnceleme sayfası sağdaki 311 cm ölçüsünün iki oku görünecek biçimde genişletildi ve tekrar kontrol edildi. DWG kopyası yeniden okunarak Z54_MAKAS, Z54_SALON, Z54_BANYO ve Z54_KARKAS görünümleri doğrulandı. Kaynakta ve programda değişiklik yok. Çıktılar yalnız yerelde.
+
+- `work/sp263.dwg` · SHA-256 `eeadcd89971c6410aad731034feec9b932def381ad2bf84e5dd02fbc5280caeb`
+- `outputs/Plan-Studio-432/Zey54-Makas-Yerlesimi.dwg` · SHA-256 `25a5b1b34a78bd9a6e138cc9c364547c5815a5ac76f75a9e03b371252d7aee52`
+- `outputs/Plan-Studio-432/Zey54-Makas.pdf` · SHA-256 `0d83b5071c8cfb6c0ffcd2078de154a09260db5f2e57a64e49cef2f15c27a808`
+- `outputs/Plan-Studio-432/Zey54-Makas.png` · SHA-256 `5de55f0d3765f5f88474acce45148b79bbe6b56b28600af0b0d2e008406ffcde`
+- `outputs/Plan-Studio-432/Zey54-AutoCAD-Makas.png` · SHA-256 `6a95003826b2287809f6f037dcc8bd2c5ff7dd064dfa214f86bc486ed5ebc594`
+
 ## Diğer örneklerde durum
 
 Örnekler 432’de tek tek açıldı. Aşağıdaki tablo programın iki ayrı kontrolünü yan yana gösteriyor. “Teyit” çatı geometrisinde mesnedi henüz doğrulanamayan makas sayısıdır. Pencere, kapı ve diğer H sütunları plandaki dış mesnet uyarılarıdır. Bir makas iki uçta da uyarı üretebilir. “İç” aynı makasın birden fazla duvar geçişini tek mesajda toplayabilir. “Adetsiz” sevk adedi boş kalan makas yerleşimi satırlarını sayar.
