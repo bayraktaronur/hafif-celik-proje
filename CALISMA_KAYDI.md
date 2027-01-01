@@ -1,3 +1,14 @@
+## 1 Ocak 2027 · Cumbalı 2+1 · 5.9.433 ile zemin kat denemesi
+
+[Kararlar, ölçüler, üç inceleme ve açık noktalar](analizler/2027-01-01-cumbali-1207.md) · Uygulama aynı sürümde. Aşağıdaki kararlar yalnız bu deneme için. Önceki çalışmaların açık işleri devam ediyor.
+
+| İş | Durum | Sonuç ve sonraki adım |
+|---|---|---|
+| D1207-PLAN | Yerelde çizildi ve tekrar açıldı | Aks öncelikli 1.202,25 × 957,50 cm. Mutfak 305,75 cm net. Hazır P7, vasistaslar klozet üzerinde. 18 açıklıkta H geçişi yok. 27 özel kesim konumu ayrıştırıldı. Hazır su basmanı ve giriş 3B’de kontrol edildi. |
+| D1207-MESNET | Açık | 13 makasın 10’unda mesnet teyidi gerekiyor. Önce M2 mutfak penceresi ve M6 banyo vasistası. Sonra diğer sekiz uç kontrolü ve eğik cumba birleşimleri. Yalıtım seçilmedi. Üretim onayı yok. |
+| D1207-GORUNUM | Açık | Tam camlı alüminyum kapı dolgusu 3B’de zeminin altına taşıyor. Bu denemede hazır PVC kullanıldı. Otomatik giriş önerisi veranda kapılarını atladı. Giriş + merdiven ile eklendi. Normal plan çıktısında basamak görünmüyor. |
+| D1207-AKTARIM | Yalnız kontrol kaydı | Görseller ve düzenlenebilir proje yerel outputs/Deneme-1207 klasöründe veya rapordaki kaynak yollarında. İkinci bilgisayara çizim aktarımı yapılmadı. |
+
 ## 1 Ocak 2027 · 5.9.433 · 60 mm omega stok karşılaştırması
 
 [Sevk ve kesim karşılaştırması](analizler/2027-01-01-omega-433.md) · [Son uygulama ve kontroller](analizler/2027-01-01-plan-studio-433.md) · 433 sürümü GitHub’da `50bafc4` ile doğrulandı.
